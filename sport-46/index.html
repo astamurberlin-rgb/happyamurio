@@ -15201,6 +15201,15 @@ function tokenize(s){
  for(const h of W().half||[]){const w=h.split(' ');
   for(let i=0;i<out.length;i++)if(out[i].n!=null&&w.every((x,k)=>out[i+1+k]&&out[i+1+k].n==null&&out[i+1+k].t===x)){out[i].n+=0.5;out.splice(i+1,w.length);}
  }
+ // «минуты три», «минут за двадцать», «секунд сорок»: единица раньше числа — 3 минуты, 20 минут, 40 секунд; «минуту двадцать» — 1:20, «минут пять-десять» — два числа, не трогаем (23.12.2026)
+ for(let i=0;i<out.length-1;i++){
+  const u=out[i];if(u.n!=null||(i&&out[i-1].n!=null))continue;
+  const short=/^(?:минут(?:ы|ок|ки)?|секунд(?:ы|очек|очки)?)$/.test(u.t);if(!short&&!/^час(?:а|ов)$/.test(u.t))continue;
+  const k=(short?/^(?:на|за)$/:/^за$/).test(out[i+1].t)?i+2:i+1,b=out[k],c=out[k+1];
+  if(!b||b.n==null||b.brk||(c&&!c.brk&&(c.n!=null?!/^(?:km|m|weight|reps)$/.test(unitOf(out[k+2])||''):unitOf(c))))continue;   // «часа два 8 км» — 8 своё
+  const n={...b};delete n.brk;if(u.brk)n.brk=true;
+  out.splice(i,k-i+1,n,{t:u.t});
+ }
  return out;
 }
 const textOf=tokens=>tokens.map(x=>x.n!=null?String(x.n):x.t).join(' ');
@@ -15287,6 +15296,16 @@ function weightLike(n,ref){
 }
 /* плавание: голое число от 100, а если метры во фразе уже названы, то и 25, 50, 75 — метры, не минуты («500 метров кролем, 200 брассом», 22.12.2026) */
 function swimMetres(n,prev,profile){return /swim/.test(profile||'')&&prev?.t!=='за'&&(n>=100||(/metres/.test(profile)&&n>=25&&n%25===0));}
+/* «минута», «минуту», «час» без числа — отдельное время (секунды), если рядом есть другое время и слова вокруг не говорят о чём-то ещё: «последнюю минуту еле держал», «погоди минутку» — не подход. Иначе 0 (23.12.2026) */
+function soloTime(tokens,i,after,profile){
+ const a=W().unitAlone[tokens[i].t],p=tokens[i-1],x=tokens[i+1];
+ if(!(a>0)||/^километр/.test(tokens[i].t)||(p&&p.n!=null&&!tokens[i].brk))return 0;
+ const link=t=>!t||/^(?:и|а|потом|затем|еще|дальше)$/.test(t.t);
+ if(after?!(tokens[i].brk||link(p)):/^(?:по$|через|кажд|последн|перв|втор|трет|эт|погоди|подожди|постой|стой|дай|отдых|отдох)/.test(p?.t||''))return 0;
+ if(!p&&x?.brk&&/^мину(?:тк|точк)/.test(tokens[i].t))return 0;                                              // «минутку, планка 40 секунд»
+ if(!(link(x)||x.brk||x.n!=null||(/hold|timed/.test(profile||'')&&/^(?:держал|продержал|простоял|постоял|стоял|провисел|повисел|висел)/.test(x.t))))return 0;
+ return a;
+}
 /* ref — прошлый подход упражнения; cont — продолжение перечисления («10, 8, 6»). Число, которому не нашлось места,
    не теряется: v.stop — с какого слова начинается следующий подход. */
 function readValues(tokens,profile,ref,cont){
@@ -15296,10 +15315,20 @@ function readValues(tokens,profile,ref,cont){
  const halt=i=>{const b=bare.find(b=>b.i>lastPut&&!used.has(b.i));v.stop=b?Math.min(b.i,i):i;};
  const put=(k,x,i)=>{if(v[k]!=null){halt(i);return false;}v[k]=x;used.add(i);lastPut=i;return true;};
  const before=(i,list)=>{const s=' '+textOf(tokens.slice(0,i));return list.some(p=>s.endsWith(' '+p));};
- const skip=new Set();
+ const skip=new Set(),rank={hour:3,min:2,sec:1};
+ // время складывается только от большего к меньшему («минута 40 секунд»); то же или большее, «потом …» и 60 секунд после минуты — уже следующий подход
+ const nextTime=(i,u,n)=>times.has(u)||(v.seconds!=null&&!times.size)||[...times].some(x=>rank[x]<=rank[u])||(times.size>0&&(u!=='hour'&&n>=60||/^(?:потом|затем)$/.test(tokens[i-1]?.t||'')));
  for(let i=0;i<tokens.length&&v.stop<0;i++){
-  const tok=tokens[i];if(tok.n==null||skip.has(i))continue;
-  const n=tok.n,next=tokens[i+1],prev=tokens[i-1],prev2=tokens[i-2],u=unitOf(next),po=!!prev&&prev.t==='по';
+  const tok=tokens[i];if(skip.has(i))continue;
+  if(tok.n==null){                                                // «минута, полторы минуты» — 1:00 и 1:30: «минута» без числа рядом с другим временем не теряется (23.12.2026)
+   const a=soloTime(tokens,i,v.seconds!=null,profile);if(!a)continue;
+   const u=a>=3600?'hour':'min',b=tokens[i+1],c=tokens[i+2];
+   if(nextTime(i,u,1)){halt(i);break;}
+   times.add(u);v.seconds=(v.seconds||0)+a;used.add(i);lastPut=i;
+   if(b&&b.n!=null&&Number.isInteger(b.n)&&b.n<60&&!(b.brk&&b.n<10)&&(!unitOf(c)||c.brk)&&!/^(?:на|по)$/.test(c?.t||'')){v.seconds+=u==='hour'?b.n*60:b.n;times.add(u==='hour'?'min':'sec');used.add(i+1);lastPut=i+1;skip.add(i+1);}   // «минута тридцать»; «минуту, две» — разные
+   continue;
+  }
+  const n=tok.n,next=tokens[i+1],prev=tokens[i-1],prev2=tokens[i-2],own=next?.brk&&n%10!==1&&/^(?:минут[ау]|секунд[ау]|час)$/.test(next.t),u=own?null:unitOf(next),po=!!prev&&prev.t==='по';
   if(stemAt(next,D.notCount||[]))continue;                                                                    // «одну руку», «двумя гантелями» — не повторы
   const each=po&&prev2&&prev2.n==null&&/^(гантел|гир|блин)/.test(prev2.t)&&v.weight==null;                     // «гантели по 16»
   if(po&&bare.length&&!each){
@@ -15317,8 +15346,7 @@ function readValues(tokens,profile,ref,cont){
     put('reps',n,i);continue;}
    if(u==='km'){put('distance',Math.round(n*1000),i);continue;}
    if(u==='m'){put('distance',n,i);continue;}
-   const rank={hour:3,min:2,sec:1};
-   if(times.has(u)||(v.seconds!=null&&!times.size)||[...times].some(x=>rank[x]<=rank[u])){halt(i);break;}   // «1 час 40 минут, то есть 100 минут» — второе время, не сумма                                            // «40 секунд, 35 секунд» — два подхода
+   if(nextTime(i,u,n)){halt(i);break;}   // «1 час 40 минут, то есть 100 минут» — второе время, не сумма                                            // «40 секунд, 35 секунд» — два подхода
    times.add(u);v.seconds=(v.seconds||0)+Math.round(n*(u==='min'?60:u==='hour'?3600:1));used.add(i);lastPut=i;
    // «час десять», «1 час 15» — минуты без слова «минут»
    const mm=tokens[i+2];if(u==='hour'&&mm&&mm.n!=null&&Number.isInteger(mm.n)&&mm.n<60&&!unitOf(tokens[i+3])){v.seconds+=mm.n*60;times.add('min');used.add(i+2);lastPut=i+2;skip.add(i+2);}
@@ -15510,6 +15538,7 @@ function spoken(text){
   .replace(/(?:^|\s)(?:с|от)\s+\d{1,2}[:.]\d\d\s+(?:до|по)\s+\d{1,2}[:.]\d\d/gi,' ')
   // «10 минут мы стояли у воды» — остановка, не ходьба
   .replace(/\d+(?:[.,]\d+)?\s*(?:минут\S*|мин\.?)\s+(?:мы\s+|я\s+)?(?:стоял\S*|постоял\S*|ждал\S*|отдыхал\S*|сидел\S*|останавлив\S*)/gi,' ')
+  .replace(/(?<!\d\s*|[а-я])минуты?\s+(?:на\s+)?([а-яё]+?(?:\s+[а-яё]+?)??|\d+)\s+(?:мы\s+|я\s+)?(?:стоял\S*|постоял\S*|ждал\S*|отдыхал\S*|отдохнул\S*|передохнул\S*|сидел\S*|останавлив\S*)/gi,(m,w)=>/планк/i.test(t)||!w.split(/\s+/).every(x=>/^\d/.test(x)||numbers().has(x.toLowerCase().replaceAll('ё','е')))?m:' ')   // «минут десять стояла» — то же (23.12.2026)
   // «ходьба была одна», «одна прогулка» — не число подхода
   .replace(/(?:^|\s)(?:был[аио]?\s+|всего\s+|только\s+)?(?:одн[аоуи]|один)\s+(?=(?:прогулк|запис|тренировк|маршрут|ходьб)\S*)/gi,' ').replace(/(?:был[аио]?)\s+(?:одн[аоуи]|один)(?=[\s,.:;!?]|$)/gi,' ');
 }
@@ -15981,6 +16010,11 @@ function parseCore(text,ctx={}){
   if(x.warmup==null)x.warmup=p.warmup;
   series.push(x);from=x.stop<0?-1:from+x.cut;
  }
+ // «3 подхода: 10, 8, 6» — подходов столько, сколько чисел названо следом: у каждого своё; «3 подхода по 10, потом 8» — три по 10 и ещё один (23.12.2026)
+ if(series.length>1&&v.sets===series.length&&series.slice(1).every(x=>x.sets==null)){
+  const i=tokens.findIndex((t,k)=>t.n===v.sets&&unitOf(tokens[k+1])==='sets'),x=tokens[i+2],ahead=tokens.slice(0,Math.max(i,0)).filter(t=>t.n!=null).length;
+  if(i>=0&&x&&(x.n!=null||W().unitAlone[x.t]!=null)&&ahead<=(metricsOf(profile).includes('weight')?1:0))v.sets=1;
+ }
  if(series.some(x=>x.lost))return {kind:'ask',question:R.askAgain,pending:ctx.pending||null};
  // ответ на «Какое упражнение?»: числа были названы раньше
  if(ctx.pending?.field==='exercise'&&exerciseId&&!hasAny(v)){
@@ -16406,7 +16440,12 @@ function rest(text,s,P,ctx,h,id){
  if(i<0)return null;
  const head=low.slice(0,i).replace(/[\s,;.:!—-]+$/,'').replace(/ (?:и|а|потом|затем)$/,''),hn=norm(head,h);
  // «…, отдых 2 минуты, присед 100 на 5» — после отдыха фраза идёт дальше (длинная диктовка, 22.12.2026)
- let cut=/[,;.!](?!\d)\s*|\s(?:потом|затем|дальше)\s|(?<=минут\S*|секунд\S*|\sмин|\sсек)\s+(?:и\s+)?(?=[а-я]|\d+(?:[.,]\d+)?\s*(?:кг|на|раз|[xх×])(?![а-я]))/.exec(low.slice(i));if(cut){const x=norm(low.slice(i,i+cut.index),h);if((dur(x)??bare(x))==null)cut=null;}                // «перерыв подольше, минуты три» — время ещё не названо
+ const CUT=/[,;.!](?!\d)\s*|\s(?:потом|затем|дальше)\s|(?<=минут\S*|секунд\S*|\sмин|\sсек)\s+(?:и\s+)?(?=[а-я]|\d+(?:[.,]\d+)?\s*(?:кг|на|раз|[xх×])(?![а-я]))/g;let cut=null;
+ for(let m,first=true;!cut&&(m=CUT.exec(low.slice(i)));first=false){
+  const x=norm(low.slice(i,i+m.index),h);
+  if(/(?:^|[^\d ] )(?:минуты|минут|минутки|секунды|секунд)$/.test(x))continue;      // «отдых минуты | три, присед…» — число ещё впереди
+  if((dur(x)??(first?bare(x):null))!=null)cut=m;                                    // «перерыв подольше, минуты три» — время ещё не названо
+ }
  const after=cut?low.slice(i+cut.index+cut[0].length).trim():'',tail=norm(after&&/\d|минут/.test(after)?low.slice(i,i+cut.index):low.slice(i),h);
  let sec=dur(tail)??bare(tail),alone=false;
  if(sec==null&&/^(?:\d+(?:\.\d+)? )?(?:мин\S*|сек\S*|час\S*|полминуты|полчаса)$|^\d+:\d\d$/.test(hn)){sec=dur(hn);alone=true;}   // «2 минуты отдыха»
@@ -18103,44 +18142,32 @@ function pain(t,ctx,text){
 
 /* ---------- 2. числа ---------- */
 const UNITS='километр(?:ов|а)?|км|метров|метра|минут(?:ы|у)?|мин|час(?:ов|а)|секунд(?:ы|у)?|сек|раз[а]?|повтор(?:ов|а|ения|ений)|кг|кило[а-я]*|круг(?:ов|а)?|этаж[а-я]*';
-/* «пробежал километров пять минут за тридцать» → «5 километров за 30 минут»: у числа нет своей единицы, перед единицей нет числа */
-function order(t){
- let x=t.replace(new RegExp(B+'(минут|часа|часов|секунд)\\s+за\\s+('+N()+')'+E+'(?!\\s*(?:'+UNITS+'))','g'),'за $2 $1');
- x=x.replace(new RegExp('(?<!(?:'+N()+')\\s)'+B+'(километров|километра|метров|кругов)\\s+(?:примерно\\s+|где-то\\s+|около\\s+)?('+N()+')'+E+'(?!\\s*(?:'+UNITS+')'+E+'(?!\\s+за\\s))(?!\\s*(?:на|по)\\s+\\d)','g'),(m,u,n)=>num(n)==null?m:show(num(n))+' '+u);
- // «жим 60 на 10, минут 5 отдыхал»: 5 — минуты отдыха, а не повторы
- x=x.replace(new RegExp('(?:,\\s*|\\s+(?=(?:минут|секунд)\\s+(?:'+N()+')\\s+(?:отдых|отдох|передох)))(минут|секунд)\\s+(?:примерно\\s+|где-то\\s+|около\\s+)?('+N()+')'+E+'(?!\\s*(?:'+UNITS+')'+E+')','g'),(m,u,n)=>num(n)==null?m:', '+show(num(n))+' '+u);
- return x;
-}
-/* Время словами. «Минуты три» — три минуты, а не минута и три секунды; «часа полтора» — полтора часа; «минута тридцать секунд» — 90 секунд.
-   Два времени подряд («планка минута, полторы минуты») — два подхода: пишем их цифрами, такие разбор уже понимает */
-const PAUSE=re('отдых[а-я]*|отдохн[а-я]*|перерыв[а-я]*|пауз[а-я]*|передышк[а-я]*|передохн[а-я]*|таймер[а-я]*|засек[а-я]*|засеч[а-я]*');
+/* «пробежал километров пять»: у числа нет своей единицы, перед единицей нет числа. «Минут за тридцать» понимает parse.js */
+const order=t=>t.replace(new RegExp('(?<!(?:'+N()+')\\s)'+B+'(километров|километра|метров|кругов)\\s+(?:примерно\\s+|где-то\\s+|около\\s+)?('+N()+')'+E+'(?!\\s*(?:'+UNITS+')'+E+'(?!\\s+за\\s))(?!\\s*(?:на|по)\\s+\\d)','g'),(m,u,n)=>num(n)==null?m:show(num(n))+' '+u);
+/* Время словами: «минуты три», «планка минута, полторы минуты» понимает parse.js. Здесь остальное: «отдохну минуту-две»,
+   «планка по минуте три раза» (раз — это подход, а не повтор), «планка минута, отдых минута» */
+const PAUSE='(?:отдых|отдохн|перерыв|пауз|передышк|передохн|таймер|засек|засеч)[а-я]*';
 const word=(n,list)=>show(n)+' '+(n%1?list[1]:n%10===1&&n%100!==11?list[0]:n%10>1&&n%10<5&&(n%100<12||n%100>14)?list[1]:list[2]);
-const span=sec=>sec%60?word(sec,['секунда','секунды','секунд']):word(sec/60,['минута','минуты','минут']);
-const SEC={м:60,с:1,ч:3600};
 function clock(t,ctx){
- if(!/минут|секунд|час/.test(t))return t;
+ if(!/минут/.test(t))return t;
  const n=N(),no='(?<!(?:'+n+'|сколько|несколько|пару?|кажд[а-я]+)\\s)'+B,over=E+'(?!\\s*(?:'+UNITS+'|подход[а-я]*|сет[а-я]*|упражнени[а-я]*|отдых[а-я]*|перерыв[а-я]*|пауз[а-я]*)'+E+')(?!\\s*(?:на|по|x|х|×)\\s*\\d)';
- let x=t.replace(new RegExp(no+'(минут(?:ы|ок|ки|очки|очек)?|секунд(?:ы|очки|очек)?|часа|часов)\\s+(?:(?:на|примерно|где-то|около|так)\\s+)?('+n+')'+over,'g'),(m,u,v)=>{const k=num(v);return k>0?span(Math.round(k*SEC[u[0]])):m;});
- if(PAUSE.test(x))x=x.replace(new RegExp(no+'(?:минут(?:у|ку|очку)[\\s-]+|минут(?:а|ка|очка)-)('+n+')'+over,'g'),(m,v)=>{const k=num(v);return k>0&&k<10?span(Math.round(k*60)):m;});   // «отдохну минуту-две»
- x=x.replace(new RegExp(no+'минут(?:а|у|е|ка|ку)\\s+('+n+')\\s*сек(?:унд[аыу]?)?'+E,'g'),(m,v)=>{const k=num(v);return k<60?span(60+k):m;});
- const id=/минут|секунд/.test(x)&&(named(x,ctx)||ctx.pending?.record?.exerciseId||current(ctx)?.id);if(!id||!metrics(ctx,id).includes('seconds'))return x;
- const each='((?:'+n+')\\s*(?:минут[аыеу]?|мин|секунд[аыеу]?|сек)|минут[ауе])(?:\\s+('+n+')(?:\\s*сек(?:унд[аыу]?)?)?)?',secs=(a,b)=>{const k=new RegExp('^('+n+')').exec(a),v=k?num(k[1]):1,plus=b?num(b):0;return v==null||plus==null||plus>=60?0:Math.round(v*SEC[a.replace(k?k[1]:'','').trim()[0]])+plus;};
- // «по минуте три раза», «три раза по минуте двадцать»: раз — это подход, а не повтор
- x=x.replace(new RegExp(B+'('+n+')\\s+раза?\\s+по\\s+'+each+over,'g'),(m,k,a,b)=>secs(a,b)?num(k)+' подхода по '+secs(a,b)+' секунд':m).replace(new RegExp(B+'по\\s+'+each+'\\s+('+n+')\\s+раза?'+E,'g'),(m,a,b,k)=>secs(a,b)?num(k)+' подхода по '+secs(a,b)+' секунд':m);
- const more='(?:\\s+('+n+')(?:\\s*сек(?:унд[аыу]?)?)?)?',one='(?:('+n+')\\s*(минут[аыу]?|мин|секунд[аыу]?|сек)|(минут[ау]))'+more+over,sep='(?:\\s*[,;]\\s*(?:(?:и|а|потом|затем|дальше|плюс|еще|после)\\s+)*|\\s+(?:(?:и|потом|затем|дальше|плюс|еще|после)\\s+)+)',plain=one.replace(/\((?!\?)/g,'(?:');
- x=x.replace(new RegExp(B+plain+'(?:'+sep+'(?:'+plain+'|(?:'+n+')(?=\\s*(?:$|[,;.!]|(?:и|потом|затем|дальше|плюс|еще|после)\\s))))+','g'),m=>{
-  const list=m.split(new RegExp(sep)).map(y=>{const k=new RegExp('^'+one+'$').exec(y);if(k){const a=k[3]?1:num(k[1]),b=k[4]?num(k[4]):0;return a==null||b==null||b>=60?null:Math.round(a*(k[3]?60:SEC[k[2][0]]))+b;}const v=num(y);return v>0?Math.round(v<10?v*60:v):null;});
-  const same=!new RegExp(no+'минут[ау]'+E).test(m)&&new Set(m.match(/минут|мин|сек/g)).size===1&&list.length===m.match(/минут|мин|сек/g).length;
-  return list.includes(null)||same?m:list.map(k=>k+' секунд').join(', ');
- });
- return PAUSE.test(x)?x.replace(new RegExp(no+'минут[ау]'+E+'(?!\\s+(?:'+n+'))','g'),'1 минута'):x;   // «планка минута, отдых минута»
+ let x=t;
+ // «жим 60 на 10 минут пять отдыхал»: 10 — повторы; «отдых минуты две-три» — две-три минуты
+ x=x.replace(new RegExp('(\\d)\\s+(?=минуты?\\s+(?:'+n+')\\s+(?:отдых|отдох|передох))','g'),'$1, ');
+ if(re(PAUSE).test(x))x=x.replace(new RegExp(no+'(минуты?|секунды?)\\s+(?:на\\s+)?('+n+')\\s*[-–—]\\s*('+n+')'+E,'g'),(m,u,a,b)=>num(b)>num(a)?show(num(a))+'-'+show(num(b))+' '+(u[0]==='м'?'минут':'секунд'):m);
+ if(re(PAUSE).test(x))x=x.replace(new RegExp(no+'(?:минут(?:у|ку|очку)[\\s-]+|минут(?:а|ка|очка)-)('+n+')'+over,'g'),(m,v)=>{const k=num(v);return k>0&&k<10?word(k,['минута','минуты','минут']):m;})   // «отдохну минуту-две»
+  .replace(new RegExp(no+'минут[ау]'+E+'(?=\\s*,\\s*'+PAUSE+')','g'),'1 минута');   // «планка минута, отдых минута»
+ const id=/минуте/.test(x)&&(named(x,ctx)||ctx.pending?.record?.exerciseId||current(ctx)?.id);if(!id||!metrics(ctx,id).includes('seconds'))return x;
+ const each='((?:'+n+')\\s*(?:минут[аыеу]?|мин)|минуте)(?:\\s+('+n+')(?:\\s*сек(?:унд[аыу]?)?)?)?',secs=(a,b)=>{const k=new RegExp('^('+n+')').exec(a),v=k?num(k[1]):1,plus=b?num(b):0;return v==null||plus==null||plus>=60?0:Math.round(v*60)+plus;};
+ const put=(m,k,a,b)=>secs(a,b)?num(k)+' подхода по '+secs(a,b)+' секунд':m;   // «по минуте три раза», «три раза по минуте двадцать»
+ return x.replace(new RegExp(B+'('+n+')\\s+раза?\\s+по\\s+'+each+over,'g'),(m,k,a,b)=>put(m,k,a,b)).replace(new RegExp(B+'по\\s+'+each+'\\s+('+n+')\\s+раза?'+E,'g'),(m,a,b,k)=>put(m,k,a,b));
 }
 /* «Отжимания три раза по 15» — три подхода по 15, а не подходы на 3 и на 15; «15 раз по 3» — то же с другого конца; «бег 3 раза по километру» */
 function times(t,ctx){
  const n=N(),end='(?!\\s*(?:подход[а-я]*|сет[а-я]*|сери[а-я]*|круг[а-я]*|недел[а-я]*))';
  const whole={км:'1 км',пол:'30 минут',час:'60 минут'},half='километру(?!\\s+\\d)|полчаса|получасу|часу(?!\\s+\\d)';
  let x=t.replace(new RegExp('(,\\s*|\\s+(?=(?:и|потом|затем|еще)\\s))?((?:(?:и|а|потом|затем|еще)\\s+)*)'+B+'('+n+')\\s+(раза?|подход[а-я]*|сет[а-я]*)\\s+по\\s+('+half+'|'+n+')'+E+end,'g'),(m,cut,link,a,unit,b,at,all)=>{
-  const k=num(a),v=whole[/^кило/.test(b)?'км':/^пол/.test(b)?'пол':/^час/.test(b)?'час':'']||num(b),rest=all.slice(at+m.length),free=typeof v==='number'&&!new RegExp('^\\s*(?:'+UNITS+')'+E).test(rest);
+  const k=num(a),v=whole[/^кило/.test(b)?'км':/^пол(?:уч|ч)ас/.test(b)?'пол':/^час/.test(b)?'час':'']||num(b),rest=all.slice(at+m.length),free=typeof v==='number'&&!new RegExp('^\\s*(?:'+UNITS+')'+E).test(rest);
   if(!Number.isInteger(k)||k<1||v==null)return m;
   // «жим 60 на 10, потом 3 раза по 8» — ещё три подхода по 8, а первый как назван
   if((cut||link)&&free&&k<8&&/\d\s*(?:кг\s*|раз\s*)?(?:на|по|x|х|×)\s*\d+\s*(?:раз[а]?\s*)?$/.test(all.slice(0,at)))return ', '+Array(k).fill(show(v)).join(', ');
@@ -18153,7 +18180,10 @@ function times(t,ctx){
  if(twenty&&num(twenty[4])<=6&&num(twenty[2])>0&&!new RegExp('^(?:'+UNITS+')'+E).test(twenty[3])&&named(twenty[3],{...ctx,active:null}))return twenty[1]+twenty[3]+' '+num(twenty[4])+' подхода по '+show(num(twenty[2]));
  const id=/ раза? *(?:$|[,.;!])/.test(x+' ')&&(named(x,ctx)||current(ctx)?.id);
  if(id&&!metrics(ctx,id).includes('weight'))x=x.replace(new RegExp(B+'по\\s+('+n+')\\s+('+n+')\\s+раза?(?=\\s*(?:$|[,.;!]))','g'),(m,b,a)=>{const k=num(a),v=num(b);return k>1&&k<=10&&v!=null?k+' подхода по '+show(v):m;});   // «отжимания по 15 три раза»
- return x;
+ // «жим 3 подхода по 60 на 10» — 60 кг на 10 раз, а не 60 повторов
+ x=x.replace(new RegExp(B+'('+n+')\\s+(подход[а-я]*|сет[а-я]*)\\s+по\\s+('+n+')\\s*(?:кг|кило[а-я]*)?\\s+(?:на|по|x|х|×)\\s*('+n+')'+E+'(?!\\s*(?:'+UNITS+')'+E+'(?<!раз|раза))','g'),(m,k,u,w,r)=>num(w)>num(r)&&num(w)>=15?k+' '+u+' '+show(num(w))+' кг на '+show(num(r)):m);
+ // «5 подходов: 10, 8, 6» — записаны названные подходы, а не пять по 10 и ещё два
+ return x.replace(new RegExp('('+n+')\\s+(?:подход[а-я]*|сет[а-я]*)\\s*[:—–-]\\s*(?=('+n+'(?:\\s*(?:,|\\s(?:и|потом|затем))\\s*'+n+')+)[\\s.!]*$)'),(m,k,list)=>list.split(/\s*(?:,|\s(?:и|потом|затем)\s)\s*/).length!==num(k)?'':m);
 }
 const VAGUE=re('(?:я |уже )?(?:сколько-то|сколько то|несколько|какое-то количество|не помню,? сколько|не знаю,? сколько|не считал[аи]?|не посчитал[аи]?|не засек(?:ал[аи]?|ла|ли)?)(?: (?:раз|повторов|повторений))?','g');
 /* «отжался сколько-то раз»: число прошлого раза не подставляется, бот спрашивает */
@@ -27413,7 +27443,7 @@ var DRUG='(?:таблет|лекарств|антибиотик|антидепр
 var SUPP='(?:мелатонин|магни|витамин|омег|цинк|железа|йод|кальци|глицин|валериан|валерьян|пустырник|ашваганд|рыбьего жира|д3|d3|в12|b12)\\S*';
 var ACHE='(?:бол(?:ит|ят|ел[аои]?|ь|и)|ноет|ноют|колет|жжет|щиплет|немеют?|онемел\\S*|отека(?:ет|ют)|отек\\S*|опух\\S*|распух\\S*|(?:под)?тошнит|подташнивает|рвет|вырвало|кружится|темнеет в глазах|чешется|чешутся|чешусь|сыпь|высыпан\\S*|прыщи|температур\\S*|лихорад\\S*|кашляю|кашель|понос|диаре\\S*|запор\\S*|вздут\\S*|вздувает\\S*|дрожат|трясутся|дергается|выпадают волосы|волосы выпадают|синяки|кров(?:ь|оточ\\S*)|давит|покалывает|знобит)';
 /* температура масла, духовки, спальни — не жалоба: «при какой температуре масло начинает дымить» */
-var HEAT=/ (?:(?:при|до|на|под) (?:какой|такой|этой|комнатной|высокой|низкой|нужной|разной|\d+(?: градус\S*)?)|как(?:ая|ой|ую)(?: (?:нужна|должна быть|лучше|внутренняя|безопасная))?) температур\S*(?! тела)| температур\S* (?:масла|воды|духовки|печи|жарки|варки|запекания|выпечки|внутри|хранения|воздуха|помещения|подачи|плавления|кипения|мяса|курицы|рыбы|(?:в|у) (?:духовке|спальне|комнате|холодильнике|морозилке|зале|помещении|печи|масла|мяса|курицы))(?= )| (?:духовк|спальн|комнат|холодильник|морозил|помещени|печь|печи)\S* (?:(?!с )\S+ ){0,2}температур\S*/g;
+var HEAT=/ (?:(?:при|до|на|под) (?:какой|такой|этой|комнатной|высокой|низкой|нужной|разной|\d+(?: градус\S*)?)|как(?:ая|ой|ую)(?: (?:нужна|должна быть|лучше|внутренняя|безопасная))?) температур\S*(?! тела)| температур\S* (?:готовности|прожарки|нагрева|сердцевины|середины|индейки|говядины|свинины|стейка|фарша|масла|воды|духовки|печи|жарки|варки|запекания|выпечки|внутри|хранения|воздуха|помещения|подачи|плавления|кипения|мяса|курицы|рыбы|(?:в|у) (?:духовке|спальне|комнате|холодильнике|морозилке|зале|помещении|печи|масла|мяса|курицы))(?= )| (?:духовк|спальн|комнат|холодильник|морозил|помещени|печь|печи)\S* (?:(?!с )\S+ ){0,2}температур\S*/g;
 var LAB='(?:холестерин|ферритин|гемоглобин|глюкоза|ттг|тестостерон|лейкоциты|тромбоциты|эритроциты|билирубин|креатинин|соэ|срб|алт|аст|пролактин|кортизол|мочевина|мочевая кислота|инсулин|витамин д|витамин d|в12|b12|железо|кальций|калий|натрий|гликированный гемоглобин)';
 var VERDICT='(?:это (?:\\S+ )?(?:много|мало|плохо|норма|нормально|опасно|хорошо|высок\\S*|низк\\S*|серьезно)|что (?:это )?(?:значит|означает|делать)|норм(?:а|ально)?$|плохо$|мало$|много$|опасно$|в норме)';
 /* анализ, пропущенная таблетка, «что со мной»: справка базы тут не к месту даже точная */
