@@ -339,6 +339,7 @@ var MealBot=(function(){
     var C=((window.HappyMealSpeechData||{}).live_speech||{}).count_next; if(!C) return false;
     var n=/^\d+(?:[.,]\d+)?$/.test(ws[i])?parseFloat(ws[i].replace(',','.')):numOf(norm(ws[i])), was=norm(cur.filter(function(w){ return kindOf(w)==='F' }).pop()||''), said=norm(cur.join(' ')), unit=kindOf(ws[i+1]||'')==='U', j=i+1, x; while(kindOf(ws[j]||'')==='U') j++; x=norm(ws[j]||'');
     if(!(n>0&&n<=12)||!x||kindOf(ws[j])!=='F'||j<ws.length-1&&kindOf(ws[ws.length-1])!=='F') return false;
+    if(!cur.some(function(w){ return kindOf(w)==='F'&&!BOUGHT.test(' '+norm(w)+' ')&&known(norm(w)) })) return false;   // «купил 10 яиц» — до числа не еда
     if(actRx(C.few).test(was)||actRx(C.many).test(was)||/[ыи]$/.test(was)&&!actRx(C.mass).test(was)) return false;
     if(actRx(C.made).test(said)) return false;
     if(actRx(C.drink).test(said)&&actRx(C.sweet).test(x)&&(!unit||spoonU(ws[j-1]))) return true;
@@ -346,16 +347,21 @@ var MealBot=(function(){
     while(actRx(C.adj).test(x)&&!ofWhat(x)&&kindOf(ws[j+1]||'')==='F') x=norm(ws[++j]);
     return ofWhat(x)&&!kindPair([was,x],false);
   }
-  /* слово само по себе — понятный продукт, а не признак: «помидор», «кофе», но не «куриная», «вкрутую», «сыром» */
+  /* слово само по себе — понятный продукт, а не признак: «помидор», «кофе», но не «куриная», «вкрутую», «сыром».
+     «Пятая часть арбуза» — доля арбуза, а не «Спинная часть оленя» */
   function oneFood(w){
-    var n=norm(w), r; if(!/^[а-я]{3,}$/.test(n)||kindOf(w)!=='F'||descr(w)||J_INS.test(n)||J_ADJ.test(n)||SIZE.test(n)||/(?:ый|ий|ая|яя|ое|ее|ые|ие|ую|юю)$/.test(n)) return false;
-    try{ r=parseText(w).lines }catch(e){ return false }
+    var n=norm(w); if(/^(?:част(?:ь|и|ью|ей|ям)|дол(?:я|и|ю|ей|е))$/.test(n)) return false;
+    if(!/^[а-я]{3,}$/.test(n)||kindOf(w)!=='F'||descr(w)||J_INS.test(n)||J_ADJ.test(n)||SIZE.test(n)||/(?:ый|ий|ая|яя|ое|ее|ые|ие|ую|юю)$/.test(n)) return false;
+    return known(n);
+  }
+  function known(n){
+    var r; try{ r=parseText(n).lines }catch(e){ return false }
     return r.length===1&&(r[0].st==='ok'&&!!r[0].fid||r[0].st==='pick'&&(r[0].alts||[]).length>0&&related(r[0].alts[0],[n]));
   }
   /* «два яйца помидор огурец», «две котлеты пюре», «два тоста кофе» — число у первого, остальные названы без него.
      «Две конфеты коровка», «два пирожка капуста» — вид и начинка, один продукт */
   function countList(c){
-    var L=(window.HappyMealSpeechData||{}).live_speech||{}, C=L.count_next, K=L.kinds, ws=c.split(' '), l=ws.slice(1), h=norm(l[0]||''), r;
+    var L=(window.HappyMealSpeechData||{}).live_speech||{}, C=L.count_next, K=L.kinds, ws=c.split(' ').filter(function(w,i,a){ return !i||norm(w)!==norm(a[i-1]) }), l=ws.slice(1), h=norm(l[0]||''), r;   // «одна груша груша» — оговорка, груша одна
     if(!C||!K||kindOf(ws[0])!=='N'||l.length<2||l.length>5||!actRx(C.few).test(h)&&!actRx(C.many).test(h)&&!oneFood(l[0])||!l.slice(1).every(oneFood)) return null;
     /* после «пюре», «каша», «тоста» существительное — начинка или вид; напиток и другое блюдо — нет: «пюре компот», «каша омлет» */
     if(kindPair(l,false)||l.some(function(w,i){ var x=l[i+1], y; if(!x||!actRx(K.dish).test(norm(w))||!i&&actRx(C.whole).test(h)) return false; y=parseText(x).lines[0];

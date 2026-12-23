@@ -905,8 +905,26 @@ var MealBotLive=(function(){
     return out;
   }
   function amountOnly(list){ var t=textOf(list); return rx('^(?:с|со|без|из|на|по)\\s').test(t)||rx('^\\d+(?:,\\d+)?\\s*'+UNIT+'$').test(t) }
+  /* «вчера рис 90 грамм, а сегодня 80», «кофе в 9, в 11 ещё один» — второе число о той же еде, что названа рядом */
+  function repeated(items){
+    var out=[], part=[], prev=null, one=new RegExp('^'+UNIT+'$');
+    function close(){
+      var said=part.filter(function(x){ return !x.h&&!FILLER.test(x.w) }), nums=said.filter(function(x){ return /^\d/.test(x.w) }), units=said.filter(function(x){ return one.test(x.w) }),
+        food=said.filter(function(x){ return nums.indexOf(x)<0&&units.indexOf(x)<0 }).map(function(x){ return x.w }), n=nums[0], u=(units[0]||{}).w;
+      if(!said.length) return;
+      /* «каша 200 и банан, вечером 150» — вес банана не назван, к чему 150, неясно */
+      if(nums.length===1&&!food.length&&units.length<2&&!/^(?:мин|раз|дн|ден|недел|месяц|проц|%|подход|ккал|калор)/.test(u||'')&&prev&&(prev.n||units.length||parseFloat(n.w)<=12)&&part.some(function(x){ return x.h&&x.h.ago==null })){
+        n.w=u||prev.u?prev.food.join(' ')+' '+n.w+' '+(u||prev.u):n.w+' '+prev.food.join(' ');
+        if(u) units[0].w=''; part.forEach(function(x){ if(/^(?:тоже|также)$/.test(x.w)) x.w='' });
+        return;
+      }
+      prev=nums.length<2&&units.length<2&&food.length&&food.length<4?{food:food,u:u||null,n:nums.length}:null;
+    }
+    items.forEach(function(x){ x=x.h||x.sep?x:{w:x.w}; out.push(x); if(x.sep&&!(x.w==='еще'&&part.length&&part.every(function(y){ return y.h }))){ close(); part=[] } else if(!x.sep) part.push(x) }); close();
+    return out.filter(function(x){ return x.h||x.w });
+  }
   function split(items){
-    var g=groups(items), heads=g.filter(function(x){ return x.h }), segs=[], cur=null, buf=[], startHead=false, i;
+    var g=groups(repeated(items)), heads=g.filter(function(x){ return x.h }), segs=[], cur=null, buf=[], startHead=false, i;
     if(!heads.length) return [];
     /* «в час мандарины, в 01:10 капучино»: диктовка пишет «час десять» как 01:10 — тот же час, что и рядом */
     heads.forEach(function(x){ if(x.h.digits) x.h.near=heads.some(function(y){ return y.h.amb&&y.h.h===x.h.h }) });
