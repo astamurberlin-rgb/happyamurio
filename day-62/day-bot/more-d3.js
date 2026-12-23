@@ -391,6 +391,7 @@
           }
         }
         DB.sections.splice(at < 0 ? DB.sections.length : at, 0, N);
+        if (typeof DayPeriods !== 'undefined' && DayPeriods.rows) DayPeriods.rows();   // края соседей встают сразу: иначе их поправит первый же показ страницы, и «Отменить» решит, что настройки изменились
       }, 'Отменено · раздел «' + t + '» убран');
       if (box && globalThis.DayGuide) api.button(box, 'Покажи', () => { DayGuide.see(N.k); });
     },
