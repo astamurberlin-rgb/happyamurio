@@ -93,7 +93,26 @@
 .ds-dots i{width:7px;height:7px;border-radius:50%;background:#fff;animation:dsDot 1.1s ease-in-out infinite}
 .ds-dots i:nth-child(2){animation-delay:.15s}.ds-dots i:nth-child(3){animation-delay:.3s}
 @keyframes dsDot{0%,100%{opacity:.35;transform:none}40%{opacity:1;transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.ds-dots i{animation:none}}
+.ds-low{--low-tint:color-mix(in oklab,var(--happy-base) 60%,#00264d);--low-bubble:color-mix(in oklab,var(--low-tint) var(--happy-chat-low-bubble),transparent);
+ position:relative;box-sizing:border-box;max-width:350px;height:500px;margin:12px 0;border:1px solid var(--happy-line);border-radius:28px;overflow:hidden;isolation:isolate}
+@supports (color:oklch(from red l c h)){.ds-low{--low-tint:oklch(from var(--happy-base) clamp(var(--happy-chat-low-dark),l,var(--happy-chat-low-light)) c h)}}
+.ds-lowp{padding:20px 16px;display:grid;gap:12px;color:#fff}
+.ds-lowp b{font-size:28px;font-weight:700;line-height:34px}
+.ds-lowr{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 16px;border:1px solid rgba(255,255,255,.34);border-radius:22px;background:rgba(255,255,255,.16);font-size:16px;line-height:20px}
+.ds-lowr::after{content:'›';font-size:20px;opacity:.75}
+.ds-ring{position:absolute;inset:-6px;border:var(--happy-size-guide-ring) solid var(--happy-guide-ring);border-radius:28px;box-shadow:var(--happy-shadow-guide-ring);pointer-events:none}
+.ds-ring::before{content:'';position:absolute;inset:calc(0px - var(--happy-size-guide-ring));border-radius:inherit;border:inherit;animation:dsRing var(--happy-motion-guide-ring) ease-out infinite}
+@keyframes dsRing{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.05,1.27);opacity:0}}
+.ds-lowc{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:var(--happy-size-chat-low-head) 16px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ds-lowc::before{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:0;top:calc(0px - var(--happy-size-chat-low-rise));background:linear-gradient(180deg,transparent 0,var(--happy-chat-low-glass) 70%);-webkit-backdrop-filter:blur(var(--happy-blur-chat-low)) saturate(1.35);backdrop-filter:blur(var(--happy-blur-chat-low)) saturate(1.35);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) calc(var(--happy-size-chat-low-melt)*.43),#000 var(--happy-size-chat-low-melt));mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) calc(var(--happy-size-chat-low-melt)*.43),#000 var(--happy-size-chat-low-melt))}
+.ds-lowc>i{position:absolute;left:50%;top:10px;width:38px;height:4px;margin-left:-19px;border-radius:999px;background:var(--happy-chat-low-grip);box-shadow:var(--happy-shadow-chat-low-grip)}
+.ds-lowc>em{position:absolute;right:16px;top:0;padding:3px 8px;border-radius:999px;background:var(--low-bubble);color:#fff;font-size:12px;font-style:normal;line-height:16px}
+.ds-lowc .ds-bb{border:1px solid rgba(255,255,255,.34);border-bottom-left-radius:3px;color:#fff}
+.ds-lowc .ds-bb,.ds-lowc .ds-sp{background:var(--low-bubble);-webkit-backdrop-filter:blur(var(--happy-blur-chat-low)) saturate(1.3);backdrop-filter:blur(var(--happy-blur-chat-low)) saturate(1.3)}
+.ds-lowt{position:relative;display:inline-grid;place-items:center;gap:2px;margin:10px 0 0 10px;padding:8px 14px;border-radius:22px;background:#e9f4fd;color:var(--happy-accent,#5a50d1);font-size:12px;font-weight:600}
+.ds-lowt .ds-ring{inset:-1px;border-color:var(--happy-accent,#5a50d1);border-radius:22px;box-shadow:0 0 0 5px color-mix(in srgb,var(--happy-accent,#5a50d1) 18%,transparent)}
+@media (prefers-reduced-motion:reduce){.ds-dots i,.ds-ring::before{animation:none}.ds-ring::before{opacity:0}}
 .ds-swp-card{max-width:350px;padding:2px 16px;box-sizing:border-box;overflow:hidden}
 .ds-swp{position:relative;touch-action:pan-y;border-top:1px solid rgba(255,255,255,.18);user-select:none;-webkit-user-select:none;cursor:grab}
 .ds-swp:first-child{border-top:0}
@@ -1455,7 +1474,22 @@ html[data-happy-appearance-app="sport"] .ds-mbtn{border-radius:24px}
   <div class="ds-chat"><div class="ds-msg me"><div class="ds-bb">Спал плохо, часа четыре, утром болела голова</div></div><div class="ds-msg bot"><div class="ds-bb">Понял так:<p><b>Сон → 4 ч</b></p><p><b>Головная боль → утро</b></p></div></div><div class="ds-sug"><button type="button" class="ds-sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5v7a4 4 0 0 0 4 4h9"/><path d="M14.5 11.5l4 4-4 4"/></svg><span>Записать</span></button><button type="button" class="ds-sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5v7a4 4 0 0 0 4 4h9"/><path d="M14.5 11.5l4 4-4 4"/></svg><span>Поправить</span></button></div></div>
   <p class="ds-spec"><b>Несколько ответов — галочки в одной рамке.</b> Рамка-стекло под облачком, ширина как у облачка (86&nbsp;%), скругление 22, от облачка 8. Строка 44 и выше, поля 10 сверху и снизу и 15 по бокам; слева кружок 24 (рамка белая 2; выбранный — белый с галочкой цвета приложения, текст 600), между кружком и текстом 12, текст 16 · 400. Между строками тонкая линия 1, белый 18&nbsp;%: начинается у левого края кружка и кончается с тем же отступом 15 справа, текст не заходит дальше её конца. Последняя строка — «Свой вариант» с карандашом 24 без кружка (карандаш крупнее, чтобы на глаз был как кружок): нажал — поле ввода в фокусе, напиши или скажи свой вариант. Внизу «Подтвердить» — пилюля 48 во всю ширину рамки минус поля 15, цвет «Отправить», 14 · 600; пока ничего не выбрано — 55&nbsp;%. Подтвердил — рамка ушла, под записью «Отменить».</p>
   <div class="ds-chat"><div class="ds-msg me"><div class="ds-bb">Вчера вечером было не очень</div></div><div class="ds-msg bot"><div class="ds-bb">Что из этого было вчера вечером? Можно выбрать несколько.</div></div><div class="ds-pick"><div class="ds-pl"><button type="button" class="ds-pr" aria-pressed="true"><i class="ds-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Болела голова после работы</span></button><button type="button" class="ds-pr" aria-pressed="false"><i class="ds-pb"></i><span>Плохо уснул из-за шума</span></button><button type="button" class="ds-pr" aria-pressed="true"><i class="ds-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Тревога перед встречей</span></button><button type="button" class="ds-pr" aria-pressed="false"><i class="ds-pb"></i><span>Ничего из этого</span></button><button type="button" class="ds-pr ds-own"><i class="ds-pn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.75 21.25h5L21.25 7.75l-5-5L2.75 16.25z"/><path d="M13.75 5.25l5 5"/></svg></i><span>Свой вариант</span></button></div><button type="button" class="ds-pok">Подтвердить</button></div></div>
-  <p class="ds-src">Код: day-62/day-bot/chat.css (.dc-options), day-62/day-bot/chat.js (button, ask). Галочек в Day пока нет: поставить с первым вопросом бота, где ждём несколько ответов.</p>
+  <p class="ds-src">Код: day-62/day-bot/chat.css (.dc-options), day-62/day-bot/chat.js (button, ask). Рамка с галочками — общий элемент чата Day, Meal и Sport (Астамур 21.12.2026): ставить в любом из трёх с первым вопросом бота, где ждём несколько ответов. В коде её пока нет.</p>
+  <h4 class="ds-h4" id="ds-chat-low">Свёрнутый чат и кольцо «нажми сюда» (Day, 23.12.2026)</h4>
+  <p class="ds-spec"><b>Когда.</b> Человек спрашивает, где что-то лежит, — бот открывает нужную страницу сам, чат опускается вниз и работает дальше: пишешь, нажимаешь, листаешь страницу над ним. Чат всегда сворачивают и за чёрточку. Астамур 23.12.2026: из трёх видов — «облачка», стекло под ними «чуть белее», вверх сходит на нет.</p>
+  <div class="ds-low"><div class="ds-lowp"><b>Настройки</b><div class="ds-lowr">Настроить тему</div><div class="ds-lowr">Настроить разделы главного экрана<span class="ds-ring"></span></div><div class="ds-lowr">Правила бота</div><div class="ds-lowr">Связка приложений</div><div class="ds-lowr">Аккаунт</div></div>
+   <div class="ds-lowc"><i></i><em>Шаг 1 из 4</em><div class="ds-bb">Это настройки. Нажми строку «Настроить разделы главного экрана».</div><div class="ds-sug"><button type="button" class="ds-sp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5v7a4 4 0 0 0 4 4h9"/><path d="M14.5 11.5l4 4-4 4"/></svg><span>Открой сам</span></button></div></div></div>
+  <ul class="ds-legend">
+   <li><b>Чат внизу:</b> тот же чат, сплошного фона нет. Высота — по последнему ответу бота, не выше 60&nbsp;% экрана; длинный ответ сверху тает и прокручивается. Строка ввода и меню на своих местах.</li>
+   <li><b>Стекло:</b> белый 30&nbsp;%, вверх до нуля; начинается на 40 выше чата, страница растворяется в нём за 60; размытие 18.</li>
+   <li><b>Облачка и пилюли:</b> цвет темы, прижатый по светлоте (OKLCH 0,26–0,4), плотность 74&nbsp;%, размытие 18. Белый текст читается (4,5 и выше) на любой странице и в любой теме. Размеры — как в обычном чате.</li>
+   <li><b>Чёрточка:</b> белый 85&nbsp;%. Тянешь вверх или нажал — чат во весь экран, тянешь вниз — закрылся. Справа от неё — «Шаг 1 из 4», 12 · 400, если дорога из нескольких шагов.</li>
+   <li><b>Кольцо «нажми сюда»:</b> линия 2 белая, ореол 5 и свечение, волна расходится раз в 1,7&nbsp;с; воздух вокруг места 5. Одно на экране, держится места, пока страницу листают; место ушло под чат — кольца нет. «Уменьшить движение» — ровное кольцо без волны.</li>
+  </ul>
+  <p class="ds-tcap">На светлом нижнем меню кольцо цвета приложения</p>
+  <div class="ds-lowt">Журнал<span class="ds-ring"></span></div>
+  <p class="ds-spec"><b>Как ведёт.</b> Один шаг — одна фраза, одно кольцо, одна пилюля «сделай за меня», где это можно. Человек нажал сам — следующий шаг. Ушёл на другую страницу — «Вернуться» и «Хватит», силой не удерживаем. Кольцо не заменяет слова: место названо в облачке так же, как на экране.</p>
+  <p class="ds-src">Код: day-62/day-bot/low.js, guide.js, guide.css · карта мест — day-62/day-bot/more-where.js</p>
   <h4 class="ds-h4" id="ds-chat-table">Сравнение таблицей и «Поделиться»</h4>
   <div class="ds-chat">
    <div class="ds-msg me"><div class="ds-bb">Сравни гречку, рис и овсянку</div></div>

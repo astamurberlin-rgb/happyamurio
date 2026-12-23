@@ -109,6 +109,12 @@
   --happy-time-draft-pill-bg:rgba(255,255,255,.95);
   --happy-drum-band:rgba(255,255,255,.22);
   --happy-wheel-band:rgba(255,255,255,.22);
+  --happy-chat-low-glass:rgba(255,255,255,.3);
+  --happy-chat-low-bubble:74%;
+  --happy-chat-low-dark:.26;
+  --happy-chat-low-light:.4;
+  --happy-chat-low-grip:rgba(255,255,255,.85);
+  --happy-guide-ring:#fff;
   --happy-select-divider:color-mix(in srgb, var(--happy-ink) 14%, transparent);
   --happy-select-hover:color-mix(in srgb, var(--happy-ink) 12%, transparent);
   --happy-select-pressed:color-mix(in srgb, var(--happy-ink) 18%, transparent);
@@ -253,6 +259,10 @@
   --happy-size-chat-fade:44px;
   --happy-size-chat-time:56px;
   --happy-size-chat-check:24px;
+  --happy-size-chat-low-rise:40px;
+  --happy-size-chat-low-melt:60px;
+  --happy-size-chat-low-head:30px;
+  --happy-size-guide-ring:2px;
   --happy-size-typing-dot:7px;
   --happy-size-save-arc-w:132px;
   --happy-size-save-arc-h:106px;
@@ -280,11 +290,14 @@
   --happy-shadow-sheet:0 -16px 48px rgba(0,0,0,.2);
   --happy-shadow-chat-mine:0 8px 20px rgba(4,40,80,.14);
   --happy-shadow-chat-composer:0 10px 28px rgba(4,40,80,.26);
+  --happy-shadow-chat-low-grip:0 1px 6px rgba(0,40,90,.35);
+  --happy-shadow-guide-ring:0 0 0 5px rgba(255,255,255,.2), 0 0 26px 4px rgba(255,255,255,.42);
   --happy-shadow-select:inset 0 0 0 1px rgba(255,255,255,.28), 0 18px 40px rgba(0,0,0,.28);
   /* размытие */
   --happy-blur-glass:12px;
   --happy-blur-tab-bar:18px;
   --happy-blur-chat-composer:16px;
+  --happy-blur-chat-low:18px;
   --happy-blur-mic-hold:2px;
   /* движение */
   --happy-motion-switch:.18s;
@@ -292,6 +305,8 @@
   --happy-motion-sheet:.42s;
   --happy-ease-sheet:cubic-bezier(.25,.8,.25,1);
   --happy-motion-toast:.2s;
+  --happy-motion-chat-low-fit:.26s;
+  --happy-motion-guide-ring:1.7s;
   --happy-motion-theme-open:.24s;
   --happy-press-scale:.985;
   --happy-motion-day-bg:26s;
