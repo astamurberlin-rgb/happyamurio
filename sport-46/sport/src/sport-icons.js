@@ -4,21 +4,45 @@ const SPORT_ICONS=sportIconFiles.filter(item=>!item.cards);
 const sportCardSources=new Map();
 for(const item of sportIconFiles)for(const id of item.cards||[])sportCardSources.set(id,item.src);
 function sportCardIcon(id){return sportCardSources.has(id)?'card:'+id:''}
-// Подготовить каждый WebP один раз при запуске. Два назначения одного рисунка разделяют файл и декодированную картинку.
-const sportIconWarm=[];
+// Подготовить каждый WebP один раз, чтобы без сети и при перерисовке рисунки были сразу. Два назначения одного рисунка
+// разделяют файл и декодированную картинку. 23.12.2026: раньше все 410 запросов уходили при запуске, до первых значков
+// экрана, и те ждали в общей очереди. Теперь сначала грузится экран (событие load), потом остальные по SPORT_ICON_WARM_BATCH
+// за раз, с низким приоритетом и в паузах между кадрами. Рисунки, которые экран уже взял, повторно не запрашиваются.
+const sportIconWarm=[],SPORT_ICON_WARM_BATCH=4;
 function sportIconsWarm(){
  if(sportIconWarm.length||typeof Image!=='function')return;
- for(const item of sportIconFiles){const img=new Image();img.decoding='sync';img.src=item.src;sportIconWarm.push(img);if(img.decode)img.decode().catch(()=>{})}
+ const doc=globalThis.document,taken=new Set();
+ for(const img of doc?.images||[])taken.add(img.currentSrc||img.src);
+ const queue=[];
+ for(const item of sportIconFiles){
+  const img=new Image();img.decoding='async';if('fetchPriority' in img)img.fetchPriority='low';sportIconWarm.push(img);
+  let url=item.src;try{url=new URL(item.src,location.href).href}catch{}
+  if(taken.has(url)){img.src=item.src;continue}
+  queue.push([img,item.src]);
+ }
+ const idle=globalThis.requestIdleCallback?fn=>requestIdleCallback(fn,{timeout:1000}):fn=>setTimeout(fn,30);
+ const next=()=>{
+  const entry=queue.shift();if(!entry)return;
+  const [img,src]=entry,done=()=>idle(next);
+  img.src=src;(img.decode?img.decode():Promise.resolve()).then(done,done);
+ };
+ for(let i=0;i<SPORT_ICON_WARM_BATCH;i++)next();
 }
-// На первом открытии запросы до clients.claim() обходят офлайн-кеш.
-// При уже установленном обработчике начинаем сразу. Лаборатория может работать без него.
-{
- const worker=globalThis.navigator?.serviceWorker;
- if(worker&&!worker.controller&&/^https?:$/.test(location.protocol)){
-  worker.addEventListener('controllerchange',sportIconsWarm,{once:true});
-  setTimeout(sportIconsWarm,3000);
- }else sportIconsWarm();
+// Начинать после первой отрисовки: load ждёт картинки экрана. На первом открытии запросы до clients.claim() обходят
+// офлайн-кеш, поэтому ждём ещё и обработчик (не дольше 3 секунд). Лаборатория может работать без него.
+function sportIconsWarmLater(){
+ const worker=globalThis.navigator?.serviceWorker,doc=globalThis.document;
+ const start=()=>{
+  if(worker&&!worker.controller&&/^https?:$/.test(location.protocol)){
+   worker.addEventListener('controllerchange',sportIconsWarm,{once:true});
+   setTimeout(sportIconsWarm,3000);
+  }else sportIconsWarm();
+ };
+ const later=()=>globalThis.setTimeout?setTimeout(start,0):start();
+ if(!doc||doc.readyState==='complete'||typeof globalThis.addEventListener!=='function')later();
+ else globalThis.addEventListener('load',later,{once:true});
 }
+sportIconsWarmLater();
 function baseSportIcon(number){return SPORT_ICONS.find(i=>i.group==='base'&&i.number===number)?.id}
 const sportIconAliases={barbell:1,waves:14,'person-simple':7,'person-simple-walk':11};
 let sportStudioState={placements:{},overrides:{},custom:[]},sportStudioMedia={};
