@@ -268,6 +268,8 @@
   const ctx=context();let action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons&&!action.said)action.said=text;   // said — кусок длинной диктовки
   }catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  // беда (вред себе, насилие, признаки инсульта, кровь не останавливается) — раньше любых подходов и вопросов: общий текст помощи с номером
+  if(action.kind!=='health'){const help=helpText(text);if(help){bubble(help);return;}}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
   if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague))ctx.pending=pending=null;
   if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.(action.kind);   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
@@ -277,11 +279,18 @@
   if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(action.query||text,action.kind!=='help',action.question))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js); query — тот же вопрос словами базы (bot/commands-s15.js)
   answer(action,ctx);
  }
+ /* Слова о беде узнают общие правила Day, Meal и Sport (shared/happy-knowledge.js, карта ситуаций 132–134). Острая жалоба на тренировке
+    получает свой текст раньше (healthNote). «Больше не могу» посреди тренировки — о подходе, а не о жизни. */
+ function helpText(text){
+  const K=window.HappyKnowledge;if(!K?.crisis?.(text)||state.active&&/^\s*(?:(?:я|вс[её]|ну)[,\s]+)*больше не могу[\s.!…]*$/i.test(text))return '';
+  return K.answer(text,{app:'sport'})?.text||'';
+ }
  /* Астамур 21.12.2026: «Как недосып влияет на качество тренировки — это наша тема»; где знаний нет — «хайку отправить» и собирать
     вопросы. Знание — ответ с источниками; нет знания, а фраза — вопрос: записи нет, ответ модели (если страница её дала) или
     «пока не знаю». Ответ модели кладётся текстом на место «Ищу ответ…». */
  function know(text,gapOk,asked){
   const K=window.HappyKnow;if(!K)return false;
+  const about=K.medical?.(text);if(about){bubble(about.title);return true;}   // симптом, анализ, доза: к врачу, а не соседняя справка
   const k=K.answer(text,'sport');
   if(k){const box=bubble([k.title].concat(k.lines).join('\n'));if(k.sources.length)hint(box,k.sourcesWord+': '+k.sources.map(s=>s.t).join('; '));return true;}
   if(!gapOk||!(asked||K.isQuestion(text,true)))return false;
