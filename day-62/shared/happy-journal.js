@@ -202,7 +202,8 @@ function topicOf(text,self,today){
  if(/(калори\S*|ккал|белк\S*|белок|жир\S*|углевод\S*) (в|во|у) /.test(t))return null;   // «сколько калорий в банане» — вопрос о продукте
  if(/(^|\s)(по)?влия|(^|\s)связ(ь|ан)|завис(ит|ят)|помога(ет|ют)|меша(ет|ют)/.test(t))return null;   // «как тренировки влияют на энергию» — о связи, а не о записях дня
  var names=['all','supps','sport','sleep','food','marks'],day=when(t,today);if(!day)return null;
- for(var i=0;i<names.length;i++){var k=names[i];if(TOPIC[k].test(t)||TOPIC[k].test(day.rest)||MARKED[k]&&/\?\s*$/.test(String(text))&&MARKED[k].test(day.rest)){if(OWNER[k]===self)return null;return {topic:k,ago:day.ago}}}
+ var need=/(^|\s)(мне|можно|нужн[оы]|надо|стоит|лучше|полезн\S*)(\s|$)/.test(t);   // «сколько витамина д мне пить» — о дозе, а не о записанных добавках
+ for(var i=0;i<names.length;i++){var k=names[i];if(k==='supps'&&need)continue;if(TOPIC[k].test(t)||TOPIC[k].test(day.rest)||MARKED[k]&&/\?\s*$/.test(String(text))&&MARKED[k].test(day.rest)){if(OWNER[k]===self)return null;return {topic:k,ago:day.ago}}}
  return null;
 }
 /* ctx — {self:'day'|'meal'|'sport', today:'ГГГГ-ММ-ДД', hour — час по местным часам, events(дата) → лента дня (day() выше), linked(app) → связь включена}
