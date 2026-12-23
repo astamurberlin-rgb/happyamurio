@@ -86,15 +86,24 @@
   const D = () => root.HappyKnowledgeData || {G: {}, E: [], S: {}};
   let last = null;   // последний ответ из базы: на «откуда это?» бот называет его источники
 
+  // Одни и те же слова и группы стоят у сотен карточек: слово приводится к общему виду один раз, а группа ищется
+  // во фразе один раз. Без этого база на 392 ответа отвечала вчетверо медленнее, чем на 199 (23.12.2026).
+  const TERMS = new Map(), HITS = {text: null, G: null, of: new Map()};
   function term(t, text, list) {
-    const x = norm(t).trim();
+    let x = TERMS.get(t);
+    if (x === undefined) TERMS.set(t, x = norm(t).trim());
     if (!x) return false;
     if (x.includes(' ') || /[^a-zа-я]/u.test(x)) return text.includes(' ' + x + ' ') || text.includes(' ' + x);
     return x.length <= 3 ? list.includes(x) : list.some(w => w.startsWith(x));
   }
-  function group(spec, text, list) {
+  function named(p, text, list) {
     const G = D().G;
-    return spec.split('|').some(p => /^[A-Z_]+$/.test(p) ? (G[p] || []).some(t => term(t, text, list)) : term(p, text, list));
+    if (HITS.text !== text || HITS.G !== G) { HITS.text = text; HITS.G = G; HITS.of.clear(); }
+    if (!HITS.of.has(p)) HITS.of.set(p, (G[p] || []).some(t => term(t, text, list)));
+    return HITS.of.get(p);
+  }
+  function group(spec, text, list) {
+    return spec.split('|').some(p => /^[A-Z_]+$/.test(p) ? named(p, text, list) : term(p, text, list));
   }
   const STOP = new Set(['это','этот','если','чтобы','когда','какой','какая','какие','можно','нужно','лучше','почему','сколько','потом','после','перед','очень','всего','тоже','только','просто','вообще','сейчас','будет','было','есть','быть','меня','мне','тебя','себя','ещё','еще','или','для','при','что','как','так','там','тут','уже','вот','надо','ли','на','не','по','от','до','за','из','в','и','а','но','же','бы','то','с','у','о','об','к','я','ты','он','она','мы','вы','они']);
   const stem = w => w.length > 5 ? w.slice(0, 5) : w;
