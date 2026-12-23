@@ -2,13 +2,19 @@
 Настоящую модель из облака не позвать, поэтому функция meal-bot-model подменена: сценарий смотрит, кто отвечает и что уходит
 на сервер. Проверяем: выключен — amurio.js не грузится и к функции не ходим; включён — грузится; понятное записывают правила
 без Haiku; непонятное уходит к функции с пропуском входа Meal, строку разбора записывает бот; сервер не пустил — понятный
-отказ; выключили снова — опять только правила. Только придуманный аккаунт."""
+отказ; выключили снова — опять только правила. Вопрос к базе знаний (23.12.2026): решение за Haiku, карточку с источниками
+показывает телефон, чисел из ответа правил в запросе нет; без связи остаётся ответ правил. Только придуманный аккаунт."""
 from common import *
 import json as _json
+import re
 
 out, errors, checks, calls = {}, [], [], []
 FN = BACKEND + "/functions/v1/meal-bot-model"
-state = {"status": 200}
+state = {"status": 200, "know": True}
+NOFOOD = "не успеваю завтракать"   # разбор относит фразу к еде, хотя записывать нечего
+KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?", NOFOOD: "Нужно ли завтракать?"}   # фраза → карточка, которую «выбрал» Haiku
+ALARM = "внутри пусто, и так каждый день"   # правила в этой фразе беды не видят, «помощь» выбрал Haiku
+AFTER = "а что делать?"
 
 
 def check(title, ok, detail=""):
@@ -19,7 +25,8 @@ def fn(route, request):
     if request.method == "OPTIONS":
         return route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"})
     body = _json.loads(request.post_data or "{}")
-    calls.append({"auth": request.headers.get("authorization", ""), "copy": request.headers.get("x-copy-key"), "mode": body.get("mode"), "text": body.get("text")})
+    calls.append({"auth": request.headers.get("authorization", ""), "copy": request.headers.get("x-copy-key"), "mode": body.get("mode"), "text": body.get("text"), "previous": body.get("previous"),
+                  **({"know": body} if body.get("mode") == "know" else {})})
     h = {"access-control-allow-origin": "*", "content-type": "application/json"}
     if body.get("mode") == "spend":
         return route.fulfill(status=200, headers=h, body=_json.dumps({"today": 0.0013, "month": 0.0174, "phrases_month": 66}))
@@ -27,7 +34,22 @@ def fn(route, request):
         return route.fulfill(status=200, headers=h, body=_json.dumps({"ok": True}))
     if state["status"] != 200:
         return route.fulfill(status=state["status"], headers=h, body=_json.dumps({"error": "forbidden"}))
+    if body.get("mode") == "know":
+        if not state["know"]:
+            return route.abort()
+        title = KNOW.get(body["text"])
+        res = {"do": "card", "card": body["titles"].index(title) + 1, "text": "", "ask": "", "near": 0} if title else {"do": "search", "card": 0, "text": "", "ask": body["text"], "near": 0}
+        if body["text"] == ALARM:
+            res = {"do": "help", "card": 0, "text": "", "ask": "", "near": 0}
+        return route.fulfill(status=200, headers=h, body=_json.dumps({"ok": True, "result": res, "cost_usd": 0.0004, "ms_model": 900, "turn_id": 2, "gap_id": None if res["do"] != "search" else 7}))
+    if body.get("mode") == "web":
+        return route.fulfill(status=200, headers=h, body=_json.dumps({"answer": "Кофе окрашивает эмаль.", "sources": [{"title": "NHS", "url": "https://www.nhs.uk/"}], "searches": 1,
+                                                                    "cost_usd": 0.01, "ms_model": 900, "used_today": 1, "limit": 30, "logged": True}))
     res = {"kind": "food", "commands": [{"op": "add", "product": "гречка варёная", "amount": 150, "unit": "г"}]}
+    if body.get("text") in (ALARM, AFTER):
+        res = {"kind": "off_topic", "commands": []}
+    if body.get("text") == NOFOOD:
+        res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
     return route.fulfill(status=200, headers=h, body=_json.dumps({"result": res, "cost_usd": 0.0003, "ms_model": 900, "turn_id": 1}))
 
 
@@ -72,6 +94,13 @@ with sync_playwright() as p:
     say(page, "ел у бабушки что-то вкусное")
     check("выключен: к Haiku не ходим", not calls, calls)
     check("выключен: подписи Amurio нет", "Amurio" not in page.evaluate(LAST), page.evaluate(LAST)[:200])
+    fresh(page)
+    say(page, "недосып мешает похудению?")
+    check("выключен: на вопрос о сне и весе отвечает база, а не «я помогаю только с едой»", "Источник" in page.evaluate(LAST), page.evaluate(LAST)[:200])
+    fresh(page)
+    say(page, "почему в зале холодные гантели")
+    check("выключен: карточки нет — честное «не знаю»", "не знаю" in page.evaluate(LAST) and "помогаю только" not in page.evaluate(LAST), page.evaluate(LAST)[:200])
+    fresh(page)
 
     # включён
     dev_switch(page, True)
@@ -94,6 +123,44 @@ with sync_playwright() as p:
     out["items"] = items
     check("строку разбора записал бот: гречка 150 г", any("реч" in i["n"].lower() and abs(i["g"] - 150) < 1 for i in items), items)
     check("подпись Amurio · Haiku", "Amurio · Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
+
+    # вопрос к базе знаний: правила ответили не о том, решает Haiku, карточку показывает телефон
+    def know():
+        return [c["know"] for c in calls if c["mode"] == "know"]
+    fresh(page)
+    n1 = len(page.evaluate(ITEMS))
+    say(page, "сплю по пять часов и срываюсь на всех")
+    asked, last = know(), page.evaluate(LAST)
+    check("вопрос к базе: оглавление, пять карточек и ответ правил без чисел", len(asked) == 1 and len(asked[0]["titles"]) > 150 and len(asked[0]["cards"]) == 5
+          and asked[0].get("rule") and not re.search(r"\d", asked[0]["rule"]), {k: v for k, v in (asked or [{}])[0].items() if k != "titles"})
+    check("показана карточка базы с источниками", "Источник" in last and "Amurio · Haiku" in last, last[:300])
+    fresh(page)
+    say(page, NOFOOD)
+    last = page.evaluate(LAST)
+    check("жалоба, которую разбор принял за еду: карточка, а не «Что съел?»", "Источник" in last and "Что съел" not in last, last[:300])
+    fresh(page)
+    say(page, "портит ли кофе зубы")
+    check("ответа нет ни у правил, ни в базе: поиск", "окрашивает эмаль" in page.evaluate(LAST) and [c["mode"] for c in calls if c["mode"] in ("know", "web")][-2:] == ["know", "web"], page.evaluate(LAST)[:200])
+    fresh(page)
+    k = len(know())
+    say(page, "кофе на ночь норм?")   # совет Meal о позднем ужине подходит к любому «на ночь»: карточка базы точнее и отвечает раньше него
+    last = page.evaluate(LAST)
+    check("вопрос из базы слово в слово: ответ сразу, без Haiku и не соседний совет", len(know()) == k and "без Haiku" in last and "кофеин" in last.lower() and "Гарвард" not in last, last[:300])
+    fresh(page)
+    say(page, "сколько соли в день можно")
+    check("норма на день: карточка Meal, у неё есть число за сегодня", len(know()) == k and "NHS" in page.evaluate(LAST), page.evaluate(LAST)[:300])
+    state["know"] = False
+    fresh(page)
+    say(page, "сколько литров воды пить каждый день")
+    check("нет связи: остаётся ответ правил", len(know()) == k + 1 and "NHS" in page.evaluate(LAST) and "без Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
+    state["know"] = True
+    fresh(page)
+    say(page, ALARM)
+    check("тревожная фраза, которой не знают правила: номер помощи", "Экстренная помощь" in page.evaluate(LAST), page.evaluate(LAST)[:200])
+    say(page, AFTER)
+    after = [c for c in calls if c["text"] == AFTER]
+    check("следующий вопрос уходит без слов тревожной фразы", after and not any(c["previous"] for c in after), after)
+    check("вопросы в дневник не попали", len(page.evaluate(ITEMS)) == n1)
 
     # сервер не пустил
     state["status"] = 403
