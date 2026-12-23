@@ -17,6 +17,8 @@ test('«да» и «нет» на вопрос с кнопками', () => asser
 test('время нажатия счётчика', () => assert.deepEqual(wrong(D.tapTime, x => L.tapTime(x.said, x.now)?.time), []));
 test('время по порядку рассказа', () => assert.deepEqual(wrong(D.inOrder, x => L.inOrder(x.parts, x.now, x.after)), []));
 test('оговорка в числе', () => assert.deepEqual(wrong(D.amend, x => L.amend(x.said)), []));
+test('план, «обычно» и чужое — не отметка за сегодня', () => assert.deepEqual(wrong(D.aside, x => L.aside(x.said)), []));
+test('записано не то: «ой, это был чай»', () => assert.deepEqual(wrong(D.wrongThing, x => L.wrongThing(x.said)), []));
 test('слова-паузы в начале', () => assert.deepEqual(wrong(D.lead, x => L.lead(x.said)), []));
 test('«а сколько…» — тот же вопрос без «а»', () => assert.deepEqual(wrong(D.plainAsk, x => L.plainAsk(x.said)), []));
 test('«подожди»', () => assert.deepEqual(wrong(D.waits, x => L.waits(x.said)), []));
