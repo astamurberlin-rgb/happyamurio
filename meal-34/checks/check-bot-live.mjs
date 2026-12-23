@@ -37,7 +37,7 @@ const diary={[iso(0)]:[food('am','08:20','Каша овсяная',200,200),food
   [iso(-2)]:[food('pm','13:30','Треска',180,140),food('dn','20:10','Кефир',250,130)]};
 const stem=w=>w.toLowerCase().replace(/ё/g,'е').split(' ')[0].slice(0,4), kcal=l=>l.reduce((n,x)=>n+x.k,0), rows=l=>'['+l.map(x=>x.n+' '+x.g+' г').join(', ')+']';
 const named=x=>d=>d===iso(0)?'сегодня':d===iso(-1)?'вчера':d===iso(-2)?'позавчера':d;
-const mine=x=>{ const last=x.last?{items:x.last.map(n=>diary[iso(0)].find(i=>i.n===n)),date:iso(0),t:'13:30',sec:'pm',assumed:false}:null, wrote=!!last&&x.base==='@';
+const mine=x=>{ const last=x.last?{items:x.last.map(n=>diary[iso(0)].find(i=>i.n===n)),date:iso(0),t:'13:30',sec:'pm',assumed:false,one:x.last.length===1,dish:null}:null, wrote=!!last&&x.base==='@';
   return {...stub(x),pending:!!x.pending,night:!!x.night,nutrient:w=>/^(?:белк|белок|жир|углевод|железа|кальция|клетчатк|соли|сахара)/.test(w),
     date:iso,items:d=>x.night&&d===iso(0)?[]:diary[d]||[],when:named(x),meal:k=>meals[k],noMeal:(d,k)=>named(x)(d)+' «'+meals[k]+'» нет',rows,name:i=>i.n,amount:i=>i.g+' г',kcal,
     total:(l,head)=>(head?head+' ':'')+kcal(l)+' ккал',sum:(l,days)=>Math.round(l.reduce((n,i)=>n+i.g,0)/(days||1))+' г',day:(d,short)=>'день '+d+(short?', итог':''),
@@ -46,6 +46,9 @@ const mine=x=>{ const last=x.last?{items:x.last.map(n=>diary[iso(0)].find(i=>i.n
     last:()=>last,fresh:()=>!!last,wrote:()=>wrote,topic:()=>x.base||'',sources:()=>x.sources||'',lastText:()=>x.was||'',same:(i,w)=>stem(i.n)===stem(w),
     card:t=>' ⟨справка: '+t+'⟩',shared:t=>/^(?:покажи )?журнал|спал/.test(t)?'общий журнал':'',taken:t=>/(?:пил|принимал).*(?:креатин|витамин|добавк)|(?:креатин|витамин|добавк).*(?:пил|принимал)/.test(t)?'добавки':'',
     water:d=>'вода '+d,mealTime:(d,k)=>'время, «'+meals[k]+'» '+d,nutrients:(t,d)=>/железа|кальция|клетчатк|не хватал/.test(t)?'вещества '+d:'',
-    asked:w=>x.pending&&stem(x.pending)===stem(w)?x.pending:null,again:()=>x.pending?' ⟨'+x.pending+'?⟩':''} };
+    asked:w=>x.pending&&stem(x.pending)===stem(w)?x.pending:null,again:()=>x.pending?' ⟨'+x.pending+'?⟩':'',
+    /* бот ждёт выбора из трёх вариантов; «сырая» после записи; «ещё 100 г» — столько того же отдельной записью */
+    asks:k=>!!x.pending&&k==='pick',askedNow:()=>x.pending?{name:x.pending,alts:['овсяное','сахарное','песочное'].map(n=>x.pending+' '+n)}:null,
+    state:st=>({html:'состояние: '+[st.kind,st.name].filter(Boolean).join(' ')}),another:(l,d,n,u)=>({html:'ещё раз: '+l.map(i=>i.n).join(', ')+(n?' '+n+' '+u:'')})} };
 for(const x of D.own){ const r=L.turn(x.said,mine(x)); check('свои записи',(x.base?x.base+' » ':'')+x.said,r==null?null:r.html!=null?{say:r.html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}:{text:r.text},x.expect) }
 console.log(`Бот Meal, живая речь: верно ${all-bad} из ${all}`); process.exit(bad?1:0);

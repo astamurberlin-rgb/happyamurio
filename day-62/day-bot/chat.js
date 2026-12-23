@@ -4957,6 +4957,19 @@
     again:prior => { if (typeof prior.retry === 'function') prior.retry(); else ask(prior.prompt, prior, prior.lines || []); },
     // Счётчик пишется не сразу, а пока он пишется, новая фраза не принимается: вторую часть начинаем после него.
     after(run) { const session = chatSession; savingDone.then(() => { if (session === chatSession) run(); }); },
+    say:raw => submit(raw, null, false, true),   // та же фраза человека по частям: её слова уже в чате
+    // Своя отметка, счётчик или шкала в этих словах — название; named — хватит и названия без отметки («экранное время вчера»).
+    ownIn(text, named = false) {
+      const metric = saidMetric(DaySpeech.clean(DaySpeech.repairDictation(text, DayScaleWords)));
+      if (named) {
+        const head = t => DaySpeech.clean(t).split(' ').filter(w => w.length > 3).map(w => w.slice(0, 4)), said = head(text);
+        return metric ? metric.t : (DB.counters || []).map(c => c.t).find(t => head(t).some(w => said.includes(w))) || '';
+      }
+      const date = todayISO(), sections = DayChatMarks.sections(date), count = countPart(text, date, sections);
+      if (count) return count.name || ' ';
+      const mark = mixedPart(text, null, sections, DayChatMarks.current(), false);
+      return mark ? mark.name || metric?.t || ' ' : /^(?:sleep|bed|wake)/u.test(DayLive.first(text)?.kind || '') ? ' ' : '';
+    },
     asking:() => !!pending && !pending.reply, last:() => Array.from(thread.querySelectorAll('.dc-msg')).at(-1),
     askScale:(metric, prompt = '', after = null) => askScale(metric, prompt || whichOf(metric), todayISO(), after),
     level:(metric, text) => levelOf(metric, text),
