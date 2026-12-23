@@ -135,6 +135,89 @@ var MealBotLive=(function(){
     return out;
   }
 
+  /* ── вопрос о своих записях (карта ситуаций 59–63): «сколько белка было на завтрак», «что я ел 20 декабря», «ел ли я вчера рыбу»,
+     «когда я последний раз пил кофе», «сколько кофе сегодня». Отвечают записи дневника; null — вопрос не об этом ── */
+  /* дни из вопроса: from и to — сдвиг от сегодня (−1 — вчера), kind — как назван день, said — его слова, text — вопрос без него */
+  function period(t,A){
+    var O=data().own, now=A.date(0), out={from:0,to:0,kind:null,text:t}, m, x;
+    function take(h,kind,from,to){ out.kind=kind; out.from=from; out.to=to; out.said=kind==='day'?h[1]:h[0].trim(); out.text=(t.slice(0,h.index)+' '+t.slice(h.index+h[0].length)).replace(/\s+/g,' ').trim(); return out }
+    function since(iso){ return Math.round((new Date(now+'T12:00:00')-new Date(iso+'T12:00:00'))/864e5) }
+    if((m=rx(O.ago).exec(t))){ x=m[2]?7:+m[1]; return take(m,'date',-x,-x) }
+    if((m=rx(O.week).exec(t))) return take(m,'week',-6,0);
+    if((m=rx(O.month).exec(t))) return take(m,'month',-29,0);
+    if((m=rx(O.day).exec(t))){ x={'сегодня':0,'вчера':-1,'позавчера':-2}[m[1]]; return take(m,'day',x,x) }
+    if((m=rx(O.weekday).exec(t))){ x=(new Date(now+'T12:00:00').getDay()-O.weekdays.indexOf(m[1])+7)%7||7; return take(m,'weekday',-x,-x) }
+    if((m=rx(O.date).exec(t))||(m=rx(O.date2).exec(t))){
+      var d=+m[1], mo=O.months.indexOf(m[2])+1||+m[2], y=+now.slice(0,4), md='-'+pad(mo)+'-'+pad(d);
+      if(d>0&&d<32&&mo>0&&mo<13){ x=since(y+md); if(x<0) x=since((y-1)+md); return take(m,'date',-x,-x) }
+    }
+    return out;
+  }
+  function diary(flat,q,A){
+    var D=data(), O=D.own, Y=D.say, T=D.turn, m; if(!O) return null;
+    var P=period(flat.replace(rx(O.lead),''),A), r=P.text, perDay=false;
+    var late=!P.from&&!P.to&&A.night&&!A.items(A.date(0)).length; if(late) P.from=P.to=-1;   // до утра «сегодня» — прошедший день
+    var one=P.from===P.to, date=A.date(P.to), meal=rx(O.meal).exec(r), body=meal?(r.slice(0,meal.index)+' '+r.slice(meal.index+meal[0].length)).replace(/\s+/g,' ').trim():r;
+    function put(s,v){ return String(s).replace(/\{([a-z0-9]+)\}/gi,function(_,k){ return v[k]!=null?v[k]:'' }) }
+    function kept(h){ return {html:h+'<p class="mlHint">'+A.esc(Y.kept)+'</p>'+(A.pending?A.again():'')} }
+    function line(s,v){ return A.p(A.esc(put(s,v))) }
+    /* «что я пил вчера» — напитки дня; «сколько раз я ел сегодня» — приёмы дня */
+    if(one&&rx(O.drunk).test(r)){ var cups=A.items(date).filter(A.drink); return kept(cups.length?A.rows(cups):line(Y.own_no_drinks,{When:cap(A.when(date))})) }
+    if(one&&rx(O.times).test(r)) return {text:'что я ел '+(P.to===-1?'вчера':P.to===-2?'позавчера':'сегодня')};
+    if(one&&rx(O.head).test(body)&&rx(O.total).test(body)){
+      var list=rx(O.list).test(body);
+      if(list&&P.to>-2&&P.kind!=='date'&&!/(?:^|\s)я(?=\s|$)/.test(flat)&&/(?:^|\s)(?:с|по)?(?:ъ?ел|кушал)[аи]?(?=\s|$)/.test(body)) return {text:'что я ел '+(P.to?'вчера':'сегодня')+(meal?' на '+meal[1]:'')};   // «что вчера ел»
+      var macro=/(?:^|\s)(?:белк|белок|жир|углевод)/.exec(body);
+      if(meal){
+        if(list&&!late&&P.kind!=='date'&&P.to>-2) return null;   // «что я ел вчера на ужин» бот уже знает
+        var mk=MEALK[meal[1]], eat=A.items(date).filter(function(x){ return x.sec===mk });
+        if(!eat.length) return {html:A.p(A.esc(A.noMeal(date,mk)))+(A.pending?A.again():'')};
+        return kept(list?line(Y.own_meal,{meal:A.meal(mk),when:A.when(date)})+A.rows(eat):A.total(eat,put(Y.own_meal,{meal:A.meal(mk),when:A.when(date)})));
+      }
+      if(!list&&!/(?:^|\s)сколько(?=\s|$)/.test(body)&&!P.to) return P.kind?{text:'сколько я съел сегодня'}:null;   // «бжу за сегодня»
+      if(P.kind==='date'||late&&P.kind||P.to<0&&(!list&&!/(?:^|\s)сколько(?=\s|$)/.test(body)||macro&&!(P.kind==='day'&&P.to===-1&&/белк|белок/.test(macro[0])))) return {html:A.day(date,!list)+(A.pending?A.again():'')};
+      return null;
+    }
+    /* «когда я ел в последний раз» — последняя запись сегодня или вчера */
+    if(!P.kind&&!meal&&rx(O.last_meal).test(flat)) for(var ld=0;ld>-3;ld--){ var le=A.items(A.date(ld)).filter(function(x){ return x.t }).sort(function(a,b){ return a.t<b.t?1:-1 })[0]; if(le) return kept(line(Y.own_last_meal,{when:A.when(A.date(ld)),t:le.t,meal:A.meal(le.sec),name:A.name(le),amount:A.amount(le)})) }
+    if((m=rx(O.meal_did).exec(r))) return {text:'что я ел '+(P.to===-1?'вчера ':'')+'на '+(T.meal_word[m[1]]||m[1]||m[2])};
+    if(rx(O.norm).test(flat)) return null;   // «сколько рыбы нужно есть» — о норме, а не о записях
+    /* «сколько белка в среднем», «сколько железа на этой неделе» — среднее за неделю бот уже считает */
+    if((m=rx(O.average).exec(r))&&(P.kind==='week'||P.kind==='month'||/в среднем/.test(r))&&A.nutrient(m[1])&&!rx(O.food).test(m[1])) return P.kind&&/^сколько [а-я]+ за (?:неделю|месяц)$/.test(flat)?null:{text:'сколько '+m[1]+' за '+(P.kind==='month'?'месяц':'неделю')};
+    r=r.replace(/(?:^|\s)(?:в|за) (?:день|сутки)(?=\s|$)/,function(){ perDay=true; return '' }).trim();
+    var kind=null, food=null, now=false;
+    if((m=rx(O.did).exec(r))){ kind='did'; food=m[1] }
+    else if((m=rx(O.when).exec(r))){ kind='when'; food=m[1] }
+    else if((m=rx(O.often).exec(r))){ kind='often'; food=m[1]||m[2] }
+    else if((m=rx(O.much).exec(r))){ kind='much'; food=m[2]||m[3]; now=/^(?:ем|пью)$/.test(m[1]||m[4]) }
+    else if(P.kind&&(m=rx(O.much_day).exec(r))){ kind='much'; food=m[1] }
+    else if(q&&!/\d/.test(flat)&&(m=rx(O.did_q).exec(r))){ kind='did'; food=m[1]||m[2] }
+    if(!food&&(m=rx(O.much_q).exec(r))&&(q||/(?:^|\s)ли(?=\s|$)/.test(r))){ kind='much'; food=m[1]||m[2]||m[3]; now=true }
+    if(!food) return null;
+    food=food.replace(rx(O.units),'').replace(rx(O.tail),'').trim();
+    if(!food||food.split(' ').length>4||rx(O.vague).test(food)||rx('^'+T.nutr+'$').test(food.split(' ')[0])||!rx(O.food).test(food)&&(A.nutrient(food)||!A.food(food))) return null;
+    if((now||perDay)&&!P.kind){ P.kind='week'; P.from=-6; one=false }
+    if(kind==='much'&&one&&P.to>-2&&rx(O.drink).test(food)) return {text:'сколько воды я выпил'+(P.to?' вчера':'')};
+    var got=A.eaten(food,P.from,P.to), last=A.eaten(food,-59,0)[0], range=P.kind==='month'?Y.own_days30:Y.own_days7;
+    function lastLine(){ return last?line(Y.own_last,{when:A.when(last.date),meal:A.meal(last.item.sec),name:A.name(last.item),amount:A.amount(last.item)}):'' }
+    function none(){ return one&&P.kind?line(Y.own_none,{When:cap(A.when(date)),food:food})+lastLine():line(Y.own_range_none,{range:one?Y.own_days60:range,food:food})+(one?'':lastLine()) }
+    function items(l){ return l.map(function(x){ return x.item }) }
+    function times(l){ var seen={}, n=0; l.forEach(function(x){ var k=x.date+x.item.sec+(x.item.t||''); if(!seen[k]){ seen[k]=1; n++ } }); return n+' '+Y.own_times[n%10===1&&n%100!==11?0:n%10>1&&n%10<5&&(n%100<12||n%100>14)?1:2] }
+    /* «мало ли я ем рыбы» — сколько в записях, а ниже справка, сколько советуют; много это или мало, не судим */
+    var ref=kind==='much'&&now&&D.turn.about.filter(function(z){ return rx(z[0]).test(food) })[0], card=ref?A.card(ref[1]):'';
+    function withCard(h){ return card?{html:h+card+(A.pending?A.again():'')}:kept(h) }
+    if(kind==='when') return kept(last?lastLine():line(Y.own_range_none,{range:Y.own_days60,food:food}));
+    if(kind==='often'){
+      if(P.kind&&!one) return kept(got.length?line(Y.own_often_one,{range:range,n:times(got)})+lastLine():none());
+      if(P.kind) return kept(got.length?line(Y.own_sum,{When:cap(A.when(date)),sum:times(got),n:got.length})+A.rows(items(got)):none());
+      var m30=A.eaten(food,-29,0); return kept(m30.length?line(Y.own_often,{n7:times(A.eaten(food,-6,0)),n30:times(m30)})+lastLine():line(Y.own_range_none,{range:Y.own_days30,food:food})+lastLine());
+    }
+    if(!got.length) return withCard(!P.kind&&last?line(Y.own_none,{When:cap(A.when(date)),food:food})+lastLine():none());
+    if(kind==='did') return kept(one?line(Y.own_yes,{when:A.when(date)})+A.rows(items(got)):line(Y.own_often_one,{range:range,n:times(got)})+lastLine());
+    if(one) return kept(line(Y.own_sum,{When:cap(A.when(date)),sum:A.sum(items(got)),n:got.length})+A.rows(items(got)));
+    return withCard(line(perDay||now?Y.own_range_day:Y.own_range,{range:range,sum:A.sum(items(got)),n:got.length,day:A.sum(items(got),P.to-P.from+1)}));
+  }
+
   /* ── реплика целиком: вопрос, просьба или поправка, которую нельзя принять за еду (карта ситуаций).
      Ответ: {html} — готово; {text,lead,tail} — разбирать эту фразу вместо сказанной; null — не мой случай, разбирать как обычно.
      A — записи, состав и кнопки бота (bot.js, liveApi). Где правила только честно говорят «не умею», при включённом Haiku отвечает он (A.model) ── */
@@ -144,11 +227,53 @@ var MealBotLive=(function(){
     var flat=t.replace(/[,;:]+|\s[—–-]\s/g,' ').replace(/\s+/g,' ').trim(), m, la;
     /* «что-то я мало ем овощей», «мне кажется, я мало пью» — вступление к замечанию */
     if((m=is('lead'))) flat=flat.slice(m[0].length);
+    if((m=is('nod'))) flat=flat.slice(m[0].length);
+    if(/^[\s?!.…]*\?[\s?!.…]*$/.test(t0)) return A.inbox?null:{text:T.here_text};   // одно «?» — «ты тут?»
     if(!/[а-яa-z]/.test(t)&&(!/^\d+(?:,\d+)?$/.test(t)||A.pending)) return null;
     function is(k,s){ return rx(T[k]).exec(s==null?flat:s) }
     function fill(s,v){ return String(s).replace(/\{([a-z0-9]+)\}/g,function(_,k){ return v[k]!=null?v[k]:'' }) }
     function say(text,hint,ch){ return {html:A.p(A.esc(text))+(hint?'<p class="mlHint">'+A.esc(hint)+'</p>':'')+(ch?A.chips(ch):'')} }
     function lines(list){ return '<p>'+list.map(A.esc).join('<br>')+'</p>' }
+    function gen(w){ var k=Object.keys(T.also_gen).filter(function(x){ return w.indexOf(x)===0 })[0]; return k?T.also_gen[k]:w }
+    /* «сколько осталось белка», «я добрал белок?» — остаток нормы на сегодня, а не общая норма */
+    function leftOf(s){ var h=is('left_other',s); if(h) return 'сколько '+gen(h[1]||h[2])+' сегодня'; h=is('left_macro',s); if(!(h&&is('left_need',s))) h=is('got_macro',s)||is('norm_macro',s); return h?'сколько '+gen(h[1]||h[2]||h[3])+' осталось на сегодня':null }
+    function compOf(s){
+      var h=is('comp',s); if(!h||!(rx(T.macro).test(h[1])||A.nutrient(h[1]))||rx(T.comp_not).test(h[2])) return null;
+      var f=T.comp_units.reduce(function(x,r){ return x.replace(rx(r[0]),function(){ var g=arguments; return r[1].replace(/\$1/g,g[1]||'1') }) },h[2]);
+      return A.food(f)?{text:'сколько '+(/^к?бжу/.test(h[1])?'калорий':h[1])+' в '+f,comp:true}:null;
+    }
+    /* вопрос вдогонку: «а жиров?», «а позавчера?», «а на ужин?», «а мясо?» — прошлый вопрос с другим словом; null — это не он */
+    function follow(base){
+      if(!base) return null;
+      var O=D.own, b=period(base.replace(rx(O.lead),''),A);
+      if(!is('ask_head',base)){ if(!b.kind||!is('day_only',b.text)) return null; base='что я ел '+b.said; b=period(base,A) }   // «покажи вчерашний день», «а вчера?»
+      var bm=rx(O.meal).exec(b.text), bt=cut(b.text,bm), mine=!!(b.kind||bm||rx(T.ate_word).test(base)||rx(O.total).test(bt)), lead=q||is('also_lead'), w=lead&&is('also'), g;
+      function cut(s,h){ return (h?s.slice(0,h.index)+' '+s.slice(h.index+h[0].length):s).replace(/\s+/g,' ').trim() }
+      function join(){ return [].slice.call(arguments).filter(Boolean).join(' ').replace(/\s+/g,' ').trim() }
+      if(w||mine&&is('there')&&is('there_word')){
+        g=gen(w?w[1]:(rx(T.nutr).exec(flat)||['калорий'])[0]);
+        if(rx(T.nutr).test(base)){ return base.replace(rx(T.nutr),g) }
+        return mine?join('сколько',g,b.said||'сегодня',bm&&bm[0]):null;
+      }
+      /* «сколько хранится рис» — «а курица?» */
+      if(lead&&(g=is('keep',base))&&(w=/^(?:(?:а|и|ну|что|как|насчет|про) )*([а-я]{3,}(?: [а-я]{3,})?)$/.exec(flat))&&A.food(w[1])) return g[1]+' '+w[1]+(g[3]||'');
+      /* «сколько калорий в 200 г гречки» — «а в 300?» */
+      if((g=is('other_grams'))&&rx(T.grams).test(base)) return base.replace(rx(T.grams),g[1]+' г');
+      if(g&&compOf(base)&&!/\d/.test(base)) return base.replace(/ (во?) /,function(x,a){ return ' '+a+' '+g[1]+(+g[1]>20?' г ':' ') });   // «сколько белка в курице» — «а в 150 г?»
+      if(!mine) return null;
+      if(is('is_much')){
+        g=rx(T.nutr).exec(base); g=g?gen(g[0]):'калорий';
+        /* о прошедшем дне — его итог рядом с нормой; о сегодняшнем — сколько осталось */
+        var one=b.from===b.to&&b.to<0&&!bm, much=one&&A.much(g,A.date(b.to));
+        if(much) return {html:A.p(A.esc(fill(Y.much_day,{when:cap(A.when(A.date(b.to))),n:much.n,goal:much.goal})))+'<p class="mlHint">'+A.esc(Y.kept)+'</p>',topic:base};
+        return b.to||b.from?null:g==='калорий'?'сколько калорий осталось':leftOf('сколько '+g+' осталось')||join('сколько',g,'сегодня');
+      }
+      var p=period(flat.replace(rx(O.lead),''),A), pm=rx(O.meal).exec(p.text), rest=cut(p.text,pm).replace(rx(T.follow_rest,'g'),' ').trim();
+      if((p.kind||pm)&&!rest) return join(bt.replace(/(?:^|\s)осталось(?=\s|$)/,' '),p.kind?p.said:b.said,pm?pm[0]:bm&&bm[0]);
+      /* «ел ли я вчера рыбу» — «а мясо?» */
+      if(lead&&rest&&!p.kind&&!pm&&rest.split(' ').length<3&&(rx(O.food).test(rest)||A.food(rest))) for(var ks=['did','when','often','much','much_q'],i=0;i<ks.length;i++) if((w=rx(O[ks[i]]).exec(bt))){ g=w[1]&&!/^(?:ем|пью|съел|выпил|ел|пил|поел|попил|кушал)$/.test(w[1])?w[1]:w[2]||w[3]; return g&&!rx(T.nutr).test(g)?join(bt.replace(g,rest),b.said,bm&&bm[0]):null }
+      return null;
+    }
     if(is('pill')) return say(A.medical);
     if(is('panic')) return {text:T.panic_text};
     if(is('anxiety')) return {text:T.anxiety_text};
@@ -178,11 +303,47 @@ var MealBotLive=(function(){
     if(is('relapse')) return A.model?null:{text:T.relapse_text};
     if(is('vegan')||(m=is('not_eat'))&&!/\d/.test(m[1])&&(A.food(m[1])||rx('^(?:мясо|рыбу|молочное|молочку|сладкое|сладости|глютен|сахар|лактозу|мучное|жареное|острое|алкоголь|орехи|яйца|фастфуд)$').test(m[1]))) return A.model?null:say(Y.not_eat,Y.not_eat_hint);
     if(m=is('what_meal')) return {text:'что я ел '+(m[1]||m[3]?(m[1]||m[3])+' ':'')+'на '+T.meal_word[m[2]]};
+    if((m=is('when_meal'))) return {text:'когда я '+(m[2]||m[4]?(m[2]||m[4])+' ':'')+T.meal_verb[m[1]||m[3]]};
+    if(is('water_need')||(q||/(?:^|\s)ли(?=\s|$)/.test(flat))&&is('water_much')&&!A.eaten('вода',-6,0).length) return {text:T.water_need_text};
     if(!A.pending&&(m=is('my_meal'))) return {text:'что я ел '+(m[2]?m[2]+' ':/вчерашн/.test(flat)?'вчера ':'')+'на '+m[1]};
+    if(is('name_only')) return {text:T.here_text};
+    /* «сколько белка в 2 яйцах», «сколько калорий в стакане молока» — состав продукта: отвечает каталог, а не справка о норме */
+    if((m=compOf(t))) return m;
+    if(leftOf(flat)) return {text:leftOf(flat)};
+    var own=diary(flat,q,A); if(own) return own;
+    if(!A.pending){
+      var fresh=A.last(), base=A.topic(), just=!!fresh&&A.wrote(), about=!!fresh&&base.charAt(0)==='@', sayRows=function(text,l,sum){ return {html:A.p(A.esc(text))+(sum?A.total(l):'')+A.rows(l)} };
+      if(is('wrote_what')) return fresh?sayRows(Y.wrote_last,fresh.items):say(Y.sure_no);
+      if(fresh&&A.fresh()&&is('drop_it')) return {text:just&&fresh.items.length>1&&!is('drop_one')?T.undo_text:T.drop_text};
+      if(fresh&&A.fresh()&&((m=is('other_food'))&&fresh.items.some(function(x){ return A.same(x,m[1]||m[2]||m[3]) })||just&&is('other_bare'))) return {text:'неправильно'};
+      /* «а сколько это калорий», «а белка?» — о том, что записано последним */
+      if(about){
+        var nw=rx(T.nutr).exec(flat), aw=is('also')&&(q||is('also_lead')), rest0=period(flat.replace(rx(D.own.lead),''),A), w0=/@ (.+)/.exec(base);
+        if(nw&&rest0.kind&&is('also')) return {text:'сколько '+gen(nw[0])+' '+rest0.said,topic:'сколько '+gen(nw[0])+' '+rest0.said};
+        if(aw&&!rx(T.macro).test(nw[0])) return {text:'сколько там '+gen(nw[0]),topic:'@ '+gen(nw[0])};
+        if(aw||is('there')&&is('there_word')) return {html:A.total(fresh.items)+(fresh.items.length>1?A.rows(fresh.items):''),topic:'@ '+gen(nw?nw[0]:'калорий')};
+        if(is('is_much')) return {text:'сколько калорий осталось'};
+        if(w0&&rest0.kind&&!rest0.text.replace(rx(T.follow_rest,'g'),' ').trim()) return {text:'сколько '+w0[1]+' '+rest0.said,topic:'сколько '+w0[1]+' '+rest0.said};
+        if(is('ask_head',flat)===null&&rest0.kind==='day'&&!rest0.to&&q&&!rest0.text.replace(rx(T.follow_rest,'g'),' ').trim()) return {text:'что я ел сегодня'};
+      } else {
+        var fw=follow(base);
+        if(fw&&fw.html) return fw;
+        if(fw){ var fd=leftOf(fw)?null:diary(fw,q,A)||compOf(fw)||{text:fw}; if(!fd) fd={text:leftOf(fw)}; fd.topic=fw; return fd }
+        if(!base&&is('also')&&(q||is('also_lead'))) return {text:'сколько '+gen(is('also')[1])+' сегодня',topic:'сколько '+gen(is('also')[1])+' сегодня'};
+      }
+      /* «откуда ты это взял», «дай источник» — о прошлом ответе */
+      if(!just&&(is('source')||is('why_item')&&!/^(?:а )?почему/.test(flat))){
+        var src=A.sources(); if(src) return {html:A.p(A.esc(Y.sources)+': '+src)+'<p class="mlHint">'+A.esc(Y.kept)+'</p>'};
+        var was=A.lastText(); if(rx(T.from_base).test(was)) return say(Y.why_item_src,Y.kept); if(rx(T.from_diary).test(was)) return say(Y.source_diary,Y.kept);
+        if(rx(T.from_ideas).test(was)) return say(Y.source_ideas,Y.kept);
+        if(is('source')) return say(was&&!rx(T.from_talk).test(was)?Y.source_none:Y.source_what,was?Y.kept:null);
+      }
+    }
     /* «много ли я ем», «я сегодня много съел?» — отвечаем числами из записей, много это или мало, не судим */
     var asks=q||/(?:^|\s)(?:сколько|[а-я]+ ли)(?=\s|$)/.test(flat);
     if(!A.pending){
-      if((m=is('ask_day')?'ask_day_text':is('ask_avg')?'ask_avg_text':null)&&(asks||!A.model)) return asks?{text:T[m]}:say(Y.kept,Y.remark_hint);
+      if(q&&(m=is('ask_past'))) return {text:'сколько я съел '+m[1]};
+      if((m=is('ask_day')?'ask_day_text':is('ask_avg')?'ask_avg_text':null)&&(asks||!A.model)) return !asks?say(Y.kept,Y.remark_hint):m==='ask_day_text'&&A.night&&!A.items(A.date(0)).length?{html:A.day(A.date(-1),true)}:{text:T[m]};
       if(is('ask_often')&&!A.model) return {text:T.ask_often_text};
       if(is('ask_favs')) return {text:T.ask_favs_text};
       /* «мало ли я пью воды» — вопрос о том же, что «я мало пью воды» */
@@ -204,6 +365,9 @@ var MealBotLive=(function(){
     }
     /* «ещё варианты», «другое» под идеями блюд — следующие идеи */
     if(!A.pending&&is('other')){ var more=A.more(); if(more) return {html:more} }
+    /* «убери это», «убери суп», пока бот ждёт выбора: снять вопрос, записанное рядом не трогать */
+    if(A.pending&&(m=is('drop_it'))) return {text:T.undo_text};
+    if(A.pending&&(m=is('drop_name'))){ var off=A.asked(m[1]); if(off) return {html:A.p(A.esc(fill(Y.dropped,{what:nrm(off)})))+A.again()}; var just1=A.last(); if(just1&&just1.items.some(function(i){ return A.same(i,m[1]) })) return {text:'убери '+m[1]} }
     /* «нет», «никакой» на вопрос в списке выше — ничего ещё не записано; «любой» — первый вариант */
     if(A.pending&&is('no')){ var wait=A.waiting(); if(wait) return {html:wait} }
     if(A.pending&&is('any')&&A.asks('pick')) return {text:'первый'};
@@ -245,7 +409,7 @@ var MealBotLive=(function(){
     if(A.pending){
       if((m=is('plain'))&&A.asks('pick')) return {text:m[1]};
       /* «стакан компота» — какой? — «компот был вишнёвый»: тот же стакан, а не второй */
-      if((m=is('refine'))){ var pend=A.asked(m[1]); if(pend) return {text:pend+' '+m[2]} }
+      if((m=is('refine'))){ var pend=A.asked(m[1]); if(pend) return {text:nrm(pend).split(' ').map(function(w){ return w.length>3&&w.slice(0,Math.max(4,m[1].length-1))===m[1].slice(0,Math.max(4,m[1].length-1))?m[1]:w }).join(' ')+' '+m[2]} }
       return null;
     }
     if((m=is('compare'))&&!/\d|(?:^|\s)(?:съел|ел|поел|выпил|пил|взял|купил|запиши|добавь|был)[аио]?(?=\s|$)/.test(t)&&A.food(m[1])&&A.food(m[2])&&!A.knows(raw)) return {text:'сравни '+m[1]+' и '+m[2]};

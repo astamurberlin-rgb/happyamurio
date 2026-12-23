@@ -4740,14 +4740,26 @@ var MealBot=(function(){
     return parts;
   }
   function clock(n){ return pad2(Math.floor(n/60)%24)+':'+pad2(n%60) }
+  /* записи с названной едой за дни from…to (сдвиг от сегодня), свежие первыми: «рыба» — и лосось, и треска (группа базы), «кофе» — любой кофе */
+  function eatenItems(name,from,to){
+    var q=tokensOf(nrm(name).replace(FILL,' ')).filter(function(w){ return kindOf(w)==='F' }), g=(LIVE.data().own.groups||[]).filter(function(x){ return actRx(x[0]).test(nrm(name).trim()) })[0], out=[];
+    if(!q.length&&!g) return out;
+    var l=g?null:parseText(nrm(name)).lines[0], id=l&&l.fid&&!l.dish?l.fid:null;
+    function head(ws){ return ws.length&&(q.length===1?sim(q[0],ws[0])>=1.8:q.every(function(w){ return ws.some(function(x){ return sim(w,x)>=1.8 }) })) }
+    for(var d=to;d>=from;d--){ var iso=hisIso(d); actItems(iso).slice().reverse().forEach(function(x){ var f=FOODS[x.fid]; if(!f) return;
+      if(x.fid===id||g&&f.b&&actRx(g[1]).test(f.b)||!g&&(head(tokensOf(f.n))||head(tokensOf(nrm(x.said||''))))) out.push({date:iso,item:x}) }) }
+    return out;
+  }
   /* вопрос, просьба или поправка целиком: ответ или фраза, которую разбирать вместо сказанной (MealBotLive.turn) */
   function liveTurn(chat,S,m){
     if(!LIVE||NEST||m.dry||m.kind==='photo'||typeof m.text!=='string') return null;
     var C=(window.HappyMealSpeechData||{}).health_replies||{}, K=window.HappyKnow, lc=S.commits.filter(function(c){ return !c.undone&&c.add.some(function(a){ return day(a.date).items.indexOf(a.item)>=0 }) }).pop()||null;
+    function mine(){ return (chat.msgs||[]).filter(function(x){ return x.who==='me'&&typeof x.text==='string'&&x.id!==m.id }) }
     function lastHTML(){ var b=(chat.msgs||[]).filter(function(x){ return x.who!=='me'&&x.html }).pop(); return b?b.html:'' }
     return spoken(function(){ try{ return LIVE.turn(m.text,{
       p:p,esc:esc,chips:chips,fmt:fmt,numbers:SP?SP.numbers:null,inbox:!!m.inbox,model:!!m.serviceOnly,steps:!!S.steps,pending:!!(S.ask||S.pend.length||S.offer),
       night:new Date().getHours()<5,medical:C.answer_medical,food:liveFood,
+      card:function(t){ return adviceAsk(t)||knowRule(t) },
       nutrition:function(t){ return typeof MealOwnProduct!=='undefined'?MealOwnProduct.nutrition(t):null },
       own:function(name,n,basis){ var v={name:cap(String(name).trim()),basis:basis}; ['kcal','prot','fat','carb'].forEach(function(k){ if(n[k]!=null) v[k]=n[k] }); if(n.basisG) v.basisG=n.basisG; return MealBotSteps.start(chat,'own',v) },
       weight:function(){ return p(esc(whyNotLosing(C))) },
@@ -4755,7 +4767,26 @@ var MealBot=(function(){
       knows:function(t){ return !!(K&&!K.personal(t)&&K.answer(t,'meal')) },
       last:function(){ if(!lc) return null; var add=lc.add.filter(function(a){ return day(a.date).items.indexOf(a.item)>=0 }), z=add[add.length-1]; return {items:add.map(function(a){ return a.item }),date:z.date,t:z.item.t,sec:z.item.sec,assumed:!!(z.item.approx||z.line&&(z.line.usual||z.line.approx||z.line.tapFirst||z.line.explicit===false))} },
       fresh:function(){ return !!lc&&(lc.turn||0)>=(S.turn||0)-1 },
-      previous:function(){ if(lc&&lc.turn===(S.turn||0)) return null; var T=LIVE.data().turn.repeat, list=(chat.msgs||[]).filter(function(x){ return x.who==='me'&&typeof x.text==='string'&&x.id!==m.id&&!actRx(T).test(nrm(x.text).replace(/[?!.,…\s]+$/,'')) }); return list.length?list[list.length-1].text:null },
+      /* прошлая реплика человека, кроме просьб повторить */
+      previous:function(){ if(lc&&lc.turn===(S.turn||0)) return null; var T=LIVE.data().turn.repeat, list=mine().filter(function(x){ return !actRx(T).test(nrm(x.text).replace(/[?!.,…\s]+$/,'')) }); return list.length?list[list.length-1].text:null },
+      /* о чём разговор: «@» — о последней записи; иначе прошлый вопрос так, как бот его понял: «а белка?» после «сколько калорий вчера» — «сколько белка вчера» */
+      topic:function(){ var list=mine(), T=LIVE.data().turn.topic_skip, k=0, z; while(list.length&&actRx(T).test(nrm(list[list.length-1].text).replace(/[?!.,…\s]+$/,''))){ list.pop(); k++ } z=list[list.length-1];
+        if(lc&&(lc.turn||0)>=(S.turn||0)-k) return '@'; if(z&&S.topic&&S.topic.id===z.id) return S.topic.text;
+        return z?nrm(z.text).replace(/[?!.…\s]+$/,'').replace(/[,;:]+/g,' ').replace(/\s+/g,' ').trim():'' },
+      lastText:function(){ return nrm(lastHTML().replace(/<[^>]*>/g,' ')).trim() },
+      /* ссылки из прошлого ответа: «Источники» под справкой */
+      sources:function(){ var out=[]; lastHTML().replace(/<a [^>]*href="(https:[^"]+)"[^>]*>([^<]+)<\/a>/g,function(a){ if(out.indexOf(a)<0) out.push(a); return a }); return out.join('; ') },
+      day:function(iso,short){ return actDay(iso,short) },
+      total:function(list,head){ var s=sumOf(list); return p((head?esc(head)+' ':list.length===1?esc(String((FOODS[list[0].fid]||{}).n||'').split(/\s—\s/)[0])+', '+esc(amtShort(list[0]))+': ':'')+'<b>'+Math.round(s.k||0)+' ккал</b>')+'<p class="mbSum">Б '+fmt(s.p)+' г · Ж '+fmt(s.f)+' г · У '+fmt(s.c)+' г</p>' },
+      /* сколько всего; days — в среднем за день */
+      sum:function(list,days){ var g=list.reduce(function(n,x){ return n+(x.g||0) },0)/(days||1), a=list[0], q=list.reduce(function(n,x){ return n+(+x.q||0) },0);
+        if(!days&&list.length>1&&!/^(?:г|мл|кг|л)$/.test(a.u)&&list.every(function(x){ return x.fid===a.fid&&x.u===a.u })) return amtShort({fid:a.fid,q:q,u:a.u,g:g});
+        var wet=list.every(function(x){ return isDrink(x.fid) }); return g>=1000?fmt(Math.round(g/100)/10)+(wet?' л':' кг'):fmt(Math.round(g))+(wet?' мл':' г') },
+      eaten:function(name,from,to){ return eatenItems(name,from,to) },
+      drink:function(x){ return isDrink(x.fid) },
+      /* «это много?» о прошедшем дне: сколько вышло и какая норма */
+      much:function(w,date){ var k=/^калор/.test(w)?'k':/^белк/.test(w)?'p':/^жир/.test(w)?'f':/^углевод/.test(w)?'c':null, g=k&&typeof goalOf==='function'?goalOf(k):0, l=actItems(date); if(!(g>0)||!l.length) return null;
+        var v=sumOf(l)[k]||0; return {n:(k==='k'?Math.round(v)+' ккал':fmt(v)+' г '+w),goal:k==='k'?Math.round(g)+' ккал':fmt(g)+' г'} },
       again:function(){ return listWaiting(S,m.id)||(S.pend.length?askHTML(S):'') },
       waiting:function(){ return listWaiting(S,m.id) },
       deleted:function(){ return /data-bot="undo:[^"]*"[^>]*>\s*Вернуть/.test(lastHTML()) },
@@ -5636,9 +5667,10 @@ var MealBot=(function(){
     if(LIVE&&!m.liveDone&&typeof m.text==='string'){
       var LS=state(chat); LS.said=m.heard||m.text;
       var lt=liveTurn(chat,LS,m);
+      if(lt&&lt.topic&&!m.inbox) LS.topic={id:m.id,text:lt.topic};
       if(lt&&lt.html!=null){ if(!m.inbox) LS.turn=(LS.turn||0)+1; return lt.html }
       if(lt&&lt.after!=null){ var la=replyPart(chat,Object.assign({},m,{liveDone:true})); var lq=LS.ask&&LS.ask.q&&LS.ask.q.line; return typeof la==='string'&&!m.inbox&&lq&&lq.ask==='pick'?la+lt.after:la }
-      if(lt){ m=Object.assign({},m,{text:lt.text,heard:m.heard||m.text,liveDone:true}); if(lt.lead) return lt.lead+replyPart(chat,m) }
+      if(lt){ m=Object.assign({},m,{text:lt.text,heard:m.heard||m.text,liveDone:true,comp:!!lt.comp}); if(lt.lead) return lt.lead+replyPart(chat,m) }
     }
     /* висит «Записать так?», а человек спрашивает другое («открыть цели», «цели», «где мой обед», «сколько сахара сегодня», «а вчера?») —
        предложение снимаем, фраза идёт как обычная; иначе она становилась едой вместо предложенного блюда (сверка З32, 15.12.2026) */
@@ -6107,7 +6139,7 @@ var MealBot=(function(){
     /* «сколько калорий в 100 г риса?» — вопрос о продукте, а не об итоге дня: ответ из базы, в дневник ничего не идёт */
     if(m.kind!=='photo'&&!m.inbox){ var ta=trainAsk(ORIG.trim()); if(ta) return ta }
     if(m.kind!=='photo'&&!m.inbox){ var ja=journalAsk(ORIG.trim()); if(ja) return ja }   // «как я спал», «была ли тренировка», «что было вчера» — из журналов Day и Sport (21.12.2026)   // «хватит ли белка на силовую», «можно ли уже тренироваться» — из дневника и замеров (17.12.2026)
-    if(m.kind!=='photo'&&!m.inbox){ var kr=knowRule(ORIG.trim()); if(kr) return kr }   // «как недосып влияет на аппетит» — знания правил с источниками (shared/happy-know.js, 21.12.2026)
+    if(m.kind!=='photo'&&!m.inbox&&!m.comp){ var kr=knowRule(ORIG.trim()); if(kr) return kr }   // «как недосып влияет на аппетит» — знания правил с источниками (shared/happy-know.js, 21.12.2026)
     if(m.kind!=='photo'&&!m.inbox){ var ck=cookAsk(ORIG.trim(),asked); if(ck) return ck }   // «сколько варить гречку» — справочник готовки
     if(m.kind!=='photo'&&!m.inbox){ var nq=nutrAsk(ORIG.trim()); if(nq) return nq;
       if(actRx((window.HappyMealSpeechData.nutrient_own||{}).lack_other).test(ORIG.trim())) return offTopic() }   // «мне не хватает сна» — не еда и не вещество (22.12.2026)
@@ -7598,13 +7630,14 @@ var MealBot=(function(){
       whole=false; break }
     if(whole&&!seen.length&&/[а-яa-z]/.test(s0)&&STK.only&&STK.only.test(s0.replace(/[^а-яa-z]+/g,' ').trim())) return m.dry?{html:{dry:1,clean:true,n:0}}:{html:p(esc(T.only_reply))+(!m.inbox&&(S.ask||S.pend.length)?askHTML(S):'')};
     if(whole&&seen.length){
+      if(S.steps&&seen.every(function(g){ return g.id==='done' })) return null;   // «хватит», «всё» посреди шагов — ответ на вопрос шага
       var rr=seen.filter(function(g){ return g.rerun })[0];
       if(rr&&seen.every(function(g){ return g===rr||g.lead&&g.ask })) return {text:rr.rerun, lead:seen.filter(function(g){ return g.lead&&g.ask }).map(function(g){ return g.reply }).join(' ')};
       if(m.dry) return {html:{dry:1,clean:true,n:0}};
       var out=[]; seen.forEach(function(g){ if(g.reply&&out.indexOf(g.reply)<0) out.push(g.reply) });
       var waiting=!m.inbox&&(S.ask||S.pend.length);
       if(!m.inbox&&!waiting&&seen.some(function(g){ return g.ask })&&!seen.some(function(g){ return g.trail&&!g.lead||g.id==='done'||g.id==='full' })) out.push(T.ask);
-      return {html:p(esc(out.join(' ')))+(waiting?askHTML(S):'')} }
+      return {html:p(esc(out.join(' ')))+(waiting?listWaiting(S,m.id)||askHTML(S):'')} }
     /* края диктовки: приветствие и «спасибо» в начале, «спасибо», «пока», «отлично» в конце */
     src=String(m.text); s0=src.toLowerCase().replace(/ё/g,'е'); pos=0; var lead=[], cut=false;
     while(true){ var r2=s0.slice(pos); mm=STK.one.exec(r2); var g2=mm&&STK.by[key(mm[1])];
