@@ -30,7 +30,16 @@
 
 ## Перенести
 
-Meal, когда общее задание уже выпущено:
+Сначала убедиться, что общее задание для Meal уже вышло, вместе с функцией на сервере:
+
+```
+git fetch origin main
+git show origin/main:supabase/functions/meal-bot-model/know.ts | grep MAX_TITLES
+```
+
+Должно быть `MAX_TITLES = 1000`. Файла в `main` нет — общее задание ещё не выпущено, база ждёт: оглавление из 419 названий принимает только новая функция.
+
+Потом в Meal:
 
 ```
 git fetch origin main lab-meal claude/project-thread-a0silh
@@ -72,7 +81,7 @@ git checkout origin/claude/project-thread-a0silh -- shared/happy-journal.js shar
 | `scripts/check-knowledge.mjs`, `scripts/check-know.mjs` | о готовке и о самом приложении база молчит; о ребёнке отвечает не норма взрослого |
 | `scripts/browser/meal_bot_scenarios.py` | `Пит02`: на «можно ли есть после шести» теперь есть свой ответ |
 
-Сервер не меняется: в `know.ts` уже разрешено до 1 000 названий и 60 000 знаков, сейчас 419 и 16 тысяч.
+Сервер этот выпуск не меняет: в `know.ts` из общего задания уже разрешено до 1 000 названий и 60 000 знаков, сейчас 419 и 16 тысяч.
 
 ## Чего не потерять
 
