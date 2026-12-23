@@ -80,6 +80,60 @@ const DayQuantity = (() => {
     if (!first || !fix) return null;
     return {unit:fix.unit ?? first.unit,count:fix.count ?? first.count,dateHint:fix.dateHint ?? first.dateHint};
   }
+  /* Живая речь о времени — к виду, который разбор уже понимает: «два с половиной часа» — «2 часов 30 минут», «часа три» — «3 часа»,
+     «с девяти до шести» — «с 9:00 до 18:00». Раньше «два с половиной часа» писалось как 2 часа, а «с 9 до 6» — как 21 час
+     (Астамур, 23.12.2026: явные ошибки исправлять сразу). Чего тут нет, остаётся как сказано. */
+  const OF = {двадцати:20,тридцати:30,сорока:40,пятидесяти:50};
+  'часу двух трех четырех пяти шести семи восьми девяти десяти одиннадцати двенадцати тринадцати четырнадцати пятнадцати'.split(' ').forEach((w,i) => { OF[w] = i + 1; });
+  const told = text => {
+    const n = number(text), [ten,one] = text.split(' ');
+    return n ?? (one ? (OF[ten] >= 20 && OF[one] < 10 ? OF[ten] + OF[one] : null) : OF[ten] ?? null);
+  };
+  const ONE = [...words.numbers.flat(),...Object.keys(OF)].sort((a,b) => b.length - a.length).join('|');
+  const NUM = '(?:\\d{1,3}|(?:' + [...words.tens,'двадцати','тридцати','сорока','пятидесяти'].join('|') + ')\\s+(?:' + ONE + ')|' + [...words.tens].join('|') + '|' + ONE + ')(?![а-я\\d])';
+  const HOUR = '(?:час(?:а|ов|ик|ика|иков)?|часок|ч)(?![а-я])', MINUTE = '(?:минут(?:а|у|ы|ок)?|мин)(?![а-я])', START = '(?<![а-я\\d:.,])';
+  const POINT = '(' + NUM + ')(?:[:.](\\d{2})|\\s+(тридцати|сорока|двадцати|пятнадцати|десяти)(?![а-я]))?(?:\\s+час(?:а|ов)?(?![а-я]))?(?:\\s+(утра|дня|вечера|ночи)(?![а-я]))?';
+  const spoken = {
+    decimal:new RegExp(START + '(?<!(?:с|до|в) )(\\d{1,2})[.,](\\d{1,2})\\s*' + HOUR,'gu'),
+    small:/(?<![а-я])час(?:ик|ок)(?![а-я])/gu,
+    about:new RegExp(START + '(?:чуть )?(?:около|порядка|где-то|где то|больше|более|свыше|целых|целые|целый|аж)\\s+(?=' + NUM + '\\s*(?:' + HOUR + '|' + MINUTE + ')|' + HOUR + '|полчас|полтор)','gu'),
+    turned:new RegExp('(' + START + '[а-я\\d-]+\\s+)?' + START + '(час(?:а|ов|ика|иков)?|минут(?:ок)?)\\s+(' + NUM + ')(?!\\s*(?:' + HOUR + '|' + MINUTE + '|раз))','gu'),
+    half:new RegExp(START + '(?:(' + NUM + ')\\s+с\\s+(половиной|четвертью)\\s+' + HOUR + '|(?:(' + NUM + ')\\s+)?' + HOUR + '\\s+с\\s+(половиной|четвертью)(?![а-я]))','gu'),
+    joined:new RegExp('(' + HOUR + ')\\s+и\\s+(?:еще\\s+)?(?=' + NUM + '\\s*' + MINUTE + '|полчаса)','gu'),
+    genitive:new RegExp(START + '(?<!(?:с|со|до|к|от|после|в|во) )(' + NUM + ')(?=\\s+(?:' + HOUR + '|' + MINUTE + '))','gu'),
+    range:new RegExp(START + '(?:с|со)\\s+' + POINT + '\\s+(?:и\\s+)?до\\s+' + POINT,'gu')
+  };
+  // «С 9 до 6» — с девяти до восемнадцати: из двух чтений конца берём ближайшее к началу. «09:00» и «22» — уже точное время.
+  function hours(h1, m1, w1, p1, h2, m2, w2, p2) {
+    const exact = [h1,h2].some(h => /^0\d/u.test(h));
+    const at = (h,part) => part === 'утра' ? h % 12 : part === 'дня' ? (h < 7 ? h + 12 : h) : part === 'вечера' ? h % 12 + 12 : part === 'ночи' ? (h > 8 && h < 12 ? h + 12 : h % 12) : h;
+    let s = told(h1), e = told(h2);
+    const sm = m1 ? +m1 : w1 ? told(w1) : 0, em = m2 ? +m2 : w2 ? told(w2) : 0;
+    if (s === null || e === null || s > 24 || e > 24 || sm > 59 || em > 59) return null;
+    const loose = (h,part) => !exact && !part && h > 0 && h <= 12, wait = (a,b) => (b*60 + em - a*60 - sm + 1440) % 1440 || 1440;
+    const starts = loose(s,p1) ? (s < 6 ? [s + 12,s] : p2 && s < 12 ? [s,s + 12] : [s]) : [at(s,p1)], ends = loose(e,p2) ? [e % 24,(e + 12) % 24] : [at(e,p2)];
+    let best = null;
+    for (const a of starts) for (const b of ends) if (!best || wait(a,b) < wait(...best)) best = [a,b];
+    const two = n => String(n % 24).padStart(2,'0');
+    return 'с ' + two(best[0]) + ':' + String(sm).padStart(2,'0') + ' до ' + two(best[1]) + ':' + String(em).padStart(2,'0');
+  }
+  function tidy(raw) {
+    const size = m => [m >= 60 ? Math.floor(m/60) + ' часов' : '',m % 60 ? m % 60 + ' минут' : ''].filter(Boolean).join(' ');
+    return raw.toLowerCase().replaceAll('ё','е').replace(/\s+/gu,' ').trim()
+      .replace(spoken.range,(all,...m) => hours(...m.slice(0,8)) ?? all)
+      .replace(spoken.decimal,(_,h,part) => size(Math.round(Number(h + '.' + part)*60)))
+      .replace(spoken.small,'час')
+      .replace(spoken.about,'')
+      .replace(spoken.turned,(all,before = '',unit,count) => {
+        const n = told(count), had = before && told(before.trim()) !== null, hour = unit.startsWith('час');
+        if (n === null || /^(?:в|во|с|со|до|к|без|после|от)\s/u.test(before)) return all;
+        if (hour && (had || unit === 'час')) return n > 4 && n < 60 ? before + (had ? '' : '1 ') + unit + ' ' + n + ' минут' : all;
+        return had ? all : before + n + ' ' + unit;
+      })
+      .replace(spoken.half,(_,a,x,b,y) => size((a || b ? told(a || b) : 1)*60 + ((x || y) === 'половиной' ? 30 : 15)))
+      .replace(spoken.joined,'$1 ')
+      .replace(spoken.genitive,(all,n) => String(told(n) ?? all));
+  }
   // Время словами и цифрами: «2 часа», «1 час 30 минут», «полчаса», «полтора часа», «с 10 до 12».
   // Возвращает минуты, начало и конец (если названы) и фразу без слов времени.
   function spokenTime(raw, phrase) {
@@ -119,8 +173,8 @@ const DayQuantity = (() => {
   function durationIgnore() {
     return [...words.lead,...words.again,...Object.values(DayScaleWords.dates).flat()];
   }
-  function durationParts(raw, counters, sections) {
-    const phrase = clean(raw);
+  function durationParts(said, counters, sections) {
+    const raw = tidy(said), phrase = clean(raw);
     const time = spokenTime(raw,phrase);
     if (!time) return null;
     const text = without(target(time.text,sections,DayScaleWords).text,durationIgnore());
@@ -180,7 +234,15 @@ const DayQuantity = (() => {
     return name && !without(phrase,[name,...ignore]) ? {missingDrink:name} : null;
   }
 
+  // «Третий кофе», «вторая чашка кофе» — ещё одно нажатие: по порядку, а не три (Астамур, 23.12.2026). Своё название с таким словом главнее.
+  const ORDER = /(?<![а-яё])(?:перв|втор|трет|четв[её]рт|пят|шест|очередн)(?:ый|ой|ая|ую|ое|ий|ья|ью|ье|яя|юю|ее)\s+(?=[а-яё])/giu;
   function read(raw, counters, sections) {
+    const found = readPhrase(raw,counters,sections);
+    if (found || raw.search(ORDER) < 0) return found;
+    const next = readPhrase(raw.replace(ORDER,''),counters,sections);
+    return next?.matches?.length && next.matches.every(m => m.n === 1) ? next : null;
+  }
+  function readPhrase(raw, counters, sections) {
     let phrase = clean(raw.replace(/\+(?=\d)/gu,'+ '));
     if (raw.includes('?') || words.tag.some(w => has(phrase,w))) return null;
     if (DayScaleWords.tags.noFact.test(phrase) || words.stop.some(w => has(phrase,w))) return null;
@@ -228,7 +290,8 @@ const DayQuantity = (() => {
         const names = [...group.generic,...group.kinds];
         const requested = names.find(name => has(rest,name));
         if (!requested) continue;
-        const left = without(removeName(rest,requested,false),words.times);
+        // «Кофе с молоком» — тот же кофе; без кофеина — уже нет.
+        const left = without(removeName(rest,requested,false),[...words.times,...(group.generic.includes(requested) ? group.qualifier.filter(x => x !== 'без кофеина') : [])]);
         const units = left.split(' ').filter(token=>words.servings.includes(noun(token)));
         if (units.length > 1) continue;
         const unit = units[0];
@@ -292,5 +355,5 @@ const DayQuantity = (() => {
     return [{result:left,dateHint:firstDate},{result:right,dateHint:secondDate || firstDate}];
   }
 
-  return {read,amountReply,outsideName,waterUnit,waterReply,mixedDrinks,duration,missingActivity,durationQuestion,durationSwap,countQuestion,number};
+  return {read,amountReply,outsideName,waterUnit,waterReply,mixedDrinks,duration,missingActivity,durationQuestion,durationSwap,countQuestion,number,tidy};
 })();

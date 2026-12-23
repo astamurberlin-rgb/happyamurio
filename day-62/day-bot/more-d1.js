@@ -426,11 +426,13 @@
       const search = query => {
         const w = stems(query);
         if (!w.length) return false;
-        const found = byNewest().filter(e => w.every(s => hay(e).includes(s)));
+        // Заметки дня — тоже слова человека: «найди запись про друга» их пропускало (карта ситуаций 70, 23.12.2026).
+        const notes = Object.entries(DB.days).filter(([, x]) => x.note).map(([date, x]) => ({date, time:'', note:true, title:String(x.note).split('\n')[0].slice(0, 60), text:x.note}));
+        const found = byNewest().concat(notes).filter(e => w.every(s => hay(e).includes(s))).sort((x, y) => (y.date + ' ' + y.time).localeCompare(x.date + ' ' + x.time));
         if (!found.length) { api.bubble('Не нашёл в дневнике записей со словами «' + query + '».'); return true; }
         const box = api.bubble('В дневнике ' + found.length + ' ' + plural(found.length, 'запись', 'записи', 'записей') + ' со словами «' + query + '»' + (found.length > 6 ? ', последние 6:' : ':'));
-        for (const e of found.slice(0, 6)) line(box, entryName(e));
-        if (typeof SelfCare !== 'undefined' && SelfCare.open) for (const e of found.slice(0, 3)) api.button(box, 'Открыть «' + e.title.slice(0, 24) + '»', () => { try { SelfCare.open('entry', e.id); } catch (x) { api.bubble(x.message); } });
+        for (const e of found.slice(0, 6)) line(box, e.note ? dateRu(e.date) + ', заметка дня «' + e.title + '»' : entryName(e));
+        if (typeof SelfCare !== 'undefined' && SelfCare.open) for (const e of found.filter(x => !x.note).slice(0, 3)) api.button(box, 'Открыть «' + e.title.slice(0, 24) + '»', () => { try { SelfCare.open('entry', e.id); } catch (x) { api.bubble(x.message); } });
         return true;
       };
       if (!search(a.query)) askText(api, 'Какое слово искать в дневнике? Напиши или продиктуй.', [], said => search(tidy(said)));
@@ -553,6 +555,8 @@
     return f(action, api, String(answer || '')) !== false;
   }
 
+  // Время раздела словами о подъёме («проснулся в 6:20») ставит live.js тем же путём, что «утро было в 6:20».
+  globalThis.DayBotSectionTime = (api, section, time) => setTime(api, section, time);
   const M = {id:'d1', match, run};
   (globalThis.DayBotMore = globalThis.DayBotMore || []).push(M);
   if (typeof module !== 'undefined') module.exports = M;
