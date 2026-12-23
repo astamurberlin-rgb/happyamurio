@@ -3,7 +3,8 @@
 на сервер. Проверяем: выключен — amurio.js не грузится и к функции не ходим; включён — грузится; понятное записывают правила
 без Haiku; непонятное уходит к функции с пропуском входа Meal, строку разбора записывает бот; сервер не пустил — понятный
 отказ; выключили снова — опять только правила. Вопрос к базе знаний (23.12.2026): решение за Haiku, карточку с источниками
-показывает телефон, чисел из ответа правил в запросе нет; без связи остаётся ответ правил. Только придуманный аккаунт."""
+показывает телефон, чисел из ответа правил в запросе нет; без связи остаётся ответ правил. Строка для голоса: «3 ломтика»,
+а не ключ меры каталога (24.12.2026). Только придуманный аккаунт."""
 from common import *
 import json as _json
 import re
@@ -15,6 +16,7 @@ NOFOOD = "не успеваю завтракать"   # разбор относ�
 KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?", NOFOOD: "Нужно ли завтракать?"}   # фраза → карточка, которую «выбрал» Haiku
 ALARM = "внутри пусто, и так каждый день"   # правила в этой фразе беды не видят, «помощь» выбрал Haiku
 AFTER = "а что делать?"
+SLICES = "закусывал тем, что к пиву подали"   # мера каталога — «slice (4" dia…», вслух должно звучать «3 ломтика»
 
 
 def check(title, ok, detail=""):
@@ -48,6 +50,8 @@ def fn(route, request):
     res = {"kind": "food", "commands": [{"op": "add", "product": "гречка варёная", "amount": 150, "unit": "г"}]}
     if body.get("text") in (ALARM, AFTER):
         res = {"kind": "off_topic", "commands": []}
+    if body.get("text") == SLICES:
+        res = {"kind": "food", "commands": [{"op": "add", "product": "колбаса пивная свиная", "amount": 3, "unit": "ломтик"}]}
     if body.get("text") == NOFOOD:
         res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
     return route.fulfill(status=200, headers=h, body=_json.dumps({"result": res, "cost_usd": 0.0003, "ms_model": 900, "turn_id": 1}))
@@ -123,6 +127,12 @@ with sync_playwright() as p:
     out["items"] = items
     check("строку разбора записал бот: гречка 150 г", any("реч" in i["n"].lower() and abs(i["g"] - 150) < 1 for i in items), items)
     check("подпись Amurio · Haiku", "Amurio · Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
+
+    # строка для голоса: порция словами, как на экране, а не ключ меры каталога
+    fresh(page)
+    say(page, SLICES)
+    told = [c["text"] for c in calls if c["mode"] == "outcome"][-1:]
+    check("вслух «3 ломтика», а не ключ меры каталога", told and "свиная, 3 ломтика" in told[0] and "slice" not in told[0], told)
 
     # вопрос к базе знаний: правила ответили не о том, решает Haiku, карточку показывает телефон
     def know():
