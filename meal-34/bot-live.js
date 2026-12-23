@@ -38,7 +38,8 @@ var MealBotLive=(function(){
     var D=data(), bits=t.split(/(\s*,\s*)/), out=[bits[0]], adj=rx(D.trait), any=rx(D.adj), noun=rx(D.trait_noun), notAdj=rx(D.adj_noun);
     for(var i=1;i<bits.length;i+=2){
       var c=(bits[i+1]||'').trim(), prev=out[out.length-1].trim(), ws=c.split(/\s+/), pw=prev.split(/\s+/), own=false;
-      if(prev&&/[а-я]{3,}$/.test(prev)&&ws.length<=4&&!notAdj.test(pw[pw.length-1])){
+      if(prev&&ws.length===1&&D.trait_state&&rx(D.trait_state).test(c)&&rx(D.trait_after).test(out.slice(-3).join('').trim())) own=true;   // «говядина 160 г, сырая» — та же говядина, а не говядина и зелень
+      else if(prev&&/[а-я]{3,}$/.test(prev)&&ws.length<=4&&!notAdj.test(pw[pw.length-1])){
         own=ws.some(function(w){ return adj.test(w) })&&ws.every(function(w){ return adj.test(w)||/^(?:и|не|очень|чуть|немного)$/.test(w) })&&
           !(ws.length===1&&noun.test(ws[0])&&!/[оеь]$/.test(pw[0]));
         if(!own&&ws.length===1&&any.test(c)&&!notAdj.test(c)) own=!pw.some(function(w){ return any.test(w) });
@@ -496,7 +497,23 @@ var MealBotLive=(function(){
       /* «борщ» и «да, свекольный» — подтверждение, а не вторая тарелка */
       var yes=is('confirm',t), said=yes?yes[1]:t, flat1=said.replace(/[,;:]+/g,' ').replace(/\s+/g,' ').trim();
       if(yes&&A.same(lastIt,said)) return say(Y.ok);
-      if(is('one_more')&&(la.items.length===1||la.dish)) return {text:la.dish?'плюс еще '+la.dish:'плюс еще одну такую же'};
+      /* «готовая», «это сырой вес», «160 это сырой» — меняется только состояние записанного, вес остаётся (карта ситуаций 177) */
+      if((q||/ или /.test(flat))&&is('state_ask')||(m=is('item_ask'))&&A.food(m[1])) return {html:A.p(A.esc(Y.wrote_last))+A.rows(la.items)};
+      var st=q?null:state(t)||A.heard&&state(A.numbers?A.numbers(nrm(A.heard)):A.heard), stf=st&&A.state&&A.state(st); if(stf) return stf;
+      if(la.items.length>1&&!la.dish&&!la.one&&A.wrote()&&A.another&&is('again_all')) return A.another(la.items,la.date);
+      /* «бутерброд с сыром», потом «ещё два»; «рис с курицей 300 г», потом «ещё 100 г» — блюдо целиком */
+      if(la.dish&&(m=is('more_n'))){
+        var dn=la.dish.replace(/^\d+ /,'');
+        if((!m[2]||/^(?:шт|порц)/.test(m[2]))&&parseFloat(m[1].replace(',','.'))<=12&&rx(T.dish_piece).test(la.dish)) return {text:'плюс еще '+m[1]+' '+dn};
+        if(/^(?:г|мл|мил)/.test(m[2]||'')||!m[2]&&parseFloat(m[1])>=50) return {text:'плюс еще '+dn+' '+m[1]+' г'};
+      }
+      if(la.one&&(m=is('more_n'))&&A.another){
+        var kn=parseFloat(m[1].replace(',','.')), un=m[2]||'', pc=!/^(?:г|мл)$/.test(lastIt.u), any=/^(?:шт|кус|порц)/.test(un);
+        if(lastIt.tap){ if(!un||any||nrm(lastIt.u).slice(0,3)===un.slice(0,3)) return {text:'еще '+m[1]+' '+A.name(lastIt).toLowerCase().split(/[ ,(]/)[0]} }
+        else if(/^(?:г|мл|мил)/.test(un)||!un&&!pc&&kn>=20) return A.another([lastIt],la.date,kn,/^м/.test(un)?'мл':pc?'г':lastIt.u);
+        else if(pc&&kn<=12&&(!un||any||nrm(lastIt.u).slice(0,3)===un.slice(0,3)||/^лож/.test(un)&&/ л\.$/.test(lastIt.u))) return A.another([lastIt],la.date,kn,lastIt.u);
+      }
+      if(is('one_more')&&(la.items.length===1||la.dish)) return {text:la.dish?'плюс еще '+la.dish:/^(?:г|мл)$/.test(lastIt.u)?'еще раз':'плюс еще одну такую же'};
       /* «гречка 200 г» — «гречки было 150»: вес назван заново, а не вторая порция */
       var gr=function(n,u){ return n+(u?' '+u:parseFloat(n.replace(',','.'))>=20?' г':'') };
       if((m=is('was_amount'))){ var sk=A.seek(la.date,m[1],la.sec), again=la.items.filter(function(x){ return A.same(x,m[1])||!!sk&&sk.fid===x.fid }); if(again.length&&again.every(function(x){ return x.fid===again[0].fid })) return {text:'нет, '+(la.one?'':m[1]+' ')+gr(m[2],m[3])} }
@@ -839,6 +856,27 @@ var MealBotLive=(function(){
     var ws=String(text).split(' ').filter(Boolean), i=0; while(i<ws.length&&ADJ.test(nrm(ws[i]))) i++;
     return ws.slice(0,i).concat([generic],ws.slice(i)).join(' ');
   }
+  /* мясо ещё готовят («положил на сковороду», «для супа») или взвешивают — 'stove', 'weigh'; иначе ''. Тогда без «съел» оно сырое (решение Астамура 23.12.2026) */
+  function cooking(raw){ var M=data()&&data().meat, t=nrm(raw); return !M||ready(raw)?'':rx(M.stove).test(t)?'stove':rx(M.weigh).test(t)?'weigh':'' }
+  /* «готовая», «готовый вес», «после готовки» */
+  function ready(raw){ var M=data()&&data().meat, t=nrm(raw); return !!M&&rx(M.ready).test(t)&&!rx(M.not_ready).test(t) }
+  /* «готовая», «нет, сырой», «160 это сырой», «исправь на сухую» — названо только состояние записанного: {kind: raw|dry|ready|method, how, name, n, all («всё», «обе»), many («сырые»), neut («сырое» — о мясе вообще), bare}; иначе null */
+  function state(raw){
+    var M=data()&&data().meat, s=' '+nrm(raw).replace(/[«»"!.,;:…—–]+|-(?= )/g,' ').replace(/\s+/g,' ').trim()+' ', out={kind:'',how:'',name:'',n:null,all:'',many:false,neut:false,bare:false}, m, bad=false;
+    if(!M||!M.states||/\?/.test(raw)||s.length>72) return null;
+    /* «не сырая, а готовая» — готовая; «готовая, а не сырая» — готовая */
+    s=s.replace(/ (?:а )?не ([а-я]+(?: вес)?) (?:а|но) (?=[а-я])/,' ').replace(/ а не [а-я]+(?: вес)? $/,' ');
+    M.negated.forEach(function(x){ s=s.replace(rx(x[0]),x[1]) }); out.all=/ (?:обе|оба) /.test(s)?'both':/ все /.test(s)?'all':''; out.many=!!out.all; s=s.replace(/ (?:обе|оба) /,' ');
+    Object.keys(M.states).forEach(function(k){ var re=rx(M.states[k],'g'), h=s.match(re); if(!h) return; m=rx(M.states[k]).exec(s);
+      if(out.kind&&!(out.kind===k)) bad=true; out.kind=k; if(k==='method') out.how=M.methods[(m[1]||m[2]).replace(/нн$/,'н')]||'';
+      out.many=out.many||/[ыи](?:е|х|ми)$/.test(h[0].trim()); out.neut=/ое$/.test(h[0].trim()); s=s.replace(re,' ') });
+    if(!out.kind||bad) return null;
+    out.bare=/^\s*(?:(?:нет|ой|а|ну|и)\s+)*$/.test(s);
+    var nums=s.match(/ \d+(?:[.,]\d+)?(?= )/g)||[]; if(nums.length>1) return null;
+    if(nums.length){ out.n=parseFloat(nums[0].trim().replace(',','.')); s=s.replace(nums[0],' ') }
+    for(var i=0;i<2;i++) s=s.replace(rx(M.frame,'g'),' ').replace(/\s+/g,' ');
+    out.name=s.trim(); return out.name.split(' ').length>2||/[^а-я -]/.test(out.name)?null:out;
+  }
   /* «нет» и ничего больше */
   function no(raw){ var D=data(), T=D&&D.turn; return !!T&&typeof raw==='string'&&rx(T.no_only).test(nrm(raw).replace(/[?!.,;:…]+/g,' ').replace(/\s+/g,' ').trim()) }
   /* «без лимона», «сметаны не было», «не надо сахар» — что названо лишним; иначе null */
@@ -848,6 +886,6 @@ var MealBotLive=(function(){
     for(var i=0;i<T.without.length;i++) if((m=rx(T.without[i]).exec(t))) return {what:m[1],plain:i===0};
     return null;
   }
-  return {data:data,name:name,refines:refines,joined:joined,no:no,without:without,mix:mix,clean:clean,bare:bare,unweighed:unweighed,aside:aside,turn:turn,story:story,scan:scan,split:split};
+  return {data:data,name:name,refines:refines,joined:joined,no:no,without:without,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=MealBotLive;

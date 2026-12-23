@@ -122,10 +122,13 @@ var MealSpeech=(function(){
     var t=' '+nz(raw).replace(/[^a-zа-я0-9]+/g,' ')+' ';
     return (E.weigh_words||[]).some(function(w){ return t.indexOf(' '+nz(w)+' ')>=0 });
   }
+  /* meat — «мясо», «рыба» или «морепродукты»: в чате готовые и без «съел» (решение Астамура 23.12.2026) */
   function cooked(f){
     var E=(D&&D.eaten_context)||null; if(!E||!f) return null;
     var n=nz(f.n), hit=(E.cooked_for||[]).filter(function(x){ return new RegExp(x.raw).test(n) })[0];
-    return !hit?null:hit.bls?{bls:hit.bls}:hit.exact?{exact:hit.exact}:hit.search?{search:hit.search,sameKind:false}:{search:n.split(',')[0]+' '+hit.add,sameKind:true};
+    var r=!hit?null:hit.bls?{bls:hit.bls}:hit.exact?{exact:hit.exact}:hit.search?{search:hit.search,sameKind:false}:{search:n.split(',')[0]+' '+hit.add,sameKind:true};
+    if(r&&hit.meat) r.meat=hit.meat;
+    return r;
   }
   /* часть блюда, как она названа в базе: «в сливочном соусе» — «Соус белый (основа) со сливками» */
   function partAs(text){
