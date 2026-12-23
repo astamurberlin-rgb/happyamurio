@@ -298,7 +298,7 @@
     const base = k.w.split(' ').map(w => w.replace(/ую$/u, 'ая').replace(/юю$/u, 'яя').replace(/([бвгдзклмнпрстфхцчшщ])у$/u, '$1а')).join(' ');
     const name = (base.charAt(0).toLocaleUpperCase('ru') + base.slice(1)).slice(0, 40);
     // Пропуск, время, число или «его» — это не название тега: создавать не предлагаем (прогон 720 фраз, 21.12.2026).
-    if (/(?:^|\s)(?:забыл\S*|пропустил\S*|его|ее|её|их|полчаса|час\S*|минут\S*|один|одна|одно|нормальн\S*)(?=\s|$)/u.test(DaySpeech.clean(result.said || k.w))) {
+    if (/(?:^|\s)(?:забыл\S*|пропустил\S*|его|ее|её|их|полчаса|час\S*|минут\S*|один|одна|одно|нормальн\S*|зачем|почему|отчего|сколько|когда|куда)(?=\s|$)/u.test(DaySpeech.clean(result.said || k.w))) {
       bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return;
     }
     const section = result.location || sections.find(s => s.k === nowKey) || sections[0];
@@ -4575,13 +4575,18 @@
     exportData:linksExport, toApp, neighbor:mealSport, isNeighbor:text => !!neighborRule(text),
     justSaved:() => !!lastSaved && lastSaved.kind !== 'text' && turn - savedTurn <= 2 && fresh(lastSaved), removeLast,
     saved:() => !!fresh(lastSaved), forget() { lastSaved = null; },
+    said:() => Array.from(thread.children).filter(n => String(n.className || '').includes('dc-mine')).at(-2)?.textContent || '',   // прошлая фраза человека
     // «Отмени» — та же кнопка «Отменить» под последней записью этого разговора.
     undoLast(prior) {
-      // Под записью может стоять «Что ещё отметим?» — это не вопрос о ней.
-      const groups = Array.from(thread.querySelectorAll('.dc-options')).filter(g => !g.hidden).slice(prior?.reply && !prior.flow ? -2 : -1);
-      const group = groups.filter(g => g.querySelector('.dc-undo')).at(-1), undo = group?.querySelector('.dc-undo'), all = Array.from(thread.children), box = group && all[all.indexOf(group) - 1];
+      // Под записью может стоять ещё вопрос («Какой подъём?», «Что ещё отметим?»): ищем во всём последнем ответе бота.
+      // Там записи нет и вопрос не открыт («выпил кофе» — «сколько кофе за неделю» — «отмени»): на две фразы раньше, и говорим, что отменили.
+      const all = Array.from(thread.children), mine = all.flatMap((n, i) => String(n.className || '').includes('dc-mine') ? [i] : []);
+      const undoOf = g => g.hidden ? null : Array.from(g.querySelectorAll('button')).find(b => b.className === 'dc-undo' && !b.disabled);
+      const find = back => all.slice((mine.at(-1 - back) ?? -1) + 1, mine.at(-1)).filter(undoOf).at(-1);
+      const near = find(1), group = near || (prior ? null : find(3)), undo = group && undoOf(group), box = group && (String(group.className).includes('dc-options') ? all[all.indexOf(group) - 1] : group);
       if (!undo) return false;
-      const told = () => { const ok = /^Отменено/u.test(box?.textContent || ''); if (ok) bubble(DayLive.SAY.undone); return ok; };
+      const what = Array.from(box?.querySelectorAll('strong') || []).map(x => x.textContent.replace(/ · (?:стало|всего) .*$/u, '')).join(', ');
+      const told = () => { const ok = /^Отменено/u.test(box?.textContent || ''); if (ok) bubble(near || !what ? DayLive.SAY.undone : DayLive.SAY.undone.replace(/\.$/u, ': ' + what + '.')); return ok; };
       undo.click();
       // Нажатие счётчика отменяется не сразу. Не вышло — кнопка сама скажет почему.
       if (box && !told() && typeof MutationObserver !== 'undefined') {
@@ -4592,7 +4597,7 @@
       return true;
     },
     rest(text, whole) { const before = saidWhole; saidWhole = before || whole; try { submit(text, null, true); } finally { saidWhole = before; } },
-    past:(answer, iso, run) => pastConfirm(answer, iso, run), period:text => periodAsk(text, 'read'), compare:text => periodAsk(text, 'compare'), span:text => periodAsk(text),
+    past:(answer, iso, run) => pastConfirm(answer, iso, run), pastDay:pastDayAsk, period:text => periodAsk(text, 'read'), compare:text => periodAsk(text, 'compare'), span:text => periodAsk(text),
     dayMarks(date, req) { const text = todayMarks(date, req); bubble(text.startsWith('За сегодня') && date !== todayISO() ? 'За ' + ruDate(date) + ' отметок нет.' : text); },
     sectionTime:(section, time) => globalThis.DayBotSectionTime ? DayBotSectionTime(MORE_API, section, time) : false,
     newTag:name => createFlow({name, date:todayISO(), section:null, only:'tag', noMark:true, original:name})
@@ -4609,6 +4614,11 @@
       if (action && mod.run(action, MORE_API, answer) !== false) return true;
     }
     return false;
+  }
+  // Вопрос о прошлом дне, на который не ответили правила выше («почему в субботу было тяжело», «какое давление было вчера»), — не запись за этот день.
+  function askedPast(answer) {
+    const a = DayLive.last(answer);
+    return ['own_none', 'asked'].includes(a?.kind) && liveSay(a, answer);
   }
   const WRITES = /^\s*(?:запиши|записать|запишем|добавь|внеси|допиши|сделай запись|заметка|дневник)(?=[\s:,])/iu;
   // «Амурио» может быть и своим тегом или счётчиком («Амурио 3 часа»): тогда обращение — только с запятой.
@@ -4691,7 +4701,11 @@
     if (fromPerson && !prior?.textReply) {
       try { if (liveSay(DayLive.first(answer), answer, prior)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
-      const about = pastDayAsk(answer); if (about) { submit(about, null, true); return; }
+      const about = pastDayAsk(answer);
+      if (about) {
+        try { if (liveSay(DayLive.first(about), about)) { if (liveMemo.own) liveMemo.own.late = true; return; } } catch (e) { bubble(e.message); return; }
+        submit(about, null, true); return;
+      }
       const plain = linksCtx ? answer : DayLive.plainAsk(answer); if (plain !== answer) { submit(plain, null, true); return; }
     }
     if (!chosen) {
@@ -4760,6 +4774,7 @@
     try {
       if (chosen && prior?.includes(chosen)) { chosen.run(); return; }
       if (day?.clock) {
+        if (fromPerson && askedPast(answer)) return;
         // Другой день идёт как «вчера»; в дневник уходят слова человека, а не подставленные.
         // Запись за прошлый день — сначала «Понял так» с датой (Астамур, 21.12.2026: «не должно быть тихо»).
         const past = new Date(day.clock); if (DaySpeech.has(DaySpeech.clean(day.text), 'вчера')) past.setDate(past.getDate() - 1);
@@ -4843,9 +4858,8 @@
         // Ночь после полуночи (Астамур, 21.12.2026): у последнего раздела стоит «через полночь» — до его конца запись идёт во вчера.
         const hints0 = DaySpeech.dateHints(answer, DayScaleWords);
         // «Какое было давление вчера»: такого в записях нет — это ответ, а не запись за вчера.
-        const none = fromPerson && hints0.length === 1 ? DayLive.last(answer) : null;
-        if (none?.kind === 'own_none') liveSay(none, answer);
-        else if (night === 'tail' || evening) { saidDay = answer; try { processPhrase('вчера ' + (evening || answer), new Date()); } finally { saidDay = null; } }
+        if (fromPerson && hints0.length === 1 && askedPast(answer)) return;
+        if (night === 'tail' || evening) { saidDay = answer; try { processPhrase('вчера ' + (evening || answer), new Date()); } finally { saidDay = null; } }
         else if (hints0.length === 1 && hints0[0] === 'yesterday') pastConfirm(answer, spokenDate('yesterday'), () => processPhrase(answer,undefined,prior?.retry), true);
         else processPhrase(answer,undefined,prior?.retry);
         // «До полуночи» и раньше 05:00 — запись в новый день и кнопка «Это за вчера» (переносит отметку шкалы).
@@ -4912,7 +4926,7 @@
     ]);
   }
   function reset(){
-    lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;lastFact=null;delete liveMemo.night;delete liveMemo.own;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';fitField();send.disabled=true;clear.hidden=true;
+    lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;lastFact=null;delete liveMemo.night;delete liveMemo.own;delete liveMemo.day;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';fitField();send.disabled=true;clear.hidden=true;
   }
   function clearChat(){
     const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSaved=lastSaved,previousSession=chatSession,previousLinks=[linksCtx,linksNow];

@@ -1,0 +1,23 @@
+'use strict';
+// Бот Day, живая речь (day-bot/live.js): сон и время словами, вопросы о своих отметках, «да» и «нет», оговорки и паузы.
+// Без браузера: что узнаётся во фразе. Что из этого запишется, проверяет replay.mjs --live. Фразы придуманы для проверки. Claude · 23.12.2026
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
+const L = require('../day-bot/live.js');
+const D = JSON.parse(fs.readFileSync(path.join(__dirname, 'day-bot', 'phrases-live.json'), 'utf8'));
+// expect — нужные поля действия; null — фраза идёт прежним правилам.
+const same = (got, want) => want == null ? got == null : !!got && Object.entries(want).every(([k, v]) => JSON.stringify(got[k]) === JSON.stringify(v));
+const wrong = (list, run, ok = (got, want) => JSON.stringify(got ?? null) === JSON.stringify(want)) =>
+  list.map(x => [x, run(x)]).filter(([x, got]) => !ok(got, x.expect)).map(([x, got]) => JSON.stringify(x.said || x.parts) + ' → ' + JSON.stringify(got));
+
+test('живая речь: узнаётся раньше прежних правил', () => assert.deepEqual(wrong(D.first, x => L.first(x.said), same), []));
+test('живая речь: узнаётся, когда прежние правила не справились', () => assert.deepEqual(wrong(D.last, x => L.last(x.said), same), []));
+test('вопрос без знака вопроса', () => assert.deepEqual(D.question.filter(said => !L.asks(said)), []));
+test('рассказ — не вопрос', () => assert.deepEqual(D.story.filter(said => L.asks(said)), []));
+test('«да» и «нет» на вопрос с кнопками', () => assert.deepEqual(wrong(D.yesNo, x => L.yesNo(x.said, x.names, x.prompt)), []));
+test('время нажатия счётчика', () => assert.deepEqual(wrong(D.tapTime, x => L.tapTime(x.said, x.now)?.time), []));
+test('время по порядку рассказа', () => assert.deepEqual(wrong(D.inOrder, x => L.inOrder(x.parts, x.now, x.after)), []));
+test('оговорка в числе', () => assert.deepEqual(wrong(D.amend, x => L.amend(x.said)), []));
+test('слова-паузы в начале', () => assert.deepEqual(wrong(D.lead, x => L.lead(x.said)), []));
+test('«а сколько…» — тот же вопрос без «а»', () => assert.deepEqual(wrong(D.plainAsk, x => L.plainAsk(x.said)), []));
+test('«подожди»', () => assert.deepEqual(wrong(D.waits, x => L.waits(x.said)), []));
+test('имя бота в начале и в конце', () => assert.deepEqual(wrong(D.unname, x => L.unname(x.said)), []));

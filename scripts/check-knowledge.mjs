@@ -20,13 +20,14 @@ for (const l of Q.links) for (const t of l.topics) {
 }
 // Фразы проверок ботов: записи и вопросы о своих записях.
 const phrases = [];
-for (const f of fs.readdirSync(path.join(root, 'day-62/tests/day-bot')).filter(n => n.endsWith('.txt') && n !== 'advice.txt'/* справка вместо отказа: базе и положено отвечать */)) phrases.push(...fs.readFileSync(path.join(root, 'day-62/tests/day-bot', f), 'utf8').split('\n').filter(Boolean));
+for (const f of fs.readdirSync(path.join(root, 'day-62/tests/day-bot')).filter(n => n.endsWith('.txt') && n !== 'advice.txt'/* справка вместо отказа: базе и положено отвечать */)) phrases.push(...fs.readFileSync(path.join(root, 'day-62/tests/day-bot', f), 'utf8').split('\n').filter(Boolean).map(s => s.replace(/^= ?/, ''/* подготовка в наборе */)));
 const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'phrase' && typeof v === 'string') phrases.push(v); else walk(v); } };
 for (const f of fs.readdirSync(path.join(root, 'sport-46/sport/bot')).filter(n => /^phrases.*\.json$/.test(n))) walk(JSON.parse(fs.readFileSync(path.join(root, 'sport-46/sport/bot', f), 'utf8')));
 // Вопросы о знаниях среди этих фраз — им ответ из базы как раз нужен (решение 21.12.2026).
 const ALLOWED = new Set(['сколько надо спать', 'Сколько отдыхать между подходами?', 'как тренировка влияет на энергию', 'помогает ли тренировка от тревожности', 'что влияет на энергию за выходные',
   'что делать, если плохое настроение', 'что делать с тревогой'/* справка вместо отказа, «Да» Астамура 22.12.2026 */,
-  'подвернул ногу, что делать', 'сколько раз в неделю тренироваться'/* вопросы о знаниях среди фраз Sport */]);
+  'подвернул ногу, что делать', 'сколько раз в неделю тренироваться'/* вопросы о знаниях среди фраз Sport */,
+  'как наладить сон'/* живая речь Day, 23.12.2026 */]);
 const botHits = phrases.filter(s => K.find(s) && !ALLOWED.has(s)).map(s => s + ' → ' + K.find(s).id);
 const all = ok + wrong + none;
 // Новые ответы второй волны: их собственные формулировки (советник Fable и Opus) должны находить свой ответ.
