@@ -122,10 +122,17 @@ var MealSpeech=(function(){
     var t=' '+nz(raw).replace(/[^a-zа-я0-9]+/g,' ')+' ';
     return (E.weigh_words||[]).some(function(w){ return t.indexOf(' '+nz(w)+' ')>=0 });
   }
+  /* куски и виды мяса и рыбы без своей строки в cooked_for: у BLS сырое и готовое различаются концом кода («U211100» — вырезка сырая, «U211162» — она же из духовки).
+     cooked_codes: конец кода готового → начала кодов сырого. Тартара, устриц и печени трески там нет: их едят без жарки (Астамур, 23.12.2026: «Считать готовыми») */
+  function cookedCode(C,f){
+    var code=/^bls:([TUV][0-9A-Z]{3})100$/.exec(String(f.id||'')), to=code&&Object.keys(C).filter(function(k){ return (' '+C[k]+' ').indexOf(' '+code[1]+' ')>=0 })[0];
+    return to?{bls:code[1]+'1'+to,meat:code[1].charAt(0)!=='T'?'мясо':code[1].charAt(1)==='7'?'морепродукты':'рыба'}:null;
+  }
   /* meat — «мясо», «рыба» или «морепродукты»: в чате готовые и без «съел» (решение Астамура 23.12.2026) */
   function cooked(f){
     var E=(D&&D.eaten_context)||null; if(!E||!f) return null;
     var n=nz(f.n), hit=(E.cooked_for||[]).filter(function(x){ return new RegExp(x.raw).test(n) })[0];
+    if(!hit&&E.cooked_codes&&/(^|[^а-я])сыр(ой|ая|ое|ые)([^а-я]|$)/.test(n)) hit=cookedCode(E.cooked_codes,f);
     var r=!hit?null:hit.bls?{bls:hit.bls}:hit.exact?{exact:hit.exact}:hit.search?{search:hit.search,sameKind:false}:{search:n.split(',')[0]+' '+hit.add,sameKind:true};
     if(r&&hit.meat) r.meat=hit.meat;
     return r;
