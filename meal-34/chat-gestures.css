@@ -15,14 +15,17 @@
 
 /* ── Выбор: подержал сообщение — кружки у всех сообщений сразу; сверху «Очистить переписку» и «Готово»,
       внизу капсула: «Копировать» слева, «Выбрано: N», «Выбрать всё» и корзина справа ── */
-.mlSelHead{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:2;display:flex;align-items:center;justify-content:space-between;
+.mlSelHead{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:4;transform:translateZ(0);display:flex;align-items:center;justify-content:space-between;
   min-height:var(--happy-size-text-button-zone);padding:0 var(--happy-space-16)}
 .mlSelHead[hidden]{display:none}
 body.mlSelOn .screen[data-screen="chat"]>.grip{display:none}
-/* переписка тает ниже строки «Очистить переписку · Готово», а не под ней (20.12.2026: подпись наезжала на сообщение) */
-#mlChat.mlSel{padding-top:calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade));
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)));
-          mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)))}
+/* Надписи сверху всегда читаются (Астамур 23.12.2026, как в общем shared/happy-chat-select.css): на время выбора переписка начинается
+   под их строкой, а не под зоной часов — ни сообщения, ни их таяние, ни размытие, которое iPhone кладёт на верх прокрутки, на надписи
+   не попадают. Первое сообщение поднято на ту же высоту, поэтому переписка не прыгает. */
+#mlChat{--ml-sel-top:calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone))}
+#mlChat.mlSel{top:var(--ml-sel-top);padding-top:calc(var(--ml-sel-top) + var(--happy-size-chat-fade));
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--happy-size-chat-fade));mask-image:linear-gradient(to bottom,transparent 0,#000 var(--happy-size-chat-fade))}
+#mlChat.mlSel>:first-child{margin-top:calc(0px - var(--ml-sel-top))}
 #mlChat.mlSel .mlMsg[data-mid],#mlChat.mlSel .mlMsg.past{padding-left:calc(var(--happy-size-chat-check) + var(--happy-space-16));cursor:pointer}
 #mlChat.mlSel .mlMsg[data-mid]::before,#mlChat.mlSel .mlMsg.past::before{content:"";position:absolute;left:0;top:50%;box-sizing:border-box;
   width:var(--happy-size-chat-check);height:var(--happy-size-chat-check);margin-top:calc(var(--happy-size-chat-check) / -2);

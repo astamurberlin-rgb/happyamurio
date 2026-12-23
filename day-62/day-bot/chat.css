@@ -12,17 +12,7 @@ html.happy-kb #day-chat{--dc-bottom:var(--happy-space-12)}
   scrollbar-width:none;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)));
           mask-image:linear-gradient(to bottom,transparent 0,transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)))}
-/* Выбор сообщений (Астамур, 23.12.2026: «Готово» и «Очистить переписку» — поверх). На время выбора переписка начинается под строкой
-   кнопок, а не под зоной часов: ни сообщения, ни их таяние, ни размытие, которое iPhone кладёт на верх прокрутки, на кнопки не попадают.
-   Первое сообщение поднято на ту же высоту, поэтому переписка не сдвигается (отступ в общем happy-chat-select.css прежний). */
-#day-chat{--dc-pick-top:calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone))}
-#day-chat .dc-thread.hcsSel{top:var(--dc-pick-top);
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--happy-size-chat-fade));mask-image:linear-gradient(to bottom,transparent 0,#000 var(--happy-size-chat-fade))}
-#day-chat .dc-thread.hcsSel>:first-child{margin-top:calc(0px - var(--dc-pick-top))}
-#day-chat .hcsHead{z-index:4;transform:translateZ(0)}   /* свой слой над перепиской */
 body.hcsOn #day-chat .dc-home{visibility:hidden}   /* «Пишу в «Обед»…» стоит на том же месте, что и кнопки */
-/* Время — только при свайпе: у коротких сообщений бота оно стояло справа всегда (23.12.2026) */
-#day-chat .dc-thread:not(.hcsTimes)>[data-at]::after{visibility:hidden}
 #day-chat .dc-thread::-webkit-scrollbar{display:none}
 #day-chat .dc-thread>*{flex-shrink:0}
 #day-chat .dc-compose,#day-chat .hcsBar{position:absolute;z-index:2;left:var(--happy-space-chat-composer-side);right:var(--happy-space-chat-composer-side);bottom:var(--dc-bottom);margin:0}
