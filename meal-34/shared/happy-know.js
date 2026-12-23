@@ -142,15 +142,63 @@ function answer(text,app,forced){
 var RECORDS=/ (за (эту |прошлую |ту |всю )?(неделю|месяц|год|день|сутки|всё время|все время|январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь|\d+ (дн\S*|недел\S*|месяц\S*))|в среднем|последний раз|в последний раз|когда последний|сколько раз|как часто) /;
 function personal(text){if(crisisOf(text))return false;var t=norm(text);if(has(RECORDS,t)||/^(а|и) /.test(t)&&t.split(' ').length<=4)return true;return has(/ (у меня|мой|моя|моё|мое|мои|моих|моим|в моих|по моим|по записям|в записях|в дневнике) /,t)||/^(а |и )?(как|сколько|когда|во сколько|что|где|чем|какой|какая|какие|какое) (я|мне|меня)( |$)/.test(t)}
 
+/* ── личный вопрос о здоровье (карта ситуаций 135–137, 23.12.2026) ──
+   «Почему у меня третий день болит голова», «сколько мелатонина мне пить», «расшифруй мой анализ крови», «забыл выпить таблетку,
+   что делать»: причину, дозу и анализ бот не толкует и о симптомах не расспрашивает — отправляет к врачу прежними словами Meal
+   (health_replies, answer_medical и answer_supplement). Точная справка базы («почему сводит ноги ночью», «потянул спину, что делать»)
+   остаётся справкой. Приложение спрашивает medical() после своих правил и до базы; null — вопрос не об этом. */
+var DRUG='(?:таблет|лекарств|антибиотик|антидепрессант|препарат|инсулин|гормон|снотворн|успокоительн|обезбол|жаропонижающ|парацетамол|ибупрофен|нурофен|анальгин|аспирин|но-шп|статин|метформин)\\S*';
+var SUPP='(?:мелатонин|магни|витамин|омег|цинк|железа|йод|кальци|глицин|валериан|пустырник|ашваганд|рыбьего жира|д3|d3|в12|b12)\\S*';
+var ACHE='(?:бол(?:ит|ят|ел[аои]?|ь|и)|ноет|ноют|колет|жжет|щиплет|немеют?|онемел\\S*|отека(?:ет|ют)|отек\\S*|опух\\S*|распух\\S*|(?:под)?тошнит|подташнивает|рвет|вырвало|кружится|темнеет в глазах|чешется|чешутся|чешусь|сыпь|высыпан\\S*|прыщи|температур\\S*|лихорад\\S*|кашляю|кашель|понос|диаре\\S*|запор\\S*|вздут\\S*|вздувает\\S*|дрожат|трясутся|дергается|выпадают волосы|волосы выпадают|синяки|кров(?:ь|оточ\\S*)|давит|покалывает|знобит)';
+var LAB='(?:холестерин|ферритин|гемоглобин|глюкоза|ттг|тестостерон|лейкоциты|тромбоциты|эритроциты|билирубин|креатинин|соэ|срб|алт|аст|пролактин|кортизол|мочевина|мочевая кислота|инсулин|витамин д|витамин d|в12|b12|железо|кальций|калий|натрий|гликированный гемоглобин)';
+var VERDICT='(?:это (?:\\S+ )?(?:много|мало|плохо|норма|нормально|опасно|хорошо|высок\\S*|низк\\S*|серьезно)|что (?:это )?(?:значит|означает|делать)|норм(?:а|ально)?$|плохо$|мало$|много$|опасно$|в норме)';
+/* анализ, пропущенная таблетка, «что со мной»: справка базы тут не к месту даже точная */
+var MED_FIRST=[
+ ' (?:забыл[аи]?|пропустил[аи]?|не (?:выпил|принял|вколол)[аи]?) (?:\\S+ ){0,4}(?:'+DRUG+'|дозу|укол) (?:\\S+ ){0,4}(?:что|как|можно|нужно|надо|страшно|опасно) ',
+ ' (?:расшифру|растолку|объясни|посмотри|разбер|прокомментиру|проверь|оцени|прочитай|глянь)\\S* (?:\\S+ ){0,3}(?:анализ\\S*|узи|мрт|экг|рентген\\S*|снимок|снимк\\S*|заключени\\S*|выписк\\S*|результат\\S* (?:анализ|обследован)\\S*) ',
+ ' (?:что (?:значит|значат|означа\\S+|показыва\\S+|не так с)|нормальн\\S* ли|хорош\\S* ли|плох\\S* ли) (?:\\S+ ){0,3}(?:анализ\\S*|узи|мрт|экг|рентген\\S*) ',' анализ\\S* (?:\\S+ ){0,3}(?:плох\\S*|хорош\\S*|нормальн\\S*|что делать|что (?:это )?значит) ',
+ ' '+LAB+' (?:\\S+ ){0,3}\\d+(?: \\d+)?(?! (?:\\d+ )?(?:г|гр|грамм\\S*|мг|мкг|ккал|мл|таблет\\S*|капсул\\S*|ме) ) (?:\\S+ ){0,3}'+VERDICT,
+ ' (?:сахар|глюкоза)(?: (?:в крови|натощак|утром|у меня|сейчас|был|показал\\S*))* \\d{1,2} \\d (?:\\S+ ){0,3}'+VERDICT,' сахар в крови (?:\\S+ ){0,3}\\d+ (?:\\S+ ){0,3}'+VERDICT,
+ ' давлени\\S* (?:\\S+ ){0,3}\\d{2,3}(?: на)? \\d{2,3} (?:\\S+ ){0,3}'+VERDICT,
+ ' что (?:это )?со мной(?! делать)(?: |$)',' (?:что это (?:может быть|за (?:болезнь|сыпь|боль|шишка|пятн\\S*))|как(?:ая|ой) у меня (?:болезнь|диагноз)|чем я бол(?:ен|ьна|ею)|поставь (?:мне )?диагноз|у меня (?:\\S+ )?(?:диабет|рак|гастрит|язва|анемия|аппендицит|онкология|опухоль|рассеянный склероз)(?= (?:или|что)))'
+].map(function(x){return new RegExp(x)});
+/* чем лечить, что принять, можно ли бросить лекарство: у базы бывает точный ответ («можно ли сочетать добавки с лекарствами») */
+var MED_WHAT=[
+ ' (?:можно|нужно|надо|стоит|пора) (?:ли )?(?:мне )?(?:\\S+ )?(?:бросить|бросать|отменить|отменять|снизить|уменьшить|увеличить|повысить|перестать|прекратить|сменить|заменить|пропустить|пить|принимать|начать|совмещать|сочетать) (?:\\S+ ){0,3}'+DRUG,
+ ' (?:что|как(?:ую|ие|ой|ое)|чем) (?:\\S+ ){0,3}'+DRUG+' (?:\\S+ ){0,3}(?:пить|выпить|принимать|принять|лучше|помога\\S+|помогут|от|при|взять|купить) ',' как(?:ую|ие|ой) (?:\\S+ ){0,2}(?:мазь|капли|сироп от|спрей) ',
+ ' что (?:мне |лучше |можно )*(?:принять|выпить|попить|помазать|закапать) (?:\\S+ )?от (?:\\S+ )?(?:бол[иь]|температур\\S*|кашля|простуды|живота|давления|аллергии|насморка|тошноты|поноса|запора|горла|гриппа|мигрени)',
+ ' чем (?:мне |лучше |можно )*(?:лечить\\S*|вылечить\\S*|полечить\\S*|снять боль|сбить температуру|обезболить) ',' как (?:мне |лучше |быстро |быстрее |можно )*(?:лечить|вылечить|сбить температуру|снять боль) '
+].map(function(x){return new RegExp(x)});
+var MED_WHY=new RegExp(' (?:почему|отчего|от чего|из-за чего|из за чего|с чего|что значит|к чему) (?:\\S+ ){0,7}'+ACHE+' ');
+var MED_DO=new RegExp(' '+ACHE+' (?:\\S+ ){0,6}(?:что (?:мне |теперь |с этим )?делать|как быть|что это|чем помочь|это (?:опасно|серьезно|нормально|страшно))(?: |$)| что делать (?:если |когда |при )(?:\\S+ ){0,5}'+ACHE+' | (?:помоги|помогите) (?:\\S+ ){0,3}'+ACHE+' ');
+var MED_DOSE=new RegExp(' (?:сколько|какую доз\\S*|какая доз\\S*|как(?:ое|ие) количеств\\S*|по сколько) (?:\\S+ ){0,3}(?:(?:'+DRUG+') (?:\\S+ ){0,3}(?:можно|нужно|надо|в день)|(?:'+DRUG+'|'+SUPP+'|капель \\S+) (?:\\S+ ){0,3}(?:пить|выпить|принимать|принять|колоть|за раз|на ночь)) | (?:сколько|какую доз\\S*) (?:мне |можно |нужно |надо |лучше |стоит )+(?:пить|выпить|принимать|принять|колоть) (?:\\S+ ){0,2}(?:'+DRUG+'|'+SUPP+') ');
+/* о своих записях («сколько магния я выпил», «сколько раз я пропустил таблетки») и о составе («сколько магния в орехах») */
+var MED_NOT=/ (?:сколько раз|я (?:уже |сегодня |вчера )?(?:выпил|принял|пил|съел|принимал)\S*|за (?:неделю|месяц|вчера|сегодня)|в (?!день|сутки|неделю|норме|крови|глазах|боку|груди|животе|голове|спине|горле|ухе|пояснице|правом|левом)\S+) *$/;
+function medical(text){
+ var raw=String(text||'').trim(),t=' '+norm(raw)+' ',B=root.HappyKnowledge;
+ if(t.length<8||crisisOf(raw)||MED_NOT.test(t))return null;
+ var hit=function(x){return x.test(t)},first=MED_FIRST.some(hit),dose=!first&&MED_DOSE.test(t),what=!first&&!dose&&MED_WHAT.some(hit);
+ if(!first&&!dose&&!what&&!MED_WHY.test(t)&&!MED_DO.test(t))return null;
+ /* точная справка базы лучше отсылки: «почему сводит ноги ночью» — ответ, а не «к врачу»; о лекарстве — только справка о лекарстве */
+ var e=!first&&!dose&&B&&B.exact&&B.exact(raw)&&B.find(raw);
+ if(e&&(!what||new RegExp(DRUG).test(norm(e.q))))return null;
+ var W=SAY[lang()];
+ return {topic:dose?'dose':'doctor',title:dose?W.dose:W.doctor,lines:[],sources:[],sourcesWord:W.sources};
+}
+
 /* ── вопрос вне знаний правил ── */
 var SAY={
- ru:{kept:'В дневник ничего не записал.',wait:'Ищу ответ…',none:'Этого я пока не знаю. Ничего не записал.',failed:'Ответ найти не получилось. Ничего не записал.',
+ ru:{doctor:'Этот вопрос — к врачу. Он подскажет с учётом твоего состояния и лечения.',dose:'Подходящую тебе дозу или совместимость добавок уточни у врача или фармацевта.',
+  kept:'В дневник ничего не записал.',wait:'Ищу ответ…',none:'Этого я пока не знаю. Ничего не записал.',failed:'Ответ найти не получилось. Ничего не записал.',
   note:'Ответ подобрал ИИ: правила этого ещё не знают. В записи ничего не добавил.',sources:'Источники'},
- en:{kept:'Nothing logged in the diary.',wait:'Looking for an answer…',none:'I don’t know this yet. Didn’t log anything.',failed:'Couldn’t find an answer. Didn’t log anything.',
+ en:{doctor:'This is a question for a doctor, who can take your condition and treatment into account.',dose:'Ask a doctor or pharmacist about the right dose for you or whether the supplements go together.',
+  kept:'Nothing logged in the diary.',wait:'Looking for an answer…',none:'I don’t know this yet. Didn’t log anything.',failed:'Couldn’t find an answer. Didn’t log anything.',
   note:'AI picked this answer: the rules don’t know it yet. Nothing was added to your entries.',sources:'Sources'},
- de:{kept:'Nichts ins Tagebuch eingetragen.',wait:'Ich suche eine Antwort…',none:'Das weiß ich noch nicht. Nichts eingetragen.',failed:'Keine Antwort gefunden. Nichts eingetragen.',
+ de:{doctor:'Das ist eine Frage für den Arzt: Er kann deinen Zustand und deine Behandlung berücksichtigen.',dose:'Welche Dosis zu dir passt oder ob sich die Präparate vertragen, klärst du am besten mit Arzt oder Apotheke.',
+  kept:'Nichts ins Tagebuch eingetragen.',wait:'Ich suche eine Antwort…',none:'Das weiß ich noch nicht. Nichts eingetragen.',failed:'Keine Antwort gefunden. Nichts eingetragen.',
   note:'Diese Antwort hat eine KI herausgesucht: Die Regeln kennen sie noch nicht. Nichts wurde eingetragen.',sources:'Quellen'},
- es:{kept:'No he registrado nada en el diario.',wait:'Buscando una respuesta…',none:'Todavía no lo sé. No he registrado nada.',failed:'No he encontrado respuesta. No he registrado nada.',
+ es:{doctor:'Esta pregunta es para el médico, que puede tener en cuenta tu estado y tu tratamiento.',dose:'Consulta con el médico o el farmacéutico la dosis adecuada para ti o si los suplementos son compatibles.',
+  kept:'No he registrado nada en el diario.',wait:'Buscando una respuesta…',none:'Todavía no lo sé. No he registrado nada.',failed:'No he encontrado respuesta. No he registrado nada.',
   note:'Esta respuesta la eligió una IA: las reglas aún no la conocen. No se añadió nada a tus registros.',sources:'Fuentes'}
 };
 function log(e){
@@ -175,7 +223,7 @@ function gap(text,app,show,forced){
  });
  return {lines:[W.wait],wait:true};
 }
-var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
+var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);

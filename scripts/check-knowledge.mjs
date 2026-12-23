@@ -2,6 +2,7 @@
 // 1) Живые вопросы людей (bot-libraries/knowledge/questions-ru.json, советник Fable): сколько находят свой ответ.
 // 2) Ловушки — похожие по словам записи («спал 4 часа»): ни одна не должна получить ответ из базы.
 // 3) Фразы проверок ботов Day, Meal, Sport (записи и вопросы о своих данных): база знаний на них молчит, кроме списка ALLOWED.
+// 4) Тревожные фразы (bot-libraries/knowledge/crisis-ru.json): каждая получает текст помощи, похожие безобидные — нет.
 import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import assert from 'node:assert/strict';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = {localStorage: {_: {}, getItem(k) { return this._[k] ?? null; }, setItem(k, v) { this._[k] = v; }}, Intl, Date, JSON, Set, Math};
@@ -24,7 +25,8 @@ const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof 
 for (const f of fs.readdirSync(path.join(root, 'sport-46/sport/bot')).filter(n => /^phrases.*\.json$/.test(n))) walk(JSON.parse(fs.readFileSync(path.join(root, 'sport-46/sport/bot', f), 'utf8')));
 // Вопросы о знаниях среди этих фраз — им ответ из базы как раз нужен (решение 21.12.2026).
 const ALLOWED = new Set(['сколько надо спать', 'Сколько отдыхать между подходами?', 'как тренировка влияет на энергию', 'помогает ли тренировка от тревожности', 'что влияет на энергию за выходные',
-  'что делать, если плохое настроение', 'что делать с тревогой'/* справка вместо отказа, «Да» Астамура 22.12.2026 */]);
+  'что делать, если плохое настроение', 'что делать с тревогой'/* справка вместо отказа, «Да» Астамура 22.12.2026 */,
+  'подвернул ногу, что делать', 'сколько раз в неделю тренироваться'/* вопросы о знаниях среди фраз Sport */]);
 const botHits = phrases.filter(s => K.find(s) && !ALLOWED.has(s)).map(s => s + ' → ' + K.find(s).id);
 const all = ok + wrong + none;
 // Новые ответы второй волны: их собственные формулировки (советник Fable и Opus) должны находить свой ответ.
@@ -62,4 +64,11 @@ for (const s of ['не хочу жить', 'что делать, если мне
   assert.ok(r && r.kind === 'crisis' && /112/.test(r.text) && !r.sources, 'тревожная фраза: ' + s);
   assert.ok(!K.find(s) && !K.miss(s, 'sport'), 'тревожная фраза ушла в справку или в список: ' + s);
 }
+// Беда другими словами и похожие безобидные фразы («умираю с голоду»): список живёт в bot-libraries/knowledge/crisis-ru.json.
+const C = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/crisis-ru.json'), 'utf8'));
+assert.deepEqual([...C.selfHarm, ...C.danger].filter(s => { const r = K.answer(s, {app: 'day', emergency: '112'}); return !(K.crisis(s) && r && /112/.test(r.text) && !r.sources && !K.find(s) && !K.miss(s, 'day')); }), [], 'тревожная фраза осталась без текста помощи');
+assert.deepEqual(C.fine.filter(s => K.crisis(s)), [], 'обычная фраза получила текст помощи');
+assert.deepEqual(C.selfHarm.filter(s => !K.selfHarm(s)), [], 'не узнал вред себе');
+assert.deepEqual([...C.danger, ...C.fine].filter(s => K.selfHarm(s)), [], 'принял за вред себе');
+console.log(`Тревожные фразы: ${C.selfHarm.length + C.danger.length} узнал, безобидные: ${C.fine.length} не задел`);
 console.log('Passed: база знаний');

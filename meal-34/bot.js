@@ -4745,6 +4745,9 @@ var MealBot=(function(){
   function reply(chat,m){
     boot();
     var S=state(chat);
+    /* слова о беде — раньше всего остального, даже посреди вопроса о еде */
+    var help=inDanger(m)?healthReply(chat,S,m):null;
+    if(help!=null) return help;
     var plain=liveText(m);
     if(plain!==m){
       /* слова о беде слушаем как сказано, до уборки оговорок */
@@ -4933,8 +4936,16 @@ var MealBot=(function(){
     if(d&&d.wo!=null&&d.wo>0) out.push(actT(C.burned_more_sport,{k:Math.round(d.wo)}));
     return out.join(' ');
   }
-  /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
+  /* Сначала свой точный текст (дыхание, перепутанное лекарство, голодание), потом общий текст помощи трёх приложений:
+     насилие, признаки инсульта, кровь не останавливается. Такая фраза не доходит ни до еды, ни до справок, ни до модели. */
   function healthReply(chat,S,m){
+    var own=healthOwn(chat,S,m); if(own!=null||!inDanger(m)) return own;
+    var help=HappyKnowledge.answer(m.text,{app:'meal',emergency:mealEmergency()});
+    return help?p(esc(help.text))+'<p class="mlHint">'+esc(HappyKnow.SAY[HappyKnow.lang()].kept)+'</p>':null;
+  }
+  function inDanger(m){ var K=window.HappyKnowledge; return !!(K&&K.crisis&&window.HappyKnow&&typeof m.text==='string'&&!m.inbox&&!m.dry&&m.kind!=='photo'&&K.crisis(m.text)) }
+  /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
+  function healthOwn(chat,S,m){
     var C=(window.HappyMealSpeechData||{}).health_replies; if(!C) return null;
     function clean(s){ return nrm(s).replace(/[?!.,;:…]+/g,' ').replace(/\s+/g,' ').trim() }
     var raw=m.text, t=clean(raw);
@@ -4945,7 +4956,11 @@ var MealBot=(function(){
     var kernel=says('apricot')&&says('kernel')&&!says('kernel_exclude');
     if(kernel&&says('kernel_symptoms')) return p(esc(C.answer_breathing.replace('112',mealEmergency())));
     if(says('medication_error')) return p(esc(C.answer_medication_error));
-    if(says('crisis')) return p(esc(C.answer_crisis));
+    // Вред себе другими словами узнают общие правила Day, Meal и Sport (shared/happy-knowledge.js), слова поддержки прежние.
+    var K=window.HappyKnowledge;
+    if(says('crisis')||K&&K.selfHarm&&K.selfHarm(raw)) return p(esc(C.answer_crisis.replace('112',mealEmergency())));
+    // Рвота с кровью, обморок: сразу общий текст помощи, а не слова о рвоте и голодании.
+    if(says('help_first')&&inDanger(m)) return null;
     // «Почему не худею» (Астамур 20.12.2026): только цифры за 28 дней и фраза о темпе; про врача — только на медицинский вопрос.
     if(says('why_not_losing')) return says('why_not_losing_medical')?p(esc(C.answer_medical)):p(esc(whyNotLosing(C)));
     if((says('burned_more')||says('burned_more_training')&&says('burned_more_eat'))&&says('burned_more_ask')&&!says('burned_more_not')) return p(esc(burnedMore(C)));
@@ -5135,12 +5150,14 @@ var MealBot=(function(){
          (says('treatment_case',words)||says('supplement_interaction',words))&&
          (says('ask',words)||explicitDose)) return C.answer_supplement;
       if(says('allergy_food_question',words)) return C.answer_medical;
-      if(!says('ask',words)&&!explicitDose&&!/\?/.test(text)) return null;
+      if(!says('ask',words)&&!explicitDose&&!/\?/.test(text)) return aboutHealth(text);
       if(says('infant_age',words)) return C.answer_child;
       if(says('child',words)&&(says('young_child',words)||says('two_year_old',words)||says('child_safety',words))) return says('two_year_old',words)?C.answer_two_year_old:C.answer_child;
       if(says('metformin',words)) return C.answer_metformin;
-      return says('medical',words)||says('treatment_case',words)?C.answer_medical:null;
+      return says('medical',words)||says('treatment_case',words)?C.answer_medical:aboutHealth(text);
     }
+    /* Симптом, анализ, пропущенная таблетка: узнают общие правила Day, Meal и Sport (shared/happy-know.js), ответ прежний. */
+    function aboutHealth(text){ var K=window.HappyKnow, about=K&&K.medical&&K.medical(text); return about?about.topic==='dose'?C.answer_supplement:C.answer_medical:null }
     /* Ясно съеденная порция перед отдельным вопросом о лечении остаётся записью еды. */
     function mixedAdvice(expected){
       var separators=Array.from(raw.matchAll(new RegExp(C.mixed_separator,'gi'))), mixed=null, follow=null;

@@ -81,6 +81,7 @@ var MealBotLive=(function(){
     var A=data().aside, F=data().future, b=c.trim().replace(rx(A.lead),'').trim();
     if(F&&rx(F.match).test(c)&&!rx(F.not).test(c)) return 'later';
     if(!b||rx(A.not).test(b)) return null;
+    if(rx(A.body).test(b)&&!/\d\s?(?:г|гр|грамм[а-я]*|мл|л|кг)(?:\s|$)/.test(b)) return 'body';
     return rx(A.day).test(b)?'day':rx(A.sport).test(b)?'sport':null;
   }
   /* null — всё про еду; иначе {text — еда из фразы, day:[…], sport:[…], later:[…] — ещё не съедено, wake — во сколько встал, минуты,
@@ -90,6 +91,7 @@ var MealBotLive=(function(){
     var t=nrm(text), bits=clauses(' '+t+' '), out={text:'',day:[],sport:[],later:[],wake:null,woke:false}, keep=[], hit=false, lead=rx('^(?:(?:и|а|но|потом|затем|дальше|еще|ну|вот)\\s+)+');
     for(var i=0;i<bits.length;i+=2){
       var c=bits[i].trim(), k=c?asideKind(c):null;
+      if(k==='body'){ hit=true; out.day.push(c.replace(lead,'')); continue }
       if(k&&food((k==='later'?c.replace(rx(D.future.match),' '):c.replace(rx(D.aside.lead),'')).replace(rx(D.aside.strip,'g'),' '))===(k==='later')){
         hit=true; out[k].push(c.replace(lead,''));
         var w=rx(D.aside.wake).exec(numbers?nrm(numbers(c)):c); if(w&&+w[1]<24){ out.wake=+w[1]*60+(+w[2]||0); out.woke=!keep.length }

@@ -5,6 +5,7 @@ import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'), c={console,module:{exports:{}}}; c.window=c; c.globalThis=c; vm.createContext(c);
 for(const f of ['bot/household-ru.js','bot-speech.js','bot-live.js']) vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),c);
 const L=vm.runInContext('MealBotLive',c), numbers=vm.runInContext('MealSpeech.numbers',c), D=JSON.parse(fs.readFileSync(path.join(root,'bot','phrases-live.json'),'utf8'));
+const foods=new RegExp('(?:^|[\\s,])(?:'+D.foods.join('|')+')');
 let bad=0,all=0;
 function check(group,said,got,want){ all++; got=got==null?null:got; if(JSON.stringify(got)!==JSON.stringify(want)){ bad++; console.log('✗',group,'«'+said+'»\n   вышло',JSON.stringify(got),'\n   ждали',JSON.stringify(want)) } }
 const plain=t=>numbers(L.clean(t,numbers)).replace(/\s+/g,' ').trim();
@@ -15,8 +16,10 @@ for(const x of D.later) check('вес позже',x.said,L.unweighed(L.clean(x.s
 for(const x of D.mix) check('поправка и новое',x.said,L.mix(numbers(x.said)),x.expect);
 for(const x of D.story){ const r=L.story(plain(x.said),world(x));
   check('рассказ',x.said,r&&r.map(p=>[p.shift?'день '+p.shift:'',p.t||'',p.meal||'',p.text,p.note||''].filter(Boolean).join(' · ')),x.expect) }
+/* тело, а не еда: «сердце колотится» — не субпродукт; что осталось от фразы, разбирается как еда */
+for(const x of D.body){ const r=L.aside(x.said,t=>foods.test(t)||/печень|сердце/.test(t),numbers); check('тело',x.said,r&&{day:r.day,text:r.text},x.expect) }
 /* вопрос, просьба или реплика: {say} — ответ словами из словаря, {text} — какая фраза разбирается вместо сказанной, {after} — обычный разбор и кнопка под ним, null — обычный разбор */
-const say=vm.runInContext('MealBotLive.data().say',c), foods=new RegExp('(?:^|[\\s,])(?:'+D.foods.join('|')+')'), esc=s=>s;
+const say=vm.runInContext('MealBotLive.data().say',c), esc=s=>s;
 const stub=x=>({p:s=>s,esc,chips:()=>'',numbers,inbox:false,model:!!x.model,steps:false,pending:false,night:false,medical:'врач',food:t=>foods.test(t),nutrition:()=>null,own:()=>'',weight:()=>'',
   nutrient:w=>/^(?:белк|белок|железа|кальция)/.test(w),knows:()=>false,last:()=>null,fresh:()=>false,previous:()=>null,again:()=>'',asks:()=>false,asked:()=>null,inside:()=>false,date:n=>String(n),items:()=>[],meal:k=>k,when:d=>d,
   rows:()=>'',amount:()=>'',noMeal:()=>'',find:()=>null,name:()=>'',kcal:()=>0,per100:()=>null,fmt:String});
