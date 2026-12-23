@@ -3395,7 +3395,7 @@
     if (!rule) return false;
     const box = bubble(W.say[rule.kind]);
     const [label, screen] = W.open[rule.kind];
-    button(box, label, () => { if (typeof go === 'function') go(screen); });
+    button(box, label, () => { if (globalThis.DayGuide && DayGuide.show(rule.kind)) return; if (typeof go === 'function') go(screen); });   // открывает под чатом и обводит место
     return true;
   }
 
@@ -4953,7 +4953,9 @@
   }
 
   /* MORE_API — функции чата для модулей day-bot/more-*.js (19.12.2026). Модули дописывают сюда строки вида MORE_API.имя = выражение; */
-  const MORE_API = {bubble, ask, button, undoButton, submit: raw => submit(raw, null, true)};
+  const MORE_API = {bubble, ask, button, undoButton, submit: raw => submit(raw, null, true),
+    // дорога (guide.js) идёт дальше без слов человека: прежний вопрос закрыт, его пилюли гаснут
+    settle(){pending = null; turn++; thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });}};
   /* MORE_API: дописывать ниже */
   /* Живая речь (day-bot/live.js, карта ситуаций, Астамур 23.12.2026: «исправляй, и ты можешь это без меня делать»). Модуль узнаёт
      вопрос, просьбу или замечание, которые бот предлагал записать в дневник, и отвечает; чаще всего — той же просьбой в словах,
@@ -5027,7 +5029,7 @@
   function liveSay(action, answer, prior = null) { return action ? DayLive.run(action, LIVE_API, answer, {prior, open:openMark(prior)}) : false; }
   function moreSay(answer, early = false) {
     for (const mod of (globalThis.DayBotMore || [])) {
-      if (!!mod.early !== early) continue;   // early — раньше вопросов о «Связях» (наблюдение, 19.12.2026)
+      if ((mod.early || false) !== early) continue;   // early — раньше вопросов о «Связях» (наблюдение, 19.12.2026); 'app' — «где это в приложении», ещё и раньше справки (23.12.2026)
       let action = null;
       try { action = mod.match(answer); } catch (e) { action = null; }
       if (action && mod.run(action, MORE_API, answer) !== false) return true;
@@ -5089,6 +5091,10 @@
       const hit = prior.filter(o => DaySpeech.clean(o.name) === DaySpeech.clean(answer) || (o.also || []).includes(DaySpeech.clean(answer)));
       if (hit.length === 1) { try { hit[0].run(); } catch (e) { bubble(e.message); } return; }
     }
+    // Чат показывает дорогу (guide.js): название и время нового раздела, «не вижу», «сделай сам», «готово». Другой вопрос бота главнее.
+    if (!chosen && !again && (!prior || prior.guide) && globalThis.DayGuide && !DayScaleWords.inDistress(answer)) {
+      try { if (DayGuide.hears(answer)) return; } catch (e) { bubble(e.message); return; }
+    }
     // Оценка словом или числом — раньше «да» и «нет»: «нет, средне» записывалось как «нет» (перепроверка 23.12.2026).
     if (fromPerson && Array.isArray(prior) && prior.level) {
       try { if (levelSaid(prior, answer)) return; } catch (e) { bubble(e.message); return; }
@@ -5140,12 +5146,12 @@
     }
     if (!chosen) {
       // Вопрос о «Связях» раньше остальных правил; когда бот ждёт от человека текст (запись дневника), вопросом его слова не считаем.
-      if (prior?.textReply || prior?.reply) {
+      if (!prior?.guide && (prior?.textReply || prior?.reply)) {
         linksCtx = null;
         // «Что ещё отметим?» — просьба о наблюдении («заведи наблюдение на месяц») это не отметка и не запись дневника.
-        if (!prior.textReply) try { if (moreSay(answer, true)) return; } catch (e) { bubble(e.message); return; }
+        if (!prior.textReply) try { if (moreSay(answer, true) || !DayScaleWords.inDistress(answer) && moreSay(answer, 'app')) return; } catch (e) { bubble(e.message); return; }
       }
-      else { try { if (DayScaleWords.period.streak.test(DaySpeech.clean(answer)) && periodAsk(answer) || DayScaleWords.offTopic.early.test(DaySpeech.clean(answer)) && offTopic(answer) || relate(answer) || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (DayScaleWords.period.streak.test(DaySpeech.clean(answer)) && periodAsk(answer) || DayScaleWords.offTopic.early.test(DaySpeech.clean(answer)) && offTopic(answer) || relate(answer) || !DayScaleWords.inDistress(answer) && moreSay(answer, 'app') || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
@@ -5422,7 +5428,7 @@
       chatOwner=who;
       if(!thread.childElementCount)greet();
       if(inChat)thread.scrollTop=thread.scrollHeight;
-    }else if(previous==='day-chat'||previous==='day-chat-rules'){
+    }else if((previous==='day-chat'||previous==='day-chat-rules')&&!(window.DayChatLow&&DayChatLow.on())){   // чат остался внизу над страницей — разговор и раздел прежние
       // Ушёл из чата и вернулся — переписка на месте, пока открыта страница; стирает её «Очистить» (09.12.2026).
       from(null);
     }
@@ -5445,5 +5451,5 @@
     }
     homeLine.hidden=!home;
   }
-  window.DayScaleChat={navigate,from,clear:clearChat,focusInput(){field.focus();}};   // clear — «Очистить переписку» (тот же путь, что у выбора сообщений); им же пользуются прогоны бота
+  window.DayScaleChat={navigate,from,talk:MORE_API,clear:clearChat,focusInput(){field.focus();}};   // clear — «Очистить переписку» (тот же путь, что у выбора сообщений); им же пользуются прогоны бота
 })();

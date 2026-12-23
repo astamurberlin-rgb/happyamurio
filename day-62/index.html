@@ -127,6 +127,12 @@
   --happy-time-draft-pill-bg:rgba(255,255,255,.95);
   --happy-drum-band:rgba(255,255,255,.22);
   --happy-wheel-band:rgba(255,255,255,.22);
+  --happy-chat-low-glass:rgba(255,255,255,.3);
+  --happy-chat-low-bubble:74%;
+  --happy-chat-low-dark:.26;
+  --happy-chat-low-light:.4;
+  --happy-chat-low-grip:rgba(255,255,255,.85);
+  --happy-guide-ring:#fff;
   --happy-select-divider:color-mix(in srgb, var(--happy-ink) 14%, transparent);
   --happy-select-hover:color-mix(in srgb, var(--happy-ink) 12%, transparent);
   --happy-select-pressed:color-mix(in srgb, var(--happy-ink) 18%, transparent);
@@ -271,6 +277,10 @@
   --happy-size-chat-fade:44px;
   --happy-size-chat-time:56px;
   --happy-size-chat-check:24px;
+  --happy-size-chat-low-rise:40px;
+  --happy-size-chat-low-melt:60px;
+  --happy-size-chat-low-head:30px;
+  --happy-size-guide-ring:2px;
   --happy-size-typing-dot:7px;
   --happy-size-save-arc-w:132px;
   --happy-size-save-arc-h:106px;
@@ -298,11 +308,14 @@
   --happy-shadow-sheet:0 -16px 48px rgba(0,0,0,.2);
   --happy-shadow-chat-mine:0 8px 20px rgba(4,40,80,.14);
   --happy-shadow-chat-composer:0 10px 28px rgba(4,40,80,.26);
+  --happy-shadow-chat-low-grip:0 1px 6px rgba(0,40,90,.35);
+  --happy-shadow-guide-ring:0 0 0 5px rgba(255,255,255,.2), 0 0 26px 4px rgba(255,255,255,.42);
   --happy-shadow-select:inset 0 0 0 1px rgba(255,255,255,.28), 0 18px 40px rgba(0,0,0,.28);
   /* размытие */
   --happy-blur-glass:12px;
   --happy-blur-tab-bar:18px;
   --happy-blur-chat-composer:16px;
+  --happy-blur-chat-low:18px;
   --happy-blur-mic-hold:2px;
   /* движение */
   --happy-motion-switch:.18s;
@@ -310,6 +323,8 @@
   --happy-motion-sheet:.42s;
   --happy-ease-sheet:cubic-bezier(.25,.8,.25,1);
   --happy-motion-toast:.2s;
+  --happy-motion-chat-low-fit:.26s;
+  --happy-motion-guide-ring:1.7s;
   --happy-motion-theme-open:.24s;
   --happy-press-scale:.985;
   --happy-motion-day-bg:26s;
@@ -1721,7 +1736,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
   </div>
 
   <section class="screen dc-screen hcsHost" id="day-chat" data-screen="day-chat" aria-labelledby="day-chat-title">
-    <div class="grip care-grip" role="button" tabindex="0" data-care-close="day" aria-label="Закрыть чат"><i></i></div>
+    <div class="grip" role="button" tabindex="0" aria-label="Свернуть чат"><i></i></div><!-- тянуть и нажимать — day-bot/low.js (23.12.2026) -->
     <h1 id="day-chat-title" class="dc-title">Чат дня</h1><!-- шапки нет, как в Meal (Астамур 21.12.2026); заголовок — только для экранного диктора -->
     <div class="dc-thread" data-happy-kb-end aria-live="polite" role="log"></div>
     <form class="dc-compose"><!-- строка ввода как в Meal (Астамур 21.12.2026: «Да, как в Meal»): поле растёт с текстом, «Отправить» — круг цвета микрофона -->
@@ -5890,6 +5905,7 @@ function updateDayDiskLabel(name){
   if(labels[name])document.getElementById('fab').setAttribute('aria-label',labels[name]);
 }
 function go(name){
+  if(window.DayChatLow&&DayChatLow.leave(name))return;   // чат стоит внизу над страницей (day-bot/low.js, 23.12.2026)
   if(name!=='trends'&&jrPicking)jrStopPicking();
   if(globalThis.DayMeasurements)DayMeasurements.navigate(name);
   document.body.classList.toggle('diary-open',name==='care-diary'||name==='care-entry');
@@ -5916,6 +5932,7 @@ function go(name){
   if(name==='settings'){ renderData(); renderSections(); renderCounters(); renderTaps(); paintMealSet(); paintAccount() }
   if(name==='marks'){ DayPeriods.open(); DayObs.setTab(false); }
   if(name==='mark-period') DayPeriods.period();
+  if(window.DayChatLow) DayChatLow.moved(name);
 }
 document.querySelectorAll('.tab').forEach(function(t){
   /* 30.11.2026 (Астамур): нижнее меню работает и при открытом разделе. Несохранённые шкалы, теги и заметка остаются
@@ -5932,7 +5949,7 @@ document.getElementById('fab').addEventListener('click',function(){
   if(document.getElementById('impWrap').classList.contains('on')){ closeImport(); return }
   if(jrSheetClose())return;
   if(closeCard())return;
-  if(document.getElementById('day-chat').classList.contains('on')){ DayScaleChat.focusInput(); return }
+  if(document.getElementById('day-chat').classList.contains('on')||window.DayChatLow&&DayChatLow.on()){ DayScaleChat.focusInput(); return }
   /* 03.12.2026 (Астамур, «Да»): бот включён — микрофон в открытом разделе открывает «Чат дня», и бот пишет в этот раздел
      и за этот день. Есть несохранённые отметки — сначала сохраняет их, как раньше; чат откроет следующее нажатие. */
   if(window.DayBotSwitch&&DayBotSwitch.on()&&SelfCare.moodDiskActive()&&!SelfCare.sessionDirty()){
@@ -6412,7 +6429,7 @@ function renderAll(){
 <script src="./shared/happy-theme-picker.js?v=61"></script>
 <link rel="stylesheet" href="./day-obs.css?v=62.40">
 <script src="./day-obs.js?v=62.40"></script>
-<link rel="stylesheet" href="./day-bot/chat.css?v=62.40"><link rel="stylesheet" href="./shared/happy-chat-select.css?v=62.40">
+<link rel="stylesheet" href="./day-bot/chat.css?v=62.40"><link rel="stylesheet" href="./day-bot/guide.css?v=62.40"><link rel="stylesheet" href="./shared/happy-chat-select.css?v=62.40">
 <script src="./day-bot/words.js?v=62.40"></script>
 <script src="./day-bot/parser.js?v=62.40"></script>
 <script src="./day-bot/links.js?v=62.28"></script>
@@ -6427,7 +6444,10 @@ function renderAll(){
 <script src="./day-bot/more-obs.js?v=62.40"></script>
 <script src="./day-bot/more-words.js?v=62.40"></script>
 <script src="./day-bot/live.js?v=62.40"></script>
+<script src="./day-bot/more-where.js?v=62.40"></script>
 <script src="./shared/happy-chat-select.js?v=62.40"></script><script src="./day-bot/chat.js?v=62.40"></script>
+<script src="./day-bot/low.js?v=62.40"></script>
+<script src="./day-bot/guide.js?v=62.40"></script>
 <script src="./day-bot/switch.js?v=62.15"></script>
 </body>
 </html>
