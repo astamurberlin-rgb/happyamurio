@@ -78,6 +78,23 @@ assert.equal(U.amountText(d['usda:171265'],'fl oz',2),'59 мл','мера-объ
 U.setUnits('oz');assert.equal(U.amountText(d['usda:171050'],'3 oz',2),'6 oz');U.setUnits('metric');
 assert.equal(U.unitWord(d['usda:171050'],'3 oz',1),'85 г');
 
+/* строка записи без размеров (Астамур 24.12.2026): «3 ломтика · 69 г», а не «3 ломтика (⌀ 10 см × толщина 0,3 см)»;
+   полный размер — на кнопке меры; в скобках остаётся то, что не размер */
+const beer=d['usda:171616'],slice=Object.keys(beer.por).find(k=>/4" dia x 1\/8" thick/.test(k));
+assert.equal(U.unitWord(beer,slice,3),'ломтика','в строке записи — без размера');
+assert.equal(U.unitLabel(beer,slice),'ломтик (⌀ 10 см × толщина 0,3 см)','на кнопке меры — с размером');
+U.setUnits('oz');assert.equal(U.unitWord(beer,slice,3),'ломтика','в унциях тоже без дюймов');U.setUnits('metric');
+const roll=data.foods.flatMap(r=>r.portions).find(p=>/^булочка \(обычная, к ужину или маленькая, .*см/.test(M.label(p,'metric')));
+assert.ok(roll,'есть булочка с размером в скобках');
+assert.equal(M.label(roll,'metric',true),'булочка (обычная, к ужину или маленькая)','в скобках остаётся то, что не размер');
+let sized=0;
+for(const r of data.foods)for(const p of r.portions)for(const mode of ['metric','oz']){
+ const s=M.label(p,mode,true);if(!s)continue;
+ if(M.label(p,mode)!==s&&/⌀|\d\s*(?:см|мм|″)/.test(M.label(p,mode)))sized++;
+ assert.ok(!/⌀|\d\s*(?:см|мм|″)|\(\s*\)|\s[,)]|[(,]$|\s×$/.test(s),'без размера и пустых скобок: '+p.modifier+' → '+s);
+}
+assert.ok(sized>500,'размер убран из многих мер: '+sized);
+
 /* не трогается: своя мера человека, продукты не из USDA, граммы */
 const own=Object.assign({},d['usda:168878'],{own:{'cup':1}});assert.equal(U.unitLabel(own,'cup'),null,'своя мера человека — как названа');
 assert.equal(U.unitLabel({id:'bls:X',por:{cup:200}},'cup'),null,'не USDA — без перевода');
@@ -85,4 +102,4 @@ assert.equal(U.unitLabel(d['usda:168878'],'г'),null);
 assert.equal(U.unitLabel(null,'can (10.75 oz)','usda:171539'),'банка (305 г)','каталог ещё грузится — подпись по ключу записи');
 assert.equal(U.setUnits('oz'),true);assert.equal(U.setUnits('oz'),false,'те же единицы — без перерисовки');assert.equal(U.setUnits('нечто'),true);assert.equal(U.units(),'metric');
 
-console.log('Passed: USDA measures in Russian — all '+total+' measures without Latin except '+brands+' with brand names; oz 28.35 g, fl oz 29.57 ml, lb 453.6 g, inch 2.54 cm; US cup 237 ml marked «США»; keys and grams unchanged; five before/after examples, ounce mode, diary forms, own measures untouched.');
+console.log('Passed: USDA measures in Russian — all '+total+' measures without Latin except '+brands+' with brand names; oz 28.35 g, fl oz 29.57 ml, lb 453.6 g, inch 2.54 cm; US cup 237 ml marked «США»; keys and grams unchanged; five before/after examples, ounce mode, diary forms without sizes ('+sized+' measures), own measures untouched.');
