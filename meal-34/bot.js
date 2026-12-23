@@ -4144,12 +4144,12 @@ var MealBot=(function(){
   /* Записи соседей (Астамур 21.12.2026: «видны все отметки всех 3 приложений»): сон и отметки Day, тренировки Sport и весь день
      из трёх приложений — из витрин (shared/happy-journal.js). Про еду Meal отвечают свои правила. Связь выключена — записей
      соседа бот не называет. Только читает. */
-  function journalAsk(raw){
+  function journalAsk(raw,self){
     var J=window.HappyJournal; if(!J||typeof MealData==='undefined'||!MealData.signedIn()) return '';
     function read(f){ try{ return f() }catch(e){ return null } }
     var feed=read(function(){ return MealData.store.neighbor('day','feed').all() })||[], sport=read(function(){ return MealData.store.neighbor('sport','summary').all() })||[];
     var own=read(function(){ return HappyFood.summary(MealData.store.doc('summary').all()) }), links=typeof MealAppLinks!=='undefined'?MealAppLinks.list():null;
-    var a=J.answer(raw,{self:'meal',today:todayISO(),hour:new Date().getHours(),linked:function(x){ return typeof MealAppLinks==='undefined'||MealAppLinks.on(x) },
+    var a=J.answer(raw,{self:self||'meal',today:todayISO(),hour:new Date().getHours(),linked:function(x){ return x==='meal'||typeof MealAppLinks==='undefined'||MealAppLinks.on(x) },
       events:function(d){ return J.day(d,{day:feed,meal:own,sport:sport},links,'meal') },mealDay:function(d){ return own&&own.days[d]||null }});
     if(!a) return '';
     return p(esc(a.title))+(a.lines.length?'<p>'+a.lines.map(esc).join('<br>')+'</p>':'')+'<p class="mlHint">В дневник ничего не записал.</p>';
@@ -4251,13 +4251,13 @@ var MealBot=(function(){
     return {a:r.a,b:r.b,def:r.def,many:roll?n:0,head:'В среднем за день'};
   }
   function nutrToday(){ var t=todayISO(); return curDate===t?{a:t,b:t,head:'Сегодня',word:'сегодня',open:1}:{a:curDate,b:curDate,head:'За этот день',word:''} }
-  function nutrAsk(o){
+  function nutrAsk(o,day){   // day — дата, если день уже назван («в пятницу») и из вопроса убран
     if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
     var L=nutrList(); if(!L.length) return null;
     var hit=L.filter(function(e){ return e.re.test(o) }).concat(nutrDayOnly().filter(function(e){ return e.re.test(o) })), grp=null;
     if(!hit.length){ if(/(^|\s)витамин(ы|ов|ами)?(\s|$)/.test(o)) grp='vit'; else if(/(^|\s)минерал\S*/.test(o)) grp='min' }
     var gap=/(не\s+хвата\S*|не\s+хватило|недобрал\S*|недостаточно|добрать|доесть|дефицит)/.test(o)&&!/(баз[еаы]|продукт|недостающ|не\s+наш[её]л|ненайден|список)/.test(o);
-    var self=/(^|\s)(я|мне|меня|у меня|сегодня|вчера|за\s+(?:день|сегодня|вчера|неделю|месяц|7 дней|семь дней|последн\S* неделю)|съел\S*|поел\S*|получил\S*|набрал\S*|хватает|хватило|достаточно)(\s|$)/.test(o);
+    var self=!!day||/(^|\s)(я|мне|меня|у меня|сегодня|вчера|за\s+(?:день|сегодня|вчера|неделю|месяц|7 дней|семь дней|последн\S* неделю)|съел\S*|поел\S*|получил\S*|набрал\S*|хватает|хватило|достаточно)(\s|$)/.test(o);
     var asks=/(^|\s)(сколько|хватает|хватило|достаточно|чего|каких|какого|какой|какие|что|много ли|мало ли|покажи|скажи|подскажи)(\s|$)/.test(o);
     /* «сколько калорий / белков, жиров и углеводов я съел» — итог дня, как раньше (todayTotals) */
     if(/(калори|ккал|(^|\s)жир|углевод|бжу|кбжу)/.test(o)) return null;
@@ -4267,14 +4267,14 @@ var MealBot=(function(){
     if(!(gap&&(asks||self)&&!hit.length)&&!(hit.length&&self&&asks)) return null;
     /* «сколько железа в гречке» — вопрос о продукте; «в обед», «в день», «в меня» — нет */
     if(/(^|\s)во?\s+(?!меня|мне|день|сутки|обед|завтрак|ужин|перекус|сумме|итоге|целом|среднем|этот|эти|прошл|последн|неделю|рацион|питани|еде|меню|дневник)\S/.test(o)) return null;
-    return nutrReply({kind:'gap',o:o,hit:hit,grp:grp,sum:!!hit.length&&!/хвата|достаточно|мало|много/.test(o),today:/доесть/.test(o)});
+    return nutrReply({kind:'gap',o:o,hit:hit,grp:grp,sum:!!hit.length&&!/хвата|достаточно|мало|много/.test(o),today:/доесть/.test(o),day:day});
   }
   /* q: kind — gap (меньше нормы; hit — названные вещества), over (больше границы), salt (соль и натрий); sum — спросили «сколько», а не «хватает ли» */
   function nutrReply(q){
     var o=q.o, hit=q.hit||[], grp=q.grp, L=nutrList();
     if(typeof jrCompute!=='function'||typeof JR_N==='undefined') return null;
     if(BLS_ST!=='ok'){ try{ blsLoad() }catch(x){} return p('Загружаю базу продуктов, без неё не посчитать. Спроси ещё раз через пару секунд.') }
-    var r=nutrPeriod(o,q.sum||q.today), three=q.kind==='gap'&&r.def&&hit.length&&hit.length<5?nutrThree(q,hit):null;
+    var r=q.day?{a:q.day,b:q.day,head:cap(hisWhen(q.day)),word:/^(?:поза)?вчера$/.test(hisWhen(q.day))?hisWhen(q.day):''}:nutrPeriod(o,q.sum||q.today), three=q.kind==='gap'&&r.def&&hit.length&&hit.length<5?nutrThree(q,hit):null;
     if(three) return three;
     var d=jrCompute(r), part=false;
     if((!d||d.empty)&&(r.def||r.many)){   // полных дней нет — считаю вместе с сегодняшним
@@ -4774,6 +4774,13 @@ var MealBot=(function(){
         if(lc&&(lc.turn||0)>=(S.turn||0)-k) return '@'; if(z&&S.topic&&S.topic.id===z.id) return S.topic.text;
         return z?nrm(z.text).replace(/[?!.…\s]+$/,'').replace(/[,;:]+/g,' ').replace(/\s+/g,' ').trim():'' },
       journal:function(asked,said){ var J=window.HappyJournal; return J&&J.again?J.again(asked,said,'meal',todayISO()):null },
+      shared:function(t){ return journalAsk(t) },
+      /* «какие добавки я пил вчера» — добавки самого Meal; only — ответить, только если среди них есть это слово */
+      taken:function(t,only){ var J=window.HappyJournal, k=J&&J.topicOf(t,'',todayISO()), h=k&&k.topic==='supps'&&/(^|\s)(?:вы|при)?(?:пил|нял|нимал)[аио]?(\s|$)/.test(' '+nrm(t).replace(/[?!.,]+/g,' '))?journalAsk(t,'-'):''; return only&&nrm(h).indexOf(only)<0?'':h },
+      water:function(iso){ return factWater(window.HappyMealSpeechData.food_facts,'',iso) },
+      mealTime:function(iso,mk){ return factMealTime(window.HappyMealSpeechData.food_facts,null,{iso:iso,sec:mk}) },
+      /* «сколько клетчатки 18 декабря», «чего мне не хватало в пятницу» — вопрос о веществах за один день */
+      nutrients:function(t,iso){ var own=nutrOwn(t), h; if(own){ own.day=iso; h=nutrReply(own) } return h||nutrAsk(t,iso) },
       lastText:function(){ return nrm(lastHTML().replace(/<[^>]*>/g,' ')).trim() },
       /* ссылки из прошлого ответа: «Источники» под справкой */
       sources:function(){ var out=[]; lastHTML().replace(/<a [^>]*href="(https:[^"]+)"[^>]*>([^<]+)<\/a>/g,function(a){ if(out.indexOf(a)<0) out.push(a); return a }); return out.join('; ') },
@@ -5799,21 +5806,21 @@ var MealBot=(function(){
   }
   function factDate(t){ return /(^| )вчера( |$)/.test(t)?hisIso(-1):curDate }
   function factWhen(iso){ return iso===todayISO()?'Сегодня':iso===hisIso(-1)&&curDate===todayISO()?'Вчера':cap(hisWhen(iso)) }
-  function factWater(C,t){
-    var iso=factDate(t), rx=actRx(C.water_food), ml=0, n=0;
+  function factWater(C,t,on){
+    var iso=on||factDate(t), rx=actRx(C.water_food), ml=0, n=0;
     actItems(iso).forEach(function(x){ var f=FOODS[x.fid]; if(f&&rx.test(nrm(f.n))&&x.g>0){ ml+=x.g; n++ } });
     if(!n) return p(esc(factWhen(iso))+' воды в дневнике нет.')+'<p class="mlHint">'+esc(C.water_hint)+'</p>';
     return p(esc(factWhen(iso))+' по дневнику воды — <b>'+(ml>=1000?fmt(Math.round(ml/100)/10)+' л':fmt(Math.round(ml))+' мл')+'</b>.')+'<p class="mlHint">Считаю только записи воды, без чая, кофе и других напитков. В дневник ничего не записал.</p>';
   }
-  function factMealTime(C,mt){
-    var iso=mt?factDate((mt[1]||'')+' '+(mt[3]||'')):curDate, items=actItems(iso), when=factWhen(iso);
-    if(!mt){
+  function factMealTime(C,mt,on){
+    var iso=on?on.iso:mt?factDate((mt[1]||'')+' '+(mt[3]||'')):curDate, items=actItems(iso), when=factWhen(iso);
+    if(!mt&&!on){
       var timed=items.filter(function(x){ return x.t }).sort(function(a,b){ return String(a.t).localeCompare(String(b.t)) });
       if(!timed.length) return p(items.length?when+' еда записана без времени.':when+' в дневнике пока ничего нет.');
       var last=timed[timed.length-1];
       return p(when+' последняя запись — в <b>'+esc(last.t)+'</b>.')+hisRows(timed.filter(function(x){ return x.t===last.t }));
     }
-    var noun=C.meal_nouns[mt[2].replace(/^по/,'').replace(/(ал|ил)$/,'')]||'завтрак', sk=mealIn(noun).mk, name=hisSecName(sk);
+    var noun=on?'':C.meal_nouns[mt[2].replace(/^по/,'').replace(/(ал|ил)$/,'')]||'завтрак', sk=on?on.sec:mealIn(noun).mk, name=hisSecName(sk);
     var list=items.filter(function(x){ return x.sec===sk });
     if(!list.length) return p(esc(when)+' «'+esc(name)+'» в дневнике не записан.');
     var times=Array.from(new Set(list.map(function(x){ return x.t }).filter(Boolean))).sort();

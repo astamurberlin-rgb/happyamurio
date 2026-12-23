@@ -25,7 +25,7 @@ const say=vm.runInContext('MealBotLive.data().say',c), esc=s=>s;
 const stub=x=>({p:s=>s,esc,chips:()=>'',numbers,inbox:false,model:!!x.model,steps:false,pending:false,night:false,medical:'врач',food:t=>foods.test(t),nutrition:()=>null,own:()=>'',weight:()=>'',
   nutrient:w=>/^(?:белк|белок|железа|кальция)/.test(w),knows:()=>false,last:()=>null,fresh:()=>false,previous:()=>null,again:()=>'',waiting:()=>'',more:()=>null,press:()=>null,deleted:()=>false,wrote:()=>false,same:()=>false,asks:()=>false,asked:()=>null,inside:()=>false,date:n=>String(n),items:()=>[],meal:k=>k,when:d=>d,
   rows:()=>'',amount:()=>'',noMeal:()=>'',find:()=>null,name:()=>'',kcal:()=>0,per100:()=>null,fmt:String,
-  topic:()=>'',sources:()=>'',lastText:()=>'',day:()=>'',total:()=>'',sum:()=>'',eaten:()=>[],drink:()=>false,much:()=>null,card:t=>' ⟨справка: '+t+'⟩'});
+  topic:()=>'',sources:()=>'',lastText:()=>'',day:()=>'',total:()=>'',sum:()=>'',eaten:()=>[],drink:()=>false,much:()=>null,shared:()=>'',taken:()=>'',water:()=>'',mealTime:()=>'',nutrients:()=>'',card:t=>' ⟨справка: '+t+'⟩'});
 for(const x of D.turn){ const r=L.turn(x.said,stub(x));
   check('не еда',x.said,r==null?null:r.after!=null?{after:true}:r.html==='врач'?{say:'medical'}:r.html!=null?{say:Object.keys(say).filter(k=>r.html.startsWith(say[k])).sort((a,b)=>say[b].length-say[a].length)[0]||r.html}:{text:r.text},x.expect) }
 /* вопрос о своих записях и вопрос вдогонку: «ел ли я вчера рыбу», «а мясо?», «сколько это калорий». Дневник придуман: 22.12.2026, вторник, 19:30.
@@ -44,7 +44,8 @@ const mine=x=>{ const last=x.last?{items:x.last.map(n=>diary[iso(0)].find(i=>i.n
     eaten:(w,from,to)=>{ const out=[]; for(let d=to;d>=from;d--) (diary[iso(d)]||[]).forEach(i=>{ if(i.n.toLowerCase().split(' ').some(n=>stem(n)===stem(w.split(' ').pop()))||/^рыб/.test(w)&&i.n==='Треска') out.push({date:iso(d),item:i}) }); return out },
     drink:i=>/Кофе|Кефир/.test(i.n),much:(w,d)=>/^калор/.test(w)?{n:kcal(diary[d]||[])+' ккал',goal:'2000 ккал'}:null,find:(d,w)=>(diary[d]||[]).find(i=>stem(i.n)===stem(w))||null,
     last:()=>last,fresh:()=>!!last,wrote:()=>wrote,topic:()=>x.base||'',sources:()=>x.sources||'',lastText:()=>x.was||'',same:(i,w)=>stem(i.n)===stem(w),
-    card:t=>' ⟨справка: '+t+'⟩',
+    card:t=>' ⟨справка: '+t+'⟩',shared:t=>/^(?:покажи )?журнал|спал/.test(t)?'общий журнал':'',taken:t=>/(?:пил|принимал).*(?:креатин|витамин|добавк)|(?:креатин|витамин|добавк).*(?:пил|принимал)/.test(t)?'добавки':'',
+    water:d=>'вода '+d,mealTime:(d,k)=>'время, «'+meals[k]+'» '+d,nutrients:(t,d)=>/железа|кальция|клетчатк|не хватал/.test(t)?'вещества '+d:'',
     asked:w=>x.pending&&stem(x.pending)===stem(w)?x.pending:null,again:()=>x.pending?' ⟨'+x.pending+'?⟩':''} };
 for(const x of D.own){ const r=L.turn(x.said,mine(x)); check('свои записи',(x.base?x.base+' » ':'')+x.said,r==null?null:r.html!=null?{say:r.html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}:{text:r.text},x.expect) }
 console.log(`Бот Meal, живая речь: верно ${all-bad} из ${all}`); process.exit(bad?1:0);

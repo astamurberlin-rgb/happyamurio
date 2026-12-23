@@ -156,7 +156,7 @@ var MealBotLive=(function(){
   function diary(flat,q,A){
     var D=data(), O=D.own, Y=D.say, T=D.turn, m; if(!O) return null;
     var P=period(flat.replace(rx(O.lead),''),A), r=P.text, perDay=false;
-    var late=!P.from&&!P.to&&A.night&&!A.items(A.date(0)).length; if(late) P.from=P.to=-1;   // до утра «сегодня» — прошедший день
+    var named=P.kind==='date'||P.kind==='weekday', late=!P.from&&!P.to&&A.night&&!A.items(A.date(0)).length; if(late) P.from=P.to=-1;   // до утра «сегодня» — прошедший день
     var one=P.from===P.to, date=A.date(P.to), meal=rx(O.meal).exec(r), body=meal?(r.slice(0,meal.index)+' '+r.slice(meal.index+meal[0].length)).replace(/\s+/g,' ').trim():r;
     function put(s,v){ return String(s).replace(/\{([a-z0-9]+)\}/gi,function(_,k){ return v[k]!=null?v[k]:'' }) }
     function kept(h){ return {html:h+'<p class="mlHint">'+A.esc(Y.kept)+'</p>'+(A.pending?A.again():'')} }
@@ -166,16 +166,16 @@ var MealBotLive=(function(){
     if(one&&rx(O.times).test(r)) return {text:'что я ел '+(P.to===-1?'вчера':P.to===-2?'позавчера':'сегодня')};
     if(one&&rx(O.head).test(body)&&rx(O.total).test(body)){
       var list=rx(O.list).test(body);
-      if(list&&P.to>-2&&P.kind!=='date'&&!/(?:^|\s)я(?=\s|$)/.test(flat)&&/(?:^|\s)(?:с|по)?(?:ъ?ел|кушал)[аи]?(?=\s|$)/.test(body)) return {text:'что я ел '+(P.to?'вчера':'сегодня')+(meal?' на '+meal[1]:'')};   // «что вчера ел»
+      if(list&&P.to>-2&&!named&&!/(?:^|\s)я(?=\s|$)/.test(flat)&&/(?:^|\s)(?:с|по)?(?:ъ?ел|кушал)[аи]?(?=\s|$)/.test(body)) return {text:'что я ел '+(P.to?'вчера':'сегодня')+(meal?' на '+meal[1]:'')};   // «что вчера ел»
       var macro=/(?:^|\s)(?:белк|белок|жир|углевод)/.exec(body);
       if(meal){
-        if(list&&!late&&P.kind!=='date'&&P.to>-2) return null;   // «что я ел вчера на ужин» бот уже знает
+        if(list&&!late&&!named&&P.to>-2) return null;   // «что я ел вчера на ужин» бот уже знает
         var mk=MEALK[meal[1]], eat=A.items(date).filter(function(x){ return x.sec===mk });
         if(!eat.length) return {html:A.p(A.esc(A.noMeal(date,mk)))+(A.pending?A.again():'')};
         return kept(list?line(Y.own_meal,{meal:A.meal(mk),when:A.when(date)})+A.rows(eat):A.total(eat,put(Y.own_meal,{meal:A.meal(mk),when:A.when(date)})));
       }
       if(!list&&!/(?:^|\s)сколько(?=\s|$)/.test(body)&&!P.to) return P.kind?{text:'сколько я съел сегодня'}:null;   // «бжу за сегодня»
-      if(P.kind==='date'||late&&P.kind||P.to<0&&(!list&&!/(?:^|\s)сколько(?=\s|$)/.test(body)||macro&&!(P.kind==='day'&&P.to===-1&&/белк|белок/.test(macro[0])))) return {html:A.day(date,!list)+(A.pending?A.again():'')};
+      if(named||late&&P.kind||P.to<0&&(!list&&!/(?:^|\s)сколько(?=\s|$)/.test(body)||macro&&!(P.kind==='day'&&P.to===-1&&/белк|белок/.test(macro[0])))) return {html:A.day(date,!list)+(A.pending?A.again():'')};
       return null;
     }
     /* «когда я ел в последний раз» — последняя запись сегодня или вчера */
@@ -216,6 +216,39 @@ var MealBotLive=(function(){
     if(kind==='did') return kept(one?line(Y.own_yes,{when:A.when(date)})+A.rows(items(got)):line(Y.own_often_one,{range:range,n:times(got)})+lastLine());
     if(one) return kept(line(Y.own_sum,{When:cap(A.when(date)),sum:A.sum(items(got)),n:got.length})+A.rows(items(got)));
     return withCard(line(perDay||now?Y.own_range_day:Y.own_range,{range:range,sum:A.sum(items(got)),n:got.length,day:A.sum(items(got),P.to-P.from+1)}));
+  }
+
+  /* ── вопрос о прошедшем дне другими словами: «покажи записи за пятницу», «итоги пятницы», «обед в субботу», «сколько клетчатки
+     18 декабря», «превысил ли я вчера норму». Отвечать на это бот уже умеет, здесь он узнаёт день и вопрос; null — не об этом ── */
+  function dated(flat,q,A){
+    var D=data(), O=D.own, Z=D.dated, Y=D.say, m, i, h, d; if(!Z) return null;
+    var s=flat.replace(rx(O.lead),'');
+    function cut(x,e){ return (x.slice(0,e.index)+' '+x.slice(e.index+e[0].length)).replace(/\s+/g,' ').trim() }
+    function done(html,topic){ return {html:html+(A.pending?A.again():''),topic:topic||null} }
+    function kept(html,topic){ return done(html+'<p class="mlHint">'+A.esc(Y.kept)+'</p>',topic) }
+    for(i=0;i<Z.spans.length;i++) if((m=rx(Z.spans[i][0]).exec(s))&&rx(Z.spans[i][1]).test(cut(s,m))) return {text:Z.spans[i][2],topic:Z.spans[i][2]};
+    s=s.replace(rx(Z.of),function(x,a,b){ return a+' за '+Z.of_day[b] });
+    var cmd=/^(?:(?:а|и|ну) )*(?:покажи|открой|посмотри|глянь|дай)(?=\s)/.test(flat); if(cmd) s=s.replace(rx(Z.bare),'за $1');   // «покажи пятницу»
+    var P=period(s,A), r=P.text, some=cmd&&!r||rx(Z.show).test(r);
+    if(!P.from&&!P.to&&A.night&&!A.items(A.date(0)).length&&(P.kind||some&&/(?:^| )(?:день|дня)(?= |$)/.test(r)||rx(Z.vague).test(r))){ P.kind='day'; P.from=P.to=-1; P.said='вчера' }   // до утра «сегодня» — прошедший день
+    var date=A.date(P.to), when=P.said;
+    if(P.from===P.to&&rx(Z.vague).test(r)) return P.to<0?done(A.day(date,false),'что я ел '+when):{text:'что я ел сегодня'};
+    if(!P.kind||P.from!==P.to||P.to>=0||A.pending&&!q&&!rx(Z.asks).test(flat)) return null;
+    /* «покажи журнал за пятницу», «а как я спал в субботу» — общий журнал трёх приложений; «что было в пятницу» — еда этого дня */
+    h=!some&&!rx(O.meal).test(r)||/(?:^|\s)(?:журнал|лент)/.test(r)?A.shared(flat.replace(/^(?:(?:а|и|ну) )+/,'')):''; if(h) return done(h);
+    if(some){ var sums=rx(Z.sums).test(r); return done(A.day(date,sums),(sums?'сколько я съел ':'что я ел ')+when) }
+    if((m=rx(Z.meal).exec(r))){ var x='что я ел '+when+' на '+m[1]; d=diary(x,false,A)||{text:x}; d.topic=x; return d }
+    if((m=rx(Z.time).exec(r))) return kept(A.mealTime(date,MEALK[m[1]||(m[2]==='полднич'?'полдник':m[2])]));
+    if(rx(Z.water).test(r)) return done(A.water(date));
+    if(rx(O.meal).test(r)&&(d=diary(flat,q,A))) return d;   // «сколько белка в завтраке в пятницу»
+    h=A.nutrients(r,date); if(h) return done(h);
+    if(rx(Z.norm).test(r)&&rx(Z.norm_words).test(r)){
+      if(!q&&!/(?:^|\s)ли(?=\s|$)/.test(r)) return A.model?null:done(A.p(A.esc(Y.kept))+'<p class="mlHint">'+A.esc(Y.remark_hint)+'</p>');   // «вчера был перебор» — замечание
+      m=/(?:^|\s)(белк|белок|жир|углевод)/.exec(r); h=A.much(m?/бел/.test(m[1])?'белка':m[1]==='жир'?'жиров':'углеводов':'калорий',date);
+      return h?kept(A.p(A.esc(String(Y.much_day).replace('{when}',cap(A.when(date))).replace('{n}',h.n).replace('{goal}',h.goal))),'сколько я съел '+when):done(A.day(date,true),'сколько я съел '+when);   // цели нет — просто итог дня
+    }
+    if(rx(Z.other).test(r)) return done(A.p(A.esc(Y.remind)));
+    return null;
   }
 
   /* ── реплика целиком: вопрос, просьба или поправка, которую нельзя принять за еду (карта ситуаций).
@@ -268,7 +301,8 @@ var MealBotLive=(function(){
         if(much) return {html:A.p(A.esc(fill(Y.much_day,{when:cap(A.when(A.date(b.to))),n:much.n,goal:much.goal})))+'<p class="mlHint">'+A.esc(Y.kept)+'</p>',topic:base};
         return b.to||b.from?null:g==='калорий'?'сколько калорий осталось':leftOf('сколько '+g+' осталось')||join('сколько',g,'сегодня');
       }
-      var p=period(flat.replace(rx(O.lead),''),A), pm=rx(O.meal).exec(p.text), rest=cut(p.text,pm).replace(rx(T.follow_rest,'g'),' ').trim();
+      if(q&&(g=/^(?:(?:а|и|ну) )*(\d{1,2})(?:-?(?:го|е))?$/.exec(flat))&&+g[1]>0&&+g[1]<32&&rx(O.date).test(base)) return base.replace(rx(O.date),function(x,d0){ return x.replace(d0,g[1]) });   // «что я ел 18 декабря» — «а 19?»
+      var of=/^((?:(?:а|и|ну) )*)([а-я]+)$/.exec(flat), p=period(of&&D.dated.of_day[of[2]]?'за '+D.dated.of_day[of[2]]:flat.replace(rx(O.lead),''),A), pm=rx(O.meal).exec(p.text), rest=cut(p.text,pm).replace(rx(T.follow_rest,'g'),' ').trim();
       if((p.kind||pm)&&!rest) return join(bt.replace(/(?:^|\s)осталось(?=\s|$)/,' '),p.kind?p.said:b.said,pm?pm[0]:bm&&bm[0]);
       /* «ел ли я вчера рыбу» — «а мясо?» */
       if(lead&&rest&&!p.kind&&!pm&&rest.split(' ').length<3&&(rx(O.food).test(rest)||A.food(rest))) for(var ks=['did','when','often','much','much_q'],i=0;i<ks.length;i++) if((w=rx(O[ks[i]]).exec(bt))){ g=w[1]&&!/^(?:ем|пью|съел|выпил|ел|пил|поел|попил|кушал)$/.test(w[1])?w[1]:w[2]||w[3]; return g&&!rx(T.nutr).test(g)?join(bt.replace(g,rest),b.said,bm&&bm[0]):null }
@@ -311,8 +345,12 @@ var MealBotLive=(function(){
     if((m=compOf(t))) return m;
     if(leftOf(flat)) return {text:leftOf(flat)};
     /* «как я спал в пятницу» — «а в субботу?»: тот же вопрос о записях Day и Sport */
-    if(!A.pending&&A.journal&&(m=A.journal(A.topic(),t0))) return {text:m,topic:m};
-    var own=diary(flat,q,A); if(own) return own;
+    if(!A.pending&&A.journal&&(m=A.journal(A.topic(),t0))){ var all3=A.shared(m); return all3?{html:all3,topic:m}:{text:m,topic:m} }
+    if(rx(D.dated.sport_when).test(flat)) return say(Y.remind);
+    /* «какие витамины я пил вчера» — добавки дня; протеин бывает и едой: о нём сначала записи еды */
+    var whey=/(?:^|\s)протеин/.test(flat), pills=A.taken?A.taken(t0,whey?'протеин':''):'';
+    if(!pills){ var own=dated(flat,q,A)||diary(flat,q,A); if(own) return own; if(whey&&A.taken) pills=A.taken(t0,'') }
+    if(pills) return {html:pills+(A.pending?A.again():'')};
     if(!A.pending){
       var fresh=A.last(), base=A.topic(), just=!!fresh&&A.wrote(), about=!!fresh&&base.charAt(0)==='@', sayRows=function(text,l,sum){ return {html:A.p(A.esc(text))+(sum?A.total(l):'')+A.rows(l)} };
       if(is('wrote_what')) return fresh?sayRows(Y.wrote_last,fresh.items):say(Y.sure_no);
@@ -330,7 +368,7 @@ var MealBotLive=(function(){
       } else {
         var fw=follow(base);
         if(fw&&fw.html) return fw;
-        if(fw){ var fd=leftOf(fw)?null:diary(fw,q,A)||compOf(fw)||{text:fw}; if(!fd) fd={text:leftOf(fw)}; fd.topic=fw; return fd }
+        if(fw){ var fd=leftOf(fw)?null:dated(fw,q,A)||diary(fw,q,A)||compOf(fw)||{text:fw}; if(!fd) fd={text:leftOf(fw)}; fd.topic=fw; return fd }
         if(!base&&is('also')&&(q||is('also_lead'))) return {text:'сколько '+gen(is('also')[1])+' сегодня',topic:'сколько '+gen(is('also')[1])+' сегодня'};
       }
       /* «откуда ты это взял», «дай источник» — о прошлом ответе */
