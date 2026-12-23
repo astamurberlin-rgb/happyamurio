@@ -1716,6 +1716,12 @@
         return;
       }
       const activity = DayQuantity.missingActivity(answer,DB.counters,sections);
+      // Тег без времени с таким названием уже стоит: «гулял 30 минут» отмечает его и прямо говорит, что минуты не хранятся (23.12.2026).
+      if (activity && !scalesOnly && (date === todayISO() || yesterday) && sections.some(s => (s.tags || []).some(t => DaySpeech.clean(t) === DaySpeech.clean(activity)))) {
+        bubble(DayScaleWords.tags.noMinutes.replace('%s', activity));
+        processPhrase((yesterday ? 'вчера ' : '') + activity.toLocaleLowerCase('ru'), clock, null, done);
+        return;
+      }
       if (activity) {
         // Новый тег с временем (Астамур, 04.12.2026): создать и сразу записать минуты; одна «Отменить» убирает и то, и другое.
         const probe = DayQuantity.duration(answer,[...DB.counters,{k:'?',t:activity}],sections)?.find(x => x.counter.k === '?');

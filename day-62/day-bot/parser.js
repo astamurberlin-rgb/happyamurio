@@ -312,6 +312,8 @@ const DaySpeech=(()=>{
     if (a === b) return true;
     const stem = x => { let s = x.replace(o.endings, ''); s = s.replace(/[аеиоуыьюя]+$/u, ''); return s.length >= o.stem ? s : x; };
     if (Math.min(a.length, b.length) >= o.stem && stem(a) === stem(b)) return true;
+    // «Заметка» — слово команды, а не подпись «заметно».
+    if (o.apart.includes(a) || o.apart.includes(b)) return false;
     let n = 0; while (n < a.length && a[n] === b[n]) n++;
     if (Math.min(a.length, b.length) >= o.prefix && n >= o.prefix && n >= Math.max(a.length, b.length) - 2) return true;
     if (Math.min(a.length, b.length) < o.typo || Math.abs(a.length - b.length) > 1) return false;
