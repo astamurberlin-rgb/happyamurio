@@ -5134,7 +5134,9 @@
       // Подошло несколько («завтрак» при четырёх завтраках): тот же вопрос, только с подходящими вариантами.
       if (fit.length > 1) { const options = fit.slice(0, 4); options.links = true; options.more = fit.slice(4); ask(DayScaleWords.links.pickMany, options); return; }
     }
-    if (fromPerson && !prior?.textReply) {
+    // «Как добавить раздел», «где сменить язык» — вопрос о месте в приложении: дорогу показывает more-where.js, живая речь его не перехватывает (23.12.2026).
+    const place = (globalThis.DayBotMore || []).some(m => m.early === 'app' && m.match(answer));
+    if (fromPerson && !prior?.textReply && !place) {
       try { if (neighbourAsk(answer, true) || liveSay(DayLive.first(answer), answer, prior) || neighbourAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
       const about = pastDayAsk(answer);

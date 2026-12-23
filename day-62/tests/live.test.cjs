@@ -24,4 +24,7 @@ test('«подожди»', () => assert.deepEqual(wrong(D.waits, x => L.waits(x.
 const W = require('../day-bot/words.js'), FIVE = ['нет сил', 'вяло', 'средне', 'бодро', 'полон сил'].map(x => [x]);
 test('оценка словом или числом в ответ на вопрос о шкале', () => assert.deepEqual(wrong(D.level, x => L.level(x.said, FIVE, {names:['энергия'], numbers:W.ordinals, first:1})), []));
 test('сколько: поправка после счётчика и времени', () => assert.deepEqual(wrong(D.amount, x => L.amount(x.said)), []));
+// «Где это в приложении» (more-where.js): дорогу к месту показывает лаборатория Day, живая речь этих вопросов не перехватывает (chat.js, submit).
+const WHERE = require('../day-bot/more-where.js'), PLACES = JSON.parse(fs.readFileSync(path.join(__dirname, 'day-bot', 'phrases-more-where.json'), 'utf8')).cases;
+test('вопрос о месте в приложении', () => assert.deepEqual(PLACES.filter(c => (WHERE.match(c.phrase)?.place ?? null) !== (c.expect?.place ?? null)).map(c => c.phrase), []));
 test('имя бота в начале и в конце', () => assert.deepEqual(wrong(D.unname, x => L.unname(x.said)), []));
