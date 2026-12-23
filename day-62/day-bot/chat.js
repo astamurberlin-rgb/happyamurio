@@ -1934,8 +1934,9 @@
         if (Number.isFinite(minutes) && minutes > 0) lines.push(counter.t + ': ' + durRu(minutes));
       }
     }
-    if (lines.length) return [ruDate(date),...lines].join('\n');
-    if (metric || period) return ruDate(date) + '. Нет отметок' + (metric ? ' по шкале «'+metric.t+'»' : '') + (period ? ' в разделе «'+period.t+'»' : '') + '.';
+    // Вопрос об одной шкале или разделе за сегодня — без даты (Астамур, 23.12.2026); у сводки дня дата остаётся заголовком.
+    if (lines.length) return (date === todayISO() && (metric || period) ? lines : [ruDate(date),...lines]).join('\n');
+    if (metric || period) return (date === todayISO() ? 'Сегодня нет отметок' : ruDate(date) + '. Нет отметок') + (metric ? ' по шкале «'+metric.t+'»' : '') + (period ? ' в разделе «'+period.t+'»' : '') + '.';
     return 'За сегодня в журнале пока нет отметок';
   }
 
@@ -2313,7 +2314,7 @@
   }
   function sayTagState(state, refused = false, lead = '') {
     const W = DayScaleWords.tagAsk, {tag, place, named, on, sections, date} = state;
-    const head = lead + ruDate(date) + ' · ' + (place ? '«' + place.t + '»: ' : '');
+    const head = lead + (date === todayISO() ? '' : ruDate(date) + ' · ') + (place ? '«' + place.t + '»: ' : '');
     if (on.length) {
       const where = [...new Set(on.map(r => r.section.t + (r.moment?.time ? ' ' + r.moment.time : '')))];
       bubble(head + W.on.replace('%s', tag) + (place ? '' : ': ' + where.join(', ')) + '.');
@@ -2558,7 +2559,7 @@
       if (!counter) return false;
       const rows = all().filter(x => x.counter === counter);
       if (!rows.length) { bubble(ruDate(date) + ' · «' + counter.t + '»: сегодня нет записей.'); return true; }
-      bubble(counter.t + ' сегодня: ' + rows.map(x => span(x.row)).join(', ') + '. Ничего не записываю.');
+      bubble(counter.t + ' сегодня: ' + rows.map(x => span(x.row)).join(', ') + (rows.some(x => x.row.s) ? '' : ', время не записано') + '. Ничего не записываю.');
       return true;
     }
     let m = said.match(re(W.set));
@@ -3157,7 +3158,7 @@
 
   /* Сводка за период и сравнение дней (Астамур, 04.12.2026): только чтение, сухие цифры из записей, без оценок.
      «На этой неделе» — с понедельника по сегодня, «за неделю» — последние 7 дней. Период всегда в ответе. */
-  function periodAsk(answer) {
+  function periodAsk(answer, late = false) {
     const P = DayScaleWords.period, clean = DaySpeech.clean;
     const spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
     const today = isoOf(new Date());
@@ -3375,6 +3376,197 @@
     // Последний день с тегом или отметкой шкалы, не дальше года назад.
     const lastDay = (has, from = today) => { for (let d = from, i = 0; i < 400; d = shift(d, -1), i++) if (has(d)) return d; return null; };
 
+
+    /* Вопрос о своих записях, который не взяли правила выше (Астамур, 23.12.2026: «спрашиваешь про одно, отвечает про другое»).
+       Находим день, раздел и название (шкала, счётчик, тег с временем, тег) и отвечаем именно на вопрос: сколько, когда, в какие дни,
+       где стоит, есть ли. Лишние слова во фразе — это рассказ, он идёт дальше по прежним правилам. Ничего не пишет. */
+    function recordAsk() {
+      const W = DayScaleWords.recordAsk, S = W.say, Q = DayScaleWords.quantity, U = DaySpeech;
+      const marked = answer.trim().endsWith('?');
+      let text = spoken.replaceAll('ё', 'е').replace(W.lead, '');
+      if (!marked && !W.ask.test(text) || W.story.test(text)) return false;
+      if (DayScaleWords.inDistress(answer) || DayScaleWords.text.tomorrow.some(w => U.has(text, w))) return false;
+      if (W.date.test(text)) { bubble(S.today.replace('%s', WD[weekday(today)] + ', ' + ruDate(today))); return true; }
+
+      // Дни: «вчера», «позавчера», «28 ноября», «в среду»; два дня сразу — ответ по каждому.
+      const dates = [];
+      for (const f of U.days(text, DayScaleWords).slice().reverse()) {
+        if (!f.iso || f.iso > today) return false;
+        dates.unshift(f.iso); text = clean(text.slice(0, f.start) + ' ' + text.slice(f.end));
+      }
+      for (const [list, n] of [[P.beforeYesterday, -2], [P.yesterday, -1], [P.today, 0]]) {
+        const x = has(text, list); if (x) { dates.push(shift(today, n)); text = cut(text, x); }
+      }
+      const span_ = periodOf(text); if (span_) text = cut(text, span_.said);
+      const other = span_ && periodOf(text); if (other) text = cut(text, other.said);
+      const asked = [...new Set(dates)].sort(), date = asked[0] || home?.date || today, one = asked.length < 2;
+      const tell = d => d === today ? S.now : ruDate(d), lead = d => d === today ? '' : ruDate(d) + ' · ';
+
+      // Дневник и заметки: показать записи дня, найти по слову, посчитать.
+      const entries = DB.selfCare?.entries || [];
+      if (W.diaryCount.test(text) && !asked.length) {
+        bubble(entries.length ? 'В дневнике ' + entries.length + ' ' + plural(entries.length, ['запись', 'записи', 'записей']) + '.' : S.diaryNone);
+        return true;
+      }
+      const about = W.about.exec(text);
+      if (about) { submit('найди в дневнике ' + about[1], null, true); return true; }
+      if (W.note.test(text)) {
+        const at = U.target(text, DB.sections, DayScaleWords), sect = at.targets.length === 1 ? at.targets[0] : null;
+        if (U.without(at.text, [...W.filler, ...W.noteFiller])) return false;
+        const saved = DB.days[date] || {}, rows = [...(sect ? [sect] : DB.sections).map(x => [x.t, saved.cp?.[x.k]?.note]), ...(sect ? [] : [[S.noteDay, saved.note]])].filter(r => r[1]);
+        const box = bubble((date === today ? 'Сегодня' : ruDate(date)) + (sect ? ', «' + sect.t + '»' : '') + (rows.length ? ':' : ' ' + S.noteNone + '.'));
+        for (const r of rows) { const line = document.createElement('strong'); line.textContent = (sect ? '' : r[0] + ': ') + r[1]; box.append(line); }
+        return true;
+      }
+      if (W.diary.test(text) && !U.without(text, [...W.filler, 'о чем', 'про что', 'писал', 'писала', 'дневник', 'дневнике', 'дневника'])) {
+        DayChatText.handle('что в дневнике ' + (date === today ? '' : ruDate(date)), ask, bubble, null, null, button, home);
+        return true;
+      }
+      if (W.left.test(text)) { bubble(S.left + '\n' + todayMarks(date, {})); return true; }
+
+      const means = W.means.exec(text);
+      const byLabel = l => DB.metrics.filter(x => U.choices(x).some(o => clean(o.label) === clean(l)));
+      const scaleLine = x => x.t + ': ' + U.choices(x).map(o => o.label).join(', ') + '.';
+      if (means) {
+        const found = byLabel(means[1]);
+        if (!found.length) return false;
+        bubble(found.map(x => 'Подпись «' + means[1] + '» — у шкалы «' + x.t + '». Все подписи: ' + U.choices(x).map(o => o.label).join(', ') + '.').join('\n'));
+        return true;
+      }
+
+      // Раздел, потом слова вокруг названия; что осталось — название.
+      const place = U.target(text, DB.sections, DayScaleWords);
+      const whole = U.without(text, [...W.filler, ...W.hard, ...Q.water.actions, ...Q.actions]);
+      const pick = core => {
+        if (!core) return {metrics:[], taps:[], timed:[], tag:null};
+        const said = core.split(' ');
+        const fits = name => { const own = clean(name).split(' '); return said.every(w => own.some(x => word(w, x) || U.sameWord(w, x, DayScaleWords.own))); };
+        const metrics = DB.metrics.filter(x => [x.t, ...(DayScaleWords.metrics[x.k] || [])].some(n => clean(n) === core) || fits(x.t));
+        let own = DB.taps.filter(c => fits(c.t));
+        if (!own.length) { const r = DayQuantity.read(core, DB.taps, DayChatMarks.sections(date)); own = r?.matches?.length === 1 && !r.alternatives ? [r.matches[0].counter] : []; }
+        const timed = (DB.counters || []).filter(c => (Q.durationNames.find(x => x.names.includes(clean(c.t)))?.forms || []).some(f => clean(f) === core) || fits(c.t));
+        const rows = [...DB.sections, DayChatMarks.current()].flatMap(section => (section.tags || []).map(tag => ({section, tag})));
+        const named = DayTagSpeech.named(core, rows), tag = named.length && named.every(r => r.tag === named[0].tag) ? named[0].tag : tagIn(core) && fits(tagIn(core)) ? tagIn(core) : null;
+        return {metrics, taps:own, timed, tag};
+      };
+      const size = o => o.metrics.length + o.taps.length + o.timed.length + (o.tag ? 1 : 0);
+      // Название раздела бывает частью названия отметки («Плотный завтрак»): сначала вся фраза, потом без раздела.
+      let core = whole, own = pick(core), section = null;
+      if (!size(own) && place.targets.length === 1 && place.targets[0]) {
+        section = place.targets[0];
+        core = U.without(place.text, [...W.filler, ...W.hard, ...Q.water.actions, ...Q.actions]); own = pick(core);
+      }
+      // «Когда энергия была вяло»: подпись шкалы рядом с её названием.
+      let label = null;
+      if (!size(own) && core) for (const x of DB.metrics) for (const o of U.choices(x)) {
+        const l = clean(o.label);
+        if (!label && U.has(core, l) && core !== l) { const rest = pick(U.without(core, [l])); if (rest.metrics.includes(x)) { own = {...rest, metrics:[x]}; label = o.label; } }
+      }
+      if (own.metrics.length > 1 || own.taps.length > 1 || own.timed.length > 1) return false;
+      const metric = own.metrics[0] || null, tap = own.taps[0] || null, timed = own.timed[0] || null, tag = metric || tap || timed ? null : own.tag;
+      const name = metric?.t || tap?.t || timed?.t || tag, hard = W.hard.some(w => U.has(text, w));
+      const kind = W.kind.exec(text)?.[1] || '';
+
+      // Во сколько лёг и сколько спал, Day не знает: есть только шкалы.
+      const words = core.split(' ').filter(Boolean);
+      if (!tap && !timed && !tag && !W.dayList.test(text) && /^(?:сколько|во сколько|когда)/u.test(text) && words.length && words.every(w => W.sleep.includes(w))) {
+        const scales = P.sleepScales.map(k => DB.metrics.find(x => x.k === k)).filter(Boolean);
+        if (!scales.length) bubble(S.sleep);
+        else ask(S.sleep + ' ' + S.sleepScales.replace('%s', scales.map(x => '«' + x.t + '»').join(', ')), scales.map(x => ({name:x.t, run:() => bubble(todayMarks(date, {metric:x}))})));
+        return true;
+      }
+      // «Сколько у меня шкал», «есть ли счётчик воды», «где стоит тег» — вопросы о том, что человек завёл.
+      if (/^сколько/u.test(text) && kind && !core) {
+        const list = /^шк/u.test(kind) ? DB.metrics.map(x => x.t) : /^сч/u.test(kind) ? DB.taps.map(x => x.t) : /^те/u.test(kind) ? allTags() : DB.sections.map(x => x.t);
+        const forms = /^шк/u.test(kind) ? ['шкала', 'шкалы', 'шкал'] : /^сч/u.test(kind) ? ['счётчик', 'счётчика', 'счётчиков'] : /^те/u.test(kind) ? ['тег', 'тега', 'тегов'] : ['раздел', 'раздела', 'разделов'];
+        bubble('У тебя ' + list.length + ' ' + plural(list.length, forms) + (list.length ? ': ' + list.join(', ') : '') + '.');
+        return true;
+      }
+      if (metric && W.steps.test(text)) { const n = U.choices(metric).length; bubble(n + ' ' + plural(n, ['деление', 'деления', 'делений']) + '. ' + scaleLine(metric)); return true; }
+      const stands = () => {
+        if (metric || tag) return [...DB.sections, DayChatMarks.current()].filter(s => metric ? (s.scales || []).includes(metric.k) : (s.tags || []).includes(tag)).map(s => '«' + s.t + '»');
+        return [];
+      };
+      const kindName = metric ? 'Шкала' : tap ? 'Счётчик' : timed ? 'Тег с временем' : 'Тег';
+      if (name && !hard && (W.place.test(text) || W.exists.test(text) && kind)) {
+        const where = stands();
+        bubble(kindName + ' «' + name + '» — ' + (tap || timed ? 'на главной' : where.length ? 'в ' + plural(where.length, ['разделе', 'разделах', 'разделах']) + ' ' + where.join(', ') : 'сейчас ни в одном разделе не стоит') + '.');
+        return true;
+      }
+
+      const amount = d => tap ? taps(d, tap) : minutes(d, timed);
+      const on = d => metric ? marks(d, metric).some(r => !label || r.label === label) : tag ? tagsOn(d).has(tag) : amount(d) > 0;
+      const head = name + (label ? ' «' + label + '»' : '');
+      if (name && !hard && W.dayList.test(text)) {
+        const p = span_ || {from:shift(today, -29), to:today}, list = days(p.from, p.to).filter(on).reverse();
+        bubble(head + ', ' + span(p.from, p.to) + ': ' + (list.length ? list.length + ' ' + dayWord(list.length) + '. ' + (list.length > 10 ? 'Последние: ' : '') + list.slice(0, 10).map(ruDate).join(', ') : S.none) + '.');
+        return true;
+      }
+      if (name && !hard && !span_ && one && W.when.test(text)) {
+        const d = asked[0] ? (on(asked[0]) ? asked[0] : null) : lastDay(on);
+        if (!d) { bubble(asked[0] ? lead(asked[0]) + head + ': ' + S.none : 'Отметок «' + name + '»' + (label ? ' с подписью «' + label + '»' : '') + ' пока нет.'); return true; }
+        let when = '';
+        if (tap) when = (DB.days[d]?.taps?.[tap.k] || []).map(r => r.t).filter(Boolean).sort().filter((t, i, a) => a.indexOf(t) === i).join(', ') || S.noTime;
+        else if (timed) when = cntLogOf(DB.days[d] || {}, timed.k).filter(r => r.s).map(r => r.s + (r.e ? '–' + r.e : '')).join(', ') || durRu(amount(d)) + ', ' + S.noTime;
+        else if (metric) when = marks(d, metric).filter(r => !label || r.label === label).map(r => '«' + r.section.t + '»' + (r.moment?.time ? ' ' + r.moment.time : '') + ': ' + r.label).join('; ');
+        else when = DayChatMarks.tagsOf(d).filter(r => r.tag === tag).map(r => '«' + r.section.t + '»' + (r.moment?.time ? ' ' + r.moment.time : '')).join(', ');
+        bubble(name + ' — ' + tell(d) + ', ' + when + '.');
+        return true;
+      }
+      if (name && !hard && !span_) {
+        if (tag && one) { const state = tagState(U.without(place.text, W.filler) ? tag + (section ? ' ' + section.t : '') : tag, date, date !== today); if (state) { sayTagState(state); return true; } }
+        const line = d => metric ? todayMarks(d, {metric, section}) : lead(d) + (tag ? 'тег «' + tag + '»: ' + (tagsOn(d).has(tag) ? 'отмечен' : 'не отмечен') : name + ': ' + (!amount(d) ? S.none : tap ? amount(d) : durRu(amount(d))));
+        bubble((one ? [date] : asked).map(line).join('\n'));
+        return true;
+      }
+      // Два дня и «больше» — числа обоих дней, сравнит сам человек.
+      if ((tap || timed) && !one && !span_) { bubble(name + ': ' + asked.map(d => (d === today ? S.now : d === shift(today, -1) ? 'вчера' : ruDate(d)) + ' ' + (amount(d) ? tap ? amount(d) : durRu(amount(d)) : 0)).join(', ')); return true; }
+      if ((tap || timed) && other) {
+        const sum = p => days(p.from, p.to).reduce((n, d) => n + amount(d), 0), put = p => p.name + ' (' + span(p.from, p.to) + ') — ' + (sum(p) ? tap ? sum(p) : durRu(sum(p)) : 0);
+        bubble(name + ': ' + [span_, other].sort((a, b) => a.from < b.from ? -1 : 1).map(put).join(', ') + '.');
+        return true;
+      }
+      if (name) {
+        const show = tail => () => submit((metric ? 'как ' : tag ? 'как часто ' : 'сколько ') + name.toLocaleLowerCase('ru') + ' ' + tail, null, true);
+        if (span_ && !hard && metric) { bubble(scaleSpan(metric, span_)); return true; }
+        if (span_ && !hard) { show(span_.said)(); return true; }
+        ask(S.hard.replace('%s', name), [...(tag ? [] : [{name:S.day, run:show('сегодня')}]), {name:S.week, run:show('за неделю')}, {name:S.month, run:show('за месяц')}]);
+        return true;
+      }
+
+      // Еда, тренировки, сон — из записей соседей, если они видны; часов сна у Day нет.
+      const topic = window.HappyJournal?.topicOf?.(answer, 'day')?.topic;
+      if (topic && !['all', 'marks', 'sleep'].includes(topic)) { const j = journalAnswer(answer); if (j) { bubble([j.title].concat(j.lines).join('\n')); return true; } }
+      // «Что я делал вчера», «что было вчера в обед», «какой у меня день» — отметки дня или раздела.
+      if (!words.length && !hard && !kind && !W.when.test(text) && !W.dayList.test(text)) {
+        if (span_) { bubble(overview(span_)); return true; }
+        // Одно «что было», «где я был» без дня и слов о записях — не вопрос к дневнику.
+        if (!asked.length && !section && !/(?:запис|отме|сохран|чувств|состояни|со мной)/u.test(text)) return false;
+        for (const d of one ? [date] : asked) {
+          const said = todayMarks(d, {section});
+          bubble(said.startsWith('За сегодня') && d !== today ? 'За ' + ruDate(d) + ' отметок нет.' : said);
+        }
+        return true;
+      }
+      // «Когда было хуже всего», «какой день был самым бодрым» — сравнивать дни бот не умеет, показывает шкалу.
+      if (hard && (!words.length || words.every(w => DB.metrics.some(x => U.choices(x).some(o => word(clean(o.label), w)))))) {
+        if (!marked && !W.dayList.test(text) && !/(?:^| )(?:был|была|было|были|день)(?= |$)/u.test(text)) return false;
+        ask(S.hardAny, DB.metrics.slice(0, 4).map(x => ({name:x.t, run:() => bubble(scaleSpan(x, span_ || {from:shift(today, -6), to:today, kind:'week'}))})));
+        return true;
+      }
+      // Такого человек не отмечает: прямо сказать, а не заводить тег из слов вопроса.
+      if (words.length && words.length <= 2 && !hard && (/^(?:сколько|во сколько|есть)(?= )|(?:^| )ли(?= |$)/u.test(text) || W.dayList.test(text))) {
+        if (/^сколько/u.test(text) && (DayQuantity.countQuestion(answer, DayChatMarks.counters(), DayChatMarks.sections(date)) || DayQuantity.durationQuestion(answer, DB.counters))) return false;
+        // Без «?», без дня и без «я» это скорее рассказ («сколько всего навалилось») — как раньше, предложить дневник.
+        if (!marked && !asked.length && !span_ && !kind && !/(?:^| )(?:я|у меня)(?= |$)/u.test(text)) return false;
+        ask(S.unknown.replace('%s', core), [{name:S.btnToday, run:() => bubble(todayMarks(today, {}))},
+          {name:S.btnDiary, run:() => DayChatText.diary(today, answer, {ask, bubble, button})}]);
+        return true;
+      }
+      return false;
+    }
+    if (late) return recordAsk();
+
     let m = P.compare.exec(spoken);
     if (m) {
       const a = dayOf(m[1]), b = dayOf(m[2]);
@@ -3429,8 +3621,11 @@
     m = P.streak.exec(spoken);
     if (m) {
       const tag = tagIn(m[1]), metric = !tag && metricIn(m[1]);
-      if (!tag && !metric) return false;
-      const name = tag || metric.t, on = d => tag ? tagsOn(d).has(tag) : marks(d, metric).length > 0;
+      // Счётчик и тег с временем — тоже: «сколько дней подряд я пил кофе», «… работал» (23.12.2026).
+      const rest = DaySpeech.without(m[1], P.lastSkip), counted = !tag && !metric && rest ? DayQuantity.durationQuestion('сколько ' + rest, DB.counters || []) : null;
+      const read = !tag && !metric && !counted && rest ? DayQuantity.read(rest, DB.taps, DayChatMarks.sections(today)) : null, tap = read?.matches?.length === 1 ? read.matches[0].counter : null;
+      if (!tag && !metric && !counted && !tap) return false;
+      const name = tag || (metric || counted || tap).t, on = d => tag ? tagsOn(d).has(tag) : metric ? marks(d, metric).length > 0 : counted ? minutes(d, counted) > 0 : taps(d, tap) > 0;
       const end = on(today) ? today : shift(today, -1);
       let n = 0, start = end;
       while (on(start) && n < 400) { n++; start = shift(start, -1); }
@@ -4374,7 +4569,7 @@
         // «Что ещё отметим?» — просьба о наблюдении («заведи наблюдение на месяц») это не отметка и не запись дневника.
         if (!prior.textReply) try { if (moreSay(answer, true)) return; } catch (e) { bubble(e.message); return; }
       }
-      else { try { if (relate(answer) || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (DayScaleWords.period.streak.test(DaySpeech.clean(answer)) && periodAsk(answer) || relate(answer) || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
@@ -4394,6 +4589,7 @@
       try { if (clockFix(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (sectionSpan(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (mealSport(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (periodAsk(answer, true)) return; } catch (e) { bubble(e.message); return; }
       try { if (tagAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (scaleAdd(answer)) return; } catch (e) { bubble(e.message); return; }
