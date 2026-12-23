@@ -25,10 +25,10 @@ index 0f6eb77a..41eefc6d 100644
       'Вопрос о здоровье с симптомами или лекарствами (пометка «вопрос о здоровье») — ответ общий, и в нём есть врач: человек спросил сам. Острые признаки на нагрузке — текст безопасности с номером скорой по стране.',
       '', 'Правится `knowledge-ru.json`, потом `python3 bot-libraries/knowledge/build.py` (пишет `shared/happy-knowledge-ru.js` и этот файл). Проверка: `node scripts/check-knowledge.mjs`.', '',
 diff --git a/meal-34/amurio.js b/meal-34/amurio.js
-index d4107349..f10fae5d 100644
+index d4107349..19511318 100644
 --- a/meal-34/amurio.js
 +++ b/meal-34/amurio.js
-@@ -78,24 +78,141 @@ function change(chat,c,t){
+@@ -78,24 +78,151 @@ function change(chat,c,t){
  }
  function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
  function buttons(list,key){return '<div class="mbChips">'+list.map(function(o,i){return '<button type="button" class="chip" data-haiku-ask="'+key+'" data-haiku-opt="'+i+'">'+esc(o)+'</button>'}).join(' ')+'</div>'}
@@ -110,13 +110,19 @@ index d4107349..f10fae5d 100644
 + return !seesFood(m);
 +}
 +/* Правила ответили, но и в базе есть карточка об этом: чей ответ о том, что спросили, решает Haiku. Сразу показываем: помощь и медицинские отказы,
-+   точный ответ базы (S.final), состав продукта («Это справка из базы.»), всё, что изменило дневник, и вопрос самих правил — его ждёт человек. */
++   точный ответ базы (S.final), состав продукта («Это справка из базы.»), всё, что изменило дневник, и вопрос самих правил — его ждёт человек.
++   Беду узнаём ещё раз: такая фраза к Haiku не уходит, в каком бы месте бота на неё ни ответили. */
 +function judged(chat,m,h,was,same){
 + var S=MealBot.state(chat);
-+ if(S.final===m.id||!same||was!==acted(S)||waiting(S)||/^(?:Записал|Добавил|Удалил|Убрал|Заменил|Перен[её]с|Отменил|Вернул|Поставил|Включил|Выключил|Открыл|Сохранил|Готово)/.test(plain(h))||/Это справка из базы\./.test(h)&&!/нет данных для этого продукта/.test(h))return false;
++ if(S.final===m.id||HappyKnowledge.crisis(m.text)||!same||was!==acted(S)||waiting(S)||/^(?:Записал|Добавил|Удалил|Убрал|Заменил|Перен[её]с|Отменил|Вернул|Поставил|Включил|Выключил|Открыл|Сохранил|Готово)/.test(plain(h))||/Это справка из базы\./.test(h)&&!/нет данных для этого продукта/.test(h))return false;
 + return HappyKnowledge.near(follows(chat,m)?lastQA.text+' '+m.text:m.text);
 +}
 +function acted(S){return (S.commits||[]).length+'/'+(S.acts||[]).length}
++/* «Это не про еду, сюда не записал: «живот крутит»» — не ответ, а отсылка в другое приложение. Рассказу о дне («проснулся в семь, погулял») её хватает.
++   На вопрос и жалобу («болит зуб, что выпить», «чувствую себя одиноко») отвечает Haiku, а отсылка остаётся на случай, если ему нечего сказать */
++var ASIDE=/^Это не про еду, сюда не записал/,
++ DAYLOG=/\d|(?:^|[\s,])(?:проснул|встал|л[её]г(?:ла)?(?=[\s,.!]|$)|уснул|заснул|(?:по)?спал|выспал|(?:по|от)?работал|(?:по|про)?гулял|медитировал|(?:по)?читал|принял|был[аи]?(?=[\s,.!]|$)|пробежал|(?:по)?бегал|(?:по|про)?плавал|проплыл|отжал|отжимал|подтянул|подтягивал|приседал|(?:по)?качал|(?:по)?тренировал|(?:по|про)?занимал|сходил|ходил|сделал|про[шй]|прош[её]л|(?:по)?катал|проехал)/i;
++function aside(m,h){return canKnow()&&ASIDE.test(plain(h))&&(asksIt(m.text)||!DAYLOG.test(m.text))}
 +/* ответ правил для Haiku — без кнопок, подписи, скобок и чисел: цифры дневника не уходят, а о чём ответ, видно и так */
 +function hushed(t){return String(t||'').replace(/&nbsp;/g,' ').replace(/\s*\([^)]*\)/g,'').replace(/\d+(?:[.,:\s–-]\d+)*/g,'…').slice(0,300)}
 +function ruleSays(h){return hushed(spoken(h))}
@@ -140,7 +146,8 @@ index d4107349..f10fae5d 100644
 +  body={mode:'know',text:q,now:t,via:m.voice?'voice':'chat',v:B.version(),titles:all.map(function(e){return e.q}),
 +   cards:B.top(back?back.text+' '+q:q).map(function(x){var i=all.findIndex(function(e){return e.id===x.id});return {n:i+1,a:all[i].a||'Срочно: звонить в скорую.'}})};
 + if(back)body.previous={text:back.text,answer:back.title||hushed(back.answer),card:!!back.title};
-+ if(rule)body.rule=ruleSays(rule);
++ var away=!!rule&&ASIDE.test(plain(rule));
++ if(rule&&!away)body.rule=ruleSays(rule);
 + var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},KWAIT);
 + if(at)try{var r=await fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify(body),signal:stop.signal});
 +  j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
@@ -152,6 +159,8 @@ index d4107349..f10fae5d 100644
 +  lastQA={ms:nowMs,text:q,answer:spoken(h),title:title,from:title?'':'<p>'+esc(from||KSAY.under)+'</p>',id:slot.id,know:true};
 +  show(chat,slot,h+(d?meta(j):''),ctx)};
 + var line=function(a,b){return '<p>'+esc(a)+'</p><p class="mlHint">'+esc((b?b+' ':'')+KSAY.kept)+'</p>'};
++ var again=slot.vague?'<p>'+esc(slot.vague)+'</p>':'';
++ if(!d&&again){show(chat,slot,again,ctx);return}
 + if(!d){   /* нет входа, доступа, связи или ответа — как без Haiku: ответ правил, карточка по словам или честное «не знаю» */
 +  if(rule){say(rule+'<p class="mlHint">Правила бота · без Haiku · $0</p>');return}
 +  var e=B.find(q);if(e){html=MealBot.knowCard(e.id);title=e.q}
@@ -168,14 +177,15 @@ index d4107349..f10fae5d 100644
 + }
 + if(d.do==='fact'&&d.text){say(line(d.text,KSAY.fact),KSAY.plain);return}
 + if(d.do==='doctor'){say(line(KSAY.doctor));return}
-+ if(d.do==='off'){say(line(KSAY.off));return}
++ if(d.do==='off'&&again){show(chat,slot,again+meta(j),ctx);return}
++ if(d.do==='off'){say(away?rule:line(KSAY.off));return}
 + slot.text='Ищу в интернете';ctx.render();
 + return webTurn(chat,q,ctx,slot,at,t,{ask:d.ask,id:j.gap_id,v:B.version()});
 +}
  /* журнал разговоров: что копия в итоге показала (текст ответа без кнопок и подписи) */
  function outcome(tr,html){
   var d=document.createElement('div');d.innerHTML=html;
-@@ -350,7 +467,9 @@ function heardText(t){
+@@ -350,7 +477,9 @@ function heardText(t){
   CTX=CTX||DEF();
   if(isTalk(t)&&talkTurn(chat,m,CTX))return;   // «привет», «спасибо» голосом — тоже правилами, как текстом
   if(halfTurn(chat,m,CTX))return;
@@ -185,7 +195,7 @@ index d4107349..f10fae5d 100644
   turn(chat,t,CTX,m);
  }
  function listen(){
-@@ -487,6 +606,16 @@ function initVoiceChat(){
+@@ -487,6 +616,18 @@ function initVoiceChat(){
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initVoiceChat);else initVoiceChat();
  setTimeout(preloadVoice,3000);
@@ -193,6 +203,8 @@ index d4107349..f10fae5d 100644
 +function askish(m,text){
 + return canKnow()&&!ORDER.test(text)&&(asksIt(text)||habit(text)||/\?\s*$/.test(text)||(HappyKnowledge.near(text)||!TAKEN.test(text)&&!PART.test(text))&&!seesFood(Object.assign({},m,{text:text})));
 +}
++/* не обрывок записи («вчера вечером», «двести грамм»), а сказанная целиком мысль */
++function remark(t){return !PART.test(t)&&!TAKEN.test(t)&&(String(t).trim().split(/\s+/).length>2||HappyKnowledge.near(t))}
 +/* Разбор назвал фразу вопросом. На вопрос правила отвечают без записи еды; остальное они, как и раньше, разбирают целиком: Haiku мог ошибиться,
 +   а запись теряться не должна */
 +function byRules(ctx,m,text){
@@ -202,13 +214,15 @@ index d4107349..f10fae5d 100644
  async function turn(chat,text,ctx,m){
   var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Amurio думает'};
   chat.msgs.push(slot);chat.busy++;ctx.render();
-@@ -505,20 +634,23 @@ async function turn(chat,text,ctx,m){
+@@ -505,20 +646,25 @@ async function turn(chat,text,ctx,m){
   NOTE=[];if(j.turn_id)slot.turn={id:j.turn_id,at:at};
   var res=j.result,h='',ask=null,wrote=false;
   var acts=(res.commands||[]).filter(function(c){return c.op!=='none'});
 - if(QUESTION[res.kind]&&!acts.length&&ctx.respond&&m){
-+ /* «чувствую себя одиноко»: разбор видит, что фраза не о еде и не о приложении, записывать нечего — чем ответить, решает knowTurn */
-+ var off=res.kind==='off_topic'&&!!m&&canKnow()&&!ORDER.test(m.text);
++ /* «чувствую себя одиноко»: разбор видит, что фраза не о еде и не о приложении, записывать нечего — чем ответить, решает knowTurn.
++    «в виноградном соке тоже есть танины» разбор не понял: это замечание, а не запись, на него годится короткая справка. Нечего сказать — прежнее «Повтори, что съел?» */
++ var vague=res.kind==='unclear'&&!!m&&canKnow()&&remark(m.text),off=(res.kind==='off_topic'||vague)&&!!m&&canKnow()&&!ORDER.test(m.text);
++ if(vague)slot.vague=res.reply;
 + if((QUESTION[res.kind]||off)&&!acts.length&&ctx.respond&&m){
    /* вопрос — сначала бот приложения: «Как готовить», состав, записи дневника */
 -  var bh='';try{bh=ctx.respond(m)||''}catch(e){bh=''}
@@ -233,7 +247,7 @@ index d4107349..f10fae5d 100644
    if(res.kind!=='records_question'){slot.text='Ищу в интернете';ctx.render();return webTurn(chat,text,ctx,slot,at,t)}
    show(chat,slot,(bh||'<p>Не нашёл ответа.</p>')+meta(j),ctx);return;
   }
-@@ -584,6 +716,7 @@ function talkTurn(chat,m,ctx){
+@@ -584,6 +730,7 @@ function talkTurn(chat,m,ctx){
  function askLike(t){t=String(t||'').toLowerCase().trim();return /\?[\s.!…]*$/.test(t)||/^(?:а\s+|и\s+|слушай[,\s]+)?(?:ты\s+)?(?:можешь|сможешь|умеешь|мог\s+бы|сколько|какой|какая|какое|какие|что|почему|зачем|как|где|когда|можно|хватит|хватило|достаточно|посмотри|найди|узнай)(?=[\s,]|$)/.test(t)}
  function rulesOwn(chat,m){
   if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
@@ -241,7 +255,7 @@ index d4107349..f10fae5d 100644
   var S=MealBot.state(chat);
   /* открыта карточка «не нашёл X», а человек спрашивает («ты можешь посмотреть вальшнеп в интернете, хотя бы сколько белка?») — это не ответ
      карточке: вопрос идёт обычным путём, правила о составе или Haiku и поиск (17.12.2026; было: правила писали «В базе нет: «посмотреть…»») */
-@@ -599,17 +732,22 @@ function rulesOwn(chat,m){
+@@ -599,17 +746,23 @@ function rulesOwn(chat,m){
   if(MealBot.minusLike&&MealBot.minusLike(m.text))return true;
   /* одна мера без еды («Тарелка», «одну миску») — переспрашивают правила («тарелка — чего?»), тогда и ответ разбирают они (11.12.2026: ответ «Суп шурпа» на вопрос Haiku дал лишнюю соль) */
   if(/^[\s,]*(?:(?:одн[аауо]|одну|ещ[её])\s+)?(?:больш\S*\s+|маленьк\S*\s+|глубок\S*\s+)?(?:тарелк|миск|чашк|кружк|стакан|порци|пиал|бокал|кус(?:ок|очек|ка|ки)|ложк|половник)\S*[\s.,!?…]*$/i.test(m.text))return true;
@@ -255,6 +269,7 @@ index d4107349..f10fae5d 100644
 + var t=localNow(),today=t.slice(0,10),before=allIds(),h='',asks=!!svc&&knowAsk(chat,m),was=acted(MealBot.state(chat));
 + NOTE=[];try{h=ctx.respond(svc?Object.assign({},m,{serviceOnly:true,haiku:canKnow()}):m)||''}catch(e){h=''}
   if(!h||svc&&(NOANS.test(plain(h))||SVCNO.test(plain(h))))return false;
++ if(svc&&!pending&&aside(m,h)&&was===acted(MealBot.state(chat))){knowTurn(chat,m,ctx,m.text,null,h);return true}
   var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
    var f=findItem(id);if(f)NOTE.push('Записал: '+nameOf(f.item)+(f.item.q!=null?' '+f.item.q+' '+(f.item.u||''):'')+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
 + if(asks&&judged(chat,m,h,was,Object.keys(before).sort().join()===Object.keys(after).sort().join())){knowTurn(chat,m,ctx,m.text,null,h);return true}
@@ -267,7 +282,7 @@ index d4107349..f10fae5d 100644
   show(chat,slot,h+'<p class="mlHint">Правила бота · без Haiku · $0</p>',ctx);return true;
  }
  /* бот ответил сам — команда, справка, данные приложения («поставь 1800 калорий», «вес 82», «удали последнее»): отвечают правила (08.12.2026, пачка 3 настроек).
-@@ -638,5 +776,5 @@ async function spendShow(){
+@@ -638,5 +791,5 @@ async function spendShow(){
  }
  (function(){var sw=document.getElementById('mealAmurioSwitch');if(sw)sw.addEventListener('change',function(){setTimeout(spendShow,50)})})();
  setTimeout(spendShow,1500);
@@ -352,14 +367,14 @@ index 66a32395..4973ce62 100644
 +  return {knowCard:knowCard,adopt:botAdopt,missList:missGet,oil:{info:oilInfo,toggle:oilToggle,follow:oilFollow},help:function(t){ try{ return !!appHelp(t) }catch(e){ return false } },minusLike:minusLike,hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
  })();
 diff --git a/rules/meal.md b/rules/meal.md
-index 8d47a79d..4a9e6d25 100644
+index 8d47a79d..42fd0444 100644
 --- a/rules/meal.md
 +++ b/rules/meal.md
 @@ -36,3 +36,4 @@ Meal правят несколько исполнителей, правило о
  
  - Service worker Meal обслуживает только папку своего выпуска.
  - Общая база знаний ботов (Астамур, 21.12.2026): вопросы о том, как связаны сон, еда, тренировки, вода, вес и самочувствие. Путь вопроса — `shared/happy-know.js` (вопрос, а не запись; свои темы на четырёх языках; вне знаний — модель в лаборатории и журнал вопросов). Ответы на русском берёт из базы `shared/happy-knowledge.js` (данные `shared/happy-knowledge-ru.js`, исходник и документ источников — `bot-libraries/knowledge/`): один, самый подходящий ответ, источники и строка, что и в каком приложении можно отметить. Вопрос о своих записях («сколько кофе за неделю») и запись («спал 5 часов») базе не отдаются. Ответы — своими словами по справочникам госорганов здравоохранения и страховых для населения, научные обзоры — подкрепление; врач — только на медицинский вопрос. Вопрос о составе продукта («сколько белка в твороге») база не берёт: его разбирает Meal по каталогу.
-+- Вопрос в чате с включённым Amurio (23.12.2026): первыми отвечают правила. Промолчали они или ответили, но похожая карточка есть и в базе знаний, — чем ответить, решает Haiku: ответ правил, карточка базы, короткая справка из общеизвестного, «к врачу», поиск по нашему списку сайтов, «не наша тема» или номер экстренной помощи, если правила не узнали тревожную фразу. Телефон прикладывает оглавление базы, пять самых похожих карточек (`HappyKnowledge.top`) и ответ правил без чисел; карточку с источниками показывает сам, Haiku её не переписывает. Без Haiku сразу отвечают: тревожная и опасная фраза, вопрос из базы слово в слово, состав продукта, всё, что изменило дневник. Нет связи, входа или ответа Haiku — остаётся ответ правил. Инструкция — `supabase/functions/meal-bot-model/know.ts`, её проверка — `bot-libraries/knowledge/haiku/`. Вопрос без ответа в базе и каждый поиск — строка в журнале пробелов `ai_shared.amurio_gaps`, без аккаунта и личных подробностей; по ней решаем: дополнить базу, поправить инструкцию, поправить интерфейс или ничего не менять.
++- Вопрос в чате с включённым Amurio (23.12.2026): первыми отвечают правила. Промолчали они или ответили, но похожая карточка есть и в базе знаний, — чем ответить, решает Haiku: ответ правил, карточка базы, короткая справка из общеизвестного, «к врачу», поиск по нашему списку сайтов, «не наша тема» или номер экстренной помощи, если правила не узнали тревожную фразу. Телефон прикладывает оглавление базы, пять самых похожих карточек (`HappyKnowledge.top`) и ответ правил без чисел; карточку с источниками показывает сам, Haiku её не переписывает. Без Haiku сразу отвечают: тревожная и опасная фраза, вопрос из базы слово в слово, состав продукта, всё, что изменило дневник. Привычка («ем мало овощей»), жалоба и замечание о еде («в соке тоже есть танины») — не запись: в дневник не идут, на них отвечает Haiku. Обрывок фразы («без сахара») бот по-прежнему просит повторить. Нет связи, входа или ответа Haiku — остаётся ответ правил. Инструкция — `supabase/functions/meal-bot-model/know.ts`, её проверка — `bot-libraries/knowledge/haiku/`. Вопрос без ответа в базе и каждый поиск — строка в журнале пробелов `ai_shared.amurio_gaps`, без аккаунта и личных подробностей; по ней решаем: дополнить базу, поправить инструкцию, поправить интерфейс или ничего не менять.
 diff --git a/scripts/README.md b/scripts/README.md
 index 7e7eaad0..1e8ab4b8 100644
 --- a/scripts/README.md

@@ -18,21 +18,23 @@ if (!['files', 'server', 'score'].includes(cmd) || !dir) { console.log('node run
 fs.mkdirSync(dir, { recursive: true });
 const file = (name) => path.join(dir, name), read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
-// База знаний, какой её видит телефон.
-const ctx = { localStorage: { getItem: () => null, setItem() {} }, Intl, Date, JSON, Set, Map, Math }; ctx.globalThis = ctx; vm.createContext(ctx);
-const run = (f) => vm.runInContext(fs.readFileSync(path.join(root, 'shared', f), 'utf8'), ctx);
-run('happy-knowledge-ru.js'); run('happy-knowledge.js');
-const E = ctx.HappyKnowledgeData.E, K = ctx.HappyKnowledge, titles = E.map((e) => e.q), number = (id) => E.findIndex((e) => e.id === id) + 1;
+// База знаний, какой её видит телефон. Вторая такая же (spare) — для фраз, которые сами записаны в карточке: из неё их на время вопроса убирают.
+function phone() {
+  const ctx = { localStorage: { getItem: () => null, setItem() {} }, Intl, Date, JSON, Set, Map, Math }; ctx.globalThis = ctx; vm.createContext(ctx);
+  for (const f of ['happy-knowledge-ru.js', 'happy-knowledge.js']) vm.runInContext(fs.readFileSync(path.join(root, 'shared', f), 'utf8'), ctx);
+  return ctx;
+}
+const base = phone(), spare = phone(), K = base.HappyKnowledge, E = base.HappyKnowledgeData.E, titles = E.map((e) => e.q), number = (id) => E.findIndex((e) => e.id === id) + 1;
 const key = (s) => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim();
+const known = new Set(E.flatMap((e) => [e.q, ...(e.x || [])].map(key)));
 // Пять самых похожих карточек, когда самой фразы среди примеров карточки нет.
 function five(q, prev) {
-  const k = key(q);
-  ctx.HappyKnowledgeData.E = E.map((e) => {
-    const x = (e.x || []).filter((s) => key(s) !== k), own = key(e.q) === k;
-    return own ? { ...e, q: x[0] || e.q, x: x.slice(1) } : x.length === (e.x || []).length ? e : { ...e, x };
+  const k = key(q), own = known.has(k);
+  if (own) spare.HappyKnowledgeData.E = E.map((e) => {
+    const x = (e.x || []).filter((s) => key(s) !== k);
+    return key(e.q) === k ? { ...e, q: x[0] || e.q, x: x.slice(1) } : x.length === (e.x || []).length ? e : { ...e, x };
   });
-  const list = K.top(prev ? prev[0] + ' ' + q : q).map((c) => number(c.id));
-  ctx.HappyKnowledgeData.E = E;
+  const list = (own ? spare : base).HappyKnowledge.top(prev ? prev[0] + ' ' + q : q).map((c) => number(c.id));
   return list.map((n) => ({ n, a: E[n - 1].a || 'Срочно: звонить в скорую.' }));
 }
 const phrases = read(path.join(here, 'phrases-ru.json')).map((x, i) => {
