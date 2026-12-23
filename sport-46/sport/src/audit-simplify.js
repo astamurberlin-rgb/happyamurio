@@ -203,7 +203,7 @@ renderJournal=function(){
 function exerciseCountLabel(n){return n+' '+(n%10===1&&n%100!==11?'упражнение':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'упражнения':'упражнений');}
 function exerciseListMarkup(q,action){
  const arr=filteredExercises(String(q??'').trim()),ids=new Set(state.favoriteExercises||[]),fav=arr.filter(e=>ids.has(e.id)),rest=arr.filter(e=>!ids.has(e.id));
- return `${fav.length?`<div class="section-title"><h2>Избранные упражнения</h2></div><div class="exercise-list">${fav.map(e=>exerciseCard(e,action)).join('')}</div><div class="section-title"><h2>Упражнения</h2></div>`:''}<div class="library-count">${exerciseCountLabel(arr.length)}</div><div class="exercise-list">${rest.map(e=>exerciseCard(e,action)).join('')||(!arr.length?'<div class="empty">Ничего не найдено.</div>':'')}</div>`;
+ return sportIconLazy(`${fav.length?`<div class="section-title"><h2>Избранные упражнения</h2></div><div class="exercise-list">${fav.map(e=>exerciseCard(e,action)).join('')}</div><div class="section-title"><h2>Упражнения</h2></div>`:''}<div class="library-count">${exerciseCountLabel(arr.length)}</div><div class="exercise-list">${rest.map(e=>exerciseCard(e,action)).join('')||(!arr.length?'<div class="empty">Ничего не найдено.</div>':'')}</div>`);
 }
 libraryResults=function(){return exerciseListMarkup(query,'exercise-detail');};
 function exercisePool(){return allExercises().filter(e=>librarySport==='all'||exerciseSports(e).includes(librarySport));}

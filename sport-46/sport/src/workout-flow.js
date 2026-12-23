@@ -297,7 +297,7 @@ workoutFlowPreview=function(t){
 };
 function wfPlanCloseMenu(){document.querySelectorAll('.wf-plan-menu').forEach(m=>m.remove());}
 function wfPlanAddPicker(id){
- const list=q=>`<div class="exercise-list">${templateExerciseResults(q).slice(0,80).map(e=>exerciseCard(e,'wf-plan-pick')).join('')||'<p class="empty">Ничего не найдено.</p>'}</div>`;
+ const list=q=>sportIconLazy(`<div class="exercise-list">${templateExerciseResults(q).slice(0,80).map(e=>exerciseCard(e,'wf-plan-pick')).join('')||'<p class="empty">Ничего не найдено.</p>'}</div>`);
  openSheet('Добавить упражнение',`<label class="search">${icon('magnifying-glass')}<input id="wf-plan-search" placeholder="Название, оборудование…" aria-label="Поиск упражнения"></label><div id="wf-plan-results" data-wf-plan-target="${esc(id)}">${list('')}</div>`);
  const input=document.getElementById('wf-plan-search');input?.addEventListener('input',()=>{document.getElementById('wf-plan-results').innerHTML=list(input.value);});
 }
@@ -696,7 +696,7 @@ function wfCatRefresh(form){
  // Без поиска — первые 12 и «Показать все», чтобы кнопки внизу списка не уезжали за сотню строк.
  if(!q.trim()&&!wfFiltersOn()&&box.dataset.open!=='1')list.innerHTML='';
  else{const found=wfCatFound(q),all=q.trim()||box.dataset.all==='1',shown=all?found:found.slice(0,12);
-  list.innerHTML=found.length?shown.map(e=>wfCatRow(e,ids.includes(e.id),'wf-cat-add')).join('')+(shown.length<found.length?`<button type="button" class="text-btn wf-cat-more" data-action="wf-cat-more">Показать все упражнения · ${found.length}</button>`:''):'<p class="empty">Ничего не найдено.</p>';}
+  list.innerHTML=sportIconLazy(found.length?shown.map(e=>wfCatRow(e,ids.includes(e.id),'wf-cat-add')).join('')+(shown.length<found.length?`<button type="button" class="text-btn wf-cat-more" data-action="wf-cat-more">Показать все упражнения · ${found.length}</button>`:''):'<p class="empty">Ничего не найдено.</p>');}
  const actions=form.querySelector('.template-actions');if(actions)actions.hidden=!count;
  const empty=form.querySelector('.wf-start-empty');if(empty)empty.hidden=!!count;
 }

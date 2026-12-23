@@ -9,6 +9,11 @@ function sportCardIcon(id){return sportCardSources.has(id)?'card:'+id:''}
 // экрана, и те ждали в общей очереди. Теперь сначала грузится экран (событие load), потом остальные по SPORT_ICON_WARM_BATCH
 // за раз, с низким приоритетом и в паузах между кадрами. Рисунки, которые экран уже взял, повторно не запрашиваются.
 const sportIconWarm=[],SPORT_ICON_WARM_BATCH=4;
+// 23.12.2026, поиск: какие рисунки уже есть в памяти. Готовые в списках рисуются сразу, остальные — только у видимых
+// строк (loading="lazy"): длинный список после первой буквы не запрашивает сотни картинок ниже экрана.
+const sportIconReady=new Set();
+globalThis.document?.addEventListener?.('load',ev=>{const t=ev.target;if(t?.classList?.contains('sport-icon'))sportIconReady.add(t.getAttribute('src'))},true);
+function sportIconLazy(html){return String(html).replace(/<img class="icon sport-icon" src=\x22([^\x22]*)\x22/g,(m,src)=>sportIconReady.has(src.replaceAll('&amp;','&'))?m:m+' loading="lazy" decoding="async"')}
 function sportIconsWarm(){
  if(sportIconWarm.length||typeof Image!=='function')return;
  const doc=globalThis.document,taken=new Set();
@@ -17,14 +22,14 @@ function sportIconsWarm(){
  for(const item of sportIconFiles){
   const img=new Image();img.decoding='async';if('fetchPriority' in img)img.fetchPriority='low';sportIconWarm.push(img);
   let url=item.src;try{url=new URL(item.src,location.href).href}catch{}
-  if(taken.has(url)){img.src=item.src;continue}
+  if(taken.has(url)){img.src=item.src;img.decode?.().then(()=>sportIconReady.add(item.src),()=>{});continue}
   queue.push([img,item.src]);
  }
  const idle=globalThis.requestIdleCallback?fn=>requestIdleCallback(fn,{timeout:1000}):fn=>setTimeout(fn,30);
  const next=()=>{
   const entry=queue.shift();if(!entry)return;
   const [img,src]=entry,done=()=>idle(next);
-  img.src=src;(img.decode?img.decode():Promise.resolve()).then(done,done);
+  img.src=src;(img.decode?img.decode():Promise.resolve()).then(()=>{sportIconReady.add(src);done()},done);
  };
  for(let i=0;i<SPORT_ICON_WARM_BATCH;i++)next();
 }

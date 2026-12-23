@@ -3805,6 +3805,11 @@ function sportCardIcon(id){return sportCardSources.has(id)?'card:'+id:''}
 // экрана, и те ждали в общей очереди. Теперь сначала грузится экран (событие load), потом остальные по SPORT_ICON_WARM_BATCH
 // за раз, с низким приоритетом и в паузах между кадрами. Рисунки, которые экран уже взял, повторно не запрашиваются.
 const sportIconWarm=[],SPORT_ICON_WARM_BATCH=4;
+// 23.12.2026, поиск: какие рисунки уже есть в памяти. Готовые в списках рисуются сразу, остальные — только у видимых
+// строк (loading="lazy"): длинный список после первой буквы не запрашивает сотни картинок ниже экрана.
+const sportIconReady=new Set();
+globalThis.document?.addEventListener?.('load',ev=>{const t=ev.target;if(t?.classList?.contains('sport-icon'))sportIconReady.add(t.getAttribute('src'))},true);
+function sportIconLazy(html){return String(html).replace(/<img class="icon sport-icon" src=\x22([^\x22]*)\x22/g,(m,src)=>sportIconReady.has(src.replaceAll('&amp;','&'))?m:m+' loading="lazy" decoding="async"')}
 function sportIconsWarm(){
  if(sportIconWarm.length||typeof Image!=='function')return;
  const doc=globalThis.document,taken=new Set();
@@ -3813,14 +3818,14 @@ function sportIconsWarm(){
  for(const item of sportIconFiles){
   const img=new Image();img.decoding='async';if('fetchPriority' in img)img.fetchPriority='low';sportIconWarm.push(img);
   let url=item.src;try{url=new URL(item.src,location.href).href}catch{}
-  if(taken.has(url)){img.src=item.src;continue}
+  if(taken.has(url)){img.src=item.src;img.decode?.().then(()=>sportIconReady.add(item.src),()=>{});continue}
   queue.push([img,item.src]);
  }
  const idle=globalThis.requestIdleCallback?fn=>requestIdleCallback(fn,{timeout:1000}):fn=>setTimeout(fn,30);
  const next=()=>{
   const entry=queue.shift();if(!entry)return;
   const [img,src]=entry,done=()=>idle(next);
-  img.src=src;(img.decode?img.decode():Promise.resolve()).then(done,done);
+  img.src=src;(img.decode?img.decode():Promise.resolve()).then(()=>{sportIconReady.add(src);done()},done);
  };
  for(let i=0;i<SPORT_ICON_WARM_BATCH;i++)next();
 }
@@ -5202,7 +5207,7 @@ case'delete-workout':{const old=state.workouts.find(w=>w.id===id);state.workouts
 case'export':downloadData();break;case'connections':openSheet('Пульс и Apple Здоровье',`<p class="sheet-info">В нативном приложении датчик будет давать текущий пульс, а итог тренировки — сохраняться в Apple Здоровье. Здесь можно проверить только интерфейс.</p><div class="source-note">Одна тренировка — одна запись. Если её уже записывает другое приложение, Happy Sport должен связать журнал с этой сессией, чтобы не создавать дубль.</div><p class="fineprint">Получение показаний с конкретных часов и наушников требует отдельной проверки интеграции на устройстве.</p>`);break;
 case'about':openSheet('Happy Sport · прототип 1',`<p class="sheet-info">Дневник упражнений с голосовым и текстовым вводом, своими тренировками и библиотекой.</p><div class="card"><div class="setting-row"><b>Работает сейчас</b></div><p class="sub">Начало и завершение тренировки, подходы и заметки, разминка и заминка, библиотека, собственные упражнения и тренировки, замеры, история, локальное сохранение и выгрузка.</p></div><div class="card" style="margin-top:12px"><div class="setting-row"><b>Пока демонстрация</b></div><p class="sub">Пульс, энергия и связь с Happy Meal. Разбор фраз упрощён; полноценный ИИ, HealthKit и синхронизация между устройствами ещё не подключены.</p></div><p class="fineprint">Основа каталога: 121 самостоятельно систематизированное упражнение, 7 кардио-действий и 2 упражнения из твоих записей. Иконки — Phosphor (MIT). Видео упражнений — Your Move (ymove.app).</p>`);break;
 }});
-document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='library-search'){query=t.value;$('#library-results').innerHTML=libraryResults()}if(t.id==='picker-search')$('#picker-results').innerHTML=allExercises().filter(e=>matches(e,t.value)).slice(0,35).map(e=>exerciseCard(e,'pick-exercise')).join('')||'<div class="empty">Ничего не найдено. Можно создать своё упражнение.</div>';if(t.dataset.set&&state.active){const [ei,si,key]=t.dataset.set.split(','),s=state.active.exercises[+ei].sets[+si],val=Math.max(0,Number(t.value)||0);s[key==='minutes'?'seconds':key]=key==='minutes'?val*60:val;persist()}if(t.dataset.exNote!=null){state.active.exercises[+t.dataset.exNote].notes=t.value;persist()}if(t.id==='active-note'){state.active.notes=t.value;persist()}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='library-search'){query=t.value;$('#library-results').innerHTML=libraryResults()}if(t.id==='picker-search')$('#picker-results').innerHTML=sportIconLazy(allExercises().filter(e=>matches(e,t.value)).slice(0,35).map(e=>exerciseCard(e,'pick-exercise')).join('')||'<div class="empty">Ничего не найдено. Можно создать своё упражнение.</div>');if(t.dataset.set&&state.active){const [ei,si,key]=t.dataset.set.split(','),s=state.active.exercises[+ei].sets[+si],val=Math.max(0,Number(t.value)||0);s[key==='minutes'?'seconds':key]=key==='minutes'?val*60:val;persist()}if(t.dataset.exNote!=null){state.active.exercises[+t.dataset.exNote].notes=t.value;persist()}if(t.id==='active-note'){state.active.notes=t.value;persist()}});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='day-picker'){selectedDate=t.value;render()}if(t.id==='demo-pulse'){state.demoPulse=t.checked;persist()}if(t.dataset.setType){const [ei,si]=t.dataset.setType.split(',').map(Number);state.active.exercises[ei].sets[si].type=t.value;persist()}});
 document.addEventListener('submit',ev=>{const form=ev.target;ev.preventDefault();const f=new FormData(form),get=k=>String(f.get(k)||''),error=t=>{$('#form-error').textContent=t};
 if(form.id==='workout-form'){const start=get('start'),end=get('end'),mode=form.dataset.mode;if(mode==='active'){if(start>localNow()){error('Начало текущей тренировки не может быть в будущем.');return}state.active.start=start;state.active.title=get('title').trim();state.active.icon=workoutIconValue(f.get('icon'));persist();closeSheet();render();return}if(end<start){error('Окончание должно быть позже начала. Можно выбрать следующий день.');return}let w;if(mode==='finish'){w=clone(state.active);closeWorkoutPause(w,end);w.exercises=w.exercises.map(e=>({...e,sets:e.sets.filter(s=>s.done)})).filter(e=>e.sets.length||e.timerResults?.length);state.active=null}else if(mode==='edit')w=state.workouts.find(x=>x.id===form.dataset.id);else w={id:'manual-'+Date.now(),kind:get('kind'),source:'Моя запись',exercises:[],demo:false,warnings:[]};Object.assign(w,{title:get('title').trim(),icon:workoutIconValue(f.get('icon')),start,end,notes:get('notes'),duration:workoutActiveSeconds(w,start,end)});if(mode==='edit'){w.source+=' · время/заметка изменены';w.warnings=[]}else state.workouts.push(w);persist();detailId=w.id;goto('detail');toast('Тренировка сохранена в журнале');return}
@@ -10577,7 +10582,7 @@ renderJournal=function(){
 function exerciseCountLabel(n){return n+' '+(n%10===1&&n%100!==11?'упражнение':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'упражнения':'упражнений');}
 function exerciseListMarkup(q,action){
  const arr=filteredExercises(String(q??'').trim()),ids=new Set(state.favoriteExercises||[]),fav=arr.filter(e=>ids.has(e.id)),rest=arr.filter(e=>!ids.has(e.id));
- return `${fav.length?`<div class="section-title"><h2>Избранные упражнения</h2></div><div class="exercise-list">${fav.map(e=>exerciseCard(e,action)).join('')}</div><div class="section-title"><h2>Упражнения</h2></div>`:''}<div class="library-count">${exerciseCountLabel(arr.length)}</div><div class="exercise-list">${rest.map(e=>exerciseCard(e,action)).join('')||(!arr.length?'<div class="empty">Ничего не найдено.</div>':'')}</div>`;
+ return sportIconLazy(`${fav.length?`<div class="section-title"><h2>Избранные упражнения</h2></div><div class="exercise-list">${fav.map(e=>exerciseCard(e,action)).join('')}</div><div class="section-title"><h2>Упражнения</h2></div>`:''}<div class="library-count">${exerciseCountLabel(arr.length)}</div><div class="exercise-list">${rest.map(e=>exerciseCard(e,action)).join('')||(!arr.length?'<div class="empty">Ничего не найдено.</div>':'')}</div>`);
 }
 libraryResults=function(){return exerciseListMarkup(query,'exercise-detail');};
 function exercisePool(){return allExercises().filter(e=>librarySport==='all'||exerciseSports(e).includes(librarySport));}
@@ -12226,7 +12231,7 @@ workoutFlowPreview=function(t){
 };
 function wfPlanCloseMenu(){document.querySelectorAll('.wf-plan-menu').forEach(m=>m.remove());}
 function wfPlanAddPicker(id){
- const list=q=>`<div class="exercise-list">${templateExerciseResults(q).slice(0,80).map(e=>exerciseCard(e,'wf-plan-pick')).join('')||'<p class="empty">Ничего не найдено.</p>'}</div>`;
+ const list=q=>sportIconLazy(`<div class="exercise-list">${templateExerciseResults(q).slice(0,80).map(e=>exerciseCard(e,'wf-plan-pick')).join('')||'<p class="empty">Ничего не найдено.</p>'}</div>`);
  openSheet('Добавить упражнение',`<label class="search">${icon('magnifying-glass')}<input id="wf-plan-search" placeholder="Название, оборудование…" aria-label="Поиск упражнения"></label><div id="wf-plan-results" data-wf-plan-target="${esc(id)}">${list('')}</div>`);
  const input=document.getElementById('wf-plan-search');input?.addEventListener('input',()=>{document.getElementById('wf-plan-results').innerHTML=list(input.value);});
 }
@@ -12625,7 +12630,7 @@ function wfCatRefresh(form){
  // Без поиска — первые 12 и «Показать все», чтобы кнопки внизу списка не уезжали за сотню строк.
  if(!q.trim()&&!wfFiltersOn()&&box.dataset.open!=='1')list.innerHTML='';
  else{const found=wfCatFound(q),all=q.trim()||box.dataset.all==='1',shown=all?found:found.slice(0,12);
-  list.innerHTML=found.length?shown.map(e=>wfCatRow(e,ids.includes(e.id),'wf-cat-add')).join('')+(shown.length<found.length?`<button type="button" class="text-btn wf-cat-more" data-action="wf-cat-more">Показать все упражнения · ${found.length}</button>`:''):'<p class="empty">Ничего не найдено.</p>';}
+  list.innerHTML=sportIconLazy(found.length?shown.map(e=>wfCatRow(e,ids.includes(e.id),'wf-cat-add')).join('')+(shown.length<found.length?`<button type="button" class="text-btn wf-cat-more" data-action="wf-cat-more">Показать все упражнения · ${found.length}</button>`:''):'<p class="empty">Ничего не найдено.</p>');}
  const actions=form.querySelector('.template-actions');if(actions)actions.hidden=!count;
  const empty=form.querySelector('.wf-start-empty');if(empty)empty.hidden=!!count;
 }
