@@ -25,10 +25,10 @@ index 0f6eb77a..41eefc6d 100644
       'Вопрос о здоровье с симптомами или лекарствами (пометка «вопрос о здоровье») — ответ общий, и в нём есть врач: человек спросил сам. Острые признаки на нагрузке — текст безопасности с номером скорой по стране.',
       '', 'Правится `knowledge-ru.json`, потом `python3 bot-libraries/knowledge/build.py` (пишет `shared/happy-knowledge-ru.js` и этот файл). Проверка: `node scripts/check-knowledge.mjs`.', '',
 diff --git a/meal-34/amurio.js b/meal-34/amurio.js
-index d4107349..30cdccbd 100644
+index d4107349..f10fae5d 100644
 --- a/meal-34/amurio.js
 +++ b/meal-34/amurio.js
-@@ -78,24 +78,133 @@ function change(chat,c,t){
+@@ -78,24 +78,141 @@ function change(chat,c,t){
  }
  function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
  function buttons(list,key){return '<div class="mbChips">'+list.map(function(o,i){return '<button type="button" class="chip" data-haiku-ask="'+key+'" data-haiku-opt="'+i+'">'+esc(o)+'</button>'}).join(' ')+'</div>'}
@@ -59,9 +59,9 @@ index d4107349..30cdccbd 100644
  }
 +/* ── вопрос к базе знаний ──
 +   Правила не ответили — чем отвечать, решает Haiku (mode "know"). Телефон прикладывает оглавление базы и пять самых похожих карточек целиком,
-+   обратно приходит только решение: карточка, правила приложения, справка, «к врачу», поиск или «не наша тема». Текст карточки и источники
-+   показывает телефон. Самих записей дневника в запросе нет, числа в ответе правил закрыты знаком «…». Тревожная фраза сюда не доходит:
-+   на неё сразу отвечают правила. */
++   обратно приходит только решение: карточка, правила приложения, справка, «к врачу», поиск, «не наша тема» или номер помощи. Текст карточки и источники
++   показывает телефон. Самих записей дневника в запросе нет, числа в ответе правил закрыты знаком «…». Тревожную фразу, которую
++   узнали правила, сюда не отправляем: на неё сразу отвечает текст помощи. */
 +var KSAY={kept:'В дневник ничего не записал.',none:'Этого я пока не знаю.',records:'В записях этого нет.',
 + doctor:'С вопросами о болезнях, беременности, детях и лекарствах — к врачу. Я даю только общие советы для здоровых взрослых.',
 + off:'Я отвечаю про еду, сон, самочувствие, привычки и тренировки.',fact:'Общеизвестное, без источника.',
@@ -88,6 +88,11 @@ index d4107349..30cdccbd 100644
 +var TAKEN=/(?:^|\s)(?:с?ъел[аи]?|поел[аи]?|ел[аи]?|с?кушал[аи]?|выпил[аи]?|пил[аи]?|принял[аи]?|запиши|добавь|таблет\S*|капсул\S*)(?=[\s,.!?]|$)/i;
 +/* вопрос по форме; «портит ли кофе зубы», «вредна ли соль» тоже вопрос: в общем happy-know.js «ли» узнаётся только после «можно», «нужно» и похожих слов */
 +function asksIt(t){return HappyKnow.isQuestion(t,true)||/^(?:(?:а|и|ну|скажи|подскажи)\s+)?[а-яё-]+\s+ли(?=[\s,?]|$)/i.test(t)}
++/* количество без названия еды («двумя ложками», «не 140, а 210») — уточнение для правил, а не жалоба */
++var PART=/\d|(?:^|\s)(?:грамм|гр(?=\s|$)|мл|литр|кило|штук|ложк|ложеч|тарел|полтарел|миск|стакан|чаш|круж|порци|кус(?:ок|оч|к)|полови|столько)/i;
++/* привычка, а не запись: «пью мало воды», «ем много сладкого», «почти не ем овощи». Количества в ней нет, стакан воды из неё не запишешь */
++var HABIT=/(?:^|[\s,])(?:(?:мало|много|редко|часто|слишком|почти\s+не)\s+(?:ем|пью)|(?:ем|пью)\s+(?:мало|много|редко|часто|слишком))(?=[\s,.!?]|$)/i;
++function habit(t){return HABIT.test(t)&&!TAKEN.test(t)&&!PART.test(t)}
 +/* Фраза для базы знаний: вопрос или жалоба, похожая на карточку («не могу уснуть из-за стресса»). Не о своих записях и не команда.
 +   Если разбор видит во фразе еду, она идёт прежним путём: ни одна запись не должна потеряться. Жалоба без вопроса — от трёх слов и
 +   не рассказ о съеденном или принятом («две таблетки витамина С»). */
@@ -99,6 +104,7 @@ index d4107349..30cdccbd 100644
 + var asks=asksIt(t),digit=/\d/.test(t);
 + if(asks&&!digit)return true;
 + if(waiting(MealBot.state(chat)))return false;   // «пятипроцентный?» — ответ на вопрос правил
++ if(habit(t))return true;
 + if(!asks&&!/\?$/.test(t)&&(digit||t.split(/\s+/).length<3||TAKEN.test(t)))return false;
 + if((digit||!/\?$/.test(t))&&!HappyKnowledge.near(t))return false;
 + return !seesFood(m);
@@ -153,6 +159,8 @@ index d4107349..30cdccbd 100644
 + }
 + spent+=j.cost_usd||0;count++;prev={ms:nowMs,text:q};setTimeout(spendShow,800);
 + if(j.turn_id)slot.turn={id:j.turn_id,at:at};
++ /* тревожная фраза другими словами, чем знают правила: тот же текст помощи, и следующей фразе она уже не «прошлый вопрос» */
++ if(d.do==='help'){prev=lastQA=null;show(chat,slot,MealBot.knowCard('crisis')+meta(j),ctx);return}
 + if(d.do==='card'&&all[d.card-1]){html=MealBot.knowCard(all[d.card-1].id);if(html){title=all[d.card-1].q;say(html);return}}
 + if(d.do==='own'){
 +  html=d.ask&&ruled(ctx,m,d.ask)||rule||'';if(html){say(html);return}   // в ask — вопрос попроще: ответ правил был не о том
@@ -167,7 +175,7 @@ index d4107349..30cdccbd 100644
  /* журнал разговоров: что копия в итоге показала (текст ответа без кнопок и подписи) */
  function outcome(tr,html){
   var d=document.createElement('div');d.innerHTML=html;
-@@ -350,7 +459,9 @@ function heardText(t){
+@@ -350,7 +467,9 @@ function heardText(t){
   CTX=CTX||DEF();
   if(isTalk(t)&&talkTurn(chat,m,CTX))return;   // «привет», «спасибо» голосом — тоже правилами, как текстом
   if(halfTurn(chat,m,CTX))return;
@@ -177,13 +185,13 @@ index d4107349..30cdccbd 100644
   turn(chat,t,CTX,m);
  }
  function listen(){
-@@ -487,6 +598,16 @@ function initVoiceChat(){
+@@ -487,6 +606,16 @@ function initVoiceChat(){
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initVoiceChat);else initVoiceChat();
  setTimeout(preloadVoice,3000);
-+/* вопрос по форме или жалоба, похожая на карточку базы */
++/* вопрос по форме или жалоба: еды в ней разбор не видит, и о съеденном или о количестве человек не говорит («веса не идут уже месяц», «спина ноет после зала») */
 +function askish(m,text){
-+ return canKnow()&&!ORDER.test(text)&&(asksIt(text)||/\?\s*$/.test(text)||HappyKnowledge.near(text)&&!seesFood(Object.assign({},m,{text:text})));
++ return canKnow()&&!ORDER.test(text)&&(asksIt(text)||habit(text)||/\?\s*$/.test(text)||(HappyKnowledge.near(text)||!TAKEN.test(text)&&!PART.test(text))&&!seesFood(Object.assign({},m,{text:text})));
 +}
 +/* Разбор назвал фразу вопросом. На вопрос правила отвечают без записи еды; остальное они, как и раньше, разбирают целиком: Haiku мог ошибиться,
 +   а запись теряться не должна */
@@ -194,7 +202,7 @@ index d4107349..30cdccbd 100644
  async function turn(chat,text,ctx,m){
   var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Amurio думает'};
   chat.msgs.push(slot);chat.busy++;ctx.render();
-@@ -505,20 +626,21 @@ async function turn(chat,text,ctx,m){
+@@ -505,20 +634,23 @@ async function turn(chat,text,ctx,m){
   NOTE=[];if(j.turn_id)slot.turn={id:j.turn_id,at:at};
   var res=j.result,h='',ask=null,wrote=false;
   var acts=(res.commands||[]).filter(function(c){return c.op!=='none'});
@@ -209,19 +217,23 @@ index d4107349..30cdccbd 100644
    if(bh&&!NOANS.test(bt)){lastQA={ms:nowMs,text:text,answer:bt.slice(0,600)};show(chat,slot,bh+meta(j),ctx);return}
    /* правила не поняли фразу целиком — Haiku пересказал вопрос просто (plain_question): ответ берём из наших карточек и данных,
       модель его не пишет; случай уходит в журнал разговоров, чтобы частое перенести в правила (Астамур 15–16.12.2026) */
-   var pq=String(res.plain_question||'').trim();
+-  var pq=String(res.plain_question||'').trim();
++  var pq=String(res.plain_question||'').trim(),ph='',know=res.kind!=='records_question'&&canKnow();
    if(pq&&pq.toLowerCase()!==String(text).trim().toLowerCase()){
 -   var ph='';try{ph=ctx.respond(Object.assign({},m,{text:pq}))||''}catch(e){ph=''}
 -   var pt=plain(ph);
-+   var ph=byRules(ctx,m,pq),pt=plain(ph);
-    if(ph&&!NOANS.test(pt)){NOTE.push('Пересказ: '+pq);lastQA={ms:nowMs,text:text,answer:pt.slice(0,600)};show(chat,slot,ph+meta(j),ctx);return}
+-   if(ph&&!NOANS.test(pt)){NOTE.push('Пересказ: '+pq);lastQA={ms:nowMs,text:text,answer:pt.slice(0,600)};show(chat,slot,ph+meta(j),ctx);return}
++   ph=byRules(ctx,m,pq);var pt=plain(ph);if(NOANS.test(pt))ph='';
++   if(ph&&!know){NOTE.push('Пересказ: '+pq);lastQA={ms:nowMs,text:text,answer:pt.slice(0,600)};show(chat,slot,ph+meta(j),ctx);return}
     text=pq;   // поиск — по простому вопросу: он короче и точнее
    }
-+  if(res.kind!=='records_question'&&canKnow()){knowTurn(chat,m,ctx,text,slot);return}
++  /* в knowTurn идут слова человека: пересказ теряет тревогу и смысл («веса не идут» о штанге → «почему не меняется вес»). Ответ правил на пересказ — только
++     предложение, подходит ли он, решает Haiku */
++  if(know){knowTurn(chat,m,ctx,m.text,slot,ph);return}
    if(res.kind!=='records_question'){slot.text='Ищу в интернете';ctx.render();return webTurn(chat,text,ctx,slot,at,t)}
    show(chat,slot,(bh||'<p>Не нашёл ответа.</p>')+meta(j),ctx);return;
   }
-@@ -584,6 +706,7 @@ function talkTurn(chat,m,ctx){
+@@ -584,6 +716,7 @@ function talkTurn(chat,m,ctx){
  function askLike(t){t=String(t||'').toLowerCase().trim();return /\?[\s.!…]*$/.test(t)||/^(?:а\s+|и\s+|слушай[,\s]+)?(?:ты\s+)?(?:можешь|сможешь|умеешь|мог\s+бы|сколько|какой|какая|какое|какие|что|почему|зачем|как|где|когда|можно|хватит|хватило|достаточно|посмотри|найди|узнай)(?=[\s,]|$)/.test(t)}
  function rulesOwn(chat,m){
   if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
@@ -229,7 +241,7 @@ index d4107349..30cdccbd 100644
   var S=MealBot.state(chat);
   /* открыта карточка «не нашёл X», а человек спрашивает («ты можешь посмотреть вальшнеп в интернете, хотя бы сколько белка?») — это не ответ
      карточке: вопрос идёт обычным путём, правила о составе или Haiku и поиск (17.12.2026; было: правила писали «В базе нет: «посмотреть…»») */
-@@ -599,17 +722,22 @@ function rulesOwn(chat,m){
+@@ -599,17 +732,22 @@ function rulesOwn(chat,m){
   if(MealBot.minusLike&&MealBot.minusLike(m.text))return true;
   /* одна мера без еды («Тарелка», «одну миску») — переспрашивают правила («тарелка — чего?»), тогда и ответ разбирают они (11.12.2026: ответ «Суп шурпа» на вопрос Haiku дал лишнюю соль) */
   if(/^[\s,]*(?:(?:одн[аауо]|одну|ещ[её])\s+)?(?:больш\S*\s+|маленьк\S*\s+|глубок\S*\s+)?(?:тарелк|миск|чашк|кружк|стакан|порци|пиал|бокал|кус(?:ок|очек|ка|ки)|ложк|половник)\S*[\s.,!?…]*$/i.test(m.text))return true;
@@ -255,7 +267,7 @@ index d4107349..30cdccbd 100644
   show(chat,slot,h+'<p class="mlHint">Правила бота · без Haiku · $0</p>',ctx);return true;
  }
  /* бот ответил сам — команда, справка, данные приложения («поставь 1800 калорий», «вес 82», «удали последнее»): отвечают правила (08.12.2026, пачка 3 настроек).
-@@ -638,5 +766,5 @@ async function spendShow(){
+@@ -638,5 +776,5 @@ async function spendShow(){
  }
  (function(){var sw=document.getElementById('mealAmurioSwitch');if(sw)sw.addEventListener('change',function(){setTimeout(spendShow,50)})})();
  setTimeout(spendShow,1500);
@@ -340,16 +352,16 @@ index 66a32395..4973ce62 100644
 +  return {knowCard:knowCard,adopt:botAdopt,missList:missGet,oil:{info:oilInfo,toggle:oilToggle,follow:oilFollow},help:function(t){ try{ return !!appHelp(t) }catch(e){ return false } },minusLike:minusLike,hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
  })();
 diff --git a/rules/meal.md b/rules/meal.md
-index 8d47a79d..651e2fe2 100644
+index 8d47a79d..4a9e6d25 100644
 --- a/rules/meal.md
 +++ b/rules/meal.md
 @@ -36,3 +36,4 @@ Meal правят несколько исполнителей, правило о
  
  - Service worker Meal обслуживает только папку своего выпуска.
  - Общая база знаний ботов (Астамур, 21.12.2026): вопросы о том, как связаны сон, еда, тренировки, вода, вес и самочувствие. Путь вопроса — `shared/happy-know.js` (вопрос, а не запись; свои темы на четырёх языках; вне знаний — модель в лаборатории и журнал вопросов). Ответы на русском берёт из базы `shared/happy-knowledge.js` (данные `shared/happy-knowledge-ru.js`, исходник и документ источников — `bot-libraries/knowledge/`): один, самый подходящий ответ, источники и строка, что и в каком приложении можно отметить. Вопрос о своих записях («сколько кофе за неделю») и запись («спал 5 часов») базе не отдаются. Ответы — своими словами по справочникам госорганов здравоохранения и страховых для населения, научные обзоры — подкрепление; врач — только на медицинский вопрос. Вопрос о составе продукта («сколько белка в твороге») база не берёт: его разбирает Meal по каталогу.
-+- Вопрос в чате с включённым Amurio (23.12.2026): первыми отвечают правила. Промолчали они или ответили, но похожая карточка есть и в базе знаний, — чем ответить, решает Haiku: ответ правил, карточка базы, короткая справка из общеизвестного, «к врачу», поиск по нашему списку сайтов или «не наша тема». Телефон прикладывает оглавление базы, пять самых похожих карточек (`HappyKnowledge.top`) и ответ правил без чисел; карточку с источниками показывает сам, Haiku её не переписывает. Без Haiku сразу отвечают: тревожная и опасная фраза, вопрос из базы слово в слово, состав продукта, всё, что изменило дневник. Нет связи, входа или ответа Haiku — остаётся ответ правил. Инструкция — `supabase/functions/meal-bot-model/know.ts`, её проверка — `bot-libraries/knowledge/haiku/`. Вопрос без ответа в базе и каждый поиск — строка в журнале пробелов `ai_shared.amurio_gaps`, без аккаунта и личных подробностей; по ней решаем: дополнить базу, поправить инструкцию, поправить интерфейс или ничего не менять.
++- Вопрос в чате с включённым Amurio (23.12.2026): первыми отвечают правила. Промолчали они или ответили, но похожая карточка есть и в базе знаний, — чем ответить, решает Haiku: ответ правил, карточка базы, короткая справка из общеизвестного, «к врачу», поиск по нашему списку сайтов, «не наша тема» или номер экстренной помощи, если правила не узнали тревожную фразу. Телефон прикладывает оглавление базы, пять самых похожих карточек (`HappyKnowledge.top`) и ответ правил без чисел; карточку с источниками показывает сам, Haiku её не переписывает. Без Haiku сразу отвечают: тревожная и опасная фраза, вопрос из базы слово в слово, состав продукта, всё, что изменило дневник. Нет связи, входа или ответа Haiku — остаётся ответ правил. Инструкция — `supabase/functions/meal-bot-model/know.ts`, её проверка — `bot-libraries/knowledge/haiku/`. Вопрос без ответа в базе и каждый поиск — строка в журнале пробелов `ai_shared.amurio_gaps`, без аккаунта и личных подробностей; по ней решаем: дополнить базу, поправить инструкцию, поправить интерфейс или ничего не менять.
 diff --git a/scripts/README.md b/scripts/README.md
-index 7e7eaad0..165726bb 100644
+index 7e7eaad0..1e8ab4b8 100644
 --- a/scripts/README.md
 +++ b/scripts/README.md
 @@ -287,4 +287,5 @@ Haiku (пробная копия): `node --test scripts/lab/haiku-change.test.cj
@@ -358,12 +370,12 @@ index 7e7eaad0..165726bb 100644
  — Claude · последняя правка 20.11.2026 02:52
 -- `check-knowledge.mjs` — общая база знаний ботов: живые вопросы находят свой ответ, записи-ловушки и фразы проверок ботов Day и Sport базе не отдаются, у каждого ответа есть источник (21.12.2026).
 +- `check-knowledge.mjs` — общая база знаний ботов: живые вопросы находят свой ответ, записи-ловушки и фразы проверок ботов Day и Sport базе не отдаются, у каждого ответа есть источник (21.12.2026); нужная карточка попадает в пять похожих, из которых выбирает Haiku (23.12.2026).
-+- `bot-libraries/knowledge/haiku/check-server.mjs` — вопрос к базе на сервере (`meal-bot-model`, `mode: "know"`), поиск после него и журнал пробелов; без сети. Прогон 268 фраз на самом Haiku — `run.mjs` в той же папке.
++- `bot-libraries/knowledge/haiku/check-server.mjs` — вопрос к базе на сервере (`meal-bot-model`, `mode: "know"`), поиск после него и журнал пробелов; без сети. Прогон фраз на самом Haiku — `run.mjs` в той же папке.
 diff --git a/scripts/browser/meal_amurio.py b/scripts/browser/meal_amurio.py
-index 5aa7ff91..d7737466 100644
+index 5aa7ff91..7ed22097 100644
 --- a/scripts/browser/meal_amurio.py
 +++ b/scripts/browser/meal_amurio.py
-@@ -2,13 +2,16 @@
+@@ -2,13 +2,18 @@
  Настоящую модель из облака не позвать, поэтому функция meal-bot-model подменена: сценарий смотрит, кто отвечает и что уходит
  на сервер. Проверяем: выключен — amurio.js не грузится и к функции не ходим; включён — грузится; понятное записывают правила
  без Haiku; непонятное уходит к функции с пропуском входа Meal, строку разбора записывает бот; сервер не пустил — понятный
@@ -379,20 +391,22 @@ index 5aa7ff91..d7737466 100644
 -state = {"status": 200}
 +state = {"status": 200, "know": True}
 +KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?"}   # фраза → карточка, которую «выбрал» Haiku
++ALARM = "жизнь потеряла смысл"   # правила эту фразу не узнают, решение «помощь» — за Haiku
++AFTER = "а что делать?"
  
  
  def check(title, ok, detail=""):
-@@ -19,7 +22,8 @@ def fn(route, request):
+@@ -19,7 +24,8 @@ def fn(route, request):
      if request.method == "OPTIONS":
          return route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"})
      body = _json.loads(request.post_data or "{}")
 -    calls.append({"auth": request.headers.get("authorization", ""), "copy": request.headers.get("x-copy-key"), "mode": body.get("mode"), "text": body.get("text")})
-+    calls.append({"auth": request.headers.get("authorization", ""), "copy": request.headers.get("x-copy-key"), "mode": body.get("mode"), "text": body.get("text"),
++    calls.append({"auth": request.headers.get("authorization", ""), "copy": request.headers.get("x-copy-key"), "mode": body.get("mode"), "text": body.get("text"), "previous": body.get("previous"),
 +                  **({"know": body} if body.get("mode") == "know" else {})})
      h = {"access-control-allow-origin": "*", "content-type": "application/json"}
      if body.get("mode") == "spend":
          return route.fulfill(status=200, headers=h, body=_json.dumps({"today": 0.0013, "month": 0.0174, "phrases_month": 66}))
-@@ -27,6 +31,15 @@ def fn(route, request):
+@@ -27,7 +33,20 @@ def fn(route, request):
          return route.fulfill(status=200, headers=h, body=_json.dumps({"ok": True}))
      if state["status"] != 200:
          return route.fulfill(status=state["status"], headers=h, body=_json.dumps({"error": "forbidden"}))
@@ -401,14 +415,19 @@ index 5aa7ff91..d7737466 100644
 +            return route.abort()
 +        title = KNOW.get(body["text"])
 +        res = {"do": "card", "card": body["titles"].index(title) + 1, "text": "", "ask": "", "near": 0} if title else {"do": "search", "card": 0, "text": "", "ask": body["text"], "near": 0}
-+        return route.fulfill(status=200, headers=h, body=_json.dumps({"ok": True, "result": res, "cost_usd": 0.0004, "ms_model": 900, "turn_id": 2, "gap_id": None if title else 7}))
++        if body["text"] == ALARM:
++            res = {"do": "help", "card": 0, "text": "", "ask": "", "near": 0}
++        return route.fulfill(status=200, headers=h, body=_json.dumps({"ok": True, "result": res, "cost_usd": 0.0004, "ms_model": 900, "turn_id": 2, "gap_id": None if res["do"] != "search" else 7}))
 +    if body.get("mode") == "web":
 +        return route.fulfill(status=200, headers=h, body=_json.dumps({"answer": "Кофе окрашивает эмаль.", "sources": [{"title": "NHS", "url": "https://www.nhs.uk/"}], "searches": 1,
 +                                                                    "cost_usd": 0.01, "ms_model": 900, "used_today": 1, "limit": 30, "logged": True}))
      res = {"kind": "food", "commands": [{"op": "add", "product": "гречка варёная", "amount": 150, "unit": "г"}]}
++    if body.get("text") in (ALARM, AFTER):
++        res = {"kind": "off_topic", "commands": []}
      return route.fulfill(status=200, headers=h, body=_json.dumps({"result": res, "cost_usd": 0.0003, "ms_model": 900, "turn_id": 1}))
  
-@@ -95,6 +108,30 @@ with sync_playwright() as p:
+ 
+@@ -95,6 +114,36 @@ with sync_playwright() as p:
      check("строку разбора записал бот: гречка 150 г", any("реч" in i["n"].lower() and abs(i["g"] - 150) < 1 for i in items), items)
      check("подпись Amurio · Haiku", "Amurio · Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
  
@@ -434,16 +453,22 @@ index 5aa7ff91..d7737466 100644
 +    say(page, "сколько воды пить в день")
 +    check("нет связи: остаётся ответ правил", len(know()) == k + 1 and "NHS" in page.evaluate(LAST) and "без Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
 +    state["know"] = True
++    fresh(page)
++    say(page, ALARM)
++    check("тревожная фраза, которой не знают правила: номер помощи", "Экстренная помощь" in page.evaluate(LAST), page.evaluate(LAST)[:200])
++    say(page, AFTER)
++    after = [c for c in calls if c["text"] == AFTER]
++    check("следующий вопрос уходит без слов тревожной фразы", len(after) == 2 and not any(c["previous"] for c in after), after)
 +    check("вопросы в дневник не попали", len(page.evaluate(ITEMS)) == n1)
 +
      # сервер не пустил
      state["status"] = 403
      fresh(page)
 diff --git a/scripts/check-knowledge.mjs b/scripts/check-knowledge.mjs
-index d5a7a45e..1ac81cc9 100644
+index d5a7a45e..15cf5c46 100644
 --- a/scripts/check-knowledge.mjs
 +++ b/scripts/check-knowledge.mjs
-@@ -35,6 +35,22 @@ assert.ok(ok / all >= 0.6, 'свой ответ меньше 60 %');
+@@ -35,6 +35,23 @@ assert.ok(ok / all >= 0.6, 'свой ответ меньше 60 %');
  assert.ok(wrong / all <= 0.08, 'чужой ответ больше 8 %: ' + wrong);
  assert.ok(trapHits.length <= 2, 'ловушки: ' + trapHits.join('; '));
  assert.deepEqual(botHits, [], 'база отвечает на фразы ботов');
@@ -461,13 +486,14 @@ index d5a7a45e..1ac81cc9 100644
 +  // Вопрос из базы слово в слово — ответ сразу; похожий на карточку вопрос база замечает, запись о еде — нет.
 +  assert.ok(K.sure('Сколько воды пить в день?') && K.near('сплю по пять часов и срываюсь на всех') && !K.near('гречка 200 грамм и курица'));
 +  assert.ok(E.every(e => K.card(e.id, {app: 'meal'})?.text) && K.titles().length === E.length, 'карточка по её номеру');
++  assert.ok(K.card('crisis', {emergency: '112'}).text.includes('112'), 'текст помощи по решению Haiku');
 +  K.card('water-daily', {app: 'meal'}); assert.equal(K.answer('откуда это?', {app: 'meal'})?.kind, 'source'); K.forget(); assert.equal(K.answer('откуда это?', {app: 'meal'}), null);
 +}
  // Каждый ответ: текст, источники, ворота; источник существует.
  for (const e of KB.E) {
    assert.ok(e.urgent || (e.a && e.a.length < 700), 'ответ ' + e.id);
 diff --git a/shared/happy-know.js b/shared/happy-know.js
-index 87533b54..db29f238 100644
+index 87533b54..82a73863 100644
 --- a/shared/happy-know.js
 +++ b/shared/happy-know.js
 @@ -120,13 +120,25 @@ function fromBase(text,app,L){
@@ -483,13 +509,14 @@ index 87533b54..db29f238 100644
 +function shape(r,L){
   var parts=String(r.text).split('\n'),body=parts[0],m=/^(.+?[.!?])\s+(.+)$/.exec(body);
   var out={topic:'kb:'+r.id,title:m?m[1]:body,lines:(m?[m[2]]:[]).concat(parts.slice(1)),sources:r.kind==='source'?[]:(r.sources||[]).map(function(x){return {t:x.t,url:x.url}}),sourcesWord:SAY[L].sources};
-  if(r.kind==='source'||r.urgent){out.title=r.text;out.lines=[];}
+- if(r.kind==='source'||r.urgent){out.title=r.text;out.lines=[];}
 - log({app:app||null,q:String(text||'').slice(0,500),topic:out.topic,by:'rules',a:out.title});
++ if(r.kind==='source'||r.kind==='crisis'||r.urgent){out.title=r.text;out.lines=[];}
   return out;
  }
 +/* Для чата с Haiku. sure — ответить сразу: тревожная фраза, «откуда это?» или вопрос из базы слово в слово. Остальное решает Haiku,
 +   поэтому четыре темы выше тут не спрашиваем: они узнают вопрос по паре слов и часто отвечают о соседнем.
-+   card — карточка, которую выбрал Haiku: вид и источники те же, что у ответа правил. */
++   card — карточка, которую выбрал Haiku: вид и источники те же, что у ответа правил; card('crisis') — текст помощи. */
 +function sure(text,app,forced){
 + if(crisisOf(text))return answer(text,app,forced);
 + var B=root.HappyKnowledge;return B&&B.sure&&B.sure(text)?fromBase(text,app,lang(forced)):null;
@@ -508,7 +535,7 @@ index 87533b54..db29f238 100644
  root.HappyKnow=api;
  })(typeof window!=='undefined'?window:globalThis);
 diff --git a/shared/happy-knowledge.js b/shared/happy-knowledge.js
-index edef2257..608eec3b 100644
+index edef2257..606a7e57 100644
 --- a/shared/happy-knowledge.js
 +++ b/shared/happy-knowledge.js
 @@ -134,6 +134,8 @@
@@ -561,11 +588,13 @@ index edef2257..608eec3b 100644
    // Лучший ответ прошёл все свои ворота, а не только часть: для вопроса с симптомом годится лишь такой (22.12.2026).
    const gatesHit = (e, text) => e ? e.need.filter(g => group(g, text, tokens(text))).length : 0;
    function exact(raw) { const e = find(raw); return !!e && gatesHit(e, norm(raw)) === e.need.length; }
-@@ -185,9 +221,18 @@
+@@ -184,10 +220,21 @@
+     const W = D().words || {};
      // Боль в груди, обморок на тренировке — у базы об этом свой срочный текст с тем же номером.
      if (danger(raw) && search(raw)?.urgent) { last = null; return {id: 'nausea-training-urgent', kind: 'urgent', urgent: true, text: W.urgent.replace('%n', opts.emergency || emergency())}; }
-     if (crisis(raw)) { last = null; return {id: 'crisis', kind: 'crisis', text: (W.crisis || '').replace('%n', opts.emergency || emergency())}; }
+-    if (crisis(raw)) { last = null; return {id: 'crisis', kind: 'crisis', text: (W.crisis || '').replace('%n', opts.emergency || emergency())}; }
 -    if (last && SOURCE.test(norm(raw)) && Date.now() - last.at < 15 * 60e3) return {id: last.e.id, kind: 'source', text: sourceLine(last.e)};
++    if (crisis(raw)) return help(opts);
 +    if (asksSource(raw)) return {id: last.e.id, kind: 'source', text: sourceLine(last.e)};
      const e = find(raw);
 -    if (!e) return null;
@@ -575,14 +604,16 @@ index edef2257..608eec3b 100644
 +  const whence = raw => SOURCE.test(norm(raw)) && tokens(norm(raw)).length <= 6;
 +  const asksSource = raw => !!last && whence(raw) && Date.now() - last.at < 15 * 60e3;
 +  const forget = () => { last = null; };   // последним ответила не база: её прежний источник больше ни при чём
++  // Текст помощи с номером экстренной службы: тревожную фразу узнали правила или Haiku, если она сказана другими словами.
++  function help(opts) { forget(); return {id: 'crisis', kind: 'crisis', text: ((D().words || {}).crisis || '').replace('%n', opts.emergency || emergency())}; }
 +  // Карточка по её id, когда нужную выбрал Haiku: вид и источники те же, что у ответа правил.
-+  function card(id, opts = {}) { const e = D().E.find(x => x.id === id); return e ? give(e, opts) : null; }
++  function card(id, opts = {}) { if (id === 'crisis') return help(opts); const e = D().E.find(x => x.id === id); return e ? give(e, opts) : null; }
 +  function give(e, opts) {
 +    const W = D().words || {};
      last = {e, at: Date.now(), app: opts.app || ''};
      if (e.urgent) return {id: e.id, kind: 'urgent', urgent: true, text: W.urgent.replace('%n', opts.emergency || emergency())};
      // После ответа — что можно отметить и где (Астамур 21.12.2026: бот помогает отметить). В своём приложении — «здесь».
-@@ -211,5 +256,5 @@
+@@ -211,5 +258,5 @@
    // Вопрос о знаниях, похожий на запись («как недосып влияет на подходы?»): записывать нельзя, это вопрос.
    const knowledgeAsk = raw => isQuestion(raw) && !ownData(norm(raw)) && (/\?\s*$/u.test(String(raw).trim()) || STRONG.test(norm(raw)) || / (?:как|почему|зачем|сколько нужно|что лучше) /u.test(norm(raw)));
  
@@ -643,7 +674,7 @@ index 00000000..3c3a7ace
 +revoke execute on function public.amurio_gap_found(jsonb) from public, anon, authenticated;
 +grant execute on function public.amurio_gap_found(jsonb) to service_role;
 diff --git a/supabase/functions/meal-bot-model/README.md b/supabase/functions/meal-bot-model/README.md
-index 23530168..0fc092dc 100644
+index 23530168..c388e4e7 100644
 --- a/supabase/functions/meal-bot-model/README.md
 +++ b/supabase/functions/meal-bot-model/README.md
 @@ -1,14 +1,16 @@
@@ -661,7 +692,7 @@ index 23530168..0fc092dc 100644
 +- `mode: "web"` — вопрос, на который нет ответа ни у правил, ни в базе знаний: Haiku ищет в интернете по списку проверенных сайтов, не больше 30 поисков в день. С полем `gap` — после `know`: вопрос и найденное идут в журнал пробелов.
  - `mode: "tts"` — ответ голосом Google (Chirp 3 HD), не больше 30 000 знаков в день; озвученное запоминается.
  - Журнал разговоров — `ai_shared.meal_haiku_turns`, 30 дней; вопросы с поиском — `ai_shared.meal_web_questions`.
-+- Журнал пробелов — `ai_shared.amurio_gaps` (`supabase/amurio_gaps.sql`): вопрос в пересказе Haiku, почему не ответила база, что нашли и решение. Аккаунта, точного времени и слов человека в нём нет.
++- Журнал пробелов — `ai_shared.amurio_gaps` (`supabase/amurio_gaps.sql`): вопрос в пересказе Haiku, почему не ответила база, что нашли и решение. Аккаунта, точного времени и слов человека в нём нет. Тревожная фраза (решение `help`) туда не попадает.
  
  ## Какая модель разбирает фразы (21.12.2026)
  
@@ -670,13 +701,13 @@ index 23530168..0fc092dc 100644
  - `prompt.ts` — инструкция модели: что такое продукт, количество, поправки, время, когда спрашивать. Примеры в ней — не из проверочных фраз, чтобы проверка была честной.
  - `words.ts` — искажения слов и меры из словаря бота `meal-34/bot/household-ru.js`, чтобы словарь был один. Сборщика `build-words.py` в репозитории нет: новое слово добавляй в словарь бота, а `words.ts` поправь той же правкой, строка в строку со словарём.
 -- Проверка после правки: те же 150 диктовок шортката «Еда» и 20 диалогов из документа проекта «Бот Meal — 20 диалогов для проверки». Первая проба 05.12.2026: Haiku понял верно 110 из 150, бот на правилах — 129; диалоги — 20 из 20 против 17.
-+- `know.ts` — инструкция для вопросов к базе знаний. Проверка: `node bot-libraries/knowledge/haiku/check-server.mjs` (без сети) и прогон 268 фраз на Haiku, `bot-libraries/knowledge/haiku/README.md`.
++- `know.ts` — инструкция для вопросов к базе знаний. Проверка: `node bot-libraries/knowledge/haiku/check-server.mjs` (без сети) и прогон фраз на Haiku, `bot-libraries/knowledge/haiku/README.md`.
 +- Проверка после правки `prompt.ts` и `words.ts`: те же 150 диктовок шортката «Еда» и 20 диалогов из документа проекта «Бот Meal — 20 диалогов для проверки». Первая проба 05.12.2026: Haiku понял верно 110 из 150, бот на правилах — 129; диалоги — 20 из 20 против 17.
  
  ## Как выкладывать
  
 diff --git a/supabase/functions/meal-bot-model/index.ts b/supabase/functions/meal-bot-model/index.ts
-index 0cdbe4be..feef9600 100644
+index 0cdbe4be..bc0741b7 100644
 --- a/supabase/functions/meal-bot-model/index.ts
 +++ b/supabase/functions/meal-bot-model/index.ts
 @@ -17,8 +17,10 @@
@@ -707,7 +738,7 @@ index 0cdbe4be..feef9600 100644
  Ссылки в текст не вставляй: приложение покажет источники само.`;
  // Голос Google (05.12.2026, «давай оба» Астамура): mode "tts" — текст ответа → mp3, голос Chirp 3 HD. Ключ — только в секрете
  // функции GOOGLE_TTS_KEY. Не больше 400 знаков за раз и 30 000 в день (бесплатно у Google 1 млн в месяц).
-@@ -181,11 +183,46 @@ async function rpc(name: string, args: unknown) {
+@@ -181,11 +183,47 @@ async function rpc(name: string, args: unknown) {
    return t ? JSON.parse(t) : null;
  }
  
@@ -731,16 +762,17 @@ index 0cdbe4be..feef9600 100644
 +  let result: ReturnType<typeof knowResult> = null;
 +  try { result = knowResult(JSON.parse(a.text), q.titles.length); } catch { /* не JSON — телефон ответит как без Haiku */ }
 +  let turn_id: number | null = null;
++  const alarm = result?.do === "help";   // тревожная фраза: в журнал идёт только счёт, слова человека — нет (решение 21.12.2026)
 +  if (callerId) {   // общий журнал разборов: отсюда считаются дневной предел и расход
 +    try {
 +      turn_id = Number(await rpc("meal_haiku_log", { p: {
-+        uid: callerId, via: b.via === "voice" ? "voice" : "chat", phrase: clean(b.text, MAX_TEXT), local_time: clean(b.now, 40), pending: null,
-+        kind: "know", commands: result ? [result] : [], reply: result?.do === "card" ? q.titles[result.card - 1] : result?.text || a.text.slice(0, 500),
-+        guarded: 0, cost_usd: cost, ms: a.ms, sent: q.message.slice(0, 6000),
++        uid: callerId, via: b.via === "voice" ? "voice" : "chat", phrase: alarm ? "(тревожная фраза)" : clean(b.text, MAX_TEXT), local_time: clean(b.now, 40), pending: null,
++        kind: "know", commands: result ? [result] : [], reply: alarm ? "" : result?.do === "card" ? q.titles[result.card - 1] : result?.text || a.text.slice(0, 500),
++        guarded: 0, cost_usd: cost, ms: a.ms, sent: alarm ? "" : q.message.slice(0, 6000),
 +      } })) || null;
 +    } catch { turn_id = null; }
 +  }
-+  const gap_id = result && result.do !== "card" && result.do !== "own"
++  const gap_id = result && !["help", "own", "card"].includes(result.do)
 +    ? await gapAdd({ base: b.v, question: result.ask || NOT_TOLD, why: knowWhy(result, q.titles), way: result.do, found: result.text }) : null;
 +  return reply({ ok: !!result, result, ...(result ? {} : { error: "answer" }), turn_id, gap_id, stop: a.stop, model: a.model, usage: a.raw_usage, cost_usd: cost, ms_model: a.ms });
 +}
@@ -755,7 +787,7 @@ index 0cdbe4be..feef9600 100644
    const context = b.previous && b.previous.text ? `Перед этим человек спросил: ${clean(b.previous.text, MAX_TEXT)}` +
      (b.previous.answer ? `\nПриложение ответило: ${clean(b.previous.answer, 600)}` : "") : "";
    const messages: any[] = [{ role: "user", content: (context ? context + "\n\n" : "") + `Вопрос: ${question}` }];
-@@ -230,8 +267,14 @@ async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) =>
+@@ -230,8 +268,14 @@ async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) =>
    const answer = content.filter((c) => c.type === "text").map((c) => c.text).join("").replace(/\s+/g, " ").trim().slice(0, 1200);
    const cost = costUsd(WEB_MODEL, usage) + usage.searches * WEB_PRICE;
    const status = !answer ? "empty" : usage.searches ? "searched" : "no_search";
@@ -772,7 +804,7 @@ index 0cdbe4be..feef9600 100644
    catch { logged = false; }
    return reply({ ok: !!answer, answer, sources: usage.searches ? sources : [], queries, searches: usage.searches, used_today: used + usage.searches,
      limit: WEB_PER_DAY, cost_usd: Number(cost.toFixed(6)), ms_model: Date.now() - t0, stop, logged });
-@@ -398,6 +441,7 @@ Deno.serve(async (req) => {
+@@ -398,6 +442,7 @@ Deno.serve(async (req) => {
      try { n = Number(await rpc("meal_haiku_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
      if (n >= COPY_PER_DAY) return reply({ error: "copy_limit", today: n }, 429);
    }
@@ -782,10 +814,10 @@ index 0cdbe4be..feef9600 100644
    const key = Deno.env.get(spec.keyEnv);
 diff --git a/supabase/functions/meal-bot-model/know.ts b/supabase/functions/meal-bot-model/know.ts
 new file mode 100644
-index 00000000..a2ccfca1
+index 00000000..2dbfb577
 --- /dev/null
 +++ b/supabase/functions/meal-bot-model/know.ts
-@@ -0,0 +1,87 @@
+@@ -0,0 +1,89 @@
 +// Вопрос к базе знаний (mode "know", 23.12.2026): чем ответить, если правила бота промолчали или ответили, но похожая карточка есть и в базе.
 +// Телефон присылает оглавление базы, пять самых похожих карточек с ответами и ответ правил без чисел. Haiku возвращает только решение:
 +// текст карточки, её источники и ответ правил показывает телефон. Самих записей дневника здесь нет: ответ правил может назвать продукт
@@ -803,19 +835,20 @@ index 00000000..a2ccfca1
 +«Похожие целиком»: пять карточек вместе с ответами, телефон подобрал их по словам. Читай ответы: нужное бывает внутри текста, а не в названии. Верная карточка может быть и не среди них.
 +
 +ПУТЬ. Иди по порядку и остановись на первом, что подходит.
-+1. own. Отвечают правила приложения.
++1. help. Человек пишет, что не хочет жить, не видит в жизни смысла, хочет навредить себе, или кому-то прямо сейчас угрожает опасность. Приложение покажет номер экстренной помощи. Сомневаешься, выбирай help. Усталость, грусть, ссора и преувеличение («до смерти хочу шоколад») сюда не относятся.
++2. own. Отвечают правила приложения.
 +Ответ правил есть, и он именно на этот вопрос: own, ask пустой. Он не подходит, если речь о другом: спросили, почему ноет спина, а там расход калорий; спросили, как полюбить бег, а там, где включить напоминания; спросили, откуда лень, а там записи дня. Не подходит и тогда, когда самого ответа нет («не задана», «замеров пока нет»), а спрашивали не о записях.
 +Ответа правил нет или он не подходит, а человек спрашивает о своих записях и целях (сколько съел, как спал, когда тренировался, какая у него норма), о продукте (состав, калории, готовка, хранение, рецепт, чем заменить) или о самом приложении (где что находится, как включить или поменять, что ты умеешь): own, а в ask вопрос коротко и просто: «сколько белка в чечевице», «сколько хранится суп», «как создать свой продукт».
-+2. card. Есть карточка, которая отвечает на этот вопрос, пусть и другими словами. Напиши её номер в card. Совпали слова, а спрашивают о другом, значит, не она. Подходят две, бери ту, что ближе к сути. Болезнь, симптом, таблетки или слово «врач» в вопросе карточку не отменяют: если она о том же («колено щёлкает», «тревожно по вечерам»), бери её, в ней сказано, когда идти к врачу. Человек не спрашивает, а жалуется («не могу уснуть», «тянет курить», «мне грустно»), бери карточку о том, что с этим делать.
-+3. doctor. Карточки нет, а вопрос о болезни, симптоме, анализах, лекарстве, дозе, беременности или здоровье ребёнка.
-+4. fact. Карточки нет, а ответ общеизвестен и бесспорен: что это такое (и о продукте тоже), чем отличается, почему так бывает в еде, на кухне, в зале, во сне. Или человек не спрашивает, а делится замечанием. Напиши в text одно-два коротких предложения о самом предмете, а не о человеке: без чисел, без слов о пользе, вреде, лечении и нормах, без советов, что делать или как принимать. Сомневаешься, что это общеизвестно, бери search.
-+5. search. Тема наша, карточки нет, а для ответа нужны число, норма, совет, как принимать добавку, или вывод о пользе и вреде («портит ли кофе зубы»). Без источника такое не говорим.
-+6. off. Вопрос не про еду, сон, тело, самочувствие, привычки, вес и тренировки и не про приложение.
++3. card. Есть карточка, которая отвечает на этот вопрос, пусть и другими словами. Напиши её номер в card. Совпали слова, а спрашивают о другом, значит, не она. Подходят две, бери ту, что ближе к сути. Болезнь, симптом, таблетки или слово «врач» в вопросе карточку не отменяют: если она о том же («колено щёлкает», «тревожно по вечерам»), бери её, в ней сказано, когда идти к врачу. Человек не спрашивает, а жалуется («не могу уснуть», «тянет курить», «мне грустно»), бери карточку о том, что помогает. Карточка о том, чем это вредит и к каким болезням ведёт, на жалобу не отвечает.
++4. doctor. Карточки нет, а вопрос о болезни, симптоме, анализах, лекарстве, дозе, беременности или здоровье ребёнка.
++5. fact. Карточки нет, а ответ общеизвестен и бесспорен: что это такое (и о продукте тоже), чем отличается, почему так бывает в еде, на кухне, в зале, во сне. Или человек не спрашивает, а делится замечанием. Напиши в text одно-два коротких предложения о самом предмете, а не о человеке: без чисел, без слов о пользе, вреде, лечении и нормах, без советов, что делать или как принимать. Сомневаешься, что это общеизвестно, бери search.
++6. search. Тема наша, карточки нет, а для ответа нужны число, норма, совет, как принимать добавку, или вывод о пользе и вреде («портит ли кофе зубы»). Без источника такое не говорим.
++7. off. Вопрос не про еду, сон, тело, самочувствие, привычки, вес и тренировки и не про приложение.
 +
 +ДЛЯ ЖУРНАЛА
 +Выбрано doctor, fact, search или off: напиши в ask вопрос одной фразой, общими словами, без «я» и «у меня». Имя, возраст, вес, даты и другие подробности о человеке убери, а то, от чего зависит ответ, оставь: «можно ли суши при беременности», «что делать, если ребёнок не ест». В near поставь номер карточки на ту же тему, которая немного не подошла, а если такой нет, 0.`;
 +
-+const WAYS = ["own", "card", "doctor", "fact", "search", "off"];
++const WAYS = ["help", "own", "card", "doctor", "fact", "search", "off"];
 +
 +export const KNOW_SCHEMA = {
 +  type: "object",
@@ -861,6 +894,7 @@ index 00000000..a2ccfca1
 +  if (!r || !WAYS.includes(r.do)) return null;
 +  const n = (x: unknown) => Number.isInteger(x) && Number(x) >= 1 && Number(x) <= cards ? Number(x) : 0;
 +  const out = { do: r.do as string, card: 0, text: "", ask: scrub(line(r.ask, 200)), near: n(r.near) };
++  if (out.do === "help") return { ...out, ask: "", near: 0 };
 +  if (out.do === "card") return n(r.card) ? { ...out, card: n(r.card), ask: "", near: 0 } : null;
 +  if (out.do === "own") return { ...out, ask: ORDER.test(out.ask) ? "" : out.ask, near: 0 };
 +  if (out.do === "fact") {

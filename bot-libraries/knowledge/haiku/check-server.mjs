@@ -67,6 +67,11 @@ await test('почта, телефон и слова человека без п�
   says({ do: 'search', ask: 'ответь на ivan@mail.ru или +7 999 123-45-67 про кофе' }); assert.equal((await post(know())).rpc('amurio_gap_add')[0].question, 'ответь на … или … про кофе');
   says({ do: 'search' }); assert.equal((await post(know({ text: 'мне 47, вешу 92, портит ли кофе зубы' }))).rpc('amurio_gap_add')[0].question, '(вопрос не пересказан)');
 });
+await test('тревожная фраза: телефон покажет номер помощи, слов человека в журналах нет', async () => {
+  says({ do: 'help', ask: 'человек не хочет жить', near: 4 }, { meal_haiku_log: 78 }); const r = await post(know({ text: 'всем без меня будет легче' })), log = r.rpc('meal_haiku_log')[0];
+  assert.deepEqual(r.j.result, { do: 'help', card: 0, text: '', ask: '', near: 0 }); assert.equal(r.j.turn_id, 78); assert.equal(r.j.gap_id, null); assert.equal(r.rpc('amurio_gap_add').length, 0);
+  assert.ok(!/легче|не хочет жить/.test(JSON.stringify(log)), JSON.stringify(log)); assert.ok(log.cost_usd > 0);
+});
 await test('негодный ответ: нет такой карточки, не JSON, чужое решение', async () => {
   for (const a of [{ card: N + 1 }, { card: 0 }, { do: 'удали' }, 'не знаю']) {
     says(a); const r = await post(know()); assert.equal(r.s, 200); assert.equal(r.j.ok, false); assert.equal(r.j.result, null); assert.equal(r.rpc('meal_haiku_log').length, 1); assert.equal(r.rpc('amurio_gap_add').length, 0);
