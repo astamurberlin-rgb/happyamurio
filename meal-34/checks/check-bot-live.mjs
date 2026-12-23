@@ -23,7 +23,7 @@ for(const x of D.body){ const r=L.aside(x.said,t=>foods.test(t)||/печень|�
 /* вопрос, просьба или реплика: {say} — ответ словами из словаря, {text} — какая фраза разбирается вместо сказанной, {after} — обычный разбор и кнопка под ним, null — обычный разбор */
 const say=vm.runInContext('MealBotLive.data().say',c), esc=s=>s;
 const stub=x=>({p:s=>s,esc,chips:()=>'',numbers,inbox:false,model:!!x.model,steps:false,pending:false,night:false,medical:'врач',food:t=>foods.test(t),nutrition:()=>null,own:()=>'',weight:()=>'',
-  nutrient:w=>/^(?:белк|белок|железа|кальция)/.test(w),knows:()=>false,last:()=>null,fresh:()=>false,previous:()=>null,again:()=>'',asks:()=>false,asked:()=>null,inside:()=>false,date:n=>String(n),items:()=>[],meal:k=>k,when:d=>d,
+  nutrient:w=>/^(?:белк|белок|железа|кальция)/.test(w),knows:()=>false,last:()=>null,fresh:()=>false,previous:()=>null,again:()=>'',waiting:()=>'',more:()=>null,press:()=>null,deleted:()=>false,wrote:()=>false,same:()=>false,asks:()=>false,asked:()=>null,inside:()=>false,date:n=>String(n),items:()=>[],meal:k=>k,when:d=>d,
   rows:()=>'',amount:()=>'',noMeal:()=>'',find:()=>null,name:()=>'',kcal:()=>0,per100:()=>null,fmt:String});
 for(const x of D.turn){ const r=L.turn(x.said,stub(x));
   check('не еда',x.said,r==null?null:r.after!=null?{after:true}:r.html==='врач'?{say:'medical'}:r.html!=null?{say:Object.keys(say).filter(k=>r.html.startsWith(say[k])).sort((a,b)=>say[b].length-say[a].length)[0]||r.html}:{text:r.text},x.expect) }

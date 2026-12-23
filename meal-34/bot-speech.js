@@ -299,8 +299,10 @@ var MealSpeech=(function(){
     /* блюдо из частей, которого нет в базе: «бутерброд с сыром» — хлеб 50 г и сыр 25 г (решение Астамура 17.11.2026); есть такое блюдо в базе — берётся оно */
     COMP.forEach(function(c){
       if(c.offer) return;
-      s=s.replace(new RegExp('(^|\\s)(?:(\\d+(?:,\\d+)?)\\s+)?(?:'+c.said+')(?:\\s+(\\d+(?:,\\d+)?)\\s*(?:г|гр|грам+[а-я]*)(?=[\\s,.;!?]|$))?','g'),function(m,a,n,gr){
+      s=s.replace(new RegExp('(^|\\s)(?:(\\d+(?:,\\d+)?)\\s+)?(?:'+c.said+')(?:\\s+(\\d+(?:,\\d+)?)\\s*(?:г|гр|грам+[а-я]*)(?=[\\s,.;!?]|$))?','g'),function(m,a,n,gr,at,s0){
         if(hasDish(c.dish)) return m;
+        /* «бутерброд с сыром и маслом» — добавка не одна: разложит разбор блюд, иначе «сыр и маслом» становился сыром в масле, а масло терялось */
+        if(/\sс\s/.test(m)&&/^\s*(?:,|и|плюс)\s+(?:с\s+|со\s+)?[а-я]{3,}(?:ом|ем|ой|ей|ью|ами|ями)(?=[\s,.;!?]|$)/.test(s0.slice(at+m.length))) return m;
         var tot=c.parts.reduce(function(t,x){ return t+x.g },0), k=gr?num(gr)/tot:(n?num(n):1);
         return a+c.parts.map(function(x){ return x.search+' ≈ '+out(Math.round(x.g*k))+' г' }).join(', ')+',' });
     });
