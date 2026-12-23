@@ -11,9 +11,18 @@
 .sc-msg strong{display:block;margin-top:var(--happy-space-4)}
 .sc-msg small{display:block;margin-top:var(--happy-space-4);color:var(--happy-muted);font-size:var(--happy-type-chat-hint-size);line-height:var(--happy-type-chat-hint-line);font-weight:var(--happy-type-chat-hint-weight)}
 .sc-msg.sc-mine{align-self:flex-end;background:var(--happy-chat-mine-bg);color:var(--happy-chat-mine-ink);border:0;box-shadow:var(--happy-shadow-chat-mine);backdrop-filter:none;border-radius:var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-tail) var(--happy-radius-chat-bubble)}
-.sc-options{display:flex;gap:var(--happy-space-8);flex-wrap:wrap;margin-top:var(--happy-space-8)}
-.sc-options button{min-height:var(--happy-size-chat-control);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font-size:var(--happy-type-button-size);padding:var(--happy-space-4) var(--happy-space-16)}
+/* Варианты ответа и «Отменить» — пилюли под облачком бота, по правилу Day (дизайн-система «Подсказки ответа под сообщением», 21.12;
+   Астамур 22.12: «это для всех»): высота 36 (нажимать 44), поля 15, текст 16 · 400, слева ↳, у «Отменить» ↶; от облачка 8.
+   Ответил — пилюли вопроса уходят. Фон почти без белой заливки, 6 % (Астамур 22.12, вариант «вырез»): белый текст 3,2 к 1 вместо 2,3.
+   --sc-pill-bg — до записи в дизайн-систему. */
+#sport-chat,.sc-compose{--sc-pill-bg:rgba(255,255,255,.06)}
+.sc-options{align-self:stretch;display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--happy-space-8);margin-top:calc(var(--happy-space-8) - var(--happy-space-chat-messages))}
+.sc-options button{position:relative;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--happy-space-8);max-width:100%;min-height:var(--happy-size-tag);margin:0;padding:var(--happy-space-4) var(--happy-space-chat-bubble-x);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--sc-pill-bg);-webkit-backdrop-filter:blur(var(--happy-blur-glass));backdrop-filter:blur(var(--happy-blur-glass));color:var(--happy-ink);font:inherit;font-size:var(--happy-type-chat-message-size);font-weight:400;line-height:20px;text-align:left;overflow-wrap:anywhere}
+.sc-options button::before{content:'';flex:none;width:var(--happy-size-icon);height:var(--happy-size-icon);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4.5v7a4 4 0 0 0 4 4h9'/%3E%3Cpath d='M14.5 11.5l4 4-4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4.5v7a4 4 0 0 0 4 4h9'/%3E%3Cpath d='M14.5 11.5l4 4-4 4'/%3E%3C/svg%3E") center/contain no-repeat}
+.sc-options button.sc-undo::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/%3E%3C/svg%3E")}
+.sc-options button::after{content:'';position:absolute;left:0;right:0;top:50%;height:var(--happy-size-chat-control);transform:translateY(-50%)}
 .sc-options button:disabled{opacity:.55}
+.sc-options button[data-choice]:disabled,.sc-options:not(:has(>button:not([data-choice]:disabled))){display:none}
 /* клавиатура телефона: заголовок и чёрточка скрыты, места над клавиатурой мало */
 html.happy-kb #sport-chat>.grip{display:none}
 /* Строка ввода — как в Meal (дизайн-система, «Строка ввода (composer)»; сверка с Meal 18.12): лежит вне листа, по бокам 14,
@@ -30,7 +39,8 @@ body:has(.sc-sug:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var
 .sc-sug{display:flex;gap:var(--happy-space-8);overflow-x:auto;scrollbar-width:none;margin:0 2px var(--happy-space-8)}
 .sc-sug::-webkit-scrollbar{display:none}
 .sc-sug:empty{display:none}
-.sc-chip{flex:none;padding:9px var(--happy-space-16);border-radius:var(--happy-radius-pill);font-size:14px;font-weight:400;background:var(--happy-glass);border:thin solid var(--happy-line);color:var(--happy-ink);backdrop-filter:blur(var(--happy-blur-glass));-webkit-backdrop-filter:blur(var(--happy-blur-glass))}
+.sc-chip{flex:none;padding:9px var(--happy-space-16);border-radius:var(--happy-radius-pill);font-size:14px;font-weight:400;background:var(--sc-pill-bg);border:thin solid var(--happy-line);color:var(--happy-ink);backdrop-filter:blur(var(--happy-blur-glass));-webkit-backdrop-filter:blur(var(--happy-blur-glass))}
+/* капсула 97 %, как на сайте: на 80 % сквозь неё светлеют белые облачки (Астамур 22.12 отверг 80 %) */
 .sc-row{display:flex;align-items:flex-end;gap:var(--happy-space-8);padding:calc(var(--happy-space-3) * 2);border-radius:var(--happy-radius-chat-composer);background:linear-gradient(180deg,rgba(86,205,252,.97),rgba(40,178,248,.97));border:thin solid rgba(255,255,255,.55);box-shadow:var(--happy-shadow-chat-composer);backdrop-filter:blur(var(--happy-blur-chat-composer));-webkit-backdrop-filter:blur(var(--happy-blur-chat-composer))}
 .sc-photo{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .sc-cb{flex:none;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer}
@@ -42,8 +52,12 @@ body:has(.sc-sug:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var
 .sc-send.is-empty{opacity:.55}
 .sc-field{flex:1;min-width:0}
 /* поле — пилюля 22, сильнее общего правила Sport «у полей 12» (design-rules.css) */
-.sc-compose .sc-field textarea{display:block;box-sizing:border-box;width:100%;height:var(--happy-size-chat-control);min-height:var(--happy-size-chat-control);max-height:var(--happy-size-chat-field-max);margin:0;padding:var(--happy-space-11) var(--happy-space-15);border-radius:var(--happy-radius-chat-bubble)!important;font:inherit;font-size:var(--happy-type-chat-message-size);font-weight:var(--happy-type-chat-message-weight);line-height:1.25;resize:none;background:rgba(255,255,255,.2);border:thin solid rgba(255,255,255,.55);color:var(--happy-ink);box-shadow:none;outline:none;-webkit-user-select:text;user-select:text}
-.sc-compose .sc-field textarea:focus{border-color:var(--happy-ink);background:rgba(255,255,255,.26)}
+.sc-compose .sc-field textarea{display:block;box-sizing:border-box;width:100%;height:var(--happy-size-chat-control);min-height:var(--happy-size-chat-control);max-height:var(--happy-size-chat-field-max);margin:0;padding:var(--happy-space-11) var(--happy-space-15);border-radius:var(--happy-radius-chat-bubble)!important;font:inherit;font-size:var(--happy-type-chat-message-size);font-weight:var(--happy-type-chat-message-weight);line-height:1.25;resize:none;border:thin solid rgba(255,255,255,.55);color:var(--happy-ink);box-shadow:none;outline:none;-webkit-user-select:text;user-select:text}
+.sc-compose .sc-field textarea:focus{border-color:var(--happy-ink)}
+/* Поле — «пипетка» (Астамур 22.12): залито цветом фона приложения с того же места, как вырез в капсуле. Белый текст 4,0 к 1
+   вместо 1,8, и белое облачко за строкой его не светлит. Фон тот же, что у экрана чата (тема его меняет), сдвинут на место поля:
+   --sc-fx, --sc-fy — где поле на экране, --sc-pw, --sc-ph — размер экрана; считает bot-chat.js (eye). */
+.sc-compose .sc-field textarea{background:var(--sport-background);background-attachment:scroll;background-repeat:no-repeat;background-size:var(--sc-pw,100vw) var(--sc-ph,100dvh);background-position:calc(0px - var(--sc-fx,0px)) calc(0px - var(--sc-fy,0px))}
 .sc-compose .sc-field textarea::placeholder{color:rgba(255,255,255,.5);opacity:1}
 .sc-msg.sc-pic{padding:var(--happy-space-4);background:var(--happy-chat-mine-bg)}
 .sc-msg.sc-pic img{display:block;width:216px;max-width:100%;max-height:280px;object-fit:cover;border-radius:18px 18px 2px 18px}
