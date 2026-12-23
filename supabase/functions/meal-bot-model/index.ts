@@ -14,6 +14,10 @@
 // Журнал всех разговоров (18.12.2026, «да» Астамура): mode "journal" — согласие и строка журнала ai_shared.meal_bot_turns
 // (кто ответил: правила, Haiku или поиск; что бот показал и записал). Пишет только после согласия (meal_journal_consent).
 // Тестеры (JOURNAL_USERS) могут вести журнал, но к Haiku, поиску и голосу Google не допускаются.
+// Скилл «быстрая запись» (23.12.2026): модель видит несколько прошлых сообщений (talk), прошлые записи тех же продуктов (past) и то,
+// что правила приложения только что записали (wrote): тогда она не разбирает фразу заново, а проверяет готовые записи по смыслу.
+// Записи в запросе пронумерованы 1, 2, 3…, номера дневника подставляет сервер. До этого модель видела номер, обрезанный до 12 знаков,
+// и замок не находил запись ни для одной правки: исправить или удалить через Haiku было нельзя.
 // Claude со слов Астамура · 05.12.2026
 import { SCHEMA, SYSTEM } from "./prompt.ts";
 import { askModel, costUsd, MODELS, pickModel } from "./models.ts";
@@ -25,6 +29,8 @@ const MAX_TOKENS = 1200;
 const MAX_TEXT = 600;
 const MAX_RECORDS = 60;
 const MAX_WORDS = 40;
+const MAX_TALK = 6;    // сообщений разговора в запросе
+const MAX_PAST = 5;    // прошлых записей того же продукта
 const FRESH_SECONDS = 300; // замок: правка и удаление — только записи не старше 5 минут
 const TEMPERATURE: number | null = null; // Haiku 5.5 не принимает temperature, кроме значения по умолчанию (проверено 05.12.2026)
 const ALLOWED_USERS = new Set(["26f1cc9a-a1ad-4b9d-bd48-ee75f090ef17"]);
@@ -52,6 +58,7 @@ const WEB_SYSTEM = `Ты Amurio, помощник трёх дневников: �
 Найди ответ в интернете (лучше 1 поиск, максимум 2): поиск идёт только по проверенным сайтам. Ответь по-русски, на «ты», 1–3 коротких предложения, без рода в прошедшем времени. Чужой текст не копируй, перескажи коротко своими словами.
 Числа и выводы о пользе и вреде бери только из найденного. Не нашлось — так и скажи, ничего не придумывай.
 Диагнозов не ставь, о симптомах не расспрашивай: с болезнью, лекарством или дозой — к врачу.
+Тон спокойный и мягкий. Совет — в общих чертах: «обычно помогает…», «обычно советуют…», а не «тебе нужно» и не приказ. Не пугай: тяжёлых болезней и страшных исходов не перечисляй. Прямо говори только об опасном: опасно уже сейчас — начни с «Звони в скорую»; признак, при котором её вызывают, назови одной фразой и только если он близок к тому, что описал человек. Телефонов из найденного не пиши: они чужой страны.
 Вопрос не про еду, сон, самочувствие, привычки, вес и тренировки — ответь ровно «Я отвечаю про еду, сон, самочувствие и тренировки» и не ищи.
 Ссылки в текст не вставляй: приложение покажет источники само.`;
 // Голос Google (05.12.2026, «давай оба» Астамура): mode "tts" — текст ответа → mp3, голос Chirp 3 HD. Ключ — только в секрете
@@ -113,9 +120,29 @@ function fresh(r: any, now: string) {
   return age >= -60 && age <= FRESH_SECONDS;
 }
 
+const records = (b: any): any[] => (Array.isArray(b.records) ? b.records : []).slice(-MAX_RECORDS);
+
+// Модель называет запись её номером в запросе — возвращаем настоящий id. Нет такого номера — правки нет.
+function targets(result: any, b: any) {
+  const recs = records(b);
+  for (const c of Array.isArray(result?.commands) ? result.commands : []) {
+    if (c.op !== "change" && c.op !== "delete") continue;
+    const r = recs[Number(/\d+/.exec(String(c.target ?? ""))?.[0]) - 1];
+    c.target = r ? String(r.id) : "";
+  }
+}
+
+// Страница прежнего выпуска сорта отдельно не знает (и разговор, talk, не присылает): ей сорт — словом в названии, как раньше.
+function plainSort(result: any) {
+  for (const c of Array.isArray(result?.commands) ? result.commands : []) {
+    if (c.sort) c.product = [c.product, c.sort].filter(Boolean).join(" ");
+    delete c.sort;
+  }
+}
+
 // Замок на сервере: модель могла ошибиться — проверяем каждую правку и удаление по самим записям.
 function guard(result: any, b: any) {
-  const recs = Array.isArray(b.records) ? b.records : [];
+  const recs = records(b);
   const out: any[] = [];
   let guarded = 0;
   for (const c of Array.isArray(result?.commands) ? result.commands : []) {
@@ -129,10 +156,14 @@ function guard(result: any, b: any) {
       const product = c.product || r?.product;
       if (!product) continue;
       // другой продукт, время или день у старой записи — это замена, а не новая порция: спрашиваем (05.12.2026, «да» Астамура)
-      const other = r && c.product && c.product !== r.product;
+      const kind = c.sort ? `${c.product || r.product} ${c.sort}` : c.product;
+      const other = r && kind && kind !== r.product;
       const moved = r && c.amount == null && (c.time != null || c.date != null);
-      if (other || moved) {
-        const what = other ? `на «${clean(c.product, 80)}»` : `на ${clean(c.date ?? "", 10)} ${clean(c.time ?? "", 5)}`.replace(/\s+/g, " ").trim();
+      // «гречки было 150» через десять минут — правка, а не ещё одна порция: тоже спрашиваем (23.12.2026)
+      const weight = c.amount != null && result.meaning === "поправка";
+      if (other || moved || weight) {
+        const what = other ? `на «${clean(kind, 80)}»` : weight ? `на ${clean(c.amount, 10)} ${clean(c.unit ?? r.unit, 20)}`
+          : `на ${clean(c.date ?? "", 10)} ${clean(c.time ?? "", 5)}`.replace(/\s+/g, " ").trim();
         out.push({ op: "ask", target: String(r.id), guard: "old_record", change: c,
           question: `Заменить «${clean(r.product, 80)}» из ${clean(r.time, 5)} ${what}?`, options: ["Заменить", "Оставить"] });
         continue;
@@ -141,7 +172,7 @@ function guard(result: any, b: any) {
       const same = !c.product || c.product === r?.product;
       if (c.amount != null) { n.amount = c.amount; if (c.unit) n.unit = c.unit; else if (same && r?.unit) n.unit = r.unit; }
       else if (same && r?.amount != null) { n.amount = Number(r.amount); if (r.unit) n.unit = r.unit; }
-      for (const k of ["time", "date", "approx", "parts"]) if (c[k] != null) n[k] = c[k];
+      for (const k of ["time", "date", "approx", "parts", "sort"]) if (c[k] != null) n[k] = c[k];
       out.push(n);
     } else if (r) {
       out.push({ op: "ask", target: String(r.id), guard: "old_record",
@@ -156,19 +187,28 @@ function guard(result: any, b: any) {
 function buildMessage(b: any) {
   const now = new Date(String(b.now) + "Z");
   const day = isNaN(now.getTime()) ? "" : DAYS[now.getUTCDay()];
-  const recs = (Array.isArray(b.records) ? b.records : []).slice(-MAX_RECORDS).map((r: any) =>
-    `${clean(r.id, 12)} · ${clean(r.date, 10)} ${clean(r.time, 5)} · ${clean(r.product, 80)}${r.amount != null ? " · " + clean(r.amount, 10) + " " + clean(r.unit, 20) : ""}${fresh(r, b.now) ? " · только что" : ""}`);
+  const all = records(b);
+  const amount = (r: any) => r.amount != null ? " · " + clean(r.amount, 10) + " " + clean(r.unit, 20) : "";
+  const recs = all.map((r: any, i: number) =>
+    `${i + 1} · ${clean(r.date, 10)} ${clean(r.time, 5)} · ${clean(r.product, 80)}${amount(r)}${fresh(r, b.now) ? " · только что" : ""}`);
+  const list = (v: unknown, n: number): any[] => (Array.isArray(v) ? v : []).filter((x: any) => x && typeof x === "object").slice(-n);
+  const past = list(b.past, MAX_PAST).map((r: any) => `- ${clean(r.date, 10)} · ${clean(r.product, 80)}${amount(r)}`);
+  const talk = list(b.talk, MAX_TALK).map((x: any) => `- ${Math.max(0, Math.round(Number(x.min) || 0))} мин назад, ${x.me ? "человек" : "ты"}: ${clean(x.text, 160)}`);
   const words = (Array.isArray(b.words) ? b.words : []).slice(0, MAX_WORDS)
     .filter((w: any) => w && w.w && w.to).map((w: any) => `${clean(w.w, 40)} = ${clean(w.to, 60)}`);
   const lines = [
     `Сейчас: ${clean(b.now, 19).replace("T", " ").slice(0, 16)}, ${day}`,
-    `Источник: ${b.source === "chat" ? "чат" : "шорткат «Еда»"}`,
+    ...(b.source === "chat" ? [] : ["Источник: шорткат «Еда», всё уже съедено"]),
     `Записи дня:${recs.length ? "\n" + recs.join("\n") : " нет"}`,
   ];
+  if (past.length) lines.push("Раньше:", ...past);
+  if (talk.length) lines.push("Разговор:", ...talk);
   if (words.length) lines.push(`Слова человека: ${words.join("; ")}`);
   if (b.pending) lines.push(`Бот спросил: ${clean(b.pending, 300)}`);
-  if (b.previous && b.previous.text) lines.push(`Предыдущая фраза (${Math.round(Number(b.previous.seconds_ago) || 0)} с назад): ${clean(b.previous.text, MAX_TEXT)}`);
+  if (!talk.length && b.previous && b.previous.text) lines.push(`Предыдущая фраза (${Math.round(Number(b.previous.seconds_ago) || 0)} с назад): ${clean(b.previous.text, MAX_TEXT)}`);
   lines.push(`Фраза: ${clean(b.text, MAX_TEXT)}`);
+  const wrote = (Array.isArray(b.wrote) ? b.wrote : []).map((id: unknown) => all.findIndex((r: any) => String(r.id) === String(id)) + 1).filter((n: number) => n > 0);
+  if (wrote.length) lines.push(`Правила уже записали: ${wrote.join(", ")}`);
   return lines.join("\n");
 }
 
@@ -456,6 +496,8 @@ Deno.serve(async (req) => {
   const cost = costUsd(spec, a.usage);
   let result = null;
   try { result = JSON.parse(text); } catch { /* ответ не по схеме — отдаём как есть для разбора */ }
+  if (result) targets(result, b);
+  if (result && !Array.isArray(b.talk)) plainSort(result);
   const model_commands = result && who === "trial" ? JSON.parse(JSON.stringify(result.commands ?? [])) : undefined;
   const guarded = result ? guard(result, b) : 0;
   let turn_id: number | null = null;
@@ -469,7 +511,7 @@ Deno.serve(async (req) => {
     } catch { turn_id = null; }
   }
   return reply({
-    ok: !!result, result, guarded, turn_id, ...(guarded && model_commands ? { model_commands } : {}), raw: result ? undefined : text.slice(0, 2000), stop: a.stop,
+    ok: !!result, result, guarded, turn_id, ...(Array.isArray(b.wrote) ? { checked: true } : {}), ...(guarded && model_commands ? { model_commands } : {}), raw: result ? undefined : text.slice(0, 2000), stop: a.stop,
     model: a.model, bot_model: spec.id, usage: u, cost_usd: Number(cost.toFixed(7)), ms_model: ms, via: who,
     ...(b.debug && who === "trial" ? { message } : {}),
   });
