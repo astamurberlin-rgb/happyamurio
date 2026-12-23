@@ -78,23 +78,151 @@ function change(chat,c,t){
 }
 function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
 function buttons(list,key){return '<div class="mbChips">'+list.map(function(o,i){return '<button type="button" class="chip" data-haiku-ask="'+key+'" data-haiku-opt="'+i+'">'+esc(o)+'</button>'}).join(' ')+'</div>'}
-var NOANS=/Пока так не умею|Пока не знаю|такой карточки в справочнике ещё нет|В базе нет: «|Не понял, какой продукт/;   // «Не понял, какой продукт» — правила не узнали продукт в вопросе: пересказ Haiku, потом поиск (17.12.2026)
+var NOANS=/Этого я пока не знаю|Пока так не умею|Пока не знаю|такой карточки в справочнике ещё нет|В базе нет: «|Не понял, какой продукт/;   // «Не понял, какой продукт» — правила не узнали продукт в вопросе: пересказ Haiku, потом поиск (17.12.2026)
 var QUESTION={short_question:1,advice:1,records_question:1};
 function plain(h){return String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
 function sourcesHTML(list){return list&&list.length?'<p class="mlHint">Источники: '+list.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>'}).join(', ')+'</p>':''}
 /* вопрос, на который в базе нет ответа: Haiku ищет в интернете; случай пишется в журнал на сервере */
-async function webTurn(chat,text,ctx,slot,at,t){
- var nowMs=Date.parse(t+'Z'),body={mode:'web',text:text,now:t};
- if(lastQA&&nowMs-lastQA.ms<600e3)body.previous={text:lastQA.text,answer:lastQA.answer};
+async function webTurn(chat,text,ctx,slot,at,t,gap){
+ var nowMs=Date.parse(t+'Z'),body={mode:'web',text:gap&&gap.ask||text,now:t};
+ if(gap)body.gap={id:gap.id||null,v:gap.v,ask:gap.ask||''};
+ else if(lastQA&&nowMs-lastQA.ms<600e3)body.previous={text:lastQA.text,answer:lastQA.answer};
  var j;
  try{var r=await fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify(body)});
   j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
  if(j.http===429){show(chat,slot,'<p>В базе ответа нет, а поиски в интернете на сегодня кончились (30 в день). Вопрос можно задать завтра.</p>',ctx);return}
  if(j.http!==200||!j.answer){show(chat,slot,'<p>В базе ответа нет, и найти в интернете не получилось ('+esc(j.error||'нет связи')+').</p>',ctx);return}
- spent+=j.cost_usd||0;lastQA={ms:nowMs,text:text,answer:j.answer};
+ spent+=j.cost_usd||0;lastQA={ms:nowMs,text:text,answer:j.answer,id:slot.id,know:!!gap,from:gap?sourcesHTML(j.sources)||'<p>Источника у этого ответа нет.</p>':''};
+ if(gap)HappyKnowledge.forget();
  show(chat,slot,'<p>'+esc(j.answer)+'</p>'+sourcesHTML(j.sources)+
   '<p class="mlHint">'+(j.searches?'В базе ответа нет — нашла в интернете':'Ответ без источника: Amurio не искал, в базу знаний не берём, вопрос записан как пробел')+' · '+num(((j.ms_model||0)/1000).toFixed(1))+' с · $'+(j.cost_usd||0).toFixed(4)+
   ' · поисков сегодня '+(j.used_today||0)+' из '+(j.limit||30)+(j.logged===false?' · в журнал не записалось':'')+'</p>',ctx);
+}
+/* ── вопрос к базе знаний ──
+   Правила не ответили — чем отвечать, решает Haiku (mode "know"). Телефон прикладывает оглавление базы и пять самых похожих карточек целиком,
+   обратно приходит только решение: карточка, правила приложения, справка, «к врачу», поиск, «не наша тема» или номер помощи. Текст карточки и источники
+   показывает телефон. Самих записей дневника в запросе нет, числа в ответе правил закрыты знаком «…». Тревожную фразу, которую
+   узнали правила, сюда не отправляем: на неё сразу отвечает текст помощи. */
+var KSAY={kept:'В дневник ничего не записал.',none:'Этого я пока не знаю.',records:'В записях этого нет.',
+ doctor:'С вопросами о болезнях, беременности, детях и лекарствах — к врачу. Я даю только общие советы для здоровых взрослых.',
+ off:'Я отвечаю про еду, сон, самочувствие, привычки и тренировки.',fact:'Общеизвестное, без источника.',
+ plain:'Это общеизвестное, отдельного источника у меня нет.',under:'Источник, если он есть, указан под ответом.'};
+var KWAIT=15000;
+function canKnow(){var K=window.HappyKnow,B=window.HappyKnowledge;return !!(K&&K.card&&B&&B.top&&K.lang()==='ru')}
+/* «а перед сном?» сразу после ответа — продолжение. Без знака вопроса (голос) — тоже, если в словах нет еды: «а на ужин рис» — запись */
+function follows(chat,m){
+ var t=String(m.text||'').trim(),i=chat.msgs.indexOf(m);
+ if(!lastQA||!lastQA.know||i<1||chat.msgs[i-1].id!==lastQA.id||Date.parse(localNow()+'Z')-lastQA.ms>600e3)return false;
+ if(!/^(?:а|и)\s/i.test(t)||t.split(/\s+/).length>6)return false;
+ return /\?$/.test(t)||!seesFood(m);
+}
+/* видит ли разбор еду во фразе; считается один раз на фразу */
+var PR={};
+function probed(m){
+ if(PR.id!==m.id||PR.text!==m.text){PR={id:m.id,text:m.text,r:null};try{PR.r=MealBot.probe({id:m.id,who:'me',kind:'text',text:m.text,eaten:m.eaten})}catch(e){}}
+ return PR.r;
+}
+function seesFood(m){var r=probed(m);return !!(r&&r.n>0)}
+/* правила задали вопрос или ведут настройку и ждут ответа */
+function waiting(S){return !!(S.ask||S.pend&&S.pend.length||S.offer||S.mealWait||S.whenAsk||window.MealBotSteps&&MealBotSteps.active(S))}
+var ORDER=/^(?:удали|убери|сотри|отмени|верни|перенеси|перемести|замени|поменяй|исправь|поправь|перепиши|запиши|добавь|внеси|открой|покажи|включи|выключи|поставь|настрой|создай|заведи|повтори|скопируй|напомни|разбуди|посоветуй|составь|сделай|посчитай|найди|проверь)(?=[\s,.!?]|$)/i;
+var TAKEN=/(?:^|\s)(?:с?ъел[аи]?|поел[аи]?|ел[аи]?|с?кушал[аи]?|выпил[аи]?|пил[аи]?|принял[аи]?|запиши|добавь|таблет\S*|капсул\S*)(?=[\s,.!?]|$)/i;
+/* вопрос по форме; «портит ли кофе зубы», «вредна ли соль» тоже вопрос: в общем happy-know.js «ли» узнаётся только после «можно», «нужно» и похожих слов.
+   «кофе обезвоживает или нет» — то же самое */
+function asksIt(t){return HappyKnow.isQuestion(t,true)||/^(?:(?:а|и|ну|скажи|подскажи)\s+)?[а-яё-]+\s+ли(?=[\s,?]|$)/i.test(t)||/\sили\s+нет[\s?!.]*$/i.test(t)}
+/* количество без названия еды («двумя ложками», «не 140, а 210») — уточнение для правил, а не жалоба */
+var PART=/\d|(?:^|\s)(?:грамм|гр(?=\s|$)|мл|литр|кило|штук|ложк|ложеч|тарел|полтарел|миск|стакан|чаш|круж|порци|кус(?:ок|оч|к)|полови|столько)/i;
+/* привычка, а не запись: «пью мало воды», «ем много сладкого», «почти не ем овощи». Количества в ней нет, стакан воды из неё не запишешь */
+var HABIT=/(?:^|[\s,])(?:(?:мало|много|редко|часто|слишком|почти\s+не)\s+(?:ем|пью)|(?:ем|пью)\s+(?:мало|много|редко|часто|слишком))(?=[\s,.!?]|$)/i;
+function habit(t){return HABIT.test(t)&&!TAKEN.test(t)&&!PART.test(t)}
+/* Фраза для базы знаний: вопрос или жалоба, похожая на карточку («не могу уснуть из-за стресса»). Не о своих записях и не команда.
+   Если разбор видит во фразе еду, она идёт прежним путём: ни одна запись не должна потеряться. Жалоба без вопроса — от трёх слов и
+   не рассказ о съеденном или принятом («две таблетки витамина С»). */
+function knowAsk(chat,m){
+ var t=String(m&&m.text||'').trim();
+ if(pending||!t||!canKnow()||ORDER.test(t))return false;
+ if(follows(chat,m))return true;
+ if(HappyKnow.personal(t))return false;
+ var asks=asksIt(t),digit=/\d/.test(t);
+ if(asks&&!digit)return true;
+ if(waiting(MealBot.state(chat)))return false;   // «пятипроцентный?» — ответ на вопрос правил
+ if(habit(t))return true;
+ if(!asks&&!/\?$/.test(t)&&(digit||t.split(/\s+/).length<3||TAKEN.test(t)))return false;
+ if((digit||!/\?$/.test(t))&&!HappyKnowledge.near(t))return false;
+ return !seesFood(m);
+}
+/* Правила ответили, но и в базе есть карточка об этом: чей ответ о том, что спросили, решает Haiku. Сразу показываем: помощь и медицинские отказы,
+   точный ответ базы (S.final), состав продукта («Это справка из базы.»), всё, что изменило дневник, и вопрос самих правил — его ждёт человек.
+   Беду узнаём ещё раз: такая фраза к Haiku не уходит, в каком бы месте бота на неё ни ответили. */
+function judged(chat,m,h,was,same){
+ var S=MealBot.state(chat);
+ if(S.final===m.id||HappyKnowledge.crisis(m.text)||!same||was!==acted(S)||waiting(S)||/^(?:Записал|Добавил|Удалил|Убрал|Заменил|Перен[её]с|Отменил|Вернул|Поставил|Включил|Выключил|Открыл|Сохранил|Готово)/.test(plain(h))||/Это справка из базы\./.test(h)&&!/нет данных для этого продукта/.test(h))return false;
+ return HappyKnowledge.near(follows(chat,m)?lastQA.text+' '+m.text:m.text);
+}
+function acted(S){return (S.commits||[]).length+'/'+(S.acts||[]).length}
+/* «Это не про еду, сюда не записал: «живот крутит»» — не ответ, а отсылка в другое приложение. Рассказу о дне («проснулся в семь, погулял») её хватает.
+   На вопрос и жалобу («болит зуб, что выпить», «чувствую себя одиноко») отвечает Haiku, а отсылка остаётся на случай, если ему нечего сказать */
+var ASIDE=/^Это не про еду, сюда не записал/,
+ DAYLOG=/\d|(?:^|[\s,])(?:проснул|встал|л[её]г(?:ла)?(?=[\s,.!]|$)|уснул|заснул|(?:по)?спал|выспал|(?:по|от)?работал|(?:по|про)?гулял|медитировал|(?:по)?читал|принял|был[аи]?(?=[\s,.!]|$)|пробежал|(?:по)?бегал|(?:по|про)?плавал|проплыл|отжал|отжимал|подтянул|подтягивал|приседал|(?:по)?качал|(?:по)?тренировал|(?:по|про)?занимал|сходил|ходил|сделал|про[шй]|прош[её]л|(?:по)?катал|проехал)/i;
+function aside(m,h){return canKnow()&&ASIDE.test(plain(h))&&(asksIt(m.text)||!DAYLOG.test(m.text))}
+/* ответ правил для Haiku — без кнопок, подписи, скобок и чисел: цифры дневника не уходят, а о чём ответ, видно и так */
+function hushed(t){return String(t||'').replace(/&nbsp;/g,' ').replace(/\s*\([^)]*\)/g,'').replace(/\d+(?:[.,:\s–-]\d+)*/g,'…').slice(0,300)}
+function ruleSays(h){return hushed(spoken(h))}
+/* «откуда это?» после ответа не из базы; о карточке базы на это отвечает сама база */
+function whenceTurn(chat,m,ctx){
+ if(!canKnow()||!lastQA||!lastQA.from||Date.parse(localNow()+'Z')-lastQA.ms>600e3||!HappyKnowledge.whence(m.text))return false;
+ NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
+ show(chat,slot,lastQA.from,ctx);return true;
+}
+/* правила бота на вопрос: еду не разбирают, в дневник не пишут; ответа нет — пустая строка */
+function ruled(ctx,m,text){
+ var h='';try{h=ctx.respond(Object.assign({},m,{text:text,serviceOnly:true,haiku:canKnow()}))||''}catch(e){h=''}
+ var t=plain(h);return !t||NOANS.test(t)||SVCNO.test(t)?'':h;
+}
+async function knowTurn(chat,m,ctx,text,slot,rule){
+ var B=HappyKnowledge,q=String(text).trim(),back=follows(chat,m)?lastQA:null;
+ if(!slot){NOTE=[];slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Amurio думает'};chat.msgs.push(slot);chat.busy++;ctx.render()}
+ var at=await token();
+ if(!at&&!rule){show(chat,slot,NOLOGIN,ctx);return}
+ var t=localNow(),nowMs=Date.parse(t+'Z'),all=B.titles(),j={http:0},
+  body={mode:'know',text:q,now:t,via:m.voice?'voice':'chat',v:B.version(),titles:all.map(function(e){return e.q}),
+   cards:B.top(back?back.text+' '+q:q).map(function(x){var i=all.findIndex(function(e){return e.id===x.id});return {n:i+1,a:all[i].a||'Срочно: звонить в скорую.'}})};
+ if(back)body.previous={text:back.text,answer:back.title||hushed(back.answer),card:!!back.title};
+ var away=!!rule&&ASIDE.test(plain(rule));
+ if(rule&&!away)body.rule=ruleSays(rule);
+ var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},KWAIT);
+ if(at)try{var r=await fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify(body),signal:stop.signal});
+  j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
+ clearTimeout(timer);
+ if(!rule&&(j.http===401||j.http===403)){show(chat,slot,NOACCESS,ctx);return}
+ var d=j.http===200&&j.result&&j.result.do?j.result:null,html='',title='';   // без do — на сервере ещё прежняя функция
+ var say=function(h,from){
+  if(!title)HappyKnowledge.forget();
+  lastQA={ms:nowMs,text:q,answer:spoken(h),title:title,from:title?'':'<p>'+esc(from||KSAY.under)+'</p>',id:slot.id,know:true};
+  show(chat,slot,h+(d?meta(j):''),ctx)};
+ var line=function(a,b){return '<p>'+esc(a)+'</p><p class="mlHint">'+esc((b?b+' ':'')+KSAY.kept)+'</p>'};
+ var again=slot.vague?'<p>'+esc(slot.vague)+'</p>':'';
+ if(!d&&again){show(chat,slot,again,ctx);return}
+ if(!d){   /* нет входа, доступа, связи или ответа — как без Haiku: ответ правил, карточка по словам или честное «не знаю» */
+  if(rule){say(rule+'<p class="mlHint">Правила бота · без Haiku · $0</p>');return}
+  var e=B.find(q);if(e){html=MealBot.knowCard(e.id);title=e.q}
+  say((html||line(KSAY.none))+'<p class="mlHint">Amurio не ответил ('+esc(j.error||'нет связи')+').</p>');return;
+ }
+ spent+=j.cost_usd||0;count++;prev={ms:nowMs,text:q};setTimeout(spendShow,800);
+ if(j.turn_id)slot.turn={id:j.turn_id,at:at};
+ /* тревожная фраза другими словами, чем знают правила: тот же текст помощи, и следующей фразе она уже не «прошлый вопрос» */
+ if(d.do==='help'){prev=lastQA=null;show(chat,slot,MealBot.knowCard('crisis')+meta(j),ctx);return}
+ if(d.do==='card'&&all[d.card-1]){html=MealBot.knowCard(all[d.card-1].id);if(html){title=all[d.card-1].q;say(html);return}}
+ if(d.do==='own'){
+  html=d.ask&&ruled(ctx,m,d.ask)||rule||'';if(html){say(html);return}   // в ask — вопрос попроще: ответ правил был не о том
+  if(HappyKnow.personal(d.ask||q)){say(line(KSAY.records));return}
+ }
+ if(d.do==='fact'&&d.text){say(line(d.text,KSAY.fact),KSAY.plain);return}
+ if(d.do==='doctor'){say(line(KSAY.doctor));return}
+ if((d.do==='off'||d.do==='own')&&again){show(chat,slot,again+meta(j),ctx);return}
+ if(d.do==='off'){say(away?rule:line(KSAY.off));return}
+ slot.text='Ищу в интернете';ctx.render();
+ return webTurn(chat,q,ctx,slot,at,t,{ask:d.ask,id:j.gap_id,v:B.version()});
 }
 /* журнал разговоров: что копия в итоге показала (текст ответа без кнопок и подписи) */
 function outcome(tr,html){
@@ -350,7 +478,9 @@ function heardText(t){
  CTX=CTX||DEF();
  if(isTalk(t)&&talkTurn(chat,m,CTX))return;   // «привет», «спасибо» голосом — тоже правилами, как текстом
  if(halfTurn(chat,m,CTX))return;
+ if(whenceTurn(chat,m,CTX))return;
  if(rulesOwn(chat,m)&&rulesTurn(chat,m,CTX))return;   // голосом тоже сначала правила (07.12.2026): Haiku — только если они не поняли
+ if(knowAsk(chat,m)){if(!svcTurn(chat,m,CTX))knowTurn(chat,m,CTX,t);return}
  turn(chat,t,CTX,m);
 }
 function listen(){
@@ -487,6 +617,18 @@ function initVoiceChat(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initVoiceChat);else initVoiceChat();
 setTimeout(preloadVoice,3000);
+/* вопрос по форме или жалоба: еды в ней разбор не видит, и о съеденном или о количестве человек не говорит («веса не идут уже месяц», «спина ноет после зала») */
+function askish(m,text){
+ return canKnow()&&!ORDER.test(text)&&(asksIt(text)||habit(text)||/\?\s*$/.test(text)||(HappyKnowledge.near(text)||!TAKEN.test(text)&&!PART.test(text))&&!seesFood(Object.assign({},m,{text:text})));
+}
+/* не обрывок записи («вчера вечером», «двести грамм»), а сказанная целиком мысль */
+function remark(t){return !PART.test(t)&&!TAKEN.test(t)&&(String(t).trim().split(/\s+/).length>2||HappyKnowledge.near(t))}
+/* Разбор назвал фразу вопросом. На вопрос правила отвечают без записи еды; остальное они, как и раньше, разбирают целиком: Haiku мог ошибиться,
+   а запись теряться не должна */
+function byRules(ctx,m,text){
+ if(askish(m,text))return ruled(ctx,m,text);
+ try{return ctx.respond(Object.assign({},m,{text:text}))||''}catch(e){return ''}
+}
 async function turn(chat,text,ctx,m){
  var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Amurio думает'};
  chat.msgs.push(slot);chat.busy++;ctx.render();
@@ -505,20 +647,26 @@ async function turn(chat,text,ctx,m){
  NOTE=[];if(j.turn_id)slot.turn={id:j.turn_id,at:at};
  var res=j.result,h='',ask=null,wrote=false;
  var acts=(res.commands||[]).filter(function(c){return c.op!=='none'});
- if(QUESTION[res.kind]&&!acts.length&&ctx.respond&&m){
+ /* «чувствую себя одиноко»: разбор видит, что фраза не о еде и не о приложении, записывать нечего — чем ответить, решает knowTurn.
+    «в виноградном соке тоже есть танины» разбор не понял, «не успеваю завтракать» отнёс к еде, хотя записывать нечего: это замечание или жалоба, а не запись.
+    Нечего сказать — прежнее «Повтори, что съел?» */
+ var vague=(res.kind==='unclear'||res.kind==='food_log')&&!acts.length&&!!m&&canKnow()&&remark(m.text),off=(res.kind==='off_topic'||vague)&&!!m&&canKnow()&&!ORDER.test(m.text);
+ if(vague)slot.vague=res.reply;
+ if((QUESTION[res.kind]||off)&&!acts.length&&ctx.respond&&m){
   /* вопрос — сначала бот приложения: «Как готовить», состав, записи дневника */
-  var bh='';try{bh=ctx.respond(m)||''}catch(e){bh=''}
-  var bt=plain(bh);
+  var bh=off?ruled(ctx,m,m.text):byRules(ctx,m,m.text),bt=plain(bh);
   if(bh&&!NOANS.test(bt)){lastQA={ms:nowMs,text:text,answer:bt.slice(0,600)};show(chat,slot,bh+meta(j),ctx);return}
   /* правила не поняли фразу целиком — Haiku пересказал вопрос просто (plain_question): ответ берём из наших карточек и данных,
      модель его не пишет; случай уходит в журнал разговоров, чтобы частое перенести в правила (Астамур 15–16.12.2026) */
-  var pq=String(res.plain_question||'').trim();
+  var pq=String(res.plain_question||'').trim(),ph='',know=res.kind!=='records_question'&&canKnow();
   if(pq&&pq.toLowerCase()!==String(text).trim().toLowerCase()){
-   var ph='';try{ph=ctx.respond(Object.assign({},m,{text:pq}))||''}catch(e){ph=''}
-   var pt=plain(ph);
-   if(ph&&!NOANS.test(pt)){NOTE.push('Пересказ: '+pq);lastQA={ms:nowMs,text:text,answer:pt.slice(0,600)};show(chat,slot,ph+meta(j),ctx);return}
+   ph=byRules(ctx,m,pq);var pt=plain(ph);if(NOANS.test(pt))ph='';
+   if(ph&&!know){NOTE.push('Пересказ: '+pq);lastQA={ms:nowMs,text:text,answer:pt.slice(0,600)};show(chat,slot,ph+meta(j),ctx);return}
    text=pq;   // поиск — по простому вопросу: он короче и точнее
   }
+  /* в knowTurn идут слова человека: пересказ теряет тревогу и смысл («веса не идут» о штанге → «почему не меняется вес»). Ответ правил на пересказ — только
+     предложение, подходит ли он, решает Haiku */
+  if(know){knowTurn(chat,m,ctx,m.text,slot,ph);return}
   if(res.kind!=='records_question'){slot.text='Ищу в интернете';ctx.render();return webTurn(chat,text,ctx,slot,at,t)}
   show(chat,slot,(bh||'<p>Не нашёл ответа.</p>')+meta(j),ctx);return;
  }
@@ -584,6 +732,7 @@ function talkTurn(chat,m,ctx){
 function askLike(t){t=String(t||'').toLowerCase().trim();return /\?[\s.!…]*$/.test(t)||/^(?:а\s+|и\s+|слушай[,\s]+)?(?:ты\s+)?(?:можешь|сможешь|умеешь|мог\s+бы|сколько|какой|какая|какое|какие|что|почему|зачем|как|где|когда|можно|хватит|хватило|достаточно|посмотри|найди|узнай)(?=[\s,]|$)/.test(t)}
 function rulesOwn(chat,m){
  if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
+ if(knowAsk(chat,m))return false;   // вопрос — не ответ на открытую карточку: сначала правила без разбора еды (svcTurn), потом knowTurn
  var S=MealBot.state(chat);
  /* открыта карточка «не нашёл X», а человек спрашивает («ты можешь посмотреть вальшнеп в интернете, хотя бы сколько белка?») — это не ответ
     карточке: вопрос идёт обычным путём, правила о составе или Haiku и поиск (17.12.2026; было: правила писали «В базе нет: «посмотреть…»») */
@@ -599,17 +748,23 @@ function rulesOwn(chat,m){
  if(MealBot.minusLike&&MealBot.minusLike(m.text))return true;
  /* одна мера без еды («Тарелка», «одну миску») — переспрашивают правила («тарелка — чего?»), тогда и ответ разбирают они (11.12.2026: ответ «Суп шурпа» на вопрос Haiku дал лишнюю соль) */
  if(/^[\s,]*(?:(?:одн[аауо]|одну|ещ[её])\s+)?(?:больш\S*\s+|маленьк\S*\s+|глубок\S*\s+)?(?:тарелк|миск|чашк|кружк|стакан|порци|пиал|бокал|кус(?:ок|очек|ка|ки)|ложк|половник)\S*[\s.,!?…]*$/i.test(m.text))return true;
- var r=null;try{r=MealBot.probe({id:m.id,who:'me',kind:'text',text:m.text,eaten:m.eaten})}catch(e){r=null}
+ var r=probed(m);
  return !!(r&&r.clean&&r.n>0&&!r.miss);   // всё понято: есть запись, нет вопроса и нет «В базе нет: …»
 }
 function rulesTurn(chat,m,ctx,svc){
- var t=localNow(),today=t.slice(0,10),before=allIds(),h='';
- NOTE=[];try{h=ctx.respond(svc?Object.assign({},m,{serviceOnly:true}):m)||''}catch(e){h=''}
+ var t=localNow(),today=t.slice(0,10),before=allIds(),h='',asks=!!svc&&knowAsk(chat,m),was=acted(MealBot.state(chat));
+ NOTE=[];try{h=ctx.respond(svc?Object.assign({},m,{serviceOnly:true,haiku:canKnow()}):m)||''}catch(e){h=''}
  if(!h||svc&&(NOANS.test(plain(h))||SVCNO.test(plain(h))))return false;
+ if(svc&&!pending&&aside(m,h)&&was===acted(MealBot.state(chat))){knowTurn(chat,m,ctx,m.text,null,h);return true}
  var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
   var f=findItem(id);if(f)NOTE.push('Записал: '+nameOf(f.item)+(f.item.q!=null?' '+f.item.q+' '+(f.item.u||''):'')+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
+ if(asks&&judged(chat,m,h,was,Object.keys(before).sort().join()===Object.keys(after).sort().join())){knowTurn(chat,m,ctx,m.text,null,h);return true}
  prev={ms:Date.parse(t+'Z'),text:m.text};
  var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
+ if(asks){   /* «а перед сном?» после быстрого ответа — тоже продолжение */
+  var own=HappyKnowledge.sure(m.text);if(!own)HappyKnowledge.forget();
+  lastQA={ms:prev.ms,text:m.text,answer:spoken(h),from:own?'':'<p>'+esc(KSAY.under)+'</p>',id:slot.id,know:true};
+ }
  show(chat,slot,h+'<p class="mlHint">Правила бота · без Haiku · $0</p>',ctx);return true;
 }
 /* бот ответил сам — команда, справка, данные приложения («поставь 1800 калорий», «вес 82», «удали последнее»): отвечают правила (08.12.2026, пачка 3 настроек).
@@ -638,5 +793,5 @@ async function spendShow(){
 }
 (function(){var sw=document.getElementById('mealAmurioSwitch');if(sw)sw.addEventListener('change',function(){setTimeout(spendShow,50)})})();
 setTimeout(spendShow,1500);
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!amurioOn())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;if(svcTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!amurioOn())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(whenceTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;if(svcTurn(chat,m,ctx))return true;if(knowAsk(chat,m)){knowTurn(chat,m,ctx,m.text);return true}turn(chat,m.text,ctx,m);return true}};
 })();

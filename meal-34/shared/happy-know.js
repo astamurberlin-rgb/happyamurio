@@ -99,6 +99,9 @@ var FOOD=/ (аппетит\S*|голод\S*|хочется есть|хочу е�
 var MOOD=/ (настроени\S*|самочувстви\S*|раздраж\S*|злюсь|злой|концентрац\S*|внимани\S*|соображ\S*|реакци\S*|энерги\S*|бодр\S*|устал\S*|усталост\S*|сонлив\S*|работоспособн\S*|памят\S*|чувствую себя|состояни\S*) /;
 var HOURS=/ (сколько (нужно |надо |часов |должен |стоит )*спать|сколько часов сна|норма сна|норму сна|сколько сна|достаточно ли (спать|сна)|хватает ли сна|сколько нужно сна) /;
 var OUTSIDE=/ (болит|боль|боли|болел\S*|кружит\S*|головокруж\S*|тошн\S*|обморок\S*|давлени\S*|сердц\S*|сердеч\S*|таблет\S*|лекарств\S*|снотворн\S*|мелатонин\S*|бессонниц\S*|апноэ|храп\S*|беремен\S*|ребен\S*|ребён\S*|детей|детям|ребенку|депресс\S*|умереть|суицид\S*) /;
+/* Наши темы кроме еды: сон, тренировки, самочувствие, привычки. Нет ответа — говорим «пока не знаю», а не «я помогаю только с едой» (Астамур, 23.12.2026) */
+var ALSO=/ (стресс\S*|тревог\S*|тревож\S*|привыч\S*|кур(ить|ю|ишь|ит|ение|ения)|сигарет\S*|вейп\S*|никотин\S*|витамин\S*|омег\S*|магни\S*|креатин\S*|добавк\S*|бад(ы|ов)?|растяж\S*|размин\S*|гантел\S*|штанг\S*|гир(я|и|ь|ю|ей)|турник\S*|отжима\S*|присед\S*|пульс\S*|здоров\S*|уста(ю|ешь|ет|вш\S*|ть)|зева\S*|сплю|засыпа\S*|засн\S*|усн\S*|просыпа\S*|просну\S*|встава\S*|медит\S*|расслаб\S*|восстан\S*|сил) /;
+function ours(text){var t=norm(text);return [SLEEP,TRAIN,MOOD,ALSO,OUTSIDE].some(function(re){return has(re,t)})}
 var MINE=/ (я|мой|моя|мое|моё|мои|моего|моей|моему|моих|мне|меня|у меня) /;
 function topicOf(text){
  var t=norm(text);
@@ -120,23 +123,39 @@ function lang(forced){var I=root.HappyI18n,l=forced||I&&I.lang;return /^(ru|en|d
 /* Общая база знаний ботов (shared/happy-knowledge.js, 21.12.2026): 120 ответов о сне, еде, тренировках, воде, весе и
    самочувствии. Свои темы этого файла (на четырёх языках) — первыми; не нашлось, а язык русский — ответ из базы:
    первое предложение — заголовок, дальше текст и строка «что и где отметить», источники — справочники и научные. */
-function fromBase(text,app,L){
+function fromBase(text,app,L,chat){
  var B=root.HappyKnowledge;if(!B||L!=='ru')return null;
  /* Day: «как X влияет на Y» — «Связи» по записям человека, не база */
  if(app==='day'&&/влия|связ|завис|от чего|помога\S* .*от /i.test(String(text)))return null;
- var r=B.answer(text,{app:app||''});if(!r)return null;
- var parts=String(r.text).split('\n'),body=parts[0],m=/^(.+?[.!?])\s+(.+)$/.exec(body);
- var out={topic:'kb:'+r.id,title:m?m[1]:body,lines:(m?[m[2]]:[]).concat(parts.slice(1)),sources:r.kind==='source'?[]:(r.sources||[]).map(function(x){return {t:x.t,url:x.url}}),sourcesWord:SAY[L].sources};
- if(r.kind==='source'||r.urgent){out.title=r.text;out.lines=[];}
+ var r=B.answer(text,{app:app||'',chat:!!chat});if(!r)return null;var out=shape(r,L);
  log({app:app||null,q:String(text||'').slice(0,500),topic:out.topic,by:'rules',a:out.title});
  return out;
 }
+/* карточка базы → ответ, каким его рисует бот: заголовок, строки, источники */
+function shape(r,L){
+ var parts=String(r.text).split('\n'),body=parts[0],m=/^(.+?[.!?])\s+(.+)$/.exec(body);
+ var out={topic:'kb:'+r.id,title:m?m[1]:body,lines:(m?[m[2]]:[]).concat(parts.slice(1)),sources:r.kind==='source'?[]:(r.sources||[]).map(function(x){return {t:x.t,url:x.url}}),sourcesWord:SAY[L].sources};
+ if(r.kind==='source'||r.kind==='crisis'||r.urgent){out.title=r.text;out.lines=[];}
+ return out;
+}
+/* Для чата с Haiku. sure — ответить сразу: тревожная фраза, «откуда это?» или вопрос из базы слово в слово. Остальное решает Haiku,
+   поэтому четыре темы выше тут не спрашиваем: они узнают вопрос по паре слов и часто отвечают о соседнем.
+   card — карточка, которую выбрал Haiku: вид и источники те же, что у ответа правил; card('crisis') — текст помощи. */
+function sure(text,app,forced){
+ if(crisisOf(text))return answer(text,app,forced);
+ var B=root.HappyKnowledge;return B&&B.sure&&B.sure(text)?fromBase(text,app,lang(forced),true):null;
+}
+function card(id,app,forced){var L=lang(forced),B=root.HappyKnowledge,r=L==='ru'&&B&&B.card?B.card(id,{app:app||''}):null;return r?shape(r,L):null}
 function crisisOf(text){var B=root.HappyKnowledge;return !!(B&&B.crisis&&B.crisis(text))}
 function answer(text,app,forced){
  /* «Не хочется жить», «мне очень плохо, помогите»: только текст помощи с номером экстренной службы по стране — без справки,
     без модели и без записи в журнал вопросов (решение в канале 21.12.2026). */
  if(crisisOf(text)){var c=root.HappyKnowledge.answer(text,{app:app||''});return {topic:'crisis',title:c.text,lines:[],sources:[],sourcesWord:SAY[lang(forced)].sources}}
- var k=topicOf(text);if(!k)return fromBase(sore(' '+norm(text)+' ')?'болят мышцы после тренировки, что делать?':text,app,lang(forced));var L=lang(forced),x=k.t[L];
+ /* вопрос записан в базе слово в слово — отвечает его карточка: темы выше узнают вопрос по паре слов и могут ответить о соседнем
+    («улучшают ли тренировки сон?» — «Недосып и тренировка»). «Сколько спать» отвечает по-прежнему сама: это и есть её вопрос */
+ var k=topicOf(text),B=root.HappyKnowledge,own=!!(B&&B.sure&&B.sure(text));
+ if(!k||k.k!=='sleep_hours'&&own){var kb=fromBase(!own&&sore(' '+norm(text)+' ')?'болят мышцы после тренировки, что делать?':text,app,lang(forced));if(kb||!k)return kb}
+ var L=lang(forced),x=k.t[L];
  var out={topic:k.k,title:x[0],lines:x[1].slice(),sources:k.src.map(function(s){return SRC[s]}),sourcesWord:SAY[L].sources};
  log({app:app||null,q:String(text||'').slice(0,500),topic:k.k,by:'rules',a:k.t.ru[0]});
  return out;
@@ -235,7 +254,7 @@ function gap(text,app,show,forced){
  });
  return {lines:[W.wait],wait:true};
 }
-var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
+var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,card:card,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,ours:ours,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);

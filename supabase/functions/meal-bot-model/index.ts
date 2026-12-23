@@ -17,8 +17,10 @@
 // Claude со слов Астамура · 05.12.2026
 import { SCHEMA, SYSTEM } from "./prompt.ts";
 import { askModel, costUsd, MODELS, pickModel } from "./models.ts";
+import { KNOW_SCHEMA, knowInput, knowResult, knowWhy, scrub } from "./know.ts";
 
 const WEB_MODEL = MODELS.haiku; // поиск по нашему списку сайтов — только у Claude
+const KNOW_MODEL = MODELS.haiku; // инструкция know.ts проверена только на Haiku
 const MAX_TOKENS = 1200;
 const MAX_TEXT = 600;
 const MAX_RECORDS = 60;
@@ -46,11 +48,11 @@ const WEB_DOMAINS = ["fsis.usda.gov", "foodsafety.gov", "fda.gov", "cdc.gov", "o
   "dge.de", "verbraucherzentrale.de", "lebensmittelklarheit.de", "bvl.bund.de", "lebensmittelwarnung.de", "mri.bund.de", "ages.at",
   "blv.admin.ch", "sge-ssn.ch", "de.wikipedia.org", "aesan.gob.es", "sanidad.gob.es", "mapa.gob.es", "argentina.gob.ar", "es.wikipedia.org",
   "xn----8sbehgcimb3cfabqj3b.xn--p1ai", "ion.ru", "ru.wikipedia.org"];
-const WEB_SYSTEM = `Ты помощник приложения Happy Meal: еда, готовка, продукты, хранение, питание.
-Человек спросил то, на что в базе знаний приложения нет ответа. Ответь по-русски, на «ты», 1–3 коротких предложения, без рода в прошедшем времени.
-Если не уверена — найди в интернете (лучше 1 поиск, максимум 2) и опирайся на найденное: поиск идёт только по проверенным сайтам. Чужой текст не копируй, перескажи коротко своими словами.
-Если вопрос не про еду, готовку или питание — ответь ровно «Я только про еду и дневник» и не ищи.
-О здоровье — мягко и с оговоркой: польза и вред у всех разные, лучше спросить врача. Ничего не придумывай; не знаешь — так и скажи.
+const WEB_SYSTEM = `Ты Amurio, помощник трёх дневников: еда и вода, сон и самочувствие, тренировки. Человек спросил то, чего нет в базе знаний приложения.
+Найди ответ в интернете (лучше 1 поиск, максимум 2): поиск идёт только по проверенным сайтам. Ответь по-русски, на «ты», 1–3 коротких предложения, без рода в прошедшем времени. Чужой текст не копируй, перескажи коротко своими словами.
+Числа и выводы о пользе и вреде бери только из найденного. Не нашлось — так и скажи, ничего не придумывай.
+Диагнозов не ставь, о симптомах не расспрашивай: с болезнью, лекарством или дозой — к врачу.
+Вопрос не про еду, сон, самочувствие, привычки, вес и тренировки — ответь ровно «Я отвечаю про еду, сон, самочувствие и тренировки» и не ищи.
 Ссылки в текст не вставляй: приложение покажет источники само.`;
 // Голос Google (05.12.2026, «давай оба» Астамура): mode "tts" — текст ответа → mp3, голос Chirp 3 HD. Ключ — только в секрете
 // функции GOOGLE_TTS_KEY. Не больше 400 знаков за раз и 30 000 в день (бесплатно у Google 1 млн в месяц).
@@ -181,11 +183,47 @@ async function rpc(name: string, args: unknown) {
   return t ? JSON.parse(t) : null;
 }
 
+// Журнал пробелов (supabase/amurio_gaps.sql): вопрос без аккаунта и личных подробностей. Не записалось — ответу это не мешает.
+// Haiku не пересказал вопрос — слова человека в журнал не кладём.
+const NOT_TOLD = "(вопрос не пересказан)";
+async function gapAdd(p: { base: unknown; question: string; why: string; way: string; found?: string }): Promise<number | null> {
+  if (!callerId) return null;   // прогон пачкой (x-trial-key) — проверочные фразы, а не вопросы людей
+  try { return Number(await rpc("amurio_gap_add", { p: { app: "meal", ...p, base: clean(p.base, 40) } })) || null; } catch { return null; }
+}
+
+// Вопрос к базе знаний: Haiku решает, чем ответить (know.ts), показывает ответ телефон.
+async function knowAnswer(b: any, reply: (d: unknown, s?: number) => Response) {
+  const q = knowInput(b);
+  if (!q) return reply({ error: "invalid" }, 400);
+  const key = Deno.env.get(KNOW_MODEL.keyEnv);
+  if (!key) return reply({ error: "no_model_key", model: KNOW_MODEL.id }, 500);
+  const a = await askModel(KNOW_MODEL, key, { system: q.system, message: q.message, schema: KNOW_SCHEMA, maxTokens: 400, timeoutMs: 12000 });
+  if (!a.ok) return reply({ error: a.error, status: a.status, detail: a.detail ?? null, ms: a.ms }, 502);
+  const cost = Number(costUsd(KNOW_MODEL, a.usage).toFixed(7));
+  let result: ReturnType<typeof knowResult> = null;
+  try { result = knowResult(JSON.parse(a.text), q.titles.length); } catch { /* не JSON — телефон ответит как без Haiku */ }
+  let turn_id: number | null = null;
+  const alarm = result?.do === "help";   // тревожная фраза: в журнал идёт только счёт, слова человека — нет (решение 21.12.2026)
+  if (callerId) {   // общий журнал разборов: отсюда считаются дневной предел и расход
+    try {
+      turn_id = Number(await rpc("meal_haiku_log", { p: {
+        uid: callerId, via: b.via === "voice" ? "voice" : "chat", phrase: alarm ? "(тревожная фраза)" : clean(b.text, MAX_TEXT), local_time: clean(b.now, 40), pending: null,
+        kind: "know", commands: result ? [result] : [], reply: alarm ? "" : result?.do === "card" ? q.titles[result.card - 1] : result?.text || a.text.slice(0, 500),
+        guarded: 0, cost_usd: cost, ms: a.ms, sent: alarm ? "" : q.message.slice(0, 6000),
+      } })) || null;
+    } catch { turn_id = null; }
+  }
+  const gap_id = result && !["help", "own", "card"].includes(result.do)
+    ? await gapAdd({ base: b.v, question: result.ask || NOT_TOLD, why: knowWhy(result, q.titles), way: result.do, found: result.text }) : null;
+  return reply({ ok: !!result, result, ...(result ? {} : { error: "answer" }), turn_id, gap_id, stop: a.stop, model: a.model, usage: a.raw_usage, cost_usd: cost, ms_model: a.ms });
+}
+
 async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) => Response) {
   let used = 0;
   try { used = Number(await rpc("meal_web_searches_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
   if (used >= WEB_PER_DAY) return reply({ error: "web_limit", used }, 429);
-  const question = clean(b.text, MAX_TEXT);
+  const gap = b.gap && typeof b.gap === "object" ? b.gap : null;   // вопрос после mode "know"
+  const question = gap ? scrub(clean(b.text, MAX_TEXT)) : clean(b.text, MAX_TEXT);
   const context = b.previous && b.previous.text ? `Перед этим человек спросил: ${clean(b.previous.text, MAX_TEXT)}` +
     (b.previous.answer ? `\nПриложение ответило: ${clean(b.previous.answer, 600)}` : "") : "";
   const messages: any[] = [{ role: "user", content: (context ? context + "\n\n" : "") + `Вопрос: ${question}` }];
@@ -230,8 +268,14 @@ async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) =>
   const answer = content.filter((c) => c.type === "text").map((c) => c.text).join("").replace(/\s+/g, " ").trim().slice(0, 1200);
   const cost = costUsd(WEB_MODEL, usage) + usage.searches * WEB_PRICE;
   const status = !answer ? "empty" : usage.searches ? "searched" : "no_search";
-  let logged = true;
-  try { await rpc("meal_web_log", { p: { uid: callerId, question, context, queries, sources: usage.searches ? sources : [], answer, searches: usage.searches, cost_usd: Number(cost.toFixed(6)), status } }); }
+  let logged = true, row: number | null = null;
+  const src = usage.searches ? sources : [];
+  if (gap) {   // вопрос и найденное — в журнал пробелов, без аккаунта; в журнал поисков идёт только счёт
+    row = Number.isInteger(gap.id) ? gap.id : await gapAdd({ base: gap.v, question: scrub(clean(gap.ask, 200)) || NOT_TOLD, why: "правила приложения не ответили", way: "search" });
+    try { logged = !!row && !!(await rpc("amurio_gap_found", { p: { id: row, found: answer, sources: src } })); } catch { logged = false; }
+  }
+  try { await rpc("meal_web_log", { p: { uid: callerId, ...(gap ? { question: `amurio_gaps ${row ?? "—"}`, context: "", queries: [], sources: [], answer: "" } : { question, context, queries, sources: src, answer }),
+    searches: usage.searches, cost_usd: Number(cost.toFixed(6)), status } }); }
   catch { logged = false; }
   return reply({ ok: !!answer, answer, sources: usage.searches ? sources : [], queries, searches: usage.searches, used_today: used + usage.searches,
     limit: WEB_PER_DAY, cost_usd: Number(cost.toFixed(6)), ms_model: Date.now() - t0, stop, logged });
@@ -398,6 +442,7 @@ Deno.serve(async (req) => {
     try { n = Number(await rpc("meal_haiku_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
     if (n >= COPY_PER_DAY) return reply({ error: "copy_limit", today: n }, 429);
   }
+  if (b.mode === "know") return knowAnswer(b, reply);
   // прогон пробы (ключ x-trial-key) может назвать модель сам — так модели сравнивают без перевыкладки; остальным — BOT_MODEL
   const spec = pickModel(who === "trial" && typeof b.model === "string" ? b.model : Deno.env.get("BOT_MODEL"));
   const key = Deno.env.get(spec.keyEnv);
