@@ -981,12 +981,13 @@
 
 Это вода, соль, содержимое кишечника и запасы углеводов: каждый грамм гликогена удерживает 3–4 г воды. После солёного, углеводов или алкоголя вес растёт, а жир за день не меняется. Поэтому сравнивают средний вес за неделю.
 
-Проверено: 21.12.2026.
+Проверено: 23.12.2026.
 
 Что предложить отметить: «вес 80» в Amurio Meal.
 
 Справочники для населения:
 - NHS Grampian, Великобритания: [Weight fluctuation](https://nhsgrampian.org/service-hub/eating-disorder-mcn/patients--carers/anorexia---further-information/weight-fluctuation) — подтверждает частично
+- Cleveland Clinic, США: [7 Possible Reasons Why Your Weight Fluctuates](https://health.clevelandclinic.org/weight-fluctuations)
 Научные источники:
 - Kreitzman SN, Coxon AY, Szaz KF. Glycogen storage: illusions of easy weight loss, excessive weight regain, and distortions in estimates of body composition. American Journal of Clinical Nutrition, 1992. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/1615908/)
 
@@ -3115,7 +3116,7 @@ RPE — это оценка усилия по ощущениям, обычно �
 
 Справочники для населения:
 - BZfE, Германия: [Sekundäre Pflanzenstoffe](https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/sekundaere-pflanzenstoffe)
-- Обзор с текстом Регламента ЕС 432/2012, Европейский союз: [Olive oil polyphenols health claim](https://pmc.ncbi.nlm.nih.gov/articles/PMC6600398/)
+- Европейская комиссия, CORDIS, Европейский союз: [A cheap and simple test to verify olive oil-related health claims](https://cordis.europa.eu/article/id/120839-a-cheap-and-simple-test-to-verify-olive-oilrelated-health-claims)
 - UC Davis, Waterhouse Lab, США: [Tannins](https://waterhouse.ucdavis.edu/node/506)
 
 ## Нужны ли антиоксиданты в таблетках? · вопрос о здоровье
@@ -4215,6 +4216,7 @@ NHS перечисляет: инфаркт и инсульт, болезни п�
 Проверено: 23.12.2026.
 
 Справочники для населения:
+- Cleveland Clinic, США: [7 Possible Reasons Why Your Weight Fluctuates](https://health.clevelandclinic.org/weight-fluctuations)
 - NHS Grampian, Великобритания: [Weight fluctuation](https://nhsgrampian.org/service-hub/eating-disorder-mcn/patients--carers/anorexia---further-information/weight-fluctuation) — подтверждает частично
 Научные источники:
 - Hakam et al., JAMA Netw Open, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/39585691/)

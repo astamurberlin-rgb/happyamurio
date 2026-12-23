@@ -6220,9 +6220,16 @@
      "title": "Weight fluctuation",
      "url": "https://nhsgrampian.org/service-hub/eating-disorder-mcn/patients--carers/anorexia---further-information/weight-fluctuation",
      "supports": "partly"
+    },
+    {
+     "org": "Cleveland Clinic",
+     "country": "США",
+     "title": "7 Possible Reasons Why Your Weight Fluctuates",
+     "url": "https://health.clevelandclinic.org/weight-fluctuations",
+     "supports": "yes"
     }
    ],
-   "checked": "2026-12-21"
+   "checked": "2026-12-23"
   },
   {
    "id": "keep-muscle",
@@ -13700,10 +13707,10 @@
      "supports": "yes"
     },
     {
-     "org": "Обзор с текстом Регламента ЕС 432/2012",
+     "org": "Европейская комиссия, CORDIS",
      "country": "Европейский союз",
-     "title": "Olive oil polyphenols health claim",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6600398/",
+     "title": "A cheap and simple test to verify olive oil-related health claims",
+     "url": "https://cordis.europa.eu/article/id/120839-a-cheap-and-simple-test-to-verify-olive-oilrelated-health-claims",
      "supports": "yes"
     },
     {
@@ -17802,6 +17809,13 @@
    "urgent": false,
    "rec": null,
    "p": [
+    {
+     "org": "Cleveland Clinic",
+     "country": "США",
+     "title": "7 Possible Reasons Why Your Weight Fluctuates",
+     "url": "https://health.clevelandclinic.org/weight-fluctuations",
+     "supports": "yes"
+    },
     {
      "org": "NHS Grampian",
      "country": "Великобритания",
