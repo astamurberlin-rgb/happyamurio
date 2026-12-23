@@ -5018,7 +5018,7 @@ var MealBot=(function(){
       another:function(list,date,n,u){
         if(writeGuard()) return {html:p('Чтобы менять записи, войди в аккаунт.')};
         var copy=list.map(function(x){ var y=structuredClone(x); y.id='i'+MealData.id(); if(n){ y.q=n; y.u=u; y.g=u==='г'||u==='мл'?n:gramsFor(y.fid,n,u) } return y });
-        copy.forEach(function(y){ day(date).items.push(y) });
+        portionNow(S,list,copy,date,m.at).forEach(function(y){ day(date).items.push(y) });
         var c=hisCommit(S,date,copy,{turn:S.turn||0}); touch();
         return {html:p(esc(window.HappyMealSpeechData.diary_followup.repeat_done))+hisRows(copy)+chips([['undo:'+c.id,'Отменить']])};
       },
@@ -5824,7 +5824,8 @@ var MealBot=(function(){
     if(writeGuard())return p(esc(hisData().answer_sign_in));
     /* «курица 150 г и рис 200 г», «2 яйца» — «ещё раз»: всё, что записано одним сообщением, а не последняя строка */
     var lastC=repeat[1]?null:S.commits.filter(function(c){ return !c.undone&&c.add.length }).pop(), whole=lastC?lastC.add.filter(function(a){ return day(a.date).items.indexOf(a.item)>=0 }).map(function(a){ return a.item }):[];
-    var copies=(whole.length>1&&whole.indexOf(source)>=0?whole:[source]).map(function(x){ var y=structuredClone(x); y.id='i'+MealData.id(); day(today).items.push(y); return y });
+    var from=whole.length>1&&whole.indexOf(source)>=0?whole:[source], copies=portionNow(S,from,from.map(function(x){ var y=structuredClone(x); y.id='i'+MealData.id(); return y }),today,m.at);
+    copies.forEach(function(y){ day(today).items.push(y) });
     var commit=hisCommit(S,today,copies,{turn:S.turn||0});   // повтор — такая же свежая запись: «ещё столько же» второй раз, «сырая», «нет, 200»
     touch();
     return p(esc(C.repeat_done))+hisRows(copies)+chips([['undo:'+commit.id,C.undo]]);
@@ -7475,6 +7476,12 @@ var MealBot=(function(){
   function hisSecName(k){ var S0=sec(k); return S0?S0.t:k }
   function hisRows(list){ return '<div class="mlRows">'+list.map(function(x){ return row({fid:x.fid,q:x.q,u:x.u,g:x.g,name:''},true,x.t||'') }).join('')+'</div>'+
     '<p class="mbSum">'+Math.round(sumOf(list).k)+' ккал</p>' }
+  /* «ещё один», «ещё раз» спустя время — эта порция съедена сейчас, а не вместе с прошлой; сразу после записи — там же, где она (Астамур, 23.12.2026) */
+  function portionNow(S,from,copy,date,at){
+    var now=at?new Date(at):new Date(), last=S.commits.filter(function(c){ return !c.undone&&c.add.length }).pop();
+    if(!LIVE||date!==todayISO()||last&&last.at&&+now-last.at<LIVE.soon&&last.add.some(function(a){ return from.indexOf(a.item)>=0 })) return copy;
+    var t=hm(now), k=secFor(date,t,kcalOf(copy)); copy.forEach(function(y){ y.t=t; y.sec=k; delete y.tm }); return copy;
+  }
   function hisCommit(S,date,list,extra){
     var c={id:'c'+(++S.seq),add:list.map(function(x){ return {date:x.__d||date,item:x,line:{fid:x.fid,q:x.q,u:x.u,g:x.g,name:'',alts:[x.fid]},en:{date:x.__d||date,sec:x.sec,t:x.t}} }),undone:false,at:S.clock||Date.now()};
     list.forEach(function(x){ delete x.__d });
