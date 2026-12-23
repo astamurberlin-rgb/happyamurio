@@ -3093,6 +3093,8 @@ var NEUTRAL=/^(свеж|домашн|натурал|обычн|прост(ой|�
 /* все слова запроса должны найтись в продукте; способ приготовления — совпасть; «с кожей / без кожи» — не противоречить.
    strong — все слова совпали как слова (не по корню): тогда библиотека выбирается без спроса */
 function match(tokens,conds){
+  var ask=MATCHED&&tokens.join(' ')+'|'+JSON.stringify(conds||[]), had=ask&&MATCHED[ask];
+  if(had&&had.list===LIST&&had.n===LIST.length) return had.sc.map(function(x){ return {id:x.id,s:x.s,strong:x.strong} });
   var sc=[], qs=statesOf(tokens), allw=tokens.concat((conds||[]).filter(function(c){ return !c.neg }).map(function(c){ return c.w }));
   LIST.forEach(function(f){
     if(f.req&&!f.req.every(function(alt){ return allw.some(function(t){ return alt.some(function(a){ return t.indexOf(a)===0 }) }) })) return;
@@ -3115,8 +3117,13 @@ function match(tokens,conds){
     if(s>0){ s-=0.3*(f.w.length-Object.keys(used).length); sc.push({id:f.id,s:s,strong:strong}) }
   });
   sc.sort(function(a,b){ return (b.strong-a.strong)||b.s-a.s });
+  if(ask) MATCHED[ask]={list:LIST,n:LIST.length,sc:sc.map(function(x){ return {id:x.id,s:x.s,strong:x.strong} })};
   return sc;
 }
+/* бот читает одно сообщение несколько раз (живая речь, вопрос, запись): те же слова второй раз по каталогу не ищем.
+   Память живёт, пока он отвечает на это сообщение; каталог сменился — ищем заново */
+var MATCHED=null;
+function matchOnce(fn){ if(MATCHED) return fn(); MATCHED={}; try{ return fn() } finally { MATCHED=null } }
 function isSecWord(tk,w){ return tk.indexOf(w)===0&&tk.length<=w.length+2 }
 function secWords(){ var o={}; sectionsForDate(curDate).forEach(function(S){ norm(S.t).split(/\s+/).forEach(function(w){ if(w) o[w]=S.k }) }); return o }
 function tokensOf(text){
@@ -3643,7 +3650,8 @@ function tapMatch(fid,q,u,g){
 }
 /* обычная запись x → отметки счётчика: x — первая порция, остальные — новые записи рядом (их и возвращает) */
 function tapMark(e,x,m){
-  x.fid=m.c.fid; x.q=m.c.q; x.u=m.c.u; x.g=m.g; x.tap=m.c.k; delete x.approx;
+  if(x.fid!==m.c.fid){ x.fid=m.c.fid; delete x.productRevision; delete x.productSnapshot }   // снимок прежнего продукта больше не его
+  x.q=m.c.q; x.u=m.c.u; x.g=m.g; x.tap=m.c.k; delete x.approx;
   var more=[]; for(var i=1;i<m.n;i++){ var y=Object.assign({},x,{id:'i'+MealData.id()}); e.items.push(y); more.push(y) }
   return more;
 }
@@ -4264,7 +4272,7 @@ function rowHTML(l,est){
 }
 function respond(m){
   if(D.kind==='recipe') return respondRecipe(m);
-  if(typeof MealBot!=='undefined'&&MealBot.on()) return MealBot.reply(D,m);   // бот: уверенное записывает сам, об остальном спрашивает (bot.js)
+  if(typeof MealBot!=='undefined'&&MealBot.on()) return matchOnce(function(){ return MealBot.reply(D,m) });   // бот: уверенное записывает сам, об остальном спрашивает (bot.js)
   var res=parseText(chatText()), cur=res.lines, prev=D.lines, add=[], fix=[];
   cur.forEach(function(l,i){
     if(i<prev.length){ l.from=D.src[i]; if(sigOf(l)!==sigOf(prev[i])) fix.push(l) }

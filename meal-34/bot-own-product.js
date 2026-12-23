@@ -160,6 +160,8 @@ window.MealOwnProductFlow=(function(){
   function similar(name){
     if(typeof searchLib!=='function') return [];
     /* «кекс от бабушки» целиком не найти — убираем слова с конца, пока не найдётся */
+    /* «антоновка» — это яблоко: у сорта, которого в базе нет, похожий продукт известен (live_speech.sorts) */
+    var L=window.MealBotLive, sort=L&&L.sorts&&L.sorts(name); if(sort&&sort.list.length) name=sort.text;
     var ws=String(name||'').trim().split(/\s+/), list=[];
     while(ws.length&&!list.length){ list=searchLib(ws.join(' ')).filter(function(f){ return f.src!=='Мои'&&(typeof MealSources==='undefined'||MealSources.available(DB,f)) }); ws.pop() }
     return list.slice(0,3);
@@ -189,7 +191,7 @@ window.MealOwnProductFlow=(function(){
           return {name:capf(t).slice(0,200)} }},
       {key:'kcal',label:'Калории',when:function(st){ return !st.v.from },
         ask:function(){ return {text:'Сколько в нём калорий и БЖУ? Скажи, как на упаковке: «на 100 г 250 ккал, белки 10, жиры 15, углеводы 20».',chips:[['@like','Не знаю — возьми похожий'],['@form','Заполню в форме']]} },
-        parse:nutParse('kcal'),optional:true},
+        parse:nutParse('kcal'),optional:true,unsure:O.unknown},
       {key:'prot',label:'Белки',when:function(st){ return !st.v.from },
         ask:function(){ return {text:'А белки, жиры и углеводы? Можно тремя числами: «10 15 20».',chips:[['@nobju','Не знаю']]} },parse:nutParse('prot'),optional:true},
       {key:'fat',label:'Жиры',when:function(st){ return !st.v.from&&st.v.prot!==null },ask:function(){ return {text:'Сколько жиров?'} },parse:nutParse('fat'),optional:true},
@@ -213,7 +215,7 @@ window.MealOwnProductFlow=(function(){
       if(f) rows.push('Состав — как у «'+esc(f.n)+'»');
       else NUT.forEach(function(k){ rows.push(TITLE[k]+': '+(v[k]==null?'нет данных':n1(v[k])+' '+UNIT[k])) });
       var g=st.v.basis==='piece'?st.v.basisG:st.v.piece;
-      return {text:p('«'+esc(st.v.name)+'»'+(f?'':' — на 100 г:'))+'<ul class="mlHintList">'+rows.map(function(r){ return '<li>'+r+'</li>' }).join('')+'</ul>'+(g?p('Одна штука — '+n1(g)+' г.'):'')+p('Сохранить в «Мои продукты»?'),
+      return {text:p('«'+esc(st.v.name)+'»'+(f?'':' — на 100 г:'))+'<ul class="mlHintList">'+rows.map(function(r){ return '<li>'+r+'</li>' }).join('')+'</ul>'+(g?p('Одна штука — '+n1(g)+' г.'):'')+'<p class="mlHint">Это твоя запись, а не наша: её данные мы не проверяли.</p>'+p('Сохранить в «Мои продукты»?'),
         chips:[['@save','Сохранить'],['@edit','Поправить'],['@form','В форме'],['@cancel','Отмена']]};
     },
     command:function(name,st,S,args){

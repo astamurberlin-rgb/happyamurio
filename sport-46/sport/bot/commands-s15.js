@@ -48,12 +48,13 @@ const noted=text=>String(text).trim().replace(/^(?:(?:запиши|отметь|
 const LEAD='(?:ой|а|ну|так|блин|э+|не|нет|стоп|погоди(?:те)?|подожди(?:те)?|постой(?:те)?|стой(?:те)?|секунд(?:очк)?у|минут(?:очк)?у|момент|пока|но|да|слушай)(?:-ка)?';
 const STRIP=new RegExp('^(?:'+LEAD+'[\\s,.!…—–-]+)+');
 const HOLD=/^(?:я |это |я это )?(?:(?:еще|пока) (?:это )?не (?:все|договорил[аи]?|сказал[аи]?|назвал[аи]?|все (?:сказал|назвал)[аи]?)|не все(?: еще| пока)?|не договорил[аи]?|(?:сейчас|щас|ща) (?:все )?(?:скажу|назову|посмотрю|вспомню|гляну|проверю|договорю|подумаю|досчитаю)|дай(?:те)? (?:мне )?(?:подумать|вспомнить|договорить|сказать|посмотреть|глянуть|проверить|сообразить)|(?:еще )?(?:думаю|вспоминаю|считаю)|(?:потом|позже|попозже) (?:скажу|назову|доскажу)|скажу (?:чуть )?(?:позже|попозже|потом))[\s,.!…]*$/;
+const MOMENT=/^(?:(?:так|ой|ну|а|сейчас|щас|еще|одну)[\s,]+)*(?:секунд(?:у|очку)|минут(?:ку|очку)|сек|момент|сейчас|щас)[\s,.!…]*$/;   // «минутку» — подожди, а не подход на минуту
 const GOING=/^(?:я )?(?:(?:еще|пока) не (?:закончил[аи]?|все сделал[аи]?|доделал[аи]?|завершил[аи]?)|не (?:закончил[аи]?|завершил[аи]?)(?: еще| пока)?)(?: (?:тренировку|тренироваться|заниматься|занятие|упражнение))?[\s,.!…]*$/;
 function waiting(t,ctx){
  if(/[\d?]/.test(t)||ctx.pending?.record)return null;
  if(!ctx.pending&&/^(?:(?:нет|да|ничего|уже|пока)[\s,]+)*не (?:надо|нужно)(?: ничего| уже| пока)?[\s.!]*$/.test(t))return say('Хорошо, ничего не меняю.','no');
  for(const x of [t,t.replace(STRIP,'')]){
-  if(HOLD.test(x))return say('Жду. Ничего не записываю, пока не скажешь.','wait');
+  if(HOLD.test(x)||MOMENT.test(t))return say('Жду. Ничего не записываю, пока не скажешь.','wait');
   if(GOING.test(x))return say(ctx.active?'Хорошо, тренировка идёт.':'Сейчас тренировка не идёт. Она начнётся с первого подхода, например «присед 60 на 10».','going');
  }
  return null;
@@ -104,6 +105,50 @@ function order(t){
  x=x.replace(new RegExp('(?<!(?:'+N()+')\\s)'+B+'(километров|километра|метров|кругов)\\s+(?:примерно\\s+|где-то\\s+|около\\s+)?('+N()+')'+E+'(?!\\s*(?:'+UNITS+')'+E+'(?!\\s+за\\s))(?!\\s*(?:на|по)\\s+\\d)','g'),(m,u,n)=>num(n)==null?m:show(num(n))+' '+u);
  // «жим 60 на 10, минут 5 отдыхал»: 5 — минуты отдыха, а не повторы
  x=x.replace(new RegExp('(?:,\\s*|\\s+(?=(?:минут|секунд)\\s+(?:'+N()+')\\s+(?:отдых|отдох|передох)))(минут|секунд)\\s+(?:примерно\\s+|где-то\\s+|около\\s+)?('+N()+')'+E+'(?!\\s*(?:'+UNITS+')'+E+')','g'),(m,u,n)=>num(n)==null?m:', '+show(num(n))+' '+u);
+ return x;
+}
+/* Время словами. «Минуты три» — три минуты, а не минута и три секунды; «часа полтора» — полтора часа; «минута тридцать секунд» — 90 секунд.
+   Два времени подряд («планка минута, полторы минуты») — два подхода: пишем их цифрами, такие разбор уже понимает */
+const PAUSE=re('отдых[а-я]*|отдохн[а-я]*|перерыв[а-я]*|пауз[а-я]*|передышк[а-я]*|передохн[а-я]*|таймер[а-я]*|засек[а-я]*|засеч[а-я]*');
+const word=(n,list)=>show(n)+' '+(n%1?list[1]:n%10===1&&n%100!==11?list[0]:n%10>1&&n%10<5&&(n%100<12||n%100>14)?list[1]:list[2]);
+const span=sec=>sec%60?word(sec,['секунда','секунды','секунд']):word(sec/60,['минута','минуты','минут']);
+const SEC={м:60,с:1,ч:3600};
+function clock(t,ctx){
+ if(!/минут|секунд|час/.test(t))return t;
+ const n=N(),no='(?<!(?:'+n+'|сколько|несколько|пару?|кажд[а-я]+)\\s)'+B,over=E+'(?!\\s*(?:'+UNITS+'|подход[а-я]*|сет[а-я]*|упражнени[а-я]*|отдых[а-я]*|перерыв[а-я]*|пауз[а-я]*)'+E+')(?!\\s*(?:на|по|x|х|×)\\s*\\d)';
+ let x=t.replace(new RegExp(no+'(минут(?:ы|ок|ки|очки|очек)?|секунд(?:ы|очки|очек)?|часа|часов)\\s+(?:(?:на|примерно|где-то|около|так)\\s+)?('+n+')'+over,'g'),(m,u,v)=>{const k=num(v);return k>0?span(Math.round(k*SEC[u[0]])):m;});
+ if(PAUSE.test(x))x=x.replace(new RegExp(no+'(?:минут(?:у|ку|очку)[\\s-]+|минут(?:а|ка|очка)-)('+n+')'+over,'g'),(m,v)=>{const k=num(v);return k>0&&k<10?span(Math.round(k*60)):m;});   // «отдохну минуту-две»
+ x=x.replace(new RegExp(no+'минут(?:а|у|е|ка|ку)\\s+('+n+')\\s*сек(?:унд[аыу]?)?'+E,'g'),(m,v)=>{const k=num(v);return k<60?span(60+k):m;});
+ const id=/минут|секунд/.test(x)&&(named(x,ctx)||ctx.pending?.record?.exerciseId||current(ctx)?.id);if(!id||!metrics(ctx,id).includes('seconds'))return x;
+ const each='((?:'+n+')\\s*(?:минут[аыеу]?|мин|секунд[аыеу]?|сек)|минут[ауе])(?:\\s+('+n+')(?:\\s*сек(?:унд[аыу]?)?)?)?',secs=(a,b)=>{const k=new RegExp('^('+n+')').exec(a),v=k?num(k[1]):1,plus=b?num(b):0;return v==null||plus==null||plus>=60?0:Math.round(v*SEC[a.replace(k?k[1]:'','').trim()[0]])+plus;};
+ // «по минуте три раза», «три раза по минуте двадцать»: раз — это подход, а не повтор
+ x=x.replace(new RegExp(B+'('+n+')\\s+раза?\\s+по\\s+'+each+over,'g'),(m,k,a,b)=>secs(a,b)?num(k)+' подхода по '+secs(a,b)+' секунд':m).replace(new RegExp(B+'по\\s+'+each+'\\s+('+n+')\\s+раза?'+E,'g'),(m,a,b,k)=>secs(a,b)?num(k)+' подхода по '+secs(a,b)+' секунд':m);
+ const more='(?:\\s+('+n+')(?:\\s*сек(?:унд[аыу]?)?)?)?',one='(?:('+n+')\\s*(минут[аыу]?|мин|секунд[аыу]?|сек)|(минут[ау]))'+more+over,sep='(?:\\s*[,;]\\s*(?:(?:и|а|потом|затем|дальше|плюс|еще|после)\\s+)*|\\s+(?:(?:и|потом|затем|дальше|плюс|еще|после)\\s+)+)',plain=one.replace(/\((?!\?)/g,'(?:');
+ x=x.replace(new RegExp(B+plain+'(?:'+sep+'(?:'+plain+'|(?:'+n+')(?=\\s*(?:$|[,;.!]|(?:и|потом|затем|дальше|плюс|еще|после)\\s))))+','g'),m=>{
+  const list=m.split(new RegExp(sep)).map(y=>{const k=new RegExp('^'+one+'$').exec(y);if(k){const a=k[3]?1:num(k[1]),b=k[4]?num(k[4]):0;return a==null||b==null||b>=60?null:Math.round(a*(k[3]?60:SEC[k[2][0]]))+b;}const v=num(y);return v>0?Math.round(v<10?v*60:v):null;});
+  const same=!new RegExp(no+'минут[ау]'+E).test(m)&&new Set(m.match(/минут|мин|сек/g)).size===1&&list.length===m.match(/минут|мин|сек/g).length;
+  return list.includes(null)||same?m:list.map(k=>k+' секунд').join(', ');
+ });
+ return PAUSE.test(x)?x.replace(new RegExp(no+'минут[ау]'+E+'(?!\\s+(?:'+n+'))','g'),'1 минута'):x;   // «планка минута, отдых минута»
+}
+/* «Отжимания три раза по 15» — три подхода по 15, а не подходы на 3 и на 15; «15 раз по 3» — то же с другого конца; «бег 3 раза по километру» */
+function times(t,ctx){
+ const n=N(),end='(?!\\s*(?:подход[а-я]*|сет[а-я]*|сери[а-я]*|круг[а-я]*|недел[а-я]*))';
+ const whole={км:'1 км',пол:'30 минут',час:'60 минут'},half='километру(?!\\s+\\d)|полчаса|получасу|часу(?!\\s+\\d)';
+ let x=t.replace(new RegExp('(,\\s*|\\s+(?=(?:и|потом|затем|еще)\\s))?((?:(?:и|а|потом|затем|еще)\\s+)*)'+B+'('+n+')\\s+(раза?|подход[а-я]*|сет[а-я]*)\\s+по\\s+('+half+'|'+n+')'+E+end,'g'),(m,cut,link,a,unit,b,at,all)=>{
+  const k=num(a),v=whole[/^кило/.test(b)?'км':/^пол/.test(b)?'пол':/^час/.test(b)?'час':'']||num(b),rest=all.slice(at+m.length),free=typeof v==='number'&&!new RegExp('^\\s*(?:'+UNITS+')'+E).test(rest);
+  if(!Number.isInteger(k)||k<1||v==null)return m;
+  // «жим 60 на 10, потом 3 раза по 8» — ещё три подхода по 8, а первый как назван
+  if((cut||link)&&free&&k<8&&/\d\s*(?:кг\s*|раз\s*)?(?:на|по|x|х|×)\s*\d+\s*(?:раз[а]?\s*)?$/.test(all.slice(0,at)))return ', '+Array(k).fill(show(v)).join(', ');
+  if(!/^раз/.test(unit))return m;
+  const put=(q,w)=>(cut||'')+link+q+' подхода по '+(typeof w==='number'?show(w):w);
+  return free&&k>=8&&v<=5?put(v,k):k>10&&free?m:put(k,v);
+ });
+ if(x!==t)x=x.replace(new RegExp('(?:\\s*,)?\\s+(?:и|а|потом|затем|плюс|еще)(?:\\s+еще)?\\s+(?:один\\s+)?раз\\s+(?:на\\s+|по\\s+)?('+n+')'+E+end,'g'),(m,b)=>num(b)==null?m:', '+show(num(b)));   // «два раза по 20 и один раз 15»
+ const twenty=new RegExp('^((?:(?:я|сделал[аи]?|еще|и|потом|сегодня|уже)\\s+)*)('+n+')\\s+([а-я]{5,}(?:\\s+[а-я]{3,}){0,2}?)\\s+('+n+')\\s+(?:раза?|подход[а-я]*)[\\s.!]*$').exec(x);   // «20 отжиманий три раза»
+ if(twenty&&num(twenty[4])<=6&&num(twenty[2])>0&&!new RegExp('^(?:'+UNITS+')'+E).test(twenty[3])&&named(twenty[3],{...ctx,active:null}))return twenty[1]+twenty[3]+' '+num(twenty[4])+' подхода по '+show(num(twenty[2]));
+ const id=/ раза? *(?:$|[,.;!])/.test(x+' ')&&(named(x,ctx)||current(ctx)?.id);
+ if(id&&!metrics(ctx,id).includes('weight'))x=x.replace(new RegExp(B+'по\\s+('+n+')\\s+('+n+')\\s+раза?(?=\\s*(?:$|[,.;!]))','g'),(m,b,a)=>{const k=num(a),v=num(b);return k>1&&k<=10&&v!=null?k+' подхода по '+show(v):m;});   // «отжимания по 15 три раза»
  return x;
 }
 const VAGUE=re('(?:я |уже )?(?:сколько-то|сколько то|несколько|какое-то количество|не помню,? сколько|не знаю,? сколько|не считал[аи]?|не посчитал[аи]?|не засек(?:ал[аи]?|ла|ли)?)(?: (?:раз|повторов|повторений))?','g');
@@ -781,7 +826,7 @@ bot.parse=function(text,ctx={}){
  if(ctx.noCommands||ctx.spoken)return inner(text,ctx);
  let t=low(text);
  if(!t||new RegExp(W().intents.health.replaceAll('\\b',B),'u').test(bot.clean(t)))return inner(text,ctx);   // острая жалоба — раньше всего
- const x=order(t).replace(/(?<![а-я])между ними(?![а-я])/g,'между подходами');if(x!==t)text=t=x;
+ const x=times(clock(order(t),ctx),ctx).replace(/(?<![а-я])между ними(?![а-я])/g,'между подходами');if(x!==t)text=t=x;
  let r=null;
  for(const [step,over] of STEPS){const x=step(t,ctx,text);if(!x)continue;if(over===true)return keep(x,ctx);r=r||inner(text,ctx);if(WEAK.includes(r.kind)||(typeof over==='function'?over(t):over).includes(r.kind))return keep(x,ctx);}
  r=r||inner(text,ctx);
