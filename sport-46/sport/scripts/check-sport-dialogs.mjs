@@ -322,6 +322,16 @@ for(const [said,want,end,reply] of CASES){
  const got=(state.active?.exercises||[]).filter(e=>e.sets.length).map(e=>e.id+' '+e.sets.filter(s=>s.done).map(s=>[s.weight,s.reps,s.seconds,s.distance].map(x=>x??'-').join('/')).join(' ')).join(' | ');
  if(got!==want||(end&&kind!==end)||(reply&&state.reply!==reply)){bad++;console.log('ОШИБКА: '+said.join(' → ')+'\n  ждали: '+want+'\n  вышло: '+got+' ['+kind+']'+(reply?' '+state.reply:''));}
 }
+// Тренировка по программе, где есть и жим штанги, и жим гантелей на наклонной: «жим лёжа» — штанга, пока её подходы впереди; раньше подход уходил гантелям (23.12.2026)
+const plan=(id,done=0)=>({id,sets:[0,1].map(i=>({weight:i<done?18:0,reps:i<done?12:10,done:i<done}))}),INCLINE='dumbbell-incline-press';
+for(const [said,exercises,at,want] of [
+ ['жим лёжа 60 на 8',[plan('walking'),plan('barbell-bench-press'),plan(INCLINE)],0,'barbell-bench-press'],
+ ['жим 60 на 8',[plan('walking',2),plan('barbell-bench-press'),plan(INCLINE)],0,'barbell-bench-press'],
+ ['жим 20 на 10',[plan('barbell-bench-press',2),plan(INCLINE,1)],1,INCLINE],
+ ['жим 20 на 10',[plan('barbell-bench-press',2),plan(INCLINE),plan('walking',1)],2,INCLINE]]){
+ const got=bot.parse(said,{library,own:[],history:{},recentIds:[],programs:[],active:{exercises},lastExerciseIndex:at,pending:null}).exerciseId;
+ if(got!==want){bad++;console.log('ОШИБКА: по программе, '+said+' → '+got+', ждали '+want);}
+}
 // «жим 60 на 10, а сколько было в прошлый раз?»: подход и вопрос по отдельности (законы бота: факт в той же фразе записывается)
 const none=bot.contextOf({active:null,lastExerciseIndex:null,pending:null},{library,own:[],history:{},recentIds:[],programs:[]}),name=library.find(e=>e.id==='barbell-bench-press').name;
 for(const [said,want] of [

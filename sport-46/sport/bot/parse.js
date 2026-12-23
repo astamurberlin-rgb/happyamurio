@@ -344,7 +344,8 @@ function preferContext(ctx,found,v,tokens){
  if(found.rule.loadedId&&!(v&&v.weight>0))return null;
  // «подтягивания 10 8 6», «присел 20 15 12» — подходы своим весом, а не 10 кг и не 20 кг
  if(found.rule.loadedId&&v&&v.weight>0)return v.weightBare&&(found.rule.loadedSaid||(v.stop>=0&&v.weight<=(W().limits?.repsMax||30)))?null:found.rule.loadedId;
- const inWorkout=ctx.active?.exercises.slice().reverse().find(e=>groupOf(e.id)===g);
+ // «жим лёжа» в начале тренировки, где есть и он, и жим гантелей: названное, если его подходы ещё впереди (23.12.2026)
+ const here=(ctx.active?.exercises||[]).filter(e=>groupOf(e.id)===g),inWorkout=here.find(e=>e.id===found.id&&e.sets.some(s=>!s.done))||here.at(-1);
  if(inWorkout)return inWorkout.id;
  const recent=(ctx.recentIds||[]).find(id=>groupOf(id)===g);
  if(recent)return recent;
