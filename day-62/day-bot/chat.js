@@ -459,7 +459,7 @@
         if (!active()) return;
         const reference = {key:counter.k,name:counter.t,date:day,owner};
         lastCounter = reference;
-        lastSaved = {kind:'tap', date:day, counter:{...counter}, count, total:receipt.total};
+        lastSaved = {kind:'tap', date:day, counter:{...counter}, count, said:count, total:receipt.total};
         const box = bubble('Сохранено · ' + ruDate(day));
         const line = document.createElement('strong');
         line.textContent = counter.t + ' +' + count + ' · стало ' + receipt.total;
@@ -1074,11 +1074,30 @@
     const hit = parts.filter(w => said.some(t => fuzzy(t, w))).length;
     return parts.length && hit ? hit / parts.length + hit / 10 : 0;
   };
+  // «Нет, два» сразу после записи счётчика или времени: меняется то, что бот только что записал (23.12.2026).
+  function lastNumber(spoken) {
+    const W = DayScaleWords.fix, Q = DayScaleWords.quantity, m = W.numberBare.exec(spoken), last = lastSaved;
+    if (!m || !last?.said || !fresh(last)) return null;
+    const units = [...new Set(m[1].split(' ').map(x => Q.durationUnits[x]).filter(Boolean))];
+    if (units.length > 1 || last.kind === 'tap' && units.length) return null;
+    const n = DayQuantity.number(DaySpeech.without(m[1], [...W.bareFillers, ...(last.kind === 'tap' ? [...Q.times, ...Q.servings] : Object.keys(Q.durationUnits))]));
+    if (!(n > 0) || last.kind === 'tap' && !Number.isInteger(n)) return null;
+    if (last.kind === 'tap') return {last, n};
+    const unit = units[0] || last.unit || (last.said < 60 ? 1 : null);
+    return unit ? {last, n:n * unit, unit} : null;
+  }
+  // Единица, которой человек назвал время: «массаж 15 минут» → «нет, 20» — тоже минуты.
+  function saidUnit(text) {
+    const units = new Set(DaySpeech.clean(text).split(' ').map(x => DayScaleWords.quantity.durationUnits[x]).filter(Boolean));
+    return units.size === 1 ? [...units][0] : null;
+  }
   function numberFix(answer) {
     const W = DayScaleWords.fix, Q = DayScaleWords.quantity;
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[.!]+$/u, '').trim();
     let m, head = '', was = '', now = '', form = '';
-    if ((m = W.numberSwap.exec(spoken))) { [, head, was, now] = m; form = 'swap'; }
+    const bare = lastNumber(spoken);
+    if (bare) form = 'bare';
+    else if ((m = W.numberSwap.exec(spoken))) { [, head, was, now] = m; form = 'swap'; }
     else if ((m = W.numberSet.exec(spoken))) { [, head, now] = m; form = 'set'; }
     else if ((m = W.numberWas.exec(spoken))) { [, head, now] = m; form = 'was'; }
     else if ((m = W.numberLead.exec(spoken))) { now = m[1]; form = 'lead'; }
@@ -1093,15 +1112,18 @@
       return null;
     };
     const unitOf = text => text.split(' ').map(x => Q.durationUnits[x]).find(Boolean) || null;
-    const nNow = amount(now), nWas = was ? amount(was) : null;
+    const nNow = bare ? bare.n : amount(now), nWas = was ? amount(was) : null;
     if (!nNow || (form === 'swap' && !nWas)) return false;
-    const date = todayISO(), entry = DB.days[date] || {};
+    const date = bare ? bare.last.date : todayISO(), entry = DB.days[date] || {};
     const all = [...DayChatMarks.counters().map(c => ({kind:'tap', c})), ...(DB.counters || []).map(c => ({kind:'time', c}))];
     const has = x => x.kind === 'tap' ? tapTotal(entry, x.c.k) > 0 : (cntVal({...entry, screen:entry.screen || {}}, x.c.k) || 0) > 0;
     const text = [head, was, now].join(' ');
     const scored = all.map(x => ({...x, score:nameScore(text, x.c.t)})).filter(x => x.score > 0);
     let pick = null;
-    if (scored.length) {
+    if (bare) {
+      pick = all.find(x => x.kind === bare.last.kind && x.c.k === bare.last.counter.k);
+      if (!pick) return false;
+    } else if (scored.length) {
       const best = Math.max(...scored.map(x => x.score)), top = scored.filter(x => x.score === best);
       pick = top.length === 1 ? top[0] : top.filter(has).length === 1 ? top.filter(has)[0] : null;
       if (!pick) return false;
@@ -1123,11 +1145,15 @@
     const {kind, c:counter} = pick;
     if (!has(pick)) { bubble('«' + counter.t + '»: сегодня записей нет. Ничего не изменено.'); return true; }
     if (kind === 'tap') {
-      const current = tapTotal(entry, counter.k), target = nNow;
+      const current = tapTotal(entry, counter.k);
+      // Поправка последней записи не трогает нажатия, сделанные раньше: было 3, «+1», «нет, два» — станет 5.
+      const last = bare?.last || (fresh(lastSaved) && lastSaved.kind === 'tap' && lastSaved.date === date && lastSaved.counter.k === counter.k && lastSaved.said &&
+        !Q.total.some(x => DaySpeech.has(spoken, x)) && (form === 'lead' || form === 'swap' && nWas === lastSaved.said) ? lastSaved : null);
+      const target = last ? current - last.said + nNow : nNow;
       if (target === current) { bubble(counter.t + ': уже ' + current + '.'); return true; }
       const owner = DayData.account.current()?.uid;
       const show = receipt => {
-        lastSaved = {kind:'tap', date, counter:{...counter}, count:Math.abs(target - current), total:receipt.total};
+        lastSaved = {kind:'tap', date, counter:{...counter}, count:last ? nNow : Math.abs(target - current), said:nNow, total:receipt.total};
         const box = bubble('Исправлено · ' + ruDate(date));
         const line = document.createElement('strong');
         line.textContent = counter.t + ': ' + current + ' → ' + receipt.total;
@@ -1144,17 +1170,18 @@
         .finally(() => { savingQuantity = false; });
       return true;
     }
-    const unit = unitOf(now) || unitOf(was);
+    const unit = bare ? bare.unit : unitOf(now) || unitOf(was);
     if (!unit) return false;
-    const to = nNow * unit, rows = cntLogOf(entry, counter.k);
-    let from = nWas ? nWas * (unitOf(was) || unit) : null;
+    const to = bare ? nNow : nNow * unit, rows = cntLogOf(entry, counter.k);
+    let from = bare ? bare.last.said : nWas ? nWas * (unitOf(was) || unit) : null;
+    if (from === to) { bubble(counter.t + ': уже ' + durRu(to) + '.'); return true; }
     if (from == null) {
       if (rows.length !== 1) { bubble('У «' + counter.t + '» сегодня несколько записей. Скажи, какую поправить: «не 2, а 3 часа».'); return true; }
       from = rows[0].m;
     }
     const receipt = DayChatMarks.fixDuration(date, counter, from, to);
     if (!receipt) { bubble('«' + counter.t + '»: сегодня нет записи на ' + durRu(from) + '. Ничего не изменено.'); return true; }
-    lastSaved = {kind:'time', date, counter:{...counter}, total:receipt.total};
+    lastSaved = {kind:'time', date, counter:{...counter}, said:to, unit, total:receipt.total};
     const box = bubble('Исправлено · ' + ruDate(date));
     const line = document.createElement('strong');
     line.textContent = counter.t + ': ' + durRu(from) + ' → ' + durRu(to) + ' · всего ' + durRu(receipt.total);
@@ -1270,6 +1297,20 @@
     if (found.confirm) ask(O.ask.replace('%s', found.confirm), [{name:O.yes, run:() => again(found.confirm)}, {name:O.no, run:() => bubble(O.left)}]);
     else again(found.text);
     return true;
+  }
+  // Бот понял из фразы одну шкалу и собрался спросить её деление, а с точными названиями фраза читается целиком (23.12.2026).
+  function ownMore(original, parsed, sections, options) {
+    const one = parsed.intents?.length === 1 ? parsed.intents[0] : null;
+    if (saidOwn || !(one ? one.needsValue || one.missing : parsed.needsSection)) return false;
+    const found = ownFind(original);
+    if (!found || found.confirm) return false;
+    const text = DaySpeech.clean(found.text);
+    if (DB.metrics.filter(m => DaySpeech.has(text, m.t)).length < 2) return false;
+    const whole = DaySpeech.parse(found.text, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, options);
+    // Рядом назван тег («…, третиноин») — шкалы и теги раскладывает общий разбор.
+    const clear = whole.intents ? whole.intents.length > 1 && whole.intents.some(i => i.options && !i.needsValue)
+      : whole.needsSection ? !whole.metricKey : sections.some(s => (s.tags || []).some(t => DaySpeech.has(text, t)));
+    return clear && ownNames(original);
   }
   /* Лишние слова рядом с понятным фактом (Астамур, 20.12.2026): обычные слова, которые не совпали ни с одной
      отметкой и ни с одним словом человека, бот отбрасывает молча и пишет факт с «Отменить». Только простой случай:
@@ -1660,7 +1701,7 @@
       if (durations) {
         function saveDuration({counter,minutes,s,e}) {
           const receipt = DayChatMarks.addDuration(date,counter,minutes,owner,{s,e});
-          lastSaved = {kind:'time', date, counter:{...counter}, total:receipt.total};
+          lastSaved = {kind:'time', date, counter:{...counter}, said:minutes, unit:saidUnit(answer), total:receipt.total};
           const box = bubble('Сохранено · ' + ruDate(date));
           const line = document.createElement('strong');
           line.textContent = counter.t + ' +' + durRu(minutes) + (s ? ' (' + s + '–' + e + ')' : '') + ' · всего ' + durRu(receipt.total);
@@ -1739,6 +1780,8 @@
         return;
       }
       lastCounter = null;
+      // «Сухость слегка, раздражения нет»: вторая шкала названа в другой форме — записаны обе, без вопроса о первой (23.12.2026).
+      if (!scalesOnly && !selected && ownMore(original, parsed, sections, {yesterday, home:homeSection})) return;
       const unconfigured = parsed.unconfigured || parsed.intents?.find(intent=>intent.unconfigured)?.unconfigured;
       // Своё человека главнее словаря (Астамур, 08.12.2026): «нет сил» при своей шкале «Силы» — это она, а не «Энергия».
       if (unconfigured && !scalesOnly && !selected && ownNames(original)) return;
@@ -2064,6 +2107,8 @@
   /* Запись за один прошлый день (Астамур, 21.12.2026): «надо понял так и записать, но обязательно это не должно быть тихо».
      Бот называет день записи и пишет после «Записать» или слова согласия. Вопрос («?») идёт без карточки. */
   function pastConfirm(answer, iso, run, andMore = false) {
+    // Фраза разобрана заново с точными названиями — день человек уже подтвердил, второй раз не спрашиваем (23.12.2026).
+    if (saidOwn) { run(); return; }
     if (/\?\s*$/u.test(answer.trim()) || DayScaleWords.salvage.question.test(DaySpeech.clean(answer))) { run(); return; }
     const U = DayScaleWords.understood, owner = DayData.account.current()?.uid, back = iso === spokenDate('yesterday') ? ' (вчера)' : '';
     ask(U.pastPrompt.replace('%s', ruDate(iso) + back), [
@@ -3142,7 +3187,7 @@
         {name:'Создать «' + entry.name + '»', run:same(() => {
           const made = DayChatMarks.createCounter('tap', entry.name);
           DayChatMarks.addQuantity(date, {...made.counter}, n, owner).then(receipt => {
-            lastSaved = {kind:'tap', date, counter:{...made.counter}, count:n, total:receipt.total};
+            lastSaved = {kind:'tap', date, counter:{...made.counter}, count:n, said:n, total:receipt.total};
             const box = bubble('Создал счётчик «' + entry.name + '» на главной. Сохранено · ' + entry.name + ' +' + n + ' · стало ' + receipt.total);
             button(box, 'Отменить', async () => {
               try { await receipt.undo(); made.undo(); box.textContent = 'Отменено · «' + entry.name + '» больше нет на главной'; }
