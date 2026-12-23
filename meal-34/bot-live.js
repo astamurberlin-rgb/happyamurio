@@ -310,6 +310,8 @@ var MealBotLive=(function(){
     /* «сколько белка в 2 яйцах», «сколько калорий в стакане молока» — состав продукта: отвечает каталог, а не справка о норме */
     if((m=compOf(t))) return m;
     if(leftOf(flat)) return {text:leftOf(flat)};
+    /* «как я спал в пятницу» — «а в субботу?»: тот же вопрос о записях Day и Sport */
+    if(!A.pending&&A.journal&&(m=A.journal(A.topic(),t0))) return {text:m,topic:m};
     var own=diary(flat,q,A); if(own) return own;
     if(!A.pending){
       var fresh=A.last(), base=A.topic(), just=!!fresh&&A.wrote(), about=!!fresh&&base.charAt(0)==='@', sayRows=function(text,l,sum){ return {html:A.p(A.esc(text))+(sum?A.total(l):'')+A.rows(l)} };

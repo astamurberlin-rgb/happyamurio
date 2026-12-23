@@ -1473,9 +1473,33 @@
     refuse(DayLinksAnswers.TEXT.noInfo, original);
     return true;
   }
+  /* Вопрос о записях Meal и Sport («сколько я съел в пятницу», «был ли я в зале»): ниже его забирали свой тег «Тренировка»,
+     «Калории считает Meal» и предложение записать вопрос в дневник (карта ситуаций, 23.12.2026). «А в субботу?» — тот же вопрос
+     о другом дне. early — до своих отметок: о тренировке и вопрос вдогонку; о еде и добавках — после них, свой тег «Креатин» главнее. */
+  let lastJournal = null;
+  const TRAINING = /(?:^| )(?:тренир|спорт|фитнес|зал(?: |$))/u, shiftDate = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoOf(d); };
+  function journalSay(text, day = null) {
+    const a = journalAnswer(text);
+    if (!a) return false;
+    lastJournal = {text, turn}; linksCtx = null;
+    // В Sport тренировки нет, а в Day её отметили тегом — говорим и об этом.
+    const own = day && !a.lines.length ? DayChatMarks.tagsOf(day).filter(r => TRAINING.test(DaySpeech.clean(r.tag))) : [];
+    bubble([a.title].concat(a.lines, own.length ? ['В Day отмечено: ' + own.map(r => r.section.t + ' → ' + r.tag).join(', ') + '.'] : []).join('\n'));
+    return true;
+  }
+  function neighbourAsk(original, early) {
+    const J = window.HappyJournal, today = todayISO();
+    if (!J || typeof J.again !== 'function' || DayChatText.isCommand(original) || WRITES.test(original)) return false;
+    const near = lastJournal && turn - lastJournal.turn <= 2 && !(liveMemo.own?.turn > lastJournal.turn) ? J.again(lastJournal.text, original, 'day', today) : null;
+    const text = near || original, q = J.topicOf(text, 'day', today);
+    if (!q || q.topic === 'all' || early && !near && (q.topic !== 'sport' || [...(DB.counters || []), ...DayChatMarks.counters()].some(c => TRAINING.test(DaySpeech.clean(c.t))))) return false;
+    // «Какая сегодня тренировка» — и план из Sport, это умеет d1; день недели и дату он не узнаёт.
+    const d1 = q.topic === 'sport' && (q.ago === 0 || /вчера/u.test(DaySpeech.clean(text))) && (globalThis.DayBotMore || []).find(m => m.id === 'd1'), plan = d1 && d1.match(text);
+    if (plan?.kind === 'd1_sport_plan' && d1.run(plan, MORE_API, text) !== false) { lastJournal = {text, turn}; return true; }
+    return journalSay(text, q.topic === 'sport' ? shiftDate(today, q.ago || (beforeMorning() ? -1 : 0)) : null);
+  }
   function askedSomething(original) {
-    const journal = journalAnswer(original);
-    if (journal) { bubble([journal.title].concat(journal.lines).join('\n')); return true; }
+    if (journalSay(original)) return true;
     // вопрос вне знаний: при модели страницы — к ней; без модели — прежний «Не понял вопрос» с примерами
     if (knowGap(original, true)) return true;
     if (adviceNone(original)) return true;
@@ -3421,6 +3445,7 @@
     function periodOf(text) {
       let x;
       if ((x = has(text, P.thisMonth))) return {from:today.slice(0, 8) + '01', to:today, kind:'month', said:x, name:'этот месяц'};
+      if ((x = has(text, P.lastMonth))) { const to = shift(today.slice(0, 8) + '01', -1); return {from:to.slice(0, 8) + '01', to, kind:'month', said:x, name:'прошлый месяц'}; }
       if ((x = has(text, P.month))) return {from:shift(today, -29), to:today, kind:'month', said:x, name:'месяц'};
       if ((x = has(text, P.sevenDays))) return {from:shift(today, -6), to:today, kind:'week', said:x, name:'последние 7 дней'};
       if ((x = has(text, P.lastWeek))) { const m = shift(monday(today), -7); return {from:m, to:shift(m, 6), kind:'week', said:x, name:'прошлая неделя'}; }
@@ -3521,7 +3546,9 @@
     }
     function overview(p) {
       const list = days(p.from, p.to), k = list.length;
-      const before = days(shift(p.from, -k), shift(p.from, -1));
+      // Неделя рядом с прошлой: у начатой — те же дни прошлой недели.
+      const week = [P.sevenDays, P.lastWeek, P.thisWeek].some(w => w.includes(p.said)) || !p.said && p.kind === 'week', back = week ? 7 : k;
+      const before = days(shift(p.from, -back), shift(p.to, -back));
       const lines = [];
       const scaleLabels = (ds, metric) => ds.flatMap(d => marks(d, metric).map(r => r.label));
       for (const metric of DB.metrics) {
@@ -3555,8 +3582,8 @@
       const ex = entries(list), ey = entries(before), nx = notes(list), ny = notes(before);
       if (ex || ey || nx || ny) lines.push('Дневник — ' + ex + ' ' + plural(ex, ['запись','записи','записей']) + ', заметок дня — ' + nx + ' (' + ey + ' и ' + ny + ')');
       if (!lines.length) return 'За ' + span(p.from, p.to) + ' отметок нет.';
-      const head = p.kind === 'month'
-        ? 'Последние 30 дней, ' + span(p.from, p.to) + '. В скобках — 30 дней до них, ' + span(before[0], before.at(-1)) + '.'
+      const head = !week
+        ? (p.said && !P.month.includes(p.said) ? cap(span(p.from, p.to)) + '. В скобках — ' + k + ' ' + dayWord(k) + ' до этого, ' : 'Последние 30 дней, ' + span(p.from, p.to) + '. В скобках — 30 дней до них, ') + span(before[0], before.at(-1)) + '.'
         : 'Неделя, ' + span(p.from, p.to) + '. В скобках — прошлая, ' + span(before[0], before.at(-1)) + '.';
       return head + '\n' + lines.join('\n');
     }
@@ -3713,7 +3740,7 @@
       }
       // «что было за неделю», «что я отметил за месяц» — та же сводка, что «сводка за неделю» (пилот Олега, 18.12.2026).
       const asked = periodOf(m[1]);
-      if (asked && !cut(m[1], asked.said) && (P.sevenDays.includes(asked.said) || P.month.includes(asked.said))) { bubble(overview(asked)); return true; }
+      if (asked && !cut(m[1], asked.said)) { bubble(overview(asked)); return true; }
       // «покажи день» — дальше, к вопросу об одном дне (07.12.2026); остальное — как раньше.
       if (!P.daySummary.test(spoken)) return false;
     }
@@ -4618,7 +4645,7 @@
   // Вопрос о прошлом дне, на который не ответили правила выше («почему в субботу было тяжело», «какое давление было вчера»), — не запись за этот день.
   function askedPast(answer) {
     const a = DayLive.last(answer);
-    return ['own_none', 'asked'].includes(a?.kind) && liveSay(a, answer);
+    return ['own_none', 'asked', 'diary_list'].includes(a?.kind) && liveSay(a, answer);
   }
   const WRITES = /^\s*(?:запиши|записать|запишем|добавь|внеси|допиши|сделай запись|заметка|дневник)(?=[\s:,])/iu;
   // «Амурио» может быть и своим тегом или счётчиком («Амурио 3 часа»): тогда обращение — только с запятой.
@@ -4699,7 +4726,7 @@
       if (fit.length > 1) { const options = fit.slice(0, 4); options.links = true; options.more = fit.slice(4); ask(DayScaleWords.links.pickMany, options); return; }
     }
     if (fromPerson && !prior?.textReply) {
-      try { if (liveSay(DayLive.first(answer), answer, prior)) return; } catch (e) { bubble(e.message); return; }
+      try { if (neighbourAsk(answer, true) || liveSay(DayLive.first(answer), answer, prior) || neighbourAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
       const about = pastDayAsk(answer);
       if (about) {
@@ -4926,7 +4953,7 @@
     ]);
   }
   function reset(){
-    lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;lastFact=null;delete liveMemo.night;delete liveMemo.own;delete liveMemo.day;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';fitField();send.disabled=true;clear.hidden=true;
+    lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;lastFact=null;lastJournal=null;delete liveMemo.night;delete liveMemo.own;delete liveMemo.day;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';fitField();send.disabled=true;clear.hidden=true;
   }
   function clearChat(){
     const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSaved=lastSaved,previousSession=chatSession,previousLinks=[linksCtx,linksNow];

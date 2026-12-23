@@ -208,6 +208,14 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   if(profile==='links')c.DB.days=linksDiary(js('isoOf'));
   js('saveNow()');
   for(const script of ['shared/happy-knowledge-ru.js','shared/happy-knowledge.js','shared/happy-know.js'])if(fs.existsSync(path.join(root,script)))js(read(script));   // общая база знаний (21.12.2026)
+  // Набор --live: рядом Meal и Sport с придуманными записями — вопросы о них идут в общий журнал (shared/happy-journal.js, 23.12.2026).
+  if(living){
+    js(read('shared/happy-journal.js'));
+    disk.neighbor=()=>({all:()=>[{id:'w1',value:{start:'2026-11-27T18:40:00+03:00',end:'2026-11-27T19:30:00+03:00',duration:3000,title:'Спина'}}]});
+    const eaten=(k,am,pm)=>({k,p:90,f:50,c:150,food:true,sec:{am:{food:true,t0:'08:20',k:am},pm:{food:true,t0:'13:30',k:pm}}});
+    c.DB.mealLink={days:{'2026-11-29':eaten(1100,450,650),'2026-11-27':eaten(1300,500,800)},secs:[{k:'am',t:'Завтрак'},{k:'pm',t:'Обед'}]};
+    js('var DayFeed={own:()=>true};function jEvents(){return []}');
+  }
   for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'live','chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
   // Запись за прошлый день сначала показывает «Понял так: запись за …» (Астамур, 21.12.2026). Наборы проверяют саму запись,
   // поэтому карточка подтверждается здесь же, а её текст остаётся в ответе.

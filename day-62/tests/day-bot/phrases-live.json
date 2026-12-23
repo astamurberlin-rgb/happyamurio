@@ -92,7 +92,28 @@
     {"said":"работал три часа","expect":{"kind":"timed","what":"работал","lasts":"три часа"}},
     {"said":"тревога слегка","expect":null},
     {"said":"гулял с собакой","expect":null},
-    {"said":"купил хлеб и молоко","expect":null}
+    {"said":"купил хлеб и молоко","expect":null},
+    {"said":"как я спал","expect":{"kind":"sleep_ask","back":0,"how":true}},
+    {"said":"как спалось в пятницу","expect":{"kind":"sleep_ask","day":"в пятницу","how":true}},
+    {"said":"как я спал на этой неделе","expect":{"kind":"sleep_span","when":"на этой неделе"}},
+    {"said":"как же хорошо я спал","expect":null},
+    {"said":"журнал за пятницу","expect":{"kind":"as","text":"что было в пятницу"}},
+    {"said":"покажи отметки за вчерашний день","expect":{"kind":"as","text":"что я отметил вчера"}},
+    {"said":"итоги прошлой недели","expect":{"kind":"as","text":"что было на прошлой неделе"}},
+    {"said":"как прошёл этот месяц","expect":{"kind":"as","text":"что было в этом месяце"}},
+    {"said":"что я делал утром в пятницу","expect":{"kind":"own","what":"утром","when":"пятницу"}},
+    {"said":"что я пил в пятницу","expect":{"kind":"as","text":"что было в пятницу"}},
+    {"said":"какие таблетки я пил вчера","expect":{"kind":"as","text":"что я отметил вчера"}},
+    {"said":"что в пятницу","expect":{"kind":"plan_day","day":"пятницу","past":true}},
+    {"said":"какая тренировка в пятницу","expect":{"kind":"plan_day","day":"пятницу"}},
+    {"said":"что сегодня","expect":null},
+    {"said":"с кем я гулял вчера","expect":{"kind":"diary_list","when":"вчера"}},
+    {"said":"во сколько я пришёл домой в пятницу","expect":{"kind":"diary_list","when":"в пятницу"}},
+    {"said":"где я был, там всегда шумно","expect":null},
+    {"said":"что я вчера купил, то сегодня съел","expect":null},
+    {"said":"когда я последний раз ел рыбу","expect":{"kind":"ate","what":"рыбу"}},
+    {"said":"что мы ели вчера","expect":{"kind":"ate"}},
+    {"said":"гулял ли я на этой неделе","expect":{"kind":"own","what":"гулял","when":"на этой неделе"}}
   ],
   "last": [
     {"said":"у меня паника","expect":{"kind":"help","about":"panic","q":"что делать при панической атаке?"}},
@@ -125,7 +146,9 @@
     {"said":"зачем человеку сон","expect":{"kind":"asked"}},
     {"said":"встретился с другом, было легко","expect":null},
     {"said":"купили билеты в отпуск","expect":null},
-    {"said":"сдал отчёт раньше срока","expect":null}
+    {"said":"сдал отчёт раньше срока","expect":null},
+    {"said":"был ли я у врача в пятницу","expect":{"kind":"diary_list","when":"в пятницу"}},
+    {"said":"звонил ли я маме","expect":{"kind":"own_none","what":"звонил маме"}}
   ],
   "question": [
     "как наладить сон",

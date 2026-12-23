@@ -4773,6 +4773,7 @@ var MealBot=(function(){
       topic:function(){ var list=mine(), T=LIVE.data().turn.topic_skip, k=0, z; while(list.length&&actRx(T).test(nrm(list[list.length-1].text).replace(/[?!.,…\s]+$/,''))){ list.pop(); k++ } z=list[list.length-1];
         if(lc&&(lc.turn||0)>=(S.turn||0)-k) return '@'; if(z&&S.topic&&S.topic.id===z.id) return S.topic.text;
         return z?nrm(z.text).replace(/[?!.…\s]+$/,'').replace(/[,;:]+/g,' ').replace(/\s+/g,' ').trim():'' },
+      journal:function(asked,said){ var J=window.HappyJournal; return J&&J.again?J.again(asked,said,'meal',todayISO()):null },
       lastText:function(){ return nrm(lastHTML().replace(/<[^>]*>/g,' ')).trim() },
       /* ссылки из прошлого ответа: «Источники» под справкой */
       sources:function(){ var out=[]; lastHTML().replace(/<a [^>]*href="(https:[^"]+)"[^>]*>([^<]+)<\/a>/g,function(a){ if(out.indexOf(a)<0) out.push(a); return a }); return out.join('; ') },
