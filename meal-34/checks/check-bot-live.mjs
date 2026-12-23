@@ -12,6 +12,8 @@ const plain=t=>numbers(L.clean(t,numbers)).replace(/\s+/g,' ').trim();
 /* день для проверки: 19:30, завтрак был в 08:20, обед в 13:30; о тренировке известно, только если она названа в примере */
 const world=x=>({now:1170,last:x.last??null,meal:k=>({am:500,pm:810})[k]??null,date:w=>/позавчера/.test(w)?-2:/вчера/.test(w)?-1:0,train:x.train?{a:x.train[0],b:x.train[1]}:null});
 for(const x of D.clean) check('оговорки',x.said,plain(x.said),x.expect);
+/* описание без продукта: «жареное» — «Что жареное?», а не первый жареный продукт в базе */
+for(const x of D.bare) check('без продукта',x.said,L.bare(x.said)&&L.bare(x.said).ask,x.expect);
 for(const x of D.later) check('вес позже',x.said,L.unweighed(L.clean(x.said,numbers)),x.expect);
 for(const x of D.mix) check('поправка и новое',x.said,L.mix(numbers(x.said)),x.expect);
 for(const x of D.story){ const r=L.story(plain(x.said),world(x));
