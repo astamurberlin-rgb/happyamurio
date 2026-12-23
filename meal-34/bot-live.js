@@ -86,7 +86,7 @@ var MealBotLive=(function(){
   /* null — всё про еду; иначе {text — еда из фразы, day:[…], sport:[…], later:[…] — ещё не съедено, wake — во сколько встал, минуты,
      woke — с этого рассказ и начался} */
   function aside(text,food,numbers){
-    var D=data(); if(!D||!D.aside||typeof text!=='string') return null;
+    var D=data(); if(!D||!D.aside||typeof text!=='string'||rx(D.aside.ask).test(nrm(text))) return null;
     var t=nrm(text), bits=clauses(' '+t+' '), out={text:'',day:[],sport:[],later:[],wake:null,woke:false}, keep=[], hit=false, lead=rx('^(?:(?:и|а|но|потом|затем|дальше|еще|ну|вот)\\s+)+');
     for(var i=0;i<bits.length;i+=2){
       var c=bits[i].trim(), k=c?asideKind(c):null;
@@ -193,6 +193,8 @@ var MealBotLive=(function(){
       return null;
     }
     if((m=is('compare'))&&!/\d|(?:^|\s)(?:съел|ел|поел|выпил|пил|взял|купил|запиши|добавь|был)[аио]?(?=\s|$)/.test(t)&&A.food(m[1])&&A.food(m[2])&&!A.knows(raw)) return {text:'сравни '+m[1]+' и '+m[2]};
+    /* «кефир или йогурт» — что записать, спросит сам дневник; рядом кнопка «Сравнить состав» (карта ситуаций 100) */
+    if((m=is('either'))&&A.food(m[1])&&A.food(m[2])) return {after:A.chips([['cmpt:'+encodeURIComponent(m[1]+' и '+m[2]),Y.either_chip]])};
     if((m=is('glass',t))){ var v=m[1].replace(/^мо[йю] /,'').replace(/у$/,'а'); return {text:(/а$/.test(v)?'моя ':'мой ')+v+(m[2]?' '+m[2]:'')+' — '+m[3]+' '+m[4]} }
     if(((m=is('always'))&&A.food(m[1])&&(/процент|%/.test(m[2])||A.food(m[2]))&&!/\d\s*(?:г|гр|грамм[а-я]*|мл|шт[а-я]*)(?=\s|$)/.test(t))) return A.model?null:say(Y.always,Y.always_hint);
     if(is('agree')) return A.model?null:say(Y.always);
@@ -256,7 +258,7 @@ var MealBotLive=(function(){
       else if(k==='train') h.train=m[1]==='после'?'after':'before';
       else if(k==='after') h.after=true;
       else if(k==='before') h.before=true;
-      else if(k==='clock'){ if(+m[1]>23||+m[2]>59) continue; h.h=+m[1]; h.m=+m[2]; h.day=m[4]||null; h.amb=!!m[3]&&!m[4]&&h.h>=1&&h.h<=12 }
+      else if(k==='clock'){ if(+m[1]>23||+m[2]>59) continue; h.h=+m[1]; h.m=+m[2]; h.day=m[4]||null; h.amb=!!m[3]&&!m[4]&&h.h>=1&&h.h<=12; h.digits=!m[3]&&!m[4]&&h.h>=1&&h.h<=11 }
       else if(k==='noon'){ h.h=m[1]==='полдень'?12:0; h.m=0 }
       else if(k==='hour'){ h.h=m[1]==='час'?1:+m[1]; h.m=0; h.day=m[2]||null; if(h.h>23) continue; h.amb=!h.day&&h.h>=1&&h.h<=12 }
       else if(k==='meal') h.meal=MEALK[m[1]];
@@ -319,6 +321,8 @@ var MealBotLive=(function(){
   function split(items){
     var g=groups(items), heads=g.filter(function(x){ return x.h }), segs=[], cur=null, buf=[], startHead=false, i;
     if(!heads.length) return [];
+    /* «в час мандарины, в 01:10 капучино»: диктовка пишет «час десять» как 01:10 — тот же час, что и рядом */
+    heads.forEach(function(x){ if(x.h.digits) x.h.near=heads.some(function(y){ return y.h.amb&&y.h.h===x.h.h }) });
     for(i=0;i<g.length;i++){ if(g[i].h){ startHead=true; break } if(!g[i].sep&&!FILLER.test(g[i].w)) break }
     var endHead=!words(g.slice(g.lastIndexOf(heads[heads.length-1])+1));
     function flush(){ if(cur){ cur.items=cur.items.concat(buf) } else if(words(buf)){ var last=segs[segs.length-1]; if(last&&last.tail&&last.items) last.items=last.items.concat(buf); else segs.push({h:{},items:buf,plain:true}) } buf=[] }
@@ -333,6 +337,8 @@ var MealBotLive=(function(){
       var end=g.indexOf(list[list.length-1]), after=[]; for(j=end+1;j<g.length&&!g[j].h&&!g[j].hard;j++) after.push(g[j]);
       /* еда есть и до меток, и после: последняя метка — про то, что после неё («борщ в 14:00, на ужин творог») */
       if(list.length>1&&words(buf)&&words(after)){ list.pop(); end=g.indexOf(list[list.length-1]); after=[] }
+      /* «обедал в час, в 01:40 кофе»: приём со своим временем назван сам по себе, кофе — только к следующему времени */
+      if(list.length>1&&!words(buf)&&x.h.meal&&x.h.h!=null&&g.slice(i+1,g.indexOf(list[1])).some(function(y){ return y.hard })) continue;
       if(list.length>1){
         var lastSep=-1; buf.forEach(function(b,q){ if(b.hard&&!/^[:—–-]$/.test(b.w)&&words(buf.slice(q+1))) lastSep=q });
         var mine=words(buf)?buf.slice(lastSep+1):after;
@@ -345,6 +351,8 @@ var MealBotLive=(function(){
           continue;
         }
       }
+      /* «…, а до этого в 12» — и на этом всё: еда к этому времени не названа */
+      if(x.h.before&&!hasA&&!hasB&&!words(rest)) continue;
       if(colon) role='front';
       else if(hasB&&hasA) role=amountOnly(next)?'tail':startHead||!endHead?'front':'tail';
       else if(hasA) role='front';
@@ -379,7 +387,7 @@ var MealBotLive=(function(){
     var list=segs.filter(function(s){ return s.h.h!=null });
     list.forEach(function(s){
       s.c=[s.h.h*60+s.h.m];
-      if(!s.h.amb) return;
+      if(!s.h.amb&&!s.h.near) return;
       var k=s.h.meal&&s.h.meal!=='sn'?s.h.meal:s.h.part||s.inside&&(s.inside.meal||s.inside.part), v=byMeal(s.h.h,k);
       s.c=v!=null?[v*60+s.h.m]:[s.h.h%12*60+s.h.m,s.h.h%12*60+720+s.h.m];
       s.fixed=v!=null;
@@ -405,7 +413,7 @@ var MealBotLive=(function(){
      wake — во сколько встал, date(слова) — сдвиг дня, train — {a,b} начало и конец тренировки, meal(k) — время приёма в дневнике.
      Ответ: части по порядку {text,t,approx,meal,part,shift,now,note} или null — разбирать как раньше */
   function story(t,ctx){
-    ctx=ctx||{};
+    ctx=ctx||{}; if(rx(data().story_not).test(nrm(t))) return null;
     var segs=split(scan(t)); if(!segs.length) return null;
     var smart=segs.some(function(s){ return s.h.rel!=null||s.h.after||s.h.before||s.h.train||s.each });
     var named=segs.filter(function(s){ return !s.plain });
