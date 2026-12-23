@@ -45,6 +45,8 @@
 
 Бот отдельно: `node day-62/tests/day-bot/replay.mjs` для отдельных сценариев, та же команда с `--user50` для последовательности из 50 фраз. Источник — коммит публичной беты 19 в Sites `f219166` и правка диктовки и разделов `1ce5fd9` из `codex/day-beta-dictation-sections`. Подписи шкалы «Настроение» из лаборатории задаёт тестовый профиль. Сценарий X04 фиксирует, что «Завтра бодро» остаётся без записи с ответом «Не разобрал».
 
+Все наборы фраз бота одной командой: `node scripts/check-day-bot.mjs`. Прежние фразы, у которых изменился принятый ответ: `node scripts/check-day-bot.mjs --changed origin/main` — печатает «было — стало» и ничего не решает. То же и `node --test` GitHub запускает сам на изменения Day в `lab-day` и `main` и в запросах на слияние (`.github/workflows/check-day-bot.yml`, 23.12.2026).
+
 После правки Day, из корня репозитория: тесты; `python3 scripts/build-day-standalone.py day-62` — пересобрать Day одним файлом; после правок хранения, входа и обмена — сценарии `scripts/browser/run.sh day_store day_sections account_screens versions`. После правок клавиатуры и нижнего меню Day — `scripts/browser/run.sh day_keyboard`.
 
 ## Meal — папка `meal-34/checks/`
