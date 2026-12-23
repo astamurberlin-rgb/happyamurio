@@ -1978,6 +1978,12 @@
         return;
       }
       const activity = DayQuantity.missingActivity(answer,DB.counters,sections);
+      // Тег без времени с таким названием уже стоит: «гулял 30 минут» отмечает его и прямо говорит, что минуты не хранятся (23.12.2026).
+      if (activity && !scalesOnly && (date === todayISO() || yesterday) && sections.some(s => (s.tags || []).some(t => DaySpeech.clean(t) === DaySpeech.clean(activity)))) {
+        bubble(DayScaleWords.tags.noMinutes.replace('%s', activity));
+        processPhrase((yesterday ? 'вчера ' : '') + activity.toLocaleLowerCase('ru'), clock, null, done);
+        return;
+      }
       if (activity) {
         // Новый тег с временем (Астамур, 04.12.2026): создать и сразу записать минуты; одна «Отменить» убирает и то, и другое.
         const probe = DayQuantity.duration(answer,[...DB.counters,{k:'?',t:activity}],sections)?.find(x => x.counter.k === '?');
@@ -5139,7 +5145,7 @@
         // «Что ещё отметим?» — просьба о наблюдении («заведи наблюдение на месяц») это не отметка и не запись дневника.
         if (!prior.textReply) try { if (moreSay(answer, true)) return; } catch (e) { bubble(e.message); return; }
       }
-      else { try { if (DayScaleWords.period.streak.test(DaySpeech.clean(answer)) && periodAsk(answer) || relate(answer) || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (DayScaleWords.period.streak.test(DaySpeech.clean(answer)) && periodAsk(answer) || DayScaleWords.offTopic.early.test(DaySpeech.clean(answer)) && offTopic(answer) || relate(answer) || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }

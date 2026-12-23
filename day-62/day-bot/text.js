@@ -51,7 +51,8 @@ const DayChatText = (() => {
       text = after.slice(colon[0].length).replace(/^ /,'');
     } else {
       // Без двоеточия нужен глагол: «Дневник гулял» — не команда.
-      if (!verb) return null;
+      // «Заметка купить батарейки» — команда: слово «заметка» первым и дальше сам текст (карта ситуаций 26, 23.12.2026).
+      if (!verb && !(dest.kind === 'note' && !raw.includes('?') && W().noteBare.test(raw.slice(at)))) return null;
       let body = after;
       const za = body.match(/^\s*за\s+(?:\d{4}-\d{2}-\d{2}|сегодня|вчера|позавчера)(?![\p{L}\d])/iu);
       if (za) { dayText = za[0]; body = body.slice(za[0].length); }
@@ -115,7 +116,11 @@ const DayChatText = (() => {
   }
 
   function handle(raw, ask, bubble, prior, chosen, button, home = null) {
-    const p = read(raw);
+    // «Заметка» одним словом: ответ на кнопку «В заметку дня», если она в вопросе есть, иначе бот спрашивает текст.
+    const noteWord = !chosen && !prior?.textReply && W().noteWord.test(raw);
+    const offered = noteWord && Array.isArray(prior) && prior.find(o => W().noteWord.test(o.name));
+    if (offered) { offered.run(); return true; }
+    const p = read(noteWord ? W().noteStart : raw);
     if (!p) {
       if (answer(raw, bubble)) return true;
       if (!prior?.textReply) return false;
