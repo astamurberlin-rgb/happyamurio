@@ -67,6 +67,7 @@ class Element {
   append(...nodes){for(const n of nodes)if(n&&typeof n==='object')n.parent=this;this.nodes.push(...nodes)}
   after(n){const p=this.parent;n.parent=p;p.nodes.splice(p.nodes.indexOf(this)+1,0,n)}
   replaceChildren(...nodes){this.nodes=nodes;this.own=''}
+  click(){return this.onclick?.()}
   descendants(){return this.nodes.flatMap(n=>[n,...n.descendants()]);}
   querySelectorAll(s){
     return this.descendants().filter(n=>s==='[data-choice]' ? 'choice' in n.dataset
@@ -205,7 +206,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   if(profile==='links')c.DB.days=linksDiary(js('isoOf'));
   js('saveNow()');
   for(const script of ['shared/happy-knowledge-ru.js','shared/happy-knowledge.js','shared/happy-know.js'])if(fs.existsSync(path.join(root,script)))js(read(script));   // общая база знаний (21.12.2026)
-  for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
+  for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'live','chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
   // Запись за прошлый день сначала показывает «Понял так: запись за …» (Астамур, 21.12.2026). Наборы проверяют саму запись,
   // поэтому карточка подтверждается здесь же, а её текст остаётся в ответе.
   const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));
