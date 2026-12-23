@@ -4149,7 +4149,7 @@ var MealBot=(function(){
     function read(f){ try{ return f() }catch(e){ return null } }
     var feed=read(function(){ return MealData.store.neighbor('day','feed').all() })||[], sport=read(function(){ return MealData.store.neighbor('sport','summary').all() })||[];
     var own=read(function(){ return HappyFood.summary(MealData.store.doc('summary').all()) }), links=typeof MealAppLinks!=='undefined'?MealAppLinks.list():null;
-    var a=J.answer(raw,{self:'meal',today:todayISO(),linked:function(x){ return typeof MealAppLinks==='undefined'||MealAppLinks.on(x) },
+    var a=J.answer(raw,{self:'meal',today:todayISO(),hour:new Date().getHours(),linked:function(x){ return typeof MealAppLinks==='undefined'||MealAppLinks.on(x) },
       events:function(d){ return J.day(d,{day:feed,meal:own,sport:sport},links,'meal') },mealDay:function(d){ return own&&own.days[d]||null }});
     if(!a) return '';
     return p(esc(a.title))+(a.lines.length?'<p>'+a.lines.map(esc).join('<br>')+'</p>':'')+'<p class="mlHint">В дневник ничего не записал.</p>';

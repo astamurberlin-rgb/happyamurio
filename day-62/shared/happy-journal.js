@@ -153,8 +153,25 @@ var TOPIC={
 };
 var OWNER={sleep:'day',marks:'day',food:'meal',supps:'meal',sport:'sport'};
 function clean(t){return String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[?!.,;:«»"“”()]+/g,' ').replace(/\s+/g,' ').trim()}
-function when(t){return /(^|\s)позавчера(\s|$)/.test(t)?-2:/(^|\s)вчера(\s|$)/.test(t)?-1:0}
 var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+var WDAY=['воскресенье','понедельник','вторник','среду','четверг','пятницу','субботу'],COUNT={'два':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7};
+/* Названный день: ago — сдвиг от сегодня, rest — вопрос без слов о дне. «В воскресенье», «20 декабря», «три дня назад» — последний
+   такой день; неделя, месяц и день вперёд — null: ответ о сегодняшнем дне был бы неверным (23.12.2026) */
+function when(t,today){
+ var m,d,ago=0,far=true;
+ if(m=/(^|\s)(позавчера|вчера|сегодня)(?=\s|$)/.exec(t))ago=m[2]==='позавчера'?-2:m[2]==='вчера'?-1:0,far=false;
+ else if(m=/(^|\s)(?:(?:в|во|за|про) )?(?:(?:эт\S+|прошл\S+|минувш\S+) )?(воскресенье|понедельник|вторник|среду|четверг|пятницу|субботу)(?=\s|$)/.exec(t)){
+  d=(new Date(today+'T12:00:00Z').getUTCDay()-WDAY.indexOf(m[2])+7)%7;ago=-(d||7);
+ }else if(m=/(^|\s)(?:за |про )?(\d{1,2})(?:-?(?:го|е))? (января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?=\s|$)/.exec(t)){
+  d=today.slice(0,4)+'-'+('0'+(MON.indexOf(m[3])+1)).slice(-2)+'-'+('0'+m[2]).slice(-2);if(!validDate(d))return null;
+  if(d>today)d=(+d.slice(0,4)-1)+d.slice(4);
+  ago=Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/864e5);
+ }else if(m=/(^|\s)(?:(\d+|два|три|четыре|пять|шесть|семь) (?:дня|дней)|день|неделю) назад(?=\s|$)/.exec(t))ago=m[2]?-(COUNT[m[2]]||+m[2]):/неделю/.test(m[0])?-7:-1;
+ else if(/(^|\s)(недел|месяц|завтра|послезавтра|квартал|полгода|год(а|у)?(\s|$)|лето|зим|осень|весн)/.test(t))return null;
+ else far=false;
+ if(far&&(ago<=-DAYS||!/(^|\s)(лег|\S*[а-я](л|ла|ло|ли|лся|лась|лись))(\s|$)|журнал|лент/.test(t)))return null;   // «какая тренировка в пятницу» — о будущем
+ return {ago:ago,rest:m?t.replace(m[0],' ').replace(/\s+/g,' ').trim():t};
+}
 function dateText(date,ago){
  var W=WORDS[lang()],d=new Date(date+'T12:00:00Z'),s;
  if(lang()==='ru')s=d.getUTCDate()+' '+MON[d.getUTCMonth()];
@@ -166,50 +183,55 @@ function tr(x){var I=root.HappyI18n;if(lang()==='ru'||!I||typeof I.t!=='function
 function line(x){return (x.t?x.t+(x.e?'–'+x.e:'')+' · ':'')+tr(x.title)+(x.sub?' — '+tr(x.sub):'')+(x.pills&&x.pills.length?': '+x.pills.map(tr).join(', '):'')}
 function say(key,o){var w=WORDS[lang()][key];return w.replace(/\{(\w+)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
 /* какой вопрос: тема и день; не вопрос о записях соседей — null */
-function topicOf(text,self){
+function topicOf(text,self,today){
  var t=clean(text);if(!t||/\d+\s*(г|гр|грамм\S*|мл|кг|шт\S*|раз|подход\S*)(\s|$)/.test(t))return null;
  if(/(калори\S*|ккал|белк\S*|белок|жир\S*|углевод\S*) (в|во|у) /.test(t))return null;   // «сколько калорий в банане» — вопрос о продукте
- var names=['all','supps','sport','sleep','food','marks'];
- for(var i=0;i<names.length;i++){var k=names[i];if(TOPIC[k].test(t)){if(OWNER[k]===self)return null;return {topic:k,ago:when(t)}}}
+ var names=['all','supps','sport','sleep','food','marks'],day=when(t,today);if(!day)return null;
+ for(var i=0;i<names.length;i++){var k=names[i];if(TOPIC[k].test(t)||TOPIC[k].test(day.rest)){if(OWNER[k]===self)return null;return {topic:k,ago:day.ago}}}
  return null;
 }
-/* ctx — {self:'day'|'meal'|'sport', today:'ГГГГ-ММ-ДД', events(дата) → лента дня (day() выше), linked(app) → связь включена}
+/* ctx — {self:'day'|'meal'|'sport', today:'ГГГГ-ММ-ДД', hour — час по местным часам, events(дата) → лента дня (day() выше), linked(app) → связь включена}
    → {title, lines:[строки]} или null — вопрос не о записях соседей */
 function answer(text,ctx){
  var c=ctx||{};forced=WORDS[c.lang]?c.lang:null;
  try{return answer0(text,c)}finally{forced=null}
 }
+var PICK={
+ all:function(){return true},
+ sleep:function(x){return x.app==='day'&&(/^подъ[её]м$/i.test(x.title)||/(^|\s)сон(\s|$)/i.test(x.sub||'')||/(^|\s)сон/i.test(x.title))},
+ marks:function(x){return x.app==='day'},
+ supps:function(x){return x.kind==='supplement'},
+ food:function(x){return x.kind==='meal'},
+ sport:function(x){return x.kind==='workout'}
+};
 function answer0(text,c){
- var q=topicOf(text,c.self);if(!q||!validDate(c.today)||typeof c.events!=='function')return null;
+ if(!validDate(c.today)||typeof c.events!=='function')return null;
+ var q=topicOf(text,c.self,c.today);if(!q)return null;
+ // до утра «сегодня» — ещё прошедший день, пока о спрошенном в новом дне записей нет
+ if(q.ago===0&&num(c.hour)&&c.hour<5&&!(c.events(c.today)||[]).some(PICK[q.topic]))q.ago=-1;
  var date=shift(c.today,q.ago),head=dateText(date,q.ago),owner=OWNER[q.topic];
  if(owner&&typeof c.linked==='function'&&!c.linked(owner))return {title:say('off',{app:NAME[owner]}),lines:[]};
- var ev=c.events(date)||[],pick;
+ var pick=(c.events(date)||[]).filter(PICK[q.topic]);
  if(q.topic==='all'){
-  pick=ev;
   if(!pick.length)return {title:say('allNone',{head:head}),lines:[]};
   return {title:say('all',{head:head,apps:APPS.filter(function(a){return a===c.self||pick.some(function(x){return x.app===a})}).map(function(a){return NAME[a]}).join(', ')}),
    lines:pick.map(function(x){return line(x)+(x.app!==c.self?' ('+NAME[x.app]+')':'')})};
  }
  if(q.topic==='sleep'){
-  pick=ev.filter(function(x){return x.app==='day'&&(/^подъ[её]м$/i.test(x.title)||/(^|\s)сон(\s|$)/i.test(x.sub||'')||/(^|\s)сон/i.test(x.title))});
   return pick.length?{title:say('sleep',{head:head}),lines:pick.map(line)}:{title:say('sleepNone',{head:head}),lines:[]};
  }
  if(q.topic==='marks'){
-  pick=ev.filter(function(x){return x.app==='day'});
   return pick.length?{title:say('marks',{head:head}),lines:pick.map(line)}:{title:say('marksNone',{head:head}),lines:[]};
  }
  if(q.topic==='supps'){
-  pick=ev.filter(function(x){return x.kind==='supplement'});
   return pick.length?{title:say('supps',{head:head}),lines:pick.map(line)}:{title:say('suppsNone',{head:head}),lines:[]};
  }
  if(q.topic==='food'){
-  pick=ev.filter(function(x){return x.kind==='meal'});
   if(!pick.length)return {title:say('foodNone',{head:head}),lines:[]};
   var W=WORDS[lang()],day=c.mealDay&&c.mealDay(date),tot=day&&num(day.k)?[Math.round(day.k)+' '+W.kcal,num(day.p)?W.p+' '+Math.round(day.p)+' '+W.g:'',num(day.f)?W.f+' '+Math.round(day.f)+' '+W.g:'',num(day.c)?W.c+' '+Math.round(day.c)+' '+W.g:''].filter(Boolean).join(', '):'';
   return {title:say('food',{head:head})+(tot?': '+tot+'.':':'),lines:pick.map(line)};
  }
  if(q.topic==='sport'){
-  pick=ev.filter(function(x){return x.kind==='workout'});
   return pick.length?{title:say('sport',{head:head}),lines:pick.map(line)}:{title:say('sportNone',{head:head}),lines:[]};
  }
  return null;

@@ -1304,7 +1304,7 @@
     const at = t => { const m = /^(\d{2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : 1e4; };
     const events = d => (read(() => jEvents(d).filter(DayFeed.own).map(J.event).filter(Boolean).map(x => Object.assign({app:'day', kind:'mark'}, x))) || [])
       .concat(J.day(d, {meal, sport}, links, 'day')).sort((a, b) => at(a.t) - at(b.t));
-    return J.answer(original, {self:'day', lang:ownRu ? 'ru' : null, today:todayISO(), events, linked:a => !window.DayAppLinks || DayAppLinks.on(a), mealDay:d => mealDay(d)});
+    return J.answer(original, {self:'day', lang:ownRu ? 'ru' : null, today:todayISO(), hour:new Date().getHours(), events, linked:a => !window.DayAppLinks || DayAppLinks.on(a), mealDay:d => mealDay(d)});
   }
   /* Знание правил и вопрос, которого правила не знают (Астамур, 21.12.2026, shared/happy-know.js): «как недосып влияет
      на тренировку» — ответ с источниками; вопрос вне знаний — без записи, ответ модели (если страница её дала) или «пока не знаю».

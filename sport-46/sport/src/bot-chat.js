@@ -178,7 +178,7 @@
   for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
   const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets})),templateId:state.active.templateId||null,program:!!state.active.templateId}:null;
   const programs=(typeof templates==='function'?templates():[]).filter(t=>t&&t.id&&t.title).map(t=>({id:t.id,title:t.title}));
-  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null,program:window.SportBotExtra?.programNow?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
+  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null,asked,program:window.SportBotExtra?.programNow?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
  }
  function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
  function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
@@ -263,20 +263,26 @@
  }
 
  /* ---------- разговор ---------- */
+ let asked=null;   // прошлый вопрос о записях
  function say(text,shown=text){
   turn++;lockChoices();bubble(shown,true);
   const ctx=context();let action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons&&!action.said)action.said=text;   // said — кусок длинной диктовки
   }catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  if(action.kind==='s2_removeSet'&&!action.exerciseId&&action.index>0&&(state.active?.exercises[lastIndex]?.sets||[]).filter(s=>s.done).length>=action.index)action={kind:'remove',target:'last',index:action.index-1};   // «убери первый подход» — то же, что «удали первый»
   // беда (вред себе, насилие, признаки инсульта, кровь не останавливается) — раньше любых подходов и вопросов: общий текст помощи с номером
   if(action.kind!=='health'){const help=helpText(text);if(help){bubble(help);return;}}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
   if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague))ctx.pending=pending=null;
+  asked=BOT.LOOKS.has(action.kind)?{text,action}:['refuse','offer','ask'].includes(action.kind)&&asked&&!asked.late?{...asked,late:true}:null;   // «а в пятницу?», «а присед?» — только сразу после вопроса (bot/commands-s15.js)
   if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.(action.kind);   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
-  if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(text);if(j){const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
+  if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(action.asked||text);if(j){asked={text:action.asked||text,action:{kind:'journal'}};const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
   // знание правил («как недосып влияет на тренировку») и вопрос, которого правила не знают: ответ, а не запись (21.12.2026, shared/happy-know.js)
   if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(action.query||text,action.kind!=='help',action.question))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js); query — тот же вопрос словами базы (bot/commands-s15.js)
+  // «сколько отдыхать?», когда перерыв не идёт, — вопрос о паузе между подходами, а не об остатке перерыва
+  if(action.kind==='s10_status'&&action.what==='rest'&&!/остал|ещ[её]/i.test(text)&&!(state.active?.countdown?.kind==='rest'&&!state.active.countdown.finished)&&know('сколько отдыхать между подходами',false))return;
+  if(action.kind==='s9_source'&&!action.exerciseId&&know(text,false))return;   // «дай источник» сразу после справки — источники этой справки, а не вопрос об упражнении
   answer(action,ctx);
  }
  /* Слова о беде узнают общие правила Day, Meal и Sport (shared/happy-knowledge.js, карта ситуаций 132–134). Острая жалоба на тренировке
@@ -306,7 +312,7 @@
   const read=f=>{try{return f();}catch{return null;}};
   const feed=read(()=>S.store.neighbor('day','feed').all())||[],meal=read(()=>HappyFood.summary(S.store.neighbor('meal','summary').all())),own=read(()=>S.store.doc('summary').all())||[];
   const links=typeof SportAppLinks!=='undefined'?SportAppLinks.list():null;
-  return J.answer(text,{self:'sport',today:dayNow(),linked:a=>typeof SportAppLinks==='undefined'||SportAppLinks.on(a),
+  return J.answer(text,{self:'sport',today:dayNow(),hour:+String(localNow()).slice(11,13),linked:a=>typeof SportAppLinks==='undefined'||SportAppLinks.on(a),
    events:d=>J.day(d,{day:feed,meal,sport:own},links,'sport'),mealDay:d=>meal&&meal.days[d]||null});
  }
  /* Длинная диктовка (22.12.2026): что бот не смог отнести к упражнению («тяга 50 на 10» — какая?), он спрашивает по одному после записи.
@@ -383,6 +389,7 @@
     const box=bubble(action.kind==='remove'?'Убрано':action.kind==='nextWeight'?'Готово':action.kind==='copy'||action.answer?'Записано':'Исправлено');
     const at=model.edited!=null?model.edited:action.index,many=model.editedCount>1;
     if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:many?editedLine(model.editedAll,action.on):lastLine(at,action.on)+(at!=null&&action.index!=null?' · подход '+(at+1):''));
+    if(action.kind==='copy'&&action.count>1)hint(box,'Таких подходов добавлено: '+action.count+'.');
     withUndo(box,action.kind==='remove'?'Вернуть':'Отменить');
     if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
     if(action.effort)window.SportBotExtra?.effortNote?.(action.effort,box,ui);

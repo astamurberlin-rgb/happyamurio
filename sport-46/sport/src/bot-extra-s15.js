@@ -1,7 +1,8 @@
 /* Чат бота Sport · ответы пачки S15 (карта ситуаций, 23.12.2026). Разбор — bot/commands-s15.js.
    · s15_fixPast — «в последнем жиме было 82,5, а не 80»: правка записи журнала, тренировка для этого не начинается;
    · s15_addPast — «к вчерашней тренировке добавь отжимания 20»: подходы дописываются в запись того дня;
-   · s15_day, s15_period — что было в названный день, за неделю или месяц: только записи, без оценок;
+   · s15_day, s15_period — что было в названный день, за неделю или месяц: только записи, без оценок (sum — километры, подходы, тоннаж);
+   · s15_last — когда упражнение или мышцы были в последний раз;
    · s15_agenda — сколько занятий в расписании; s15_programs — готовые тренировки приложения;
    · s15_similar — чем заменить упражнение; s15_muscles — его мышцы по справочнику;
    · s15_recordAsk — «это рекорд?»: подход записан и сравнён с прошлыми;
@@ -84,6 +85,28 @@
    ui.button(box,'Открыть запись',()=>openRec(ui,w.id));
   }
  };
+ /* «сколько я пробежал за неделю», «сколько подходов на грудь за месяц», «какой тоннаж за неделю»: сумма по записям журнала */
+ const works=(id,m,ctx)=>musclesOf(id).includes(m)&&ctx.library.find(e=>e.id===id)?.profile!=='distance_time';   // «когда тренировал ноги» — не о пробежке
+ function periodSum(a,list,box,ui,ctx){
+  const fits=e=>(!a.ids||a.ids.includes(e.id))&&(!a.muscle||works(e.id,a.muscle,ctx)),what=a.muscle?group(a.muscle):a.ids?.length===1?ui.nameOf(a.ids[0]):a.by||'';
+  const of=w=>a.sum==='volume'?(typeof volume==='function'?volume(w):0):(w.exercises||[]).filter(fits).reduce((n,e)=>n+(a.sum==='sets'?doneSets(e).length:doneSets(e).reduce((m,s)=>m+(s.distance>0?s.distance:0),0)),0);
+  const text=n=>a.sum==='sets'?ui.setsWord(n):a.sum==='volume'?num(n)+' кг':n<1000?num(n)+' м':num(n/1000)+' км';
+  const rows=list.map(w=>[w,of(w)]).filter(r=>r[1]>0);
+  if(!rows.length){ui.line(box,(what?what[0].toUpperCase()+what.slice(1)+': в':'В')+' журнале за это время ничего нет.');return;}
+  ui.line(box,(what?what[0].toUpperCase()+what.slice(1)+' · в':'В')+'сего '+text(rows.reduce((n,r)=>n+r[1],0)));
+  for(const [w,n] of rows.slice(-8))ui.line(box,dateLabel(dayStr(w))+' · '+w.title+' · '+text(n));
+  if(rows.length>8)ui.hint(box,'Показаны последние 8.');
+ }
+ /* «когда я последний раз делал присед», «давно ли я качал спину» */
+ X.s15_last=(a,ctx,ui)=>{
+  const fits=e=>doneSets(e).length&&(a.back||(a.ids?a.ids.includes(e.id):works(e.id,a.muscle,ctx))),w=a.back?journal()[a.back]:journal().find(x=>(x.exercises||[]).some(fits));
+  if(!w&&a.back){ui.bubble('Такой тренировки в журнале нет.');return;}
+  if(!w){ui.bubble(a.ids?'Этого упражнения в прошлых тренировках нет':'На эти мышцы подходов в журнале нет');return;}
+  const day=dayStr(w),gone=Math.round((Date.parse(dayNow()+'T12:00:00Z')-Date.parse(day+'T12:00:00Z'))/864e5),box=ui.bubble(w.title+' · '+ruDateText(day)+(gone===0?', сегодня':gone===1?', вчера':''));
+  for(const e of w.exercises.filter(fits).slice(0,6))ui.line(box,shown(e.id,doneSets(e),ctx));
+  if(gone>1)ui.hint(box,'Прошло дней: '+gone+'.');
+  ui.button(box,'Открыть запись',()=>openRec(ui,w.id));
+ };
  X.s15_period=(a,ctx,ui)=>{
   const t=dayNow(),dow=(new Date(t+'T12:00:00Z').getUTCDay()+6)%7;let from,to=t,head;
   if(a.per==='month'){
@@ -94,6 +117,7 @@
   else if(a.mode==='this'){from=plusDays(t,-dow);head='Эта неделя';}else{from=plusDays(t,-6);head='Последние 7 дней';}
   const list=journal().filter(w=>dayStr(w)>=from&&dayStr(w)<=to).reverse();
   const box=ui.bubble(head+' · '+dateLabel(from)+' – '+dateLabel(to));
+  if(a.sum){periodSum(a,list,box,ui,ctx);if(state.active&&to===t)ui.hint(box,'Идущая тренировка сюда не вошла.');return;}
   if(!list.length)ui.line(box,'Тренировок в журнале нет.');
   else{
    const sec=list.reduce((n,w)=>n+(w.duration>0?w.duration:0),0);

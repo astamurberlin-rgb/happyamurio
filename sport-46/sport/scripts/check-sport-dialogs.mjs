@@ -207,13 +207,46 @@ const CASES=[
  [['съел яблоко'],'','s3_counter'],
  [['присед 90 на 6','присед был десять минут назад'],'barbell-back-squat 90/6/-/-','s15_when'],
  [['присед 90 на 6','не надо'],'barbell-back-squat 90/6/-/-','s11_say'],
+ // 5. короткие слова после подхода
+ [['жим 80 на 8','ой, 75'],'barbell-bench-press 75/8/-/-','edit'],
+ [['жим 80 на 8','не на 8, а на 10'],'barbell-bench-press 80/10/-/-','edit'],
+ [['жим 80 на 8','нет, на 5 кг больше'],'barbell-bench-press 85/8/-/-','edit'],
+ [['жим 80 на 8','7, 6'],'barbell-bench-press 80/8/-/- 80/7/-/- 80/6/-/-','record'],
+ [['жим 80 на 8','второй 7, третий 6'],'barbell-bench-press 80/8/-/- 80/7/-/- 80/6/-/-','record'],
+ [['жим 80 на 8','3 таких'],'barbell-bench-press 80/8/-/- 80/8/-/- 80/8/-/-','copy'],
+ [['жим 80 на 8','ещё 2 таких'],'barbell-bench-press 80/8/-/- 80/8/-/- 80/8/-/-','copy'],
+ [['жим 80 на 8','тот же вес на 7'],'barbell-bench-press 80/8/-/- 80/7/-/-','record'],
+ [['жим 80 на 8','узким хватом'],'barbell-close-grip-press 80/8/-/-','edit'],
+ [['жим 80 на 8','с поясом'],'barbell-bench-press 80/8/-/-','s12_effort'],
+ [['жим 80 на 8','с жимом всё'],'barbell-bench-press 80/8/-/-','offer'],
+ [['жим 80 на 8','закончил жим'],'barbell-bench-press 80/8/-/-','offer'],
+ [['жим 80 на 8','мог ещё два'],'barbell-bench-press 80/8/-/-','s12_effort'],
+ [['жим 80 на 8','да'],'barbell-bench-press 80/8/-/-','empty'],
+ [['жим 80 на 8','85 на 6','в первом было 10'],'barbell-bench-press 80/10/-/- 85/6/-/-','edit'],
+ [['жим 80 на 8','накинул 5','ещё 6'],'barbell-bench-press 80/8/-/- 85/6/-/-','record'],
+ [['подтягивания 8','с весом 10'],'pull-up 10/8/-/-','edit'],
+ [['отжимания 20','на 5 больше'],'push-up -/20/-/- -/25/-/-','record'],
+ [['отжимания 20','нет, на 5 больше'],'push-up -/25/-/-','edit'],
+ [['пробежал 5 км','нет, 6'],'running -/-/-/6000','edit'],
+ [['жим 80 на 8','прости, это был присед'],'barbell-back-squat 80/8/-/-'],
+ // 6. вопрос ничего не пишет и не отмечает; вопрос вдогонку — о том же
+ [['жим 80 на 8','когда я делал жим 90 на 5'],'barbell-bench-press 80/8/-/-','s15_last'],
+ [['жим 80 на 8','сколько раз я жал 80'],'barbell-bench-press 80/8/-/-','history'],
+ [['жим 80 на 8','сколько подходов я сделал за неделю','ещё 8'],'barbell-bench-press 80/8/-/- 80/8/-/-','record'],
+ [['жим 80 на 8','когда я последний раз делал присед','а жим?'],'barbell-bench-press 80/8/-/-','s15_last'],
+ [['сколько тренировок было на этой неделе','а на прошлой?'],'','s15_period'],
+ [['сколько тренировок было на этой неделе','а в пятницу?'],'','s15_day'],
+ [['что у меня завтра по плану','а в пятницу?'],'','s4_schedule'],
+ [['что у меня в пятницу','перенеси на субботу'],'','s4_move'],
+ [['какой у меня лучший жим','а присед?'],'','history'],
+ [['а в пятницу?'],'','refuse'],
 ];
 let bad=0;
 for(const [said,want,end,reply] of CASES){
- const state={active:null,lastExerciseIndex:null,pending:null};let last=null,lastEdit=null,status=null,kind='';
+ const state={active:null,lastExerciseIndex:null,pending:null};let last=null,lastEdit=null,status=null,kind='',asked=null;
  for(const p of said){
-  const ctx={...bot.contextOf(state,{library,own:[],history:{},recentIds:[],programs:[]}),lastRecord:last,lastEdit,lastStatus:status};last=lastEdit=null;
-  const a=bot.parse(p,ctx);kind=a.kind;status=kind==='s10_status'?{what:a.what}:kind==='history'||kind==='rest'?{what:kind}:null;if(a.kind==='edit'&&a.index!=null)lastEdit=a.index;if(a.kind==='record'&&!a.next)last={exerciseId:a.exerciseId,count:a.sets.length};
+  const ctx={...bot.contextOf(state,{library,own:[],history:{},recentIds:[],programs:[]}),lastRecord:last,lastEdit,lastStatus:status,asked};last=lastEdit=null;
+  const a=bot.parse(p,ctx);kind=a.kind;asked=bot.LOOKS.has(kind)?{text:p,action:a}:null;status=kind==='s10_status'?{what:a.what}:kind==='history'||kind==='rest'?{what:kind}:null;if(a.kind==='edit'&&a.index!=null)lastEdit=a.index;if(a.kind==='record'&&!a.next)last={exerciseId:a.exerciseId,count:a.sets.length};
   if(['record','edit','copy','remove','undo','nextWeight','plan','ask'].includes(a.kind))bot.apply(state,a,ctx);
  }
  const got=(state.active?.exercises||[]).filter(e=>e.sets.length).map(e=>e.id+' '+e.sets.filter(s=>s.done).map(s=>[s.weight,s.reps,s.seconds,s.distance].map(x=>x??'-').join('/')).join(' ')).join(' | ');
