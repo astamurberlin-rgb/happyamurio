@@ -189,7 +189,11 @@ const DaySpeech=(()=>{
     const read=text=>interpret(text,section,metrics,w);
     const joined=read(parts.join(' '));
     // Кусок фразы при «шкалы нет в разделе» — чтобы после «Добавить» прочитать его ещё раз (03.12.2026).
-    let intents=joined?[joined.missing?{...joined,phrase:parts.join(' ')}:joined]:parts.map(p=>{const i=read(p);return i?.missing?{...i,phrase:p}:i;});
+    // «Немного тревожно, энергия бодро»: вместе шкала неясна, а по частям это две разные отметки (перепроверка 23.12.2026).
+    const apart=joined?.needsValue&&parts.length>1?parts.map(read):[];
+    const split=apart.length>1&&apart.every(i=>i?.options?.length&&new Set(i.options.map(o=>o.metric.k)).size===1)&&apart.some(i=>!i.needsValue)
+      &&new Set(apart.map(i=>i.options[0].metric.k)).size===apart.length;
+    let intents=joined&&!split?[joined.missing?{...joined,phrase:parts.join(' ')}:joined]:parts.map(p=>{const i=read(p);return i?.missing?{...i,phrase:p}:i;});
     if(intents.some(i=>!i))return {};
     if(correction.length===2){
       const rest = without(clean(correction[1]),w.introductions);

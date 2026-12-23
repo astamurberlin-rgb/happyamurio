@@ -20,4 +20,8 @@ test('оговорка в числе', () => assert.deepEqual(wrong(D.amend, x =
 test('слова-паузы в начале', () => assert.deepEqual(wrong(D.lead, x => L.lead(x.said)), []));
 test('«а сколько…» — тот же вопрос без «а»', () => assert.deepEqual(wrong(D.plainAsk, x => L.plainAsk(x.said)), []));
 test('«подожди»', () => assert.deepEqual(wrong(D.waits, x => L.waits(x.said)), []));
+// Шкала «Энергия» из пяти подписей: номер подписи с нуля, 'skip' — «не знаю», null — это не оценка.
+const W = require('../day-bot/words.js'), FIVE = ['нет сил', 'вяло', 'средне', 'бодро', 'полон сил'].map(x => [x]);
+test('оценка словом или числом в ответ на вопрос о шкале', () => assert.deepEqual(wrong(D.level, x => L.level(x.said, FIVE, {names:['энергия'], numbers:W.ordinals, first:1})), []));
+test('сколько: поправка после счётчика и времени', () => assert.deepEqual(wrong(D.amount, x => L.amount(x.said)), []));
 test('имя бота в начале и в конце', () => assert.deepEqual(wrong(D.unname, x => L.unname(x.said)), []));
