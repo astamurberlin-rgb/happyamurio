@@ -2661,8 +2661,8 @@ var MealBot=(function(){
     }
     var refined=pendingRefinement(S,text,message);if(refined!=null)return refined;
     /* «каша» — какая? — «пшённая, 180 грамм»; «суп» — «гороховый 350»; «салат» — «овощной 200 г»: та же еда, её вид и вес, а не мука, не филе и не фенхель */
-    if(pending&&(S.ask.kind==='pick'||S.ask.kind==='name')){
-      var base=String(pending.spoken||pending.name||'').trim(), ka=kindAmount(text,base,''), kt=ka&&ka.kind+' '+base+' '+ka.amount;
+    if(pending&&(S.ask.kind==='pick'||S.ask.kind==='name'||S.ask.kind==='qty')){
+      var base=String(pending.spoken||pending.name||'').trim(), ka=kindAmount(text,base,''), kt=ka&&(S.ask.kind!=='qty'||kindWords(ka.kind.split(' ')).length)&&ka.kind+' '+base+' '+ka.amount;
       if(kt) return replaceQuestion(S,S.ask.q,kt,message);   // вида в базе нет — «В базе нет «вишнёвый компот». Похожее: …», вес уже назван
     }
     var C=dialogueData(), a=S.ask, t=nrm(text).trim().replace(/[.!?]+$/,''); if(!a) return null;
@@ -8437,6 +8437,7 @@ var MealBot=(function(){
     var kc=S.commits.filter(function(c){ return c.add&&c.add.indexOf(ad)>=0 })[0];
     if(LIVE&&/\d/.test(t)&&!new RegExp('(?:^|\\s)'+LO_W+'(?=\\s|$)').test(t)&&kc&&kc.at&&(S.turn||0)-(kc.turn||-9)<=2){   // «кожура 18 г» — отход, его вычитает leftover
       var ka=kindAmount(t,head+' '+nrm(x.said||''),x.fid), age=Date.now()-kc.at, kl=ka&&age>=LIVE.soon&&understand(fixes(' '+ka.kind+' '+head+' '+ka.amount+' ')).lines, kf=kl&&kl.length===1&&(kl[0].fid||kl[0].alts[0]);
+      if(ka&&otherKind(ka,nrm(m.heard||m.text),nrm((x.said||'')+' '+(kc.add.length===1&&(S.turn||0)-(kc.turn||0)<=1&&(chat.msgs||[]).filter(function(z){ return z.who==='me'&&typeof z.text==='string'&&z.id!==m.id }).map(function(z){ return z.text }).pop()||'')))){ NEST++; try{ return handle0(chat,S,Object.assign({},m,{text:ka.kind+' '+head+' '+ka.amount})) } finally { NEST-- } }
       if(ka&&(age<LIVE.soon||age<3600000&&kf&&covers(kf,tokensOf(ka.kind)))) return correct(S,t) }   // позже пяти минут — только если такой вид есть: «кофе» и через полчаса «зелёный 300 мл» — о разном
     /* «сам чай не пила, сахар так съела», «выпил стакан кефира, а йогурт запечатан» — названное раньше не съедено: запись убирается */
     var nr=/(?:^|\s)(?:а\s+)?(?:сам[аио]?\s+)?([а-я]{3,})\s+(?:не\s+(?:пил[аи]?|ел[аи]?|ели|пили|трогал[аи]?|открывал[аи]?)|запечатан\S*|не\s+открыт\S*)(?=\s|$)/.exec(t);
@@ -8918,11 +8919,19 @@ var MealBot=(function(){
   /* «обезжиренный 180 г», «пшённая, 180 грамм», «бурый 200» — вид и вес еды, названной только что: {kind, amount}; null — это не оно */
   function kindAmount(text,noun,fid){
     if(!SP||!LIVE||!noun) return null;
-    var t=nrm(SP.numbers(text)).replace(/[.!]+\s*$/,'').replace(/,(?!\d)/g,' ').replace(/\s+/g,' ').trim().replace(/^(?:(?:это|она|он|оно|они|был[аио]?|ну|а|да|и) )+/,'');
+    var t=nrm(SP.numbers(text)).replace(/[.!]+\s*$/,'').replace(/,(?!\d)/g,' ').replace(/\s+/g,' ').trim().replace(/^(?:(?:нет|это|она|он|оно|они|был[аио]?|ну|а|да|и) )+/,'');
     var m=/^((?:[а-я-]+ ){1,3})(\d+(?:[.,]\d+)?)(?: ?([а-я.]+))?$/.exec(t), ws=m?m[1].trim().split(' '):[];
     if(!m||!ws.every(function(w){ return DESCR.test(w)||onlyAdj(w) })||(m[3]?!unitOf(m[3]):num9(m[2])<20)) return null;
-    var ns=String(noun).split(' ').filter(function(w){ return /^[а-я-]{3,}$/.test(w)&&!DESCR.test(w)&&!onlyAdj(w)&&!PREP.test(w) }), own=fid?words(fid).filter(function(w){ return ns.some(function(n){ return sim(norm(n),w)>=1.8 }) }):[];
+    var ns=String(noun).split(' ').filter(function(w){ return /^[а-я-]{3,}$/.test(w)&&!onlyAdj(w)&&!PREP.test(w) }).filter(function(w,i){ return !i||!DESCR.test(w) }),   // «печень», «масло», «варенье» — еда, а не «печёная», «на масле», «варёная»
+      own=fid?words(fid).filter(function(w){ return ns.some(function(n){ return sim(norm(n),w)>=1.8 }) }):[];
     return ns.length&&ws.every(function(w){ return ns.concat(own).some(function(n){ return LIVE.agree(w,n) }) })?{kind:ws.join(' '),amount:m[2]+' '+(m[3]||'г')}:null;
+  }
+  /* «печенье овсяное 40 г» и следом «шоколадное 30 г»: у первого назван свой вид, у второго другой — это второе печенье, а не поправка («нет, шоколадное 30 г») */
+  function otherKind(ka,said,was){
+    var kinds=function(list){ return list.filter(function(w){ return onlyAdj(w)&&!DESCR.test(w)&&!plainWord(w) }).map(function(w){ return adjStem(norm(w)) }).filter(Boolean) };
+    if(/^\s*(?:нет|не|это|он|она|оно|они|был[аои]?|точнее|вернее)(?=[\s,])/.test(said)) return false;
+    var a=kinds(tokensOf(was)), b=kinds(ka.kind.split(' '));
+    return b.length>0&&(a.length>0||/\d\s*(?:%|процент)/.test(was))&&b.every(function(n){ return a.indexOf(n)<0 });
   }
   /* «вкусная», «домашняя», «свежая» — ничего не меняют в том, что записано */
   function plainWord(w){ var n=norm(w); return NOTKIND.test(n)||NEUTRAL.test(n)||/^сыр(?:ой|ая|ое|ые)$/.test(n) }

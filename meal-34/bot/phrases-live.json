@@ -198,7 +198,14 @@
   {"said":"миндальная молоко","expect":false},
   {"said":"белый хлеб","expect":true},
   {"said":"красная рыба","expect":true},
-  {"said":"зеленые яблоко","expect":true}
+  {"said":"зеленые яблоко","expect":true},
+  {"said":"говяжья печень","expect":true},
+  {"said":"клубничное варенье","expect":true},
+  {"said":"жареная курицы","expect":true},
+  {"said":"зеленый курицы","expect":false},
+  {"said":"сливочное картофель","expect":false},
+  {"said":"ржаной масло","expect":false},
+  {"said":"овощное рагу","expect":true}
  ],
  "bare":[
   {"said":"жареное","expect":"жареное"},
