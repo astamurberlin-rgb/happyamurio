@@ -488,10 +488,10 @@ index 5aa7ff91..15b69c45 100644
      state["status"] = 403
      fresh(page)
 diff --git a/scripts/check-knowledge.mjs b/scripts/check-knowledge.mjs
-index d5a7a45e..15cf5c46 100644
+index d5a7a45e..a900c0ac 100644
 --- a/scripts/check-knowledge.mjs
 +++ b/scripts/check-knowledge.mjs
-@@ -35,6 +35,23 @@ assert.ok(ok / all >= 0.6, 'свой ответ меньше 60 %');
+@@ -35,6 +35,28 @@ assert.ok(ok / all >= 0.6, 'свой ответ меньше 60 %');
  assert.ok(wrong / all <= 0.08, 'чужой ответ больше 8 %: ' + wrong);
  assert.ok(trapHits.length <= 2, 'ловушки: ' + trapHits.join('; '));
  assert.deepEqual(botHits, [], 'база отвечает на фразы ботов');
@@ -508,6 +508,11 @@ index d5a7a45e..15cf5c46 100644
 +  assert.ok(five / asked.length >= 0.8, 'нужная карточка среди пяти реже 80 %');
 +  // Вопрос из базы слово в слово — ответ сразу; похожий на карточку вопрос база замечает, запись о еде — нет.
 +  assert.ok(K.sure('Сколько воды пить в день?') && K.near('сплю по пять часов и срываюсь на всех') && !K.near('гречка 200 грамм и курица'));
++  // Один пример записан у двух карточек — сразу не отвечаем, выбирает поиск или Haiku; вопрос самой карточки важнее чужого примера.
++  assert.ok(!K.sure('после обеда клонит в сон это норма?')); assert.equal(K.find('после обеда клонит в сон это норма?')?.id, 'afternoon-dip');
++  assert.equal(K.find('Что важнее для похудения: питание или тренировки?')?.id, 'diet-vs-training');
++  // Жалоба из базы слово в слово: в чате с Haiku — карточка, без него — нет: это может быть запись.
++  assert.ok(!K.find('поел и вырубает') && !K.answer('поел и вырубает', {app: 'day'}) && K.answer('поел и вырубает', {app: 'meal', chat: true})?.id === 'afternoon-dip');
 +  assert.ok(E.every(e => K.card(e.id, {app: 'meal'})?.text) && K.titles().length === E.length, 'карточка по её номеру');
 +  assert.ok(K.card('crisis', {emergency: '112'}).text.includes('112'), 'текст помощи по решению Haiku');
 +  K.card('water-daily', {app: 'meal'}); assert.equal(K.answer('откуда это?', {app: 'meal'})?.kind, 'source'); K.forget(); assert.equal(K.answer('откуда это?', {app: 'meal'}), null);
@@ -516,15 +521,20 @@ index d5a7a45e..15cf5c46 100644
  for (const e of KB.E) {
    assert.ok(e.urgent || (e.a && e.a.length < 700), 'ответ ' + e.id);
 diff --git a/shared/happy-know.js b/shared/happy-know.js
-index 87533b54..82a73863 100644
+index 87533b54..a636c252 100644
 --- a/shared/happy-know.js
 +++ b/shared/happy-know.js
-@@ -120,13 +120,25 @@ function fromBase(text,app,L){
+@@ -116,17 +116,29 @@ function lang(forced){var I=root.HappyI18n,l=forced||I&&I.lang;return /^(ru|en|d
+ /* Общая база знаний ботов (shared/happy-knowledge.js, 21.12.2026): 120 ответов о сне, еде, тренировках, воде, весе и
+    самочувствии. Свои темы этого файла (на четырёх языках) — первыми; не нашлось, а язык русский — ответ из базы:
+    первое предложение — заголовок, дальше текст и строка «что и где отметить», источники — справочники и научные. */
+-function fromBase(text,app,L){
++function fromBase(text,app,L,chat){
   var B=root.HappyKnowledge;if(!B||L!=='ru')return null;
   /* Day: «как X влияет на Y» — «Связи» по записям человека, не база */
   if(app==='day'&&/влия|связ|завис|от чего|помога\S* .*от /i.test(String(text)))return null;
 - var r=B.answer(text,{app:app||''});if(!r)return null;
-+ var r=B.answer(text,{app:app||''});if(!r)return null;var out=shape(r,L);
++ var r=B.answer(text,{app:app||'',chat:!!chat});if(!r)return null;var out=shape(r,L);
 + log({app:app||null,q:String(text||'').slice(0,500),topic:out.topic,by:'rules',a:out.title});
 + return out;
 +}
@@ -542,7 +552,7 @@ index 87533b54..82a73863 100644
 +   card — карточка, которую выбрал Haiku: вид и источники те же, что у ответа правил; card('crisis') — текст помощи. */
 +function sure(text,app,forced){
 + if(crisisOf(text))return answer(text,app,forced);
-+ var B=root.HappyKnowledge;return B&&B.sure&&B.sure(text)?fromBase(text,app,lang(forced)):null;
++ var B=root.HappyKnowledge;return B&&B.sure&&B.sure(text)?fromBase(text,app,lang(forced),true):null;
 +}
 +function card(id,app,forced){var L=lang(forced),B=root.HappyKnowledge,r=L==='ru'&&B&&B.card?B.card(id,{app:app||''}):null;return r?shape(r,L):null}
  function crisisOf(text){var B=root.HappyKnowledge;return !!(B&&B.crisis&&B.crisis(text))}
@@ -558,19 +568,28 @@ index 87533b54..82a73863 100644
  root.HappyKnow=api;
  })(typeof window!=='undefined'?window:globalThis);
 diff --git a/shared/happy-knowledge.js b/shared/happy-knowledge.js
-index edef2257..606a7e57 100644
+index edef2257..d83e9d34 100644
 --- a/shared/happy-knowledge.js
 +++ b/shared/happy-knowledge.js
-@@ -134,6 +134,8 @@
+@@ -129,12 +129,15 @@
+   /* Лучший ответ на вопрос или null. Сначала ворота: все группы need должны найтись во фразе. Из прошедших — тот,
+      с чьим вопросом и примерами у фразы больше общих редких слов (вес слова — насколько оно редкое в базе),
+      плюс немного за слова also и число ворот. */
+-  function find(raw) {
++  // chat — чат с Haiku. Без него слово в слово отвечаем только на вопрос: жалоба из базы («поел и вырубает») может быть записью.
++  function find(raw, chat) {
+     const text = norm(raw), list = tokens(text);
      if (crisis(raw)) return null;
      const known = direct(raw);
      if (known !== undefined) return D().E.find(e => e.id === known) || null;
-+    const own = same(raw);
+-    if (!isQuestion(raw) || ownData(text)) return null;
++    const asks = isQuestion(raw) && !ownData(text), own = asks || chat ? same(raw) : null;
 +    if (own) return own;
-     if (!isQuestion(raw) || ownData(text)) return null;
++    if (!asks) return null;
      return search(raw, text, list);
    }
-@@ -157,6 +159,40 @@
+   function search(raw, text = norm(raw), list = tokens(text)) {
+@@ -157,9 +160,48 @@
      }
      return best;
    }
@@ -600,27 +619,37 @@ index edef2257..606a7e57 100644
 +    }).filter(x => x.score > 0).sort((x, y) => y.score - x.score).slice(0, count);
 +  }
 +  // В базе есть карточка об этом: у одной из пяти сработали все ворота или её находит обычный поиск.
-+  const near = raw => top(raw).some(x => x.all) || !!find(raw);
++  const near = raw => top(raw).some(x => x.all) || !!find(raw, true);
 +  // Оглавление базы для Haiku: номер карточки в запросе — её место в этом списке, считая с единицы.
 +  const titles = () => D().E.map(e => ({id: e.id, q: e.q, a: e.a || ''}));
-+  // Фраза слово в слово совпала с вопросом карточки или с её примером.
++  // Фраза слово в слово совпала с вопросом карточки или с её примером. Один пример записан у двух карточек — это не ответ:
++  // «после обеда клонит в сон это норма?» есть и у «Помогает ли дневной сон?». Такую выбирает обычный поиск или Haiku.
 +  const plain = s => tokens(norm(s)).join(' ');
-+  function same(raw) { const k = plain(raw); return k ? D().E.find(e => plain(e.q) === k || (e.x || []).some(x => plain(x) === k)) || null : null; }
++  function same(raw) {
++    const k = plain(raw); if (!k) return null;
++    const own = D().E.find(e => plain(e.q) === k), list = own ? [own] : D().E.filter(e => (e.x || []).some(x => plain(x) === k));
++    return list.length === 1 ? list[0] : null;
++  }
 +  // Ответ сразу с телефона, без Haiku: тревожная фраза, «откуда это?», нездоровая привычка или вопрос из базы слово в слово.
 +  const sure = raw => crisis(raw) || asksSource(raw) || !!direct(raw) || !!same(raw);
    // Лучший ответ прошёл все свои ворота, а не только часть: для вопроса с симптомом годится лишь такой (22.12.2026).
    const gatesHit = (e, text) => e ? e.need.filter(g => group(g, text, tokens(text))).length : 0;
-   function exact(raw) { const e = find(raw); return !!e && gatesHit(e, norm(raw)) === e.need.length; }
-@@ -184,10 +220,21 @@
+-  function exact(raw) { const e = find(raw); return !!e && gatesHit(e, norm(raw)) === e.need.length; }
++  function exact(raw) { const e = find(raw); return !!e && (e === same(raw) || gatesHit(e, norm(raw)) === e.need.length); }
+   function emergency() {
+     const E = D().emergency || {};
+     let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { z = ''; }
+@@ -184,10 +226,21 @@
      const W = D().words || {};
      // Боль в груди, обморок на тренировке — у базы об этом свой срочный текст с тем же номером.
      if (danger(raw) && search(raw)?.urgent) { last = null; return {id: 'nausea-training-urgent', kind: 'urgent', urgent: true, text: W.urgent.replace('%n', opts.emergency || emergency())}; }
 -    if (crisis(raw)) { last = null; return {id: 'crisis', kind: 'crisis', text: (W.crisis || '').replace('%n', opts.emergency || emergency())}; }
 -    if (last && SOURCE.test(norm(raw)) && Date.now() - last.at < 15 * 60e3) return {id: last.e.id, kind: 'source', text: sourceLine(last.e)};
+-    const e = find(raw);
+-    if (!e) return null;
 +    if (crisis(raw)) return help(opts);
 +    if (asksSource(raw)) return {id: last.e.id, kind: 'source', text: sourceLine(last.e)};
-     const e = find(raw);
--    if (!e) return null;
++    const e = find(raw, opts.chat);
 +    return e ? give(e, opts) : null;
 +  }
 +  // «откуда это?» — короткий вопрос о последнем ответе, а не конец жалобы («весь день тревожно, откуда это»).
@@ -636,7 +665,7 @@ index edef2257..606a7e57 100644
      last = {e, at: Date.now(), app: opts.app || ''};
      if (e.urgent) return {id: e.id, kind: 'urgent', urgent: true, text: W.urgent.replace('%n', opts.emergency || emergency())};
      // После ответа — что можно отметить и где (Астамур 21.12.2026: бот помогает отметить). В своём приложении — «здесь».
-@@ -211,5 +258,5 @@
+@@ -211,5 +264,5 @@
    // Вопрос о знаниях, похожий на запись («как недосып влияет на подходы?»): записывать нельзя, это вопрос.
    const knowledgeAsk = raw => isQuestion(raw) && !ownData(norm(raw)) && (/\?\s*$/u.test(String(raw).trim()) || STRONG.test(norm(raw)) || / (?:как|почему|зачем|сколько нужно|что лучше) /u.test(norm(raw)));
  
