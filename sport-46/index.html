@@ -3629,18 +3629,23 @@ body.tp-stretching #dock{z-index:90}
 .hcsThread>[data-at]::after{content:attr(data-at);position:absolute;left:calc(100% + var(--hcs-gap,0px) + var(--happy-space-20));top:50%;transform:translateY(-50%);
   font-size:var(--happy-type-chat-hint-size);font-weight:var(--happy-type-chat-hint-weight);line-height:1;color:var(--happy-muted);
   font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.hcsThread:not(.hcsTimes)>[data-at]::after{visibility:hidden}   /* время — только при свайпе: у коротких сообщений оно стояло справа всегда (23.12.2026) */
 
-/* ── выбор: кружки 24 у сообщений, сверху «Очистить переписку · Готово», внизу капсула ── */
-.hcsHead{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:3;display:flex;align-items:center;justify-content:space-between;
+/* ── выбор: кружки 24 у сообщений, сверху «Очистить переписку · Готово», внизу капсула ──
+   Надписи сверху всегда читаются (Астамур 23.12.2026): на время выбора переписка начинается под их строкой, а не под зоной часов —
+   ни сообщения, ни их таяние, ни размытие, которое iPhone кладёт на верх прокрутки, на надписи не попадают. Первое сообщение поднято
+   на ту же высоту, поэтому переписка не прыгает. !important — чтобы своя вёрстка чата в приложении правило не перебила. */
+.hcsThread{--hcs-top:calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone))}
+.hcsHead{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:4;transform:translateZ(0);display:flex;align-items:center;justify-content:space-between;
   min-height:var(--happy-size-text-button-zone);padding:0 var(--happy-space-16)}
 .hcsHead[hidden],.hcsBar[hidden],.hcsHidden{display:none!important}
 body.hcsOn .hcsHost>.grip{visibility:hidden}
 .hcsText{flex:none;min-height:var(--happy-size-chat-control);padding:0 var(--happy-space-4);border:0;background:none;color:var(--happy-ink);
   font:inherit;font-size:var(--happy-type-button-size);font-weight:600;cursor:pointer}
 .hcsText:disabled{opacity:.45;cursor:default}
-.hcsThread.hcsSel{padding-top:calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade))!important;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)));
-          mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)))}
+.hcsThread.hcsSel{top:var(--hcs-top)!important;padding-top:calc(var(--hcs-top) + var(--happy-size-chat-fade))!important;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--happy-size-chat-fade))!important;mask-image:linear-gradient(to bottom,transparent 0,#000 var(--happy-size-chat-fade))!important}
+.hcsThread.hcsSel>:first-child{margin-top:calc(0px - var(--hcs-top))!important}
 .hcsThread.hcsSel>.hcsRow{margin-left:calc(var(--happy-size-chat-check) + var(--happy-space-16));cursor:pointer;overflow:visible}
 .hcsThread.hcsSel>.hcsRow::before{content:"";position:absolute;left:calc(0px - var(--hcs-left,40px));top:50%;box-sizing:border-box;
   width:var(--happy-size-chat-check);height:var(--happy-size-chat-check);margin-top:calc(var(--happy-size-chat-check) / -2);
@@ -18670,7 +18675,7 @@ function attach(o){
   bar.innerHTML='<button type="button" class="hcsCopy" data-hcs="copy" aria-label="Копировать" disabled>'+COPY+'</button>'+
     '<span class="hcsN">Выбрано: 0</span><button type="button" class="hcsText hcsAll" data-hcs="all" aria-pressed="false">Выбрать всё</button>'+
     '<button type="button" class="hcsBin" data-hcs="del" aria-label="Удалить выбранные" disabled>'+BIN+'</button>';
-  (o.host||box.parentNode).appendChild(head); (o.bar||o.host||box.parentNode).appendChild(bar);
+  (o.host||box.parentNode).classList.add('hcsHost'); (o.host||box.parentNode).appendChild(head); (o.bar||o.host||box.parentNode).appendChild(bar);
   var nEl=bar.querySelector('.hcsN'), copyB=bar.querySelector('[data-hcs="copy"]'), delB=bar.querySelector('[data-hcs="del"]'), allB=bar.querySelector('[data-hcs="all"]');
 
   /* свайп влево — время */
