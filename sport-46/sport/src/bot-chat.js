@@ -60,6 +60,7 @@
    thread,host:root,bar:form,hide:()=>[form.querySelector('.sc-row'),sug],
    rows:()=>[...thread.querySelectorAll(':scope>.sc-msg:not(.sc-live)')].slice(1),
    skip:'button,a,input,textarea,select,label,.sc-options',
+   extra:r=>[r.scOptions],
    open:()=>!root.hidden,
    clear:()=>{const was=[...thread.childNodes],had=pending;thread.replaceChildren();pending=null;queue=[];greet();
     toast('Переписка очищена',()=>{thread.replaceChildren(...was);pending=had;thread.scrollTop=thread.scrollHeight;});},
@@ -157,8 +158,9 @@
  function line(box,text){const b=document.createElement('strong');b.textContent=text;box.append(b);thread.scrollTop=thread.scrollHeight;return b;}
  function hint(box,text){const p=document.createElement('small');p.textContent=text;box.append(p);return p;}
  function button(box,text,act){
-  let group=box.querySelector('.sc-options');if(!group){group=document.createElement('div');group.className='sc-options';box.append(group);}
-  const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',act);group.append(b);thread.scrollTop=thread.scrollHeight;return b;
+  // пилюли — под облачком, не внутри (правило Day для всех, Астамур 22.12); box.scOptions — их ряд, b.scBox — чьё облачко
+  let group=box.scOptions;if(!group){group=document.createElement('div');group.className='sc-options';box.scOptions=group;box.after(group);}
+  const b=document.createElement('button');b.type='button';b.textContent=text;b.scBox=box;b.addEventListener('click',act);group.append(b);thread.scrollTop=thread.scrollHeight;return b;
  }
  function choices(box,list,pick){const marker=turn;for(const [label,value] of list)button(box,label,()=>{if(marker===turn)pick(value,label);}).dataset.choice='';}
  // кнопки к вопросу бота: числа («10», «8») или значения словами («80 кг», «85 кг» — «Прошлый подход был 85 кг…», 22.12.2026)
@@ -166,6 +168,7 @@
   const f=ask.field,tail=f==='seconds'?' с':'',said=v=>String(v)+(f==='seconds'?' секунд':f==='distance'?' м':'');
   choices(q,(ask.buttons||[]).map((v,i)=>[ask.labels?.[i]||String(v)+tail,v]),(v,label)=>say(said(v),label));
  }
+ function dropOptions(box){box.scOptions?.remove();box.scOptions=null;}
  function lockChoices(){thread.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=true;});}
 
  /* ---------- данные для разбора ---------- */
@@ -259,7 +262,7 @@
  const undoBtns=[];   // кнопки «Отменить» по порядку действий — для слова «отмени»
  function withUndo(box,text){
   const n=undo.length;
-  const b=button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});undoBtns.push(b);
+  const b=button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);dropOptions(box);line(box,'Отменено');this.disabled=true;});b.classList.add('sc-undo');undoBtns.push(b);
  }
 
  /* ---------- разговор ---------- */
@@ -389,7 +392,7 @@
     lockChoices();
     while(undoBtns.length){
      const b=undoBtns.pop();if(b.disabled||!b.isConnected)continue;
-     const box=b.closest('.sc-msg'),head=box?.firstChild?.textContent.trim()||'',row=box?.querySelector('strong')?.textContent.trim();
+     const box=b.scBox,head=box?.firstChild?.textContent.trim()||'',row=box?.querySelector('strong')?.textContent.trim();
      b.click();if(!b.disabled)continue;                                   // отменять по этой кнопке уже нечего
      const done=bubble('Отменено');line(done,row&&/^(?:Записано|Исправлено|Убрано|Заменено|Подход убран)/.test(head)?row:head);return;
     }
@@ -452,8 +455,8 @@
   }
  }
  /* для src/bot-extra-*.js: те же облачка, кнопки и «Отменить», что у записи подходов */
- function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});undoBtns.push(b);return b;}
- const ui={bubble,line,hint,button,choices,lockChoices,withUndo,undoWith,remember,restore,nameOf,context,close,say:(t,shown)=>say(t,shown),
+ function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();dropOptions(box);line(box,'Отменено');this.disabled=true;});b.classList.add('sc-undo');undoBtns.push(b);return b;}
+ const ui={bubble,line,hint,button,choices,lockChoices,dropOptions,withUndo,undoWith,remember,restore,nameOf,context,close,say:(t,shown)=>say(t,shown),
   save:()=>{persist();render();},replies:R,clock,setsWord,next:()=>{turn++;},answer:a=>answer(a,context())};
 
  /* микрофон в нижнем меню открывает чат (вместо листа «Записать словами»); открытый чат — курсор в поле */
