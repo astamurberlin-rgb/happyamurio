@@ -39,7 +39,7 @@ window.MealOwnProduct=(function(){
   function request(text){
     var d=data(); if(!d) return null;
     var t=nz(text).trim(), nouns=word(d.start_nouns), dish=word(d.dish_nouns);
-    if(d.not_start&&d.not_start.length&&new RegExp('^(?:а\\s+|ну\\s+)?('+d.not_start.map(rx).join('|')+')(?=$|[^а-яa-z0-9])').test(t)) return null;   // «удали мой продукт сырники» — убрать, а не завести (24.11.2026)
+    if(d.not_start&&d.not_start.length&&new RegExp('^(?:а\\s+|ну\\s+)?(?:(?:как|где|можно)\\s+(?:ли\\s+|мне\\s+|здесь\\s+|можно\\s+)?)?('+d.not_start.map(rx).join('|')+')(?=$|[^а-яa-z0-9])').test(t)) return null;   // «удали мой продукт сырники» — убрать, а не завести (24.11.2026); «как удалить свой продукт» — тоже (23.12.2026)
     var lead=new RegExp(d.how_question).exec(t);
     if(lead){
       var object=t.slice(lead[0].length).replace(new RegExp(d.how_owner),'');
