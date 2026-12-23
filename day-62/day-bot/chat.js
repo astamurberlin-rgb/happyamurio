@@ -542,7 +542,7 @@
       const apply = c => {
         if (!active()) throw Error('Аккаунт изменился. Повтори фразу.');
         if (result.total) {
-          bubble(ruDate(date) + ' · ' + c.t + ': ' + tapTotal(DB.days[date],c.k));
+          bubble((date === todayISO() ? '' : ruDate(date) + ' · ') + c.t + ': ' + tapTotal(DB.days[date],c.k));
           done();
         } else add(c,result.matches.find(m => m.counter === c).n);
       };
@@ -3497,10 +3497,28 @@
       }
       return false;
     }
+    // «Сколько воды сегодня», «сколько минут массажа вчера», «сколько я выпил воды» — число за день (Астамур «Да», 23.12.2026).
+    // Без дня и без «я выпил» («сколько воды») — вопрос о норме, на него отвечает справка. Подходят два названия — прежний разбор.
+    function amountOnDay() {
+      if (!spoken.startsWith('сколько ')) return false;
+      const Q = DayScaleWords.quantity, D = P.dayAmount, self = [...Q.water.actions, ...Q.actions];
+      const hints = DaySpeech.dateHints(spoken, DayScaleWords);
+      if (hints.length > 1 || !hints.length && !self.some(w => DaySpeech.has(spoken, w)) && !D.mine.test(spoken)) return false;
+      const said = DaySpeech.without(spoken, ['сколько', ...D.skip, ...self]).split(' ').filter(w => w && !D.unit.test(w));
+      if (!said.length) return false;
+      const forms = c => (Q.durationNames.find(x => x.names.includes(clean(c.t)))?.forms || []).map(clean);
+      const fits = name => said.every(w => clean(name).split(' ').some(x => word(w, x) || DaySpeech.sameWord(w, x, DayScaleWords.own)));
+      const own = [...DB.taps.filter(c => fits(c.t)).map(c => ({c, tap:true})),
+        ...(DB.counters || []).filter(c => forms(c).includes(said.join(' ')) || fits(c.t)).map(c => ({c}))];
+      if (own.length !== 1) return false;
+      const date = hints[0] === 'yesterday' ? shift(today, -1) : today, {c, tap} = own[0], n = tap ? taps(date, c) : minutes(date, c);
+      bubble((date === today ? '' : ruDate(date) + ' · ') + c.t + ': ' + (!n ? 'не отмечено' : tap ? n : durRu(n)));
+      return true;
+    }
     // Вопрос об одном дне (Астамур, 07.12.2026): «как у меня с энергией», «как энергия вчера», «сводка за день». Ничего не пишет.
     if (!periodOf(spoken) && dayQuestion()) return true;
     let p = periodOf(spoken);
-    if (!p) return false;
+    if (!p) return amountOnDay();
     const rest = cut(spoken, p.said);
     m = P.howMuch.exec(rest);
     if (m) {
@@ -4444,7 +4462,7 @@
       const timed = DayQuantity.durationQuestion(answer,DB.counters);
       if (timed) {
         const minutes = cntVal(DB.days[countDate] || {},timed.k) || 0;
-        bubble(ruDate(countDate) + ' · ' + timed.t + ': ' + (minutes ? durRu(minutes) : 'не отмечено'));
+        bubble((countDate === todayISO() ? '' : ruDate(countDate) + ' · ') + timed.t + ': ' + (minutes ? durRu(minutes) : 'не отмечено'));
         return;
       }
       const count = DayQuantity.countQuestion(answer,DayChatMarks.counters(),countSections);
