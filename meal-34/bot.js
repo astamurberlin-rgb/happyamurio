@@ -324,6 +324,7 @@ var MealBot=(function(){
         if(withN0){ out.push(cur.slice(0,withAt).join(' ')); cur=cur.slice(withAt); hasN=cur.some(function(x){ return kindOf(x)==='N' }); hasF=false; withAt=-1 }
         cut=false }
       if(SP&&cut&&withAt>=0&&withF&&k==='N'&&last==='F'&&i===ws.length-2&&/^(г|гр|грам+[а-я]*)$/.test(norm(ws[i+1]||''))) cut=false;
+      if(SP&&!cut&&k==='N'&&hasF&&!hasN&&!PREP.test(norm(prevW))&&countsNext(cur,ws,i)) cut=true;
       if(cut){ out.push(cur.join(' ')); cur=[]; hasN=hasF=false; lastU=''; withAt=-1 }
       if(SP&&/^(с|со)$/.test(norm(w))&&(spoonU(ws[i+1])||kindOf(ws[i+1]||'')==='N'&&spoonU(ws[i+2]))){ withAt=cur.length; withN0=hasN; withF=false }
       if(withAt>=0&&k==='F') withF=true;
@@ -331,6 +332,44 @@ var MealBot=(function(){
     });
     if(cur.length) out.push(cur.join(' '));
     return out;
+  }
+  /* «помидор два огурца», «чай две ложки сахара» — число стоит при слове в родительном падеже: оно его, а прежний продукт назван без числа.
+     «Яблоко два», «яблоко 2 груши 3», «котлеты две картофелины», «вино два бокала красного», «рыба два куска форели» — как раньше */
+  function countsNext(cur,ws,i){
+    var C=((window.HappyMealSpeechData||{}).live_speech||{}).count_next; if(!C) return false;
+    var n=/^\d+(?:[.,]\d+)?$/.test(ws[i])?parseFloat(ws[i].replace(',','.')):numOf(norm(ws[i])), was=norm(cur.filter(function(w){ return kindOf(w)==='F' }).pop()||''), said=norm(cur.join(' ')), unit=kindOf(ws[i+1]||'')==='U', j=i+1, x; while(kindOf(ws[j]||'')==='U') j++; x=norm(ws[j]||'');
+    if(!(n>0&&n<=12)||!x||kindOf(ws[j])!=='F'||j<ws.length-1&&kindOf(ws[ws.length-1])!=='F') return false;
+    if(actRx(C.few).test(was)||actRx(C.many).test(was)||/[ыи]$/.test(was)&&!actRx(C.mass).test(was)) return false;
+    if(actRx(C.made).test(said)) return false;
+    if(actRx(C.drink).test(said)&&actRx(C.sweet).test(x)&&(!unit||spoonU(ws[j-1]))) return true;
+    if(!unit) return n===1?oneFood(ws[j]):n<5?actRx(C.few).test(x):actRx(C.many).test(x);
+    while(actRx(C.adj).test(x)&&!ofWhat(x)&&kindOf(ws[j+1]||'')==='F') x=norm(ws[++j]);
+    return ofWhat(x)&&!kindPair([was,x],false);
+  }
+  /* слово само по себе — понятный продукт, а не признак: «помидор», «кофе», но не «куриная», «вкрутую», «сыром» */
+  function oneFood(w){
+    var n=norm(w), r; if(!/^[а-я]{3,}$/.test(n)||kindOf(w)!=='F'||descr(w)||J_INS.test(n)||J_ADJ.test(n)||SIZE.test(n)||/(?:ый|ий|ая|яя|ое|ее|ые|ие|ую|юю)$/.test(n)) return false;
+    try{ r=parseText(w).lines }catch(e){ return false }
+    return r.length===1&&(r[0].st==='ok'&&!!r[0].fid||r[0].st==='pick'&&(r[0].alts||[]).length>0&&related(r[0].alts[0],[n]));
+  }
+  /* «два яйца помидор огурец», «две котлеты пюре», «два тоста кофе» — число у первого, остальные названы без него.
+     «Две конфеты коровка», «два пирожка капуста» — вид и начинка, один продукт */
+  function countList(c){
+    var L=(window.HappyMealSpeechData||{}).live_speech||{}, C=L.count_next, K=L.kinds, ws=c.split(' '), l=ws.slice(1), h=norm(l[0]||''), r;
+    if(!C||!K||kindOf(ws[0])!=='N'||l.length<2||l.length>5||!actRx(C.few).test(h)&&!actRx(C.many).test(h)&&!oneFood(l[0])||!l.slice(1).every(oneFood)) return null;
+    /* после «пюре», «каша», «тоста» существительное — начинка или вид; напиток и другое блюдо — нет: «пюре компот», «каша омлет» */
+    if(kindPair(l,false)||l.some(function(w,i){ var x=l[i+1], y; if(!x||!actRx(K.dish).test(norm(w))||!i&&actRx(C.whole).test(h)) return false; y=parseText(x).lines[0];
+      return !isDrink(y.fid||y.alts[0])&&!(actRx(K.dish).test(norm(x))&&!/^пюре/.test(norm(x))) })) return null;
+    r=parseText(l.join(' ')).lines[0]; r=r&&FOODS[r.fid||(r.alts||[])[0]];   // «два яйца пашот» — так продукт и назван
+    if(r&&norm(r.n).split(/[^а-я]+/).indexOf(norm(l[1]))>0&&l.length===2) return null;
+    return [ws[0]+' '+l[0]].concat(l.slice(1));
+  }
+  /* «сахара», «сметаны», «масла» — родительный падеж: в базе продукт назван так же, но с другим концом слова */
+  function ofWhat(x){
+    var C=((window.HappyMealSpeechData||{}).live_speech||{}).count_next, l, f, h; if(actRx(C.few).test(x)||actRx(C.many).test(x)) return true;
+    try{ l=parseText(x).lines[0] }catch(e){ return false } f=l&&FOODS[l.fid||(l.alts||[])[0]]; if(!f) return false;
+    h=norm(f.n).split(/[^а-я]+/)[0];
+    return h!==x&&(/[ая]$/.test(x)?['','о','е','й','ь']:/[ыи]$/.test(x)?['а','я','ь']:[]).some(function(e){ return h===x.slice(0,-1)+e });
   }
   var WASTE='(?:остат\\S*(?:\\s+несъедобн\\S*\\s+част\\S*)?|несъедобн\\S*(?:\\s+част\\S*)?|кожур\\S*|кожиц\\S*|косточ\\S*|кост(?:и|ей)|скорлуп\\S*|стерж\\S*|кочерыж\\S*|очистк\\S*|шкурк\\S*|отход\\S*)';
   /* перечисление и описание через запятую — одно блюдо, а не несколько еды (словарь исследования, 22.11.2026):
@@ -455,7 +494,7 @@ var MealBot=(function(){
   function numList(c){
     if(!SP) return null;
     var m=/^((?:[а-я-]{3,} ){1,4}[а-я-]{3,})(?: (\d.*))?$/.exec(c), l=m&&bareList(m[1]);
-    if(!l||kindPair(l,true)) return null;
+    if(!l||kindPair(l,true)) return countList(c);
     if(m[2]) l[l.length-1]+=' '+m[2];
     return l;
   }
@@ -915,7 +954,7 @@ var MealBot=(function(){
           }
         }
         if(c.cookDish) l.cookDish=true;
-        if(SP){ var e0=EATEN; if(c.cookDish) EATEN=true; methodFix(l,fw); EATEN=e0 }   // блюдо в соусе — готовое, а не сырое
+        if(SP){ var e0=EATEN; if(c.cookDish||inDish(l,c)) EATEN=true; methodFix(l,fw); EATEN=e0 }   // блюдо в соусе — готовое, а не сырое
         if(SP) speechLine(l,c);
         /* «кефир 1 %», а в базе такого нет — не подставлять другую жирность молча, а спросить (Т7, 25.11.2026) */
         var wp=/(\d+(?:[,.]\d+)?)\s*(?:%|процент)/.exec(c.text), fP=FOODS[l.fid||(l.st==='pick'&&l.alts||[])[0]];
@@ -1356,6 +1395,8 @@ var MealBot=(function(){
     }
     return null;
   }
+  /* «картошка с грибами 290 г» — это блюдо: картошка и грибы в нём готовые, хотя просто «картошка 200 г» — сырая, как другие овощи */
+  function inDish(l,c){ return MEATIS==='готов'&&!!c.comp&&!nrm(c.comp.src).trim().split(' ').some(function(w){ return RAWW.test(w) })&&!!l.fid&&!!FOODS[l.fid]&&/^(?:картофел|гриб|шампиньон|вешенк|лисичк|опят|белые гриб)/.test(norm(FOODS[l.fid].n)) }
   function methodFix(l,fw){
     if(!l.fid||l.st!=='ok'||l.fav||l.fixedDish||l.asBefore||l.cooked||l.said||l.took) return;
     if(WEIGHED){ if(cookedId(l.fid)) l.said=true; return }   // «до готовки», «в сыром виде» — то же, что «сырая»
@@ -2486,7 +2527,11 @@ var MealBot=(function(){
         var dayKnown=out.date||dayWords(nrm(s)).shift||actRx(dialogueData().today).test(raw);
         /* Meal 34.72 (Астамур 08.12.2026): «ночью» без дня — ночной перекус. Сказано ночью, до 05:00, — сейчас; днём — прошлая ночь, вчера в 23:00 */
         if(!dayKnown&&new Date().getHours()<5){s=s.replace(night[0],' ');out.meal=out.meal||C.night_meal}
-        else{s=s.replace(night[0],(dayKnown?'':' вчера')+C.night_insert);out.meal=out.meal||C.night_meal;out.night=true}
+        else{
+          var before=s.slice(0,night.index), after=s.slice(night.index+night[0].length);
+          /* «ночью банан, утром кофе» — утро после этой ночи уже сегодняшнее */
+          if(!out.date&&!actRx(dialogueData().today).test(raw)&&dayWords(nrm(s)).shift>=-1&&!dayWords(nrm(' '+after)).shift) after=after.replace(actRx(C.night_next),'$1'+C.relative_today+' $2');
+          s=before+(dayKnown?'':' вчера')+C.night_insert+after;out.meal=out.meal||C.night_meal;out.night=true}
       }
     }
     out.text=s.replace(/\s+/g,' ').trim();return out;
@@ -6382,6 +6427,7 @@ var MealBot=(function(){
     if(m.serviceOnly) return '';   // копия Amurio (08.12.2026): «ответит ли бот сам» — команды, справка, данные; разбор еды и отказы — дальше не идём, фразу берёт Haiku
     /* рассказ о дне: «в час суп, в шесть рыба, а утром кофе» — у каждой части своё время и приём (bot-live.js, карта ситуаций 3, 4, 178, 180) */
     var live=liveParts(S,t,now,m);
+    if(!live&&dayWords(t).shift&&actRx(dialogueData().today).test(t)){ raw=raw.replace(/(^|[\s,.;:])сегодня(?=\s)/g,'$1').replace(/\s+/g,' ').trim(); RAW0=raw; t=nrm(raw) }   // день один на всю фразу
     if(live) m=Object.assign({},m,{calendarMeal:null,calendarDaypart:true,nightDefault:false});
     else if(m.calendarRecordText!=null){raw=SP?SP.prepare(m.calendarRecordText):m.calendarRecordText;RAW0=raw;t=nrm(raw);}
     if(m.pairRequest)return pairUnknown(m.pairRequest);
@@ -6502,7 +6548,7 @@ var MealBot=(function(){
             l.ask='name';l.st='none';l.alts=[];l.fid=null;l.formContext=formContext({text:l.raw||l.name});
           }
         }
-        if(SP&&m.kind!=='photo'&&!en.tap){ var e1=EATEN; if(l.cookDish) EATEN=true; methodFix(l,String(l.name||'').split(' ').filter(Boolean)); EATEN=e1;   // «съел курицы» — готовая, а не сырая
+        if(SP&&m.kind!=='photo'&&!en.tap){ var e1=EATEN; if(l.cookDish||inDish(l,l)) EATEN=true; methodFix(l,String(l.name||'').split(' ').filter(Boolean)); EATEN=e1;   // «съел курицы» — готовая, а не сырая
           if(l.ask==='pick'&&!l.fid&&!Object.keys(statesOf(said0)).length) l.alts=(l.alts||[]).map(function(x){ return rawGuess(x)&&cookedId(x)||x }).filter(function(x,i,a){ return a.indexOf(x)===i }) }   // варианты на выбор — тоже готовые
         // Если в исходной фразе спрашивали о виде той же еды, очистка
         // рассказа не даёт права выбрать ближайшую карточку или счётчик.

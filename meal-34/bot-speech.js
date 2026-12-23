@@ -205,6 +205,8 @@ var MealSpeech=(function(){
     /* личные слова человека (bot-words.js, 27.11.2026): «пышка» у этого человека — «пончик»; раньше общего словаря */
     if(typeof MealBotWords!=='undefined') s=MealBotWords.apply(s);
     function hold(txt){ keep.push(txt); return '\u0001'+String.fromCharCode(0x2460+keep.length-1) }
+    /* «вчера вечером йогурт, сегодня утром кофе» — второй день назван, как пустое слово его не выбрасываем */
+    s=s.replace(/(\s(?:(?:поза)?вчера|назад|понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)(?=[\s,.;:]).*)$/,function(m){ return m.replace(/([\s,.;:])сегодня(?=\s)/g,function(x,a){ return a+hold('сегодня') }) });
     PROT.forEach(function(p){ s=s.replace(new RegExp(rx(p).replace(/\s+/g,'\\s+'),'g'),function(m){ return hold(m) }) });
     s=s.replace(/(мук\S*\s+)типа(\s+\d)/g,function(m,a,b){ return a+hold('типа')+b });
     s=s.replace(/\d+(?:\s*[–—-]\s*\d+){2,}/g,function(m){ return hold(m) });
@@ -450,7 +452,7 @@ var MealSpeech=(function(){
     /* «щедро посыпал сыром»: пометка количества остаётся при продукте, который назван после глагола */
     s=s.replace(/([≈▽◇△])\s*,\s*(?=[а-я])/g,', $1 ');
     /* «ложка сахара» в чай или кофе — чайная */
-    if(/(^|\s)(чай|чая|чаю|чае|кофе|какао)(?=[\s,.])/.test(s)&&/сахар/.test(s)&&!/столов/.test(s)) s=s.replace(/(^|\s)(ложк[а-я]*)(?=\s)/g,'$1чайная $2');
+    if(/(^|\s)(чай|чая|чаю|чае|кофе|какао|капучино|латте|американо|эспрессо|раф|матча|цикорий)(?=[\s,.])/.test(s)&&/сахар/.test(s)&&!/столов/.test(s)) s=s.replace(/(^|\s)(ложк[а-я]*)(?=\s)/g,'$1чайная $2');
     /* другие названия и уменьшительные */
     var skip=new RegExp('(?:^|[\\s,])(?:'+(D.alias_skip_after||[]).join('|')+')\\s*$');
     var skipStem=new RegExp('(?:^|[\\s,])(?:'+(D.alias_skip_after_stems||['~']).join('|')+')[а-я]*\\s*$');
