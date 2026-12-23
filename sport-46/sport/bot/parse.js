@@ -59,6 +59,13 @@ function tokenize(s){
   const ok=(a.n>=100&&a.n%100===0&&b.n<100)||(a.n>=20&&a.n<100&&a.n%10===0&&b.n<10)||(a.n>100&&a.n%10===0&&a.n%100!==0&&b.n<10);
   if(ok){a.n+=b.n;a.t+=' '+b.t;out.splice(i,1);i--;}
  }
+ // «две тысячи метров», «полторы тысячи», «тысяча двести» (23.12.2026)
+ for(let i=0;i<out.length;i++){
+  if(out[i].n!=null||!/^тысяч[аиу]?$/.test(out[i].t))continue;
+  const a=out[i-1],b=out[i+1],much=a?.n!=null&&!out[i].brk&&a.n<100?a.n*1000:null,tail=b?.word&&!b.brk&&b.n>=100&&b.n<1000?b.n:0;
+  const one={t:(much?a.t+' ':'')+out[i].t+(tail?' '+b.t:''),n:(much||1000)+tail,word:false,...((much?a.brk:out[i].brk)?{brk:true}:{})};
+  out.splice(much?i-1:i,1+(much?1:0)+(tail?1:0),one);if(much)i--;
+ }
  // «82 с половиной» — 82.5 (оборот из словаря)
  for(const h of W().half||[]){const w=h.split(' ');
   for(let i=0;i<out.length;i++)if(out[i].n!=null&&w.every((x,k)=>out[i+1+k]&&out[i+1+k].n==null&&out[i+1+k].t===x)){out[i].n+=0.5;out.splice(i+1,w.length);}
@@ -120,6 +127,8 @@ function findLibrary(tokens,ctx){
   const score=phraseMatch(tokens,n);if(!score)continue;
   if(score>top){top=score;best=[e.id];}else if(score===top&&!best.includes(e.id))best.push(e.id);
  }
+ // «делал спину», «болит живот» — часть тела, а не «Падение на спину на батуте» (23.12.2026)
+ if(best.length===1&&/^tramp-(?:front|back)-drop$/.test(best[0])&&!tokens.some(t=>/^(?:пада|паде|упал|батут|призем|прыг|прыж|drop|front|back)/.test(t.t))&&![...(ctx.active?.exercises||[]).map(e=>e.id),...(ctx.recentIds||[])].some(id=>/^tramp-/.test(id)))return null;
  return top?{ids:best,score:top}:null;
 }
 function groupOf(id){return W().exercises.find(r=>r.id===id)?.group||null;}

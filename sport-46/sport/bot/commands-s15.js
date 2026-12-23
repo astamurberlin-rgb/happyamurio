@@ -68,11 +68,12 @@ function feeling(t,ctx,text){
 const PART='голов[а-я]*|живот[а-я]*|спин[аыуе]|спиной|поясниц[а-я]*|плеч[а-я]*|колен[а-я]*|локт[а-я]*|локоть|запяст[а-я]*|кист[ьия]|шея|шею|шеи|шее|ног[аиу]|рук[аиу]|стоп[аыу]|лодыжк[а-я]*|голеностоп[а-я]*|бедр[а-я]*|икр[аыу]|сустав[а-я]*|связк[а-я]*|мышц[а-я]*|бицепс|трицепс|пятк[а-я]*|палец|пальц[а-я]*|желуд[а-я]*|горло|бок|ребр[а-я]*|лопатк[а-я]*|ключиц[а-я]*';
 const ACHE='бол(?:ит|ят|ел[аои]?|еть)|заболел[аои]?|разболел[а-я]*|побалива[а-я]*|ноет|ноют|ныл[аои]?|ломит|щелка[а-я]*|щелкн[а-я]*|хруст[а-я]*|стреля(?:ет|ют|ло)|прострели[а-я]*|опух[а-я]*|отек[а-я]*|онемел[а-я]*|немеет|немеют|свело|сводит|потянул[аи]?|подвернул[аи]?|ушиб[а-я]*|вывихнул[аи]?|надорвал[аи]?|защемил[а-я]*|повредил[аи]?|травмировал[аи]?';
 const HURT=new RegExp(B+'(?:(?:'+ACHE+')'+E+'[^,.;?!]*'+B+'(?:'+PART+')|(?:'+PART+')'+E+'[^,.;?!]*'+B+'(?:'+ACHE+'))'+E),DO=/что (?:мне |теперь |с этим )?делать|как быть|к какому врачу/;
+const counted=x=>bot.tokenize(bot.clean(x)).some(k=>k.n!=null)||/(?<![а-я])(?:полчаса|час|минуту)(?![а-я])/.test(x);
 function pain(t,ctx,text){
  if(!HURT.test(t))return null;
  if(asks(t)||DO.test(t))return /\d+\s*(?:на|по|x|х|×)\s*\d/.test(t)?null:question();
- if(/\d/.test(t)){   // «жим 80 на 8, болит плечо»: подход записан, слова о боли не теряются
-  const list=t.split(/\s*[,;.](?!\d)\s*/).filter(Boolean),bad=list.filter(x=>HURT.test(x)&&!/\d/.test(x)),rest=list.filter(x=>!bad.includes(x)).join(', ');
+ if(counted(t)){   // «жим 80 на 8, болит плечо»: подход записан, слова о боли не теряются
+  const list=t.split(/\s*[,;.](?!\d)\s*/).filter(Boolean),bad=list.filter(x=>HURT.test(x)&&!counted(x)),rest=list.filter(x=>!bad.includes(x)).join(', ');
   if(!bad.length||!rest)return null;
   const r=bot.parse(rest,ctx);if(!chain(r).length)return null;
   const x=chain(r).at(-1);x.effort=[x.effort,...bad.map(y=>y.replace(/^(?:и|а|но)\s+/,''))].filter(Boolean).join(', ');if(x!==r&&!r.effort){r.effort=x.effort;delete x.effort;}
@@ -99,6 +100,21 @@ function vague(t,ctx){
  return r.kind==='record'&&r.ask?r:null;
 }
 /* «жим лёжа 60 70 на 8» — оговорка или «примерно»: вопрос «60 или 70?», как на «60 или 70» */
+/* «спина 60 на 10»: названа часть тела, а не упражнение — вопрос «Какое упражнение?», а не «Создать своё» */
+function bodyOnly(t,ctx){
+ if(/^(?:(?:я|сегодня|уже|только что|сейчас|ну|а)\s+)*(?:делал|сделал|тренировал|качал|прокачал|проработал|был)[аи]?\s+(?:спин[ау]|грудь|плечи|ноги|руки|живот)[\s.!]*$/.test(t))return say('Какие упражнения? Говори по одному, например «тяга блока 45 на 12».','body');
+ const m=/^(?:(?:на|делал[аи]?|сделал[аи]?|тренировал[аи]?|качал[аи]?)\s+)*(?:спин[аыу]|груд[ьи]|плеч[иа]|живот)(?=\s)/.exec(t);if(!m)return null;
+ const x=TIDY(t.slice(m[0].length)),r=/\d/.test(bot.clean(x))||bot.tokenize(bot.clean(x)).some(k=>k.n!=null)?inner('упражнение '+x,{...ctx,active:null,recentIds:[],history:{}}):null;
+ return r?.kind==='ask'&&r.pending?.field==='exercise'?r:null;
+}
+/* «прошёл 10000 шагов»: шаги в тренировке не хранятся и минутами не становятся */
+function paces(t,ctx){
+ const m=new RegExp('(?:[\\s,.]+(?:и|это|примерно|около|где-то)\\s+)?'+B+'('+N()+')\\s*(?:тыс[а-я.]*\\s+)?шаг(?:ов|а|и)?'+E).exec(t);if(!m||asks(t))return null;
+ const id=named(t,{...ctx,active:null});if(id&&metrics(ctx,id).includes('reps'))return null;   // «выпады 20 шагов»: шаги и есть повторы
+ const x=TIDY(t.slice(0,m.index)+' '+t.slice(m.index+m[0].length)),r=x&&inner(x,ctx),also='Шаги в тренировке не хранятся, их не записал.';
+ if(r&&r.kind==='record'&&r.sets.some(s=>s.distance>0||s.seconds>0||s.weight>0&&!r.weightFromPast)){r.also=r.also?r.also+' '+also:also;return r;}
+ return say('Не записал: шаги в тренировке не хранятся. Скажи километры или время, например «прогулка 5 км за час».','steps');
+}
 function twice(t,ctx){
  const tk=bot.tokenize(bot.clean(t));let at=-1;
  for(let i=0;i<tk.length-3;i++){const [a,b,c,d]=tk.slice(i,i+4);if(a.n!=null&&b.n!=null&&c.n==null&&/^(?:на|по|x|х)$/.test(c.t)&&d.n!=null&&a.n!==b.n&&a.n>=5&&Math.max(a.n,b.n)/Math.min(a.n,b.n)<=1.6){at=i;break;}}
@@ -165,19 +181,27 @@ function wish(t,ctx){
 const MISS='не\\s+(?:потянул|смог|смогл|осилил|взял|поднял|вытянул|выжал|пожал|вышл|пош[её]л|пошл|получил)[а-я]*';
 function failed(t,ctx){
  if(asks(t))return null;
- const n='('+N()+')(?:\\s*(?:кг|кило[а-я]*))?(?:\\s*(?:на|по|x|х|×)\\s*('+N()+')(?:\\s*раз[а]?)?)?',join='[\\s,.;—–-]*(?:(?:а|но|и|поэтому|так что|в итоге|тогда|зато|только)\\s+)*';
- const head='^(?:(?:нет|не|ну|ой|блин|а|я|на)[\\s,]+)*';
- const m=new RegExp(head+n+'\\s+(?:я\\s+|у меня\\s+|сегодня\\s+)?'+MISS+'(?:\\s+(?:сделать|поднять|пожать|взять))?'+join+'(.+)$').exec(t)||new RegExp(head+MISS+'\\s+(?:сделать\\s+|поднять\\s+|пожать\\s+|взять\\s+)?'+n+join+'(.+)$').exec(t);
- if(m){
-  const heavy=num(m[1]),x=TIDY(m[3]);if(heavy==null||!x)return null;
-  const id=named(x,ctx)||current(ctx)?.id||null,e=ctx.active?.exercises.findLast(y=>y.id===id),was=last(e);
-  let r=inner(x,ctx);
-  if(was&&was.weight===heavy){
-   const tk=bot.tokenize(bot.clean(x)).filter(k=>k.n!=null),s=r.kind==='record'?r.sets[0]:null,w=tk[0]?.n;
-   if(w==null)return null;
-   return {kind:'edit',target:'last',changes:{weight:w,...(tk.length>1&&s?.reps>0?{reps:s.reps}:{})},...(e!==current(ctx)?{on:id}:{})};
+ const n='('+N()+')(?:\\s*(?:кг|кило[а-я]*))?(?:\\s*(?:на|по|x|х|×)\\s*('+N()+')(?:\\s*раз[а]?)?)?',rest='(?:[\\s,.;—–-]*(?:(?:а|но|и|поэтому|так что|в итоге|тогда|зато|только)\\s+)*(.+?))?[\\s.!]*$';
+ const head='^(?:(?:нет|не|ну|ой|блин|а|я|на)[\\s,]+)*',name='(?:([^,.;\\d]{3,40}?)\\s+(?:на\\s+)?)?',who='(?:я\\s+|у меня\\s+|сегодня\\s+)?',lift='(?:сделать|поднять|пожать|выжать|взять|присесть|подтянуть)';
+ const m=new RegExp(head+name+n+'\\s+'+who+MISS+'(?:\\s+'+lift+')?'+rest).exec(t)||new RegExp(head+who+MISS+'\\s+(?:'+lift+'\\s+)?'+name+n+rest).exec(t);
+ if(m&&num(m[2])!=null&&(!m[1]||named(m[1],ctx))){
+  const heavy=num(m[2]),many=m[3]?num(m[3]):null,own=m[1]?named(m[1],ctx):null;
+  const x=TIDY(m[4]||'').replace(/^(?:я )?(?:сделал|поднял|пожал|выжал|взял|осилил|вытянул|присел|подтянул)[а-я]*\s+(?:только\s+)?/,'');
+  const lastOf=id=>last(ctx.active?.exercises.findLast(y=>y.id===id)),on=id=>id&&id!==current(ctx)?.id?{on:id}:{};
+  const id=x&&named(x,{...ctx,active:null})||own||current(ctx)?.id||null,was=lastOf(id),same=was&&was.weight===heavy&&(!many||was.reps===many);
+  // «подтягивания 12 не смог, сделал 9»: у упражнения без веса число — повторы
+  const free=own&&!many&&heavy<=30?inner(m[1]+' '+show(heavy),{...ctx,pending:null}):null,bare=free?.kind==='record'&&free.sets[0].weight==null&&free.sets[0].reps===heavy?free.exerciseId:id&&!many&&metrics(ctx,id).join()==='reps'?id:null;
+  if(bare&&x){
+   const k=bot.tokenize(bot.clean(x)).filter(y=>y.n!=null);if(k.length!==1)return null;
+   return lastOf(bare)?.reps===heavy?{kind:'edit',target:'last',changes:{reps:k[0].n},...on(bare)}:{kind:'record',exerciseId:bare,sets:[{reps:k[0].n,seconds:null,distance:null,type:'main'}]};
   }
-  if(r.kind==='edit'&&was){const tk=bot.tokenize(bot.clean(x)).filter(k=>k.n!=null);if(tk.length===2)r={kind:'record',exerciseId:id,sets:[{weight:tk[0].n,reps:tk[1].n,seconds:null,distance:null,type:'main'}]};}
+  if(!x)return same?{kind:'remove',exerciseId:id,match:{weight:heavy,reps:was.reps}}:say('Не записываю: подход не сделан. Если получилось меньше, скажи, например «95 на 4».','failed');
+  const tk=bot.tokenize(bot.clean(x)).filter(k=>k.n!=null);if(!tk.length||!id)return null;
+  const set=(weight,reps)=>({kind:'record',exerciseId:id,sets:[{weight,reps,seconds:null,distance:null,type:'main'}],...(reps==null?{ask:{field:'reps',question:'Сколько раз?',buttons:[]}}:{})});
+  if(many&&tk.length===1&&(/раз|повтор/.test(x)||tk[0].n<many))return same?{kind:'edit',target:'last',changes:{reps:tk[0].n},...on(id)}:set(heavy,tk[0].n);   // «90 на 6 не смог, только 4»
+  if(same)return {kind:'edit',target:'last',changes:{weight:tk[0].n,...(tk.length>1?{reps:tk[1].n}:{})},...on(id)};
+  const r=inner((own&&!named(x,{...ctx,active:null})?m[1]+' ':'')+x,ctx);
+  if(tk.length<=2&&(tk.length===1||r.kind!=='record'))return set(tk[0].n,tk[1]?.n??null);
   return r.kind==='record'?r:null;
  }
  // «подхода 80 на 6 не было»
@@ -261,7 +285,11 @@ function when(t,ctx){
  if(/(?:отмечай|записывай|пиши|ставь|сохраняй|фиксируй)[а-я]*\s+(?:мне\s+)?(?:точное\s+)?время\s+(?:каждо|у каждо|всех|подход|для каждо|начала каждо)/.test(t))
   return say('Время каждого подхода пока не хранится. В записи есть начало и конец тренировки и отдых между подходами. Время одного подхода можно сказать словами, например «это было пять минут назад», запишу в заметку.','time');
  if(!last(current(ctx))||ctx.pending||asks(t))return null;
- const lead='^(?:(?:а|и|ну|кстати|этот|это|он|подход|я|его|был|было|сделал[аи]?|последний|закончил[аи]?)[\\s,]+)*';
+ const lead='^(?:(?:а|и|ну|кстати|этот|это|он|подход|я|его|был|было|сделал[аи]?|последний)[\\s,]+)*';
+ {  // «присед был десять минут назад»: назван подход, который уже записан
+  const own=/^(?:а\s+)?([^,.;\d]{3,40}?)\s+(?:я\s+)?(?:был[аои]?|сделал[аи]?|делал[аи]?|закончил[аи]?)\s+(?=.*(?:назад|\d[:.]\d\d)[\s.!]*$)/.exec(t);
+  if(own&&named(own[1],ctx)===current(ctx).id)t=t.slice(own[0].length);
+ }
  const m=new RegExp(lead+'(?:примерно\\s+|где-то\\s+)?(?:('+N()+'|пару|полчаса|час)\\s*)?(минут[уы]?|час(?:а|ов)?)?\\s*(?:'+N()+'\\s+минут[а-я]*\\s+)?(?:тому\\s+)?назад[\\s.!]*$').exec(t);
  if(m&&(m[1]||m[2])){
   const n=m[1]==='пару'?2:m[1]==='полчаса'?30:m[1]==='час'?60:m[1]?num(m[1]):1;if(n==null)return null;
@@ -364,15 +392,16 @@ function others(t,ctx,text){
  if(asks(t)||!isFood(t)&&!isLife(t)||ctx.pending?.record)return null;
  const parts=t.split(/\s*[,;]\s*|\s*\.\s+|\s+(?=(?:потом|затем|после этого|а потом|и потом)\s)|\s+и\s+(?=(?:съел|выпил|поел|попил|перекусил|позавтракал|пообедал|поужинал|лег|проснул|встал)[а-я]*(?![а-я]))/).map(x=>x.replace(/^(?:(?:и|а|потом|затем|после этого|еще|дальше)\s+)+/,'').trim()).filter(Boolean);
  if(parts.length<2)return null;
- const life=[],food=[],rest=[];let was=null;
+ const life=[],food=[],rest=[];let was=null,own=false;
  for(const p of parts){
   const id=named(p,{...ctx,active:null}),sport=id&&(/\d/.test(p)||bot.tokenize(bot.clean(p)).some(k=>k.n!=null)||DID.test(p));
   if(sport||!isFood(p)&&!isLife(p)){   // «съел банан, яблоко»: перечисление продолжает еду
+   own=own||!!sport;
    if(!sport&&was===food&&!/\d/.test(p)&&p.split(' ').length<=2){food.push(p);continue;}
    rest.push(p);was=rest;continue;}
   was=isFood(p)&&!isLife(p)?food:life;was.push(p);
  }
- if(!rest.length||!life.length&&!food.length)return null;
+ if(!own||!life.length&&!food.length)return null;
  const r=inner(rest.join(', '),ctx);if(!['record','s12_past'].includes(r.kind))return null;
  const said=String(text).replace(/\s+/g,' ').trim(),as=p=>{const i=t.indexOf(p);return said.length===t.length&&i>=0?said.slice(i,i+p.length):p;},list=a=>a.map(p=>'«'+as(p)+'»').join(' и ');
  const also='Не записал: '+[food.length?list(food)+' (это в Amurio Meal)':'',life.length?list(life)+' (это в Amurio Day)':''].filter(Boolean).join(', ')+'.',to=r.kind==='record'?r:null;
@@ -390,8 +419,8 @@ function between(r,t){
 /* Шаги по порядку. Второе значение — какие уже узнанные команды прежних пачек шаг может перебить; true — фраза узнаётся целиком,
    сверять не с чем. Остальные шаги берут только то, что прежние пачки не поняли или приняли за подход. */
 const WEAK=['refuse','offer','help','ask','notFound','record','plan','empty'];
-const STEPS=[[waiting,true],[feeling,true],[pain,[]],[when,['edit']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[past,['s3_addPast']],
- [recordAsk,['s10_status']],[wish,[]],[division,[]],[muscles,[]],[growth,[]],[period,[]],[agenda,['schedule']],[openDay,['s4_schedule']],[daily,['s4_repeat']],
+const STEPS=[[waiting,true],[feeling,true],[pain,[]],[when,['edit','s9_metrics']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[past,['s3_addPast']],
+ [recordAsk,['s10_status']],[wish,[]],[division,[]],[paces,['edit']],[bodyOnly,[]],[muscles,[]],[growth,[]],[period,[]],[agenda,['schedule']],[openDay,['s4_schedule']],[daily,['s4_repeat']],
  [programs,['s9_goals','s3_createProgram','schedule']],[pick,['s9_describe']],[others,['s12_past']],[vague,[]]];
 bot.parse=function(text,ctx={}){
  if(ctx.noCommands||ctx.spoken)return inner(text,ctx);

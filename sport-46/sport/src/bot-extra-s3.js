@@ -410,7 +410,7 @@
  X.s3_counter=(a,ctx,ui)=>{
   if(typeof changeSportFood!=='function'){hand(ui,'Счётчики','кнопки «＋» и «−» в строке счётчика на главной');return;}
   const all=counters();
-  if(!all.length&&a.eaten){ui.hint(ui.bubble('Не записал: еду и напитки записывает Amurio Meal.'),'Считать здесь можно своим счётчиком: «＋» у заголовка «Счётчики» на главной.');return;}   // «выпил протеин 30 грамм» (bot/commands-s15.js)
+  if(!all.length&&a.eaten){ui.hint(ui.bubble('Не записал: здесь только тренировки. Еду и напитки записывает Amurio Meal.'),'Считать здесь можно своим счётчиком: «＋» у заголовка «Счётчики» на главной.');return;}   // «выпил протеин 30 грамм» (bot/commands-s15.js)
   if(!all.length){ui.bubble('Счётчиков пока нет. Создать — «＋» у заголовка «Счётчики» на главной.');return;}
   const q=words(a.query).filter(w=>w.length>2),score=c=>{const t=words(c.title+' '+(c.unit||''));return q.filter(w=>t.some(x=>alike(w,x))).length;};
   const top=Math.max(0,...all.map(score)),hit=q.length?all.filter(c=>top>0&&score(c)===top):all;
