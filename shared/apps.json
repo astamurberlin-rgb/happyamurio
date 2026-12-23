@@ -26,8 +26,8 @@
   },
   "meal": {
     "entry": "meal-34/index.html",
-    "version": "34.109",
-    "name": "Happy Meal · Update 34.109",
+    "version": "34.110",
+    "name": "Happy Meal · Update 34.110",
     "sharedDirectory": "meal-34/shared",
     "settingsSections": [
       "account",
