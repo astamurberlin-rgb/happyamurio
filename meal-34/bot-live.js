@@ -109,13 +109,25 @@ var MealBotLive=(function(){
     return /[а-яa-z]{2,}/.test(c)?c:s;
   }
 
+  /* час словами — цифрами; ʰ — сказано без «утра» и «вечера»: бот возьмёт ближайшее прошедшее */
+  function hourWords(s){
+    var K=data().spoken_hours; if(!K) return s;
+    return s.replace(rx(K.past,'g'),function(m,a,k,h){ return a+'в '+(K.order.indexOf(h)||12)+':'+(/^пол/.test(k)?'30':'15')+'ʰ' })
+            .replace(rx(K.to,'g'),function(m,a,k,h){ var v=/^\d/.test(h)?+h:h==='один'?1:K.name.indexOf(h)+1; return v>0&&v<25?a+'в '+(v-1||12)+':'+pad(60-K.minus[k])+(v>12?'':'ʰ'):m });
+  }
+  /* «проснулся в 10», сказанное вечером, — 10 утра, а не 22:00 */
+  function wakeHour(clock,body){
+    var h=/(\d{1,2})(?::(\d{2}))?/.exec(clock); if(!h||/утра|дня|вечера|ночи/.test(clock)||!rx(data().spoken_hours.woke).test(body)) return clock;
+    return +h[1]>=4&&+h[1]<12?'в '+(+h[1])+(h[2]?':'+h[2]:'')+' утра':clock;
+  }
+
   /* «съел один банан после того как проснулся в 10» — банан в 10:00; «когда встал, выпил кофе» — кофе; «банан до работы» — банан: когда это было, в название не идёт.
      Из придаточного остаётся время, если другого не названо, и съеденное («после того как поел суп, выпил чай»). food — есть ли в словах еда */
   function moment(text,numbers,food){
     var D=data(), K=D&&D.moment; if(!K||typeof text!=='string'||/\?/.test(text)) return text;
     var t=' '+commas(nrm(text))+' ', first=t, any=rx(K.any), eat=rx(K.eat), m, n;
     if(!any.test(t)||rx(K.skip).test(t.replace(/ т(?:ого|ем)[ ,]+как /g,' '))) return text;
-    if(numbers) t=' '+commas(nrm(numbers(t)))+' ';
+    t=hourWords(t); if(numbers) t=' '+commas(nrm(numbers(t)))+' ';
     for(n=0;n<3&&(m=rx(K.join).exec(t));n++){
       var before=t.slice(0,m.index).trim(), rest=t.slice(m.index+m[0].length).trim(), e=rest.search(/[.;!]/), tail='', body, x;
       if(e>=0){ tail=rest.slice(e); rest=rest.slice(0,e).trim() }
@@ -131,7 +143,7 @@ var MealBotLive=(function(){
       }
       body=body.replace(/,/g,' ').replace(/\s+/g,' ').trim();
       if(m[3]&&!rx(K.life).test(' '+body+' ')) return text;   // «когда», «пока» — только с глаголом: «пока шёл домой», а не «пока только кофе»
-      var own=rx(K.time).test(' '+(lead?main+' '+rest:main))||!lead&&/^[\s,]+[^,.;]/.test(rest)&&!(' '+rest.replace(/^[\s,]+/,'').split(/[,.;]/)[0]).replace(rx(K.time),'').trim(), tm=own?null:rx(K.time).exec(' '+body), clock=tm?tm[1]:'';
+      var own=rx(K.time).test(' '+(lead?main+' '+rest:main))||!lead&&/^[\s,]+[^,.;]/.test(rest)&&!(' '+rest.replace(/^[\s,]+/,'').split(/[,.;]/)[0]).replace(rx(K.time),'').trim(), tm=own?null:rx(K.time).exec(' '+body), clock=tm?wakeHour(tm[1],m[0]+' '+body):'';
       if(clock&&off) clock=shift(clock,off,/(?:^| )за (?:[а-я-]+ )*(?:\d|пару|полчаса|час|несколько)/.test(off[0])||/^(?:до|перед)/.test(m[2]||''));
       t=' '+(lead?[main,clock,rest.replace(/^[\s,]+/,'')]:[main,clock]).filter(Boolean).join(' ')+(lead?'':rest)+tail+' ';
     }
@@ -143,7 +155,7 @@ var MealBotLive=(function(){
     var h=/(\d{1,2})(?:[:.](\d{2}))?/.exec(clock), part=/(утра|дня|вечера|ночи)/.exec(clock), q=off[1]?parseFloat(off[1].replace(',','.')):1, min;
     if(!h||off[1]&&!q) return clock;
     min=/^пол/.test(off[2])?30:/^час/.test(off[2])?q*60:q; min=+h[1]*60+(+h[2]||0)+(back?-min:min); if(!(min>0&&min<1440)) return clock;
-    return 'в '+Math.floor(min/60)+':'+pad(Math.round(min%60))+(part&&min/60<13?' '+part[1]:'');
+    return 'в '+Math.floor(min/60)+':'+pad(Math.round(min%60))+(min/60<13?part?' '+part[1]:'ʰ':'');
   }
 
   /* «миндаль, вес скажу позже», «кладу творог, сейчас взвешу» — фраза без этих слов; null — таких слов нет */
@@ -180,7 +192,7 @@ var MealBotLive=(function(){
       if(k==='later'&&rx(D.future.bare).test(c)){ hit=true; out.later.push(c.replace(lead,'')); continue }   // «через час буду обедать» — еда ещё не названа
       if(k&&food((k==='later'?c.replace(rx(D.future.match),' '):c.replace(rx(D.aside.lead),'')).replace(rx(D.aside.strip,'g'),' '))===(k==='later')){
         hit=true; out[k].push(c.replace(lead,''));
-        var w=rx(D.aside.wake).exec(numbers?nrm(numbers(c)):c); if(w&&+w[1]<24){ out.wake=+w[1]*60+(+w[2]||0); out.woke=!keep.length }
+        var w=rx(D.aside.wake).exec(numbers?nrm(numbers(hourWords(c))):hourWords(c)); if(w&&+w[1]<24){ out.wake=+w[1]*60+(+w[2]||0); out.woke=!keep.length }
         if(k!=='later') when=timeOf(c,when,numbers);
         continue;
       }
@@ -193,13 +205,13 @@ var MealBotLive=(function(){
   }
   /* «вчера вечером погулял, потом съел яблоко» — «вчера вечером» остаётся у яблока */
   function timeOf(c,was,numbers){
-    var A=data().aside, s=numbers?nrm(numbers(c)):c, d=rx(A.when_day).exec(s), p=rx(A.when_part).exec(s), h=rx(A.when_sleep).test(s)?null:rx(A.when_clock).exec(s);
-    return {day:d?d[1]:was&&was.day||null,part:p?p[1]:!d&&!h&&was&&was.part||null,clock:h?h[1]:null};
+    c=hourWords(c); var A=data().aside, s=numbers?nrm(numbers(c)):c, d=rx(A.when_day).exec(s), p=rx(A.when_part).exec(s), h=rx(A.when_sleep).test(s)?null:rx(A.when_clock).exec(s);
+    return {day:d?d[1]:was&&was.day||null,part:p?p[1]:!d&&!h&&was&&was.part||null,clock:h?wakeHour(h[1].replace(/^(?:(?:где-то|примерно) )?(?:до|около) /,'в '),s):null};
   }
   function withTime(b,w,numbers){
-    var A=data().aside, s=numbers?nrm(numbers(b)):b, rel=rx(A.when_rel).exec(s), h=rel&&w.clock&&/(\d{1,2})(?::(\d{2}))?(?: (дня|вечера))?/.exec(w.clock), own, add=[], m;
+    var A=data().aside, s=numbers?nrm(numbers(b)):b, rel=rx(A.when_rel).exec(s), h=rel&&w.clock&&/(\d{1,2})(?::(\d{2}))?ʰ?(?: (утра|дня|вечера|ночи))?/.exec(w.clock), own, add=[], m;
     /* «в 10 пробежал 5 км, через час банан» — 11:00; без часа — часть дня: «утром пробежался, через час омлет» */
-    if(rel){ b=s=s.replace(rel[0],' '); if(h){ m=(+h[1]+(h[3]&&+h[1]<12?12:0))*60+(+h[2]||0)+(/^полчаса/.test(rel[2])?30:Math.round((rel[1]?{'полтора':1.5,'пару':2}[rel[1]]||parseFloat(rel[1].replace(',','.')):1)*(/^мин/.test(rel[2])?1:60))); w={day:w.day,part:null,clock:'в '+pad(Math.floor(m/60)%24)+':'+pad(m%60)} } }
+    if(rel){ b=s=s.replace(rel[0],' '); if(h){ m=(+h[1]+(/^(?:дня|вечера)$/.test(h[3])&&+h[1]<12?12:0))*60+(+h[2]||0)+(/^полчаса/.test(rel[2])?30:Math.round((rel[1]?{'полтора':1.5,'пару':2}[rel[1]]||parseFloat(rel[1].replace(',','.')):1)*(/^мин/.test(rel[2])?1:60))); w={day:w.day,part:null,clock:'в '+Math.floor(m/60)%24+':'+pad(m%60)+(h[3]||m>=780?'':'ʰ')} } }
     own=rx(A.when_own).test(s);
     /* после ночи наступило утро: «вчера ночью плохо спал, утром кофе» — кофе уже сегодняшний */
     if(w.day&&!rx(A.when_day).test(s)&&!(own&&w.part==='ночью')) add.push(w.day);
