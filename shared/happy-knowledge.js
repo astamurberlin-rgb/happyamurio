@@ -109,7 +109,9 @@
       for (const s of st) df.set(s, (df.get(s) || 0) + 1);
     }
     const n = D().E.length;
-    IDF = {n, docs, idf: s => Math.log((n + 1) / ((df.get(s) || 0) + 0.5))};
+    // Вес слова не растёт вместе с базой: пороги MIN_SIM и прибавки подобраны, когда в ней было 199 ответов.
+    const scale = Math.log(200) / Math.log(n + 1);
+    IDF = {n, docs, idf: s => scale * Math.log((n + 1) / ((df.get(s) || 0) + 0.5))};
     return IDF;
   }
   // Слабые признаки вопроса («можно», «правда», «связаны», «лучше») — только если во фразе нет глагола прошедшего
