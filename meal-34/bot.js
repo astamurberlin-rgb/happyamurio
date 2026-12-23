@@ -1695,10 +1695,10 @@ var MealBot=(function(){
     return out;
   }
   /* «макароны с сыром» — «макароны с сыром 250 грамм, из них 40 сыра», «творог 150» — «творог 150 с мёдом»: через минуту та же еда, только точнее.
-     Прежняя запись заменяется, второй порции не появляется (карта ситуаций, 177). «Ещё», «снова», другой приём — это уже новая еда */
+     Прежняя запись заменяется, второй порции не появляется (карта ситуаций, 177 и 207). «Ещё», «снова», другой приём, прошло пять минут — это уже новая еда */
   function restated(S,c){
     var o=S.commits[S.commits.length-1], again=((window.HappyMealSpeechData||{}).live_speech||{}).again;
-    if(!SP||!again||!o||o.undone||!o.at||c.at-o.at>120000||c.turn-(o.turn||0)>2||c.turn===o.turn||actRx(again).test(nrm(S.said||''))||/(?:^|\s)(?:минус|плюс|вычти|отними)(?=\s)/.test(nrm(S.said||''))) return null;
+    if(!SP||!again||!o||o.undone||!o.at||c.at-o.at>(LIVE?LIVE.soon:120000)||c.turn-(o.turn||0)>2||c.turn===o.turn||actRx(again).test(nrm(S.said||''))||/(?:^|\s)(?:минус|плюс|вычти|отними)(?=\s)/.test(nrm(S.said||''))) return null;
     if(c.add.concat(o.add).some(function(a){ return a.line.inbox||a.en.tap||a.item.of })) return null;
     /* «рис с курицей» — «рис с курицей 300 грамм»: блюдо по частям, теперь назван вес */
     var dish=function(x){ var cp=x.add.length>1&&x.add[0].line.comp; return cp&&x.add.every(function(a){ return a.line.comp===cp&&a.date===x.add[0].date&&a.item.sec===x.add[0].item.sec })?cp:null }, was0=dish(o), now0=dish(c);
@@ -2134,6 +2134,8 @@ var MealBot=(function(){
     var body='<div data-food-receipt="'+esc(c.id)+'" data-omit-undo="'+(omitUndo?1:0)+'"></div>';
     return phrasePart(id&&c.add.every(a=>a.en.phraseId===id)?id:null,body)+nightPanel(c);
   }
+  /* вес назван точнее — в той же записи */
+  function exactly(ad,l){ [ad.item,ad.line].forEach(function(z){ z.q=l.q; z.u=l.u; z.g=l.g }); if(l.approx) ad.item.approx=1; else delete ad.item.approx; ad.line.approx=!!l.approx; ad.line.usual=false; ad.line.explicit=true; ad.spec=true }
   /* «200 или 250» — вопрос с двумя кнопками под записью: запись его не ждёт, пока в ней середина. Вопрос один:
      ответил про первое, видно следующее. Поправил вес словами — вопрос уходит (законы бота, 23.12.2026) */
   function twoOf(l){ var two=l.approx&&!l.usual&&!l.two&&SP&&SP.pairs()[l.q]; if(two){ l.two=two; l.mid=l.q } }
@@ -2580,6 +2582,11 @@ var MealBot=(function(){
       }
     }
     var refined=pendingRefinement(S,text,message);if(refined!=null)return refined;
+    /* «каша» — какая? — «пшённая, 180 грамм»; «суп» — «гороховый 350»; «салат» — «овощной 200 г»: та же еда, её вид и вес, а не мука, не филе и не фенхель */
+    if(pending&&(S.ask.kind==='pick'||S.ask.kind==='name')){
+      var base=String(pending.spoken||pending.name||'').trim(), ka=kindAmount(text,base,''), kt=ka&&ka.kind+' '+base+' '+ka.amount;
+      if(kt) return replaceQuestion(S,S.ask.q,kt,message);   // вида в базе нет — «В базе нет «вишнёвый компот». Похожее: …», вес уже назван
+    }
     var C=dialogueData(), a=S.ask, t=nrm(text).trim().replace(/[.!?]+$/,''); if(!a) return null;
     if(actRx(portionData.conversation_signals.pause).test(t))return p(esc(C.wait_answer))+askHTML(S);
     if(actRx(C.decline).test(t)){
@@ -2693,6 +2700,7 @@ var MealBot=(function(){
       return null }
     if(a.kind==='heavy'&&/^(да|ага|угу|верно|все верно|всё верно|так|записывай|запиши|правильно)[\s,.!]*$/.test(t)) return tapDo(S,'num',a.id,String(l.g));
     if(a.kind==='again'){ if(/^(да|ещ|еще|ага|угу)/.test(t)) return tapDo(S,'again',a.id,'1'); if(/^(нет|не|повтор)/.test(t)) return tapDo(S,'again',a.id,'0'); return null }
+    if(a.kind==='name'&&(l.alts||[]).length&&ORD[t.replace(/[,.!]+$/,'')]!=null&&l.alts[ORD[t.replace(/[,.!]+$/,'')]]) return tapDo(S,'pick',a.id,String(ORD[t.replace(/[,.!]+$/,'')]));   // «В базе нет. Похожее: …» — «первый»
     if(a.kind==='pick'){ var tt0=t.replace(/^(да|ну|давай|пусть|будет)\s+/,'').replace(/[,.!]+$/,''); if(ORD[tt0]!=null&&l.alts[ORD[tt0]]) return tapDo(S,'pick',a.id,String(ORD[tt0]));
       var ws0=tokensOf(tt0);
       /* варианты готовые, а в ответ «сырая говядина» — та же говядина, только сырая */
@@ -2706,7 +2714,8 @@ var MealBot=(function(){
           l.fid=cf; l.alts=[cf].concat((cb.alts||[]).filter(function(x){ return x!==cf })); l.st='ok'; l.noAuto=false; l.g=gramsFor(cf,l.q,l.u);
           if(needQty(l)){ l.ask='qty'; return askHTML(S) } return finish(S,resolved(S));
         }
-      } }
+      }
+      }
     if(a.kind==='dup'){ var m=t.match(/^(да\s+)?(один|одна|одну|одно|1|два|две|2)(\s|$)/); if(!m) return null; return tapDo(S,'cnt',a.id,/^(два|две|2)$/.test(m[2])?'2':'1') }
     var yes=/^\s*(да|ага|угу|это|по-моему|по моему|кажется|наверное|вроде|думаю|точно)[\s,]/.test(nrm(text));
     /* «всего 400 г» на вопрос о весе одной штуки — общий вес */
@@ -4778,7 +4787,7 @@ var MealBot=(function(){
   }
   function liveText(m,S){
     if(!LIVE||m.kind==='photo'||typeof m.text!=='string'||S&&S.steps) return m;
-    var own=ownNames(m.text), c=own.back(LIVE.clean(own.text,SP?SP.numbers:null)), w=LIVE.unweighed(c);
+    var own=ownNames(m.text), c=own.back(LIVE.clean(spoken(function(){ return LIVE.moment(own.text,SP?SP.numbers:null,liveFood) }),SP?SP.numbers:null)), w=LIVE.unweighed(c);
     return c===m.text&&w==null?m:Object.assign({},m,{text:w==null?c:w,heard:m.heard||m.text},w==null?null:{weighLater:true});
   }
   /* «риса было не 200, а 150, и ещё огурец» — поправить запись и записать новое, если такая запись сегодня есть (карта ситуаций 211) */
@@ -4863,6 +4872,9 @@ var MealBot=(function(){
       knows:function(t){ return !!(K&&!K.personal(t)&&K.answer(t,'meal')) },
       last:function(){ if(!lc) return null; var add=lc.add.filter(function(a){ return day(a.date).items.indexOf(a.item)>=0 }), z=add[add.length-1]; return {items:add.map(function(a){ return a.item }),one:add.every(function(a){ return a.line===z.line }),dish:dishOf(add),date:z.date,t:z.item.t,sec:z.item.sec,assumed:!!(z.item.approx||z.line&&(z.line.usual||z.line.approx||z.line.tapFirst||z.line.explicit===false))} },
       fresh:function(){ return !!lc&&(lc.turn||0)>=(S.turn||0)-1 },
+      /* сколько миллисекунд назад была последняя запись; то же ли самое сказано второй раз подряд */
+      ago:function(){ return lc&&lc.at?(m.at?+new Date(m.at):Date.now())-lc.at:0 },
+      twice:function(){ var z=mine().pop(); return !!z&&nrm(z.text).trim()===nrm(m.text).trim() },
       /* прошлая реплика человека, кроме просьб повторить */
       previous:function(){ if(lc&&lc.turn===(S.turn||0)) return null; var T=LIVE.data().turn.repeat, list=mine().filter(function(x){ return !actRx(T).test(nrm(x.text).replace(/[?!.,…\s]+$/,'')) }); return list.length?list[list.length-1].text:null },
       /* о чём разговор: «@» — о последней записи; иначе прошлый вопрос так, как бот его понял: «а белка?» после «сколько калорий вчера» — «сколько белка вчера» */
@@ -5857,7 +5869,7 @@ var MealBot=(function(){
         st=followAsk(prevQ,m.text);
         if(st!=null&&S.ask) st+=askHTML(S);
       }
-      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&(S.ask||S.pend.length||S.offer||S.steps&&S.steps.id==='unit')){ var beforeTurn=S.turn||0;S.turn=beforeTurn+1;st=infoReply(S,m.text); if(st!=null){ if(S.ask)st+=askHTML(S);if(S.steps&&S.steps.id==='unit')st+=MealBotSteps.again(S) } else st=dialogueAnswer(S,m.text,m);if(st==null)S.turn=beforeTurn }
+      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&(S.ask||S.pend.length||S.offer||S.steps&&S.steps.id==='unit')){ var beforeTurn=S.turn||0;S.turn=beforeTurn+1;st=infoReply(S,m.text); if(st!=null){ if(S.ask)st+=askHTML(S);if(S.steps&&S.steps.id==='unit')st+=MealBotSteps.again(S) } else { var askQ=S.ask&&S.ask.q, askList=askQ&&inlinePhrase(S,askQ); st=dialogueAnswer(S,m.text,m); if(st===''&&askList&&m.id) st=listReply(S,askQ.phraseId,m.id,askQ.line.fid&&S.pend.indexOf(askQ)<0?[askQ.line]:null,'Записал') }if(st==null)S.turn=beforeTurn }
       /* «запиши обед», «на обед» без еды → «Что было на обед?»; следующая фраза — в этот приём того же дня (08.12.2026, пачка «обед», словарь dialogue_answers.meal_wait_*) */
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'){ var mw=mealWait(S,m); if(mw&&mw.html!=null) st=mw.html; else if(mw&&mw.text) m=Object.assign({},m,{text:mw.text}) }
       /* Meal 34 · приветствия и простые реплики — словарь small_talk (решение Астамура 05.12.2026): «привет» → «Привет! Что запишем?»,
@@ -6140,7 +6152,7 @@ var MealBot=(function(){
         var cpPa=cpl.offer.parts; if(/^(?:с|со)\s+\S/.test(cpC)&&/\d/.test(cpl.offer.src)&&cpPa.length===2&&/\s(?:с|со)\s+\S/.test(cpl.offer.src)){ try{
           var cpW=cpl.offer.src.replace(/\s(?:с|со)\s+[^\d,]*?(?=\s*\d|\s*$)/,' '+cpC.trim()), cpN=core(SP?SP.prepare(cpC.replace(/^(?:с|со)\s+/,'')):cpC).lines.filter(function(l){ return l.fid })[0];
           if(cpN&&cpN.fid!==cpPa[1].fid) memSet(compKey(cpW),[cpPa[0],{fid:cpN.fid,q:cpPa[1].g,u:'г',g:cpPa[1].g}],cpl.offer.n) }catch(e){} }
-        S.offer=cpl.offer; return handle(chat,S,m);
+        S.offer=cpl.offer; var cpWas=S.commits.length, cpH=handle(chat,S,m); return (S.commits.length>cpWas&&!S.commits[S.commits.length-1].undone?p('Заменил прежнюю запись.'):'')+cpH;
       }
     }
     if(S.offer&&m.kind!=='photo'&&!m.inbox){ var ofr=S.offer; S.offer=null; if(ofr.nightDefault)m=Object.assign({},m,{nightDefault:true}); if(ofr.meal)m=Object.assign({},m,{calendarMeal:ofr.meal}); if(ofr.at){ m=Object.assign({},m,{at:ofr.at,inbox:ofr.inbox,eaten:true}) }
@@ -6546,16 +6558,32 @@ var MealBot=(function(){
     }
     if(m.dry) return {dry:1,clean:!asks.length&&!(orphan&&!ready.length),n:ready.length,miss:miss.length};   // miss — чего нет в базе (копия Amurio: такую фразу отдаёт Haiku)   // проба: будет ли вопрос; в дневник ничего не идёт
     if(m.onlyAsk) ready=[];   // диктовка уже записана на этом устройстве, после перезагрузки возвращаются только её вопросы
+    /* «Днём в 14:00 ел банан», а банан на 14:00 уже в дневнике; «на обед был плов», а плов в обеде уже есть — рассказ о записанном, а не вторая порция
+       (карта ситуаций, 212). Другое время, другой вес, «ещё» — новая порция: «названо дважды — съедено дважды» (Астамур, 23.12.2026) */
+    var told=[], toldH='', spec=[], saidT=nrm(S.said||m.text||''), LD=LIVE&&LIVE.data();
+    if(SP&&LD&&m.kind!=='photo'&&!m.inbox&&!m.calculatedWeight&&!actRx(LD.more_word).test(saidT)){
+      var ate=actRx(LD.ate).test(saidT);
+      ready=ready.filter(function(en){ var l=en.line; if(en.tap||l.comp||!l.fid||!en.t||!en.tm&&!(ate&&LD.ate_at[en.sec]&&actRx(LD.ate_at[en.sec]).test(saidT))) return true;
+        var its=day(en.date).items.filter(function(x){ return x.fid===l.fid&&!told.some(function(y){ return y.x===x })&&(en.tm?x.t===en.t:x.sec===en.sec) }), x=its.filter(function(x){ return !l.explicit||l.usual||l.q===x.q&&l.u===x.u })[0];
+        if(x){ told.push({x:x,en:en}); return false }
+        /* порцию тогда взял бот, а теперь назван вес: «в 14:00 банан» и вечером «в 14:00 был банан 200 г» — тот же банан */
+        var ad=S.commits.reduce(function(a,c){ return c.undone?a:a.concat(c.add) },[]).filter(function(a){ return (a.line.usual||!a.line.explicit)&&!a.spec&&its.indexOf(a.item)>=0 })[0];
+        if(ad&&!writeGuard()){ exactly(ad,l); spec.push(ad) } return !ad });
+      if(told.length){
+        toldH=p(esc(LD.say.already))+hisRows(told.map(function(y){ return y.x }))+p(esc(LD.say.already_more.replace('{food}',String(told[0].en.heard||(FOODS[told[0].x.fid]||{}).n||'').toLowerCase())));
+        guessedAll=guessedAll.filter(function(t){ return ready.concat(asks).some(function(en){ return en.t===t }) }); guessed=guessedAll[guessedAll.length-1]||null;   // время ставилось тому, что уже записано
+      }
+    }
     /* Meal 33.9: «…и груша» записана обычной мерой (≈), а следом «и груша 200 г» — это уточнение той записи, а не вторая груша */
-    var spec=[], lc0=S.commits[S.commits.length-1];
-    if(SP&&m.kind!=='photo'&&!m.calculatedWeight&&lc0&&!lc0.undone&&lc0.at&&now-lc0.at<120000){
+    var lc0=S.commits[S.commits.length-1];
+    if(SP&&m.kind!=='photo'&&!m.calculatedWeight&&lc0&&!lc0.undone&&lc0.at&&now-lc0.at<(LIVE?LIVE.soon:120000)){
       ready=ready.filter(function(en){ var l=en.line; if(l.usual||!l.explicit||en.tap) return true;
         var ad=lc0.add.filter(function(a){ return a.line.usual&&!a.spec&&a.item.fid===l.fid&&day(a.date).items.indexOf(a.item)>=0 })[0]; if(!ad) return true;
-        ad.item.q=l.q; ad.item.u=l.u; ad.item.g=l.g; if(l.approx) ad.item.approx=1; else delete ad.item.approx;
-        ad.line.q=l.q; ad.line.u=l.u; ad.line.g=l.g; ad.line.approx=!!l.approx; ad.line.usual=false; ad.spec=true; spec.push(ad); return false });
-      if(spec.length) touch();
+        exactly(ad,l); spec.push(ad); return false });
     }
+    if(spec.length) touch();
     var specH=spec.length?p('Уточнил:')+'<div class="mlRows">'+spec.map(function(a){ return row(a.line,true) }).join('')+'</div>':'';
+    if(toldH) specH=toldH+specH;
     if(specH&&!ready.length&&!asks.length&&!miss.length) return specH+(S.pend.length?askHTML(S):'');
     /* «Пакет 45» посреди диктовки — число без еды, а слово похоже на еду, которую часто путает распознавание («багет»): не теряю молча,
        спрашиваю с кнопкой догадки; догадки — в словаре (orphan_guess, диктовка 153, Астамур 12.12.2026) */
@@ -8284,6 +8312,10 @@ var MealBot=(function(){
       if(tw.every(function(w){ return DESCR.test(w)||onlyAdj(w) })) return correct(S,tw.every(function(w){ return DESCR.test(w) })?tw.join(' '):tw.join(' ')+' '+head);
       if(tw.length>=2&&isLast(tw[0])&&!isLast(tw[1])&&tw.slice(1).every(function(w){ return W_ADJL.test(norm(w))||DESCR.test(w) })) return correct(S,tw.join(' '));
     }
+    /* «молоко» и следом «миндальное 200 мл», «творог» — «обезжиренный 180 г»: вид и вес той же записи, а не печенье и не кефир */
+    var kc=S.commits.filter(function(c){ return c.add&&c.add.indexOf(ad)>=0 })[0];
+    if(LIVE&&/\d/.test(t)&&kc&&kc.at&&(S.turn||0)-(kc.turn||-9)<=2){ var ka=kindAmount(t,head+' '+nrm(x.said||''),x.fid), age=Date.now()-kc.at, kl=ka&&age>=LIVE.soon&&understand(fixes(' '+ka.kind+' '+head+' '+ka.amount+' ')).lines, kf=kl&&kl.length===1&&(kl[0].fid||kl[0].alts[0]);
+      if(ka&&(age<LIVE.soon||age<3600000&&kf&&covers(kf,tokensOf(ka.kind)))) return correct(S,t) }   // позже пяти минут — только если такой вид есть: «кофе» и через полчаса «зелёный 300 мл» — о разном
     /* «сам чай не пила, сахар так съела», «выпил стакан кефира, а йогурт запечатан» — названное раньше не съедено: запись убирается */
     var nr=/(?:^|\s)(?:а\s+)?(?:сам[аио]?\s+)?([а-я]{3,})\s+(?:не\s+(?:пил[аи]?|ел[аи]?|ели|пили|трогал[аи]?|открывал[аи]?)|запечатан\S*|не\s+открыт\S*)(?=\s|$)/.exec(t);
     if(nr){ var items=S.commits.filter(function(c){ return !c.undone }).slice(-2).reduce(function(a,c){ return a.concat(c.add) },[]).filter(function(a){ return day(a.date).items.indexOf(a.item)>=0 }), w2=norm(nr[1]);
@@ -8383,7 +8415,8 @@ var MealBot=(function(){
     if(st.name&&!gen){ if(!nw.length) return null; live=live.filter(function(a){ return headOk(a.item.fid,nw)||nw.every(function(q){ return tokensOf(nrm(a.item.said||'')).some(function(w){ return sim(norm(q),norm(w))>=1.8 }) }) }) }
     if(!live.length) return null;
     if(st.n!=null&&!live.some(function(a){ return a.item.g===st.n||a.item.q===st.n })&&(st.name||live.length>1)) return null;   // «сырая говядина 150 г» после «говядина 160 г» — новая порция
-    if(st.kind==='method') return st.bare||!live.some(function(a){ return meatOf(a.item.fid)||COOKEDN.test(norm(FOODS[a.item.fid].n)) })?null:{text:'нет, '+st.how+(st.name?' '+st.name:'')};
+    if(st.kind==='method'&&!st.fix&&st.name&&!st.all&&(st.n==null||st.n===live[live.length-1].item.g)&&!lacksState(live[live.length-1].item.fid,[st.how])) return {html:p('Так и записано: '+esc(foodName(live[live.length-1].line))+'.')};   // «варёное яйцо» после «два варёных яйца»
+    if(st.kind==='method') return st.bare||!live.some(function(a){ return meatOf(a.item.fid)||COOKEDN.test(norm(FOODS[a.item.fid].n)) })?null:{text:'нет, '+st.how+(st.name?' '+st.name:'')+(st.n!=null?' '+st.n+(st.n<20?'':' г'):'')};
     var can=live.map(function(a){ return {a:a,fid:stateOf(a,st.kind)} }).filter(function(x){ return x.fid&&(!gen||(meatOf(x.a.item.fid)||meatOf(x.fid))===gen) }); if(!can.length) return null;
     var took=can.filter(function(x){ return x.a.line.took }), meat=can.filter(function(x){ return meatOf(x.a.item.fid)||meatOf(x.fid) }), dry=can.filter(function(x){ return DRYN.test(norm(FOODS[x.fid].n)) });
     var from=st.kind==='dry'?(dry.length?dry:can):st.all?(st.all==='both'&&meat.length>1?meat:can):took.length?took:st.kind==='raw'&&meat.length?meat:can, list=(st.many||(gen||st.neut&&!st.name)&&took.length>1)&&from.length>1&&st.kind!=='dry'?from:from.slice(-1);   // «Мясо взял готовым. Если сырое, скажи» — «сырое» обо всём мясе
@@ -8393,7 +8426,7 @@ var MealBot=(function(){
     if(writeGuard()) return {html:p('Чтобы менять записи, войди в аккаунт.')};
     var was=changed.map(function(x){ return {a:x.a,item:structuredClone(x.a.item),line:structuredClone(x.a.line)} });
     changed.forEach(function(x){ var a=x.a, l=a.line, old=a.item.fid; l.alts=[x.fid,old].concat((l.alts||[]).filter(function(y){ return y!==x.fid&&y!==old }));
-      if(st.n!=null&&a.item.u==='г'){ a.item.q=st.n } swapTo(S,a,x.fid); l.said=true; learn(l); out+=row(l,true) });
+      if(st.n!=null){ a.item.q=st.n; if(st.n>=20) a.item.u='г'; delete a.item.approx; l.approx=false; l.usual=false; l.explicit=true } swapTo(S,a,x.fid); l.said=true; learn(l); out+=row(l,true) });
     var c={id:'c'+(++S.seq),add:[],del:[],undone:false,msg:window.HappyMealSpeechData.diary_corrections.answer_correct_undo,revert:function(){ was.forEach(function(w){ [[w.a.item,w.item],[w.a.line,w.line]].forEach(function(z){ Object.keys(z[0]).forEach(function(k){ delete z[0][k] }); Object.assign(z[0],z[1]) }) }) }};
     S.commits.push(c);
     return {html:p('Заменил:')+'<div class="mlRows">'+out+'</div>'+chips([['undo:'+c.id,'Отменить']])};
@@ -8422,6 +8455,13 @@ var MealBot=(function(){
     if(!r) return p('Что поправить в «'+esc(foodName(l))+'»? Скажи вес или продукт — или «отмени».');
     if(ORD[r]!=null){ var f0=l.alts[ORD[r]]; return (f0&&swapTo(S,ad,f0))||p('Такого варианта не было.') }
     if(/^(больше|меньше|побольше|поменьше)$/.test(r)) return p('Сколько? Скажи, например: «нет, 250 г».');
+    /* «нет, обезжиренный 180 г» — сперва вид, потом вес. Такого вида в базе нет — вес всё равно правится, а про вид сказано */
+    var ka=kindAmount(r,headWord(l,x)+' '+nrm(x.said||''),x.fid);
+    if(ka){ var was=x.fid, kh=correct0(S,ka.kind), kw=kh==null?null:amountFor(x.fid,ka.amount,x);
+      if(kh!=null&&(!kw||kw.ask||writeGuard())) return kh;
+      if(kw){ x.q=kw.q; x.u=kw.u; x.g=gramsFor(x.fid,x.q,x.u); delete x.approx; l.q=x.q; l.u=x.u; l.g=x.g; l.explicit=true; l.approx=false; l.usual=false; twoDone(l,x); touch(); learn(l);
+        var none=/^<p>((?:В базе нет|Не нашёл) «[^»]*»)/.exec(kh);
+        return p(x.fid===was?'Поправил:':'Заменил:')+'<div class="mlRows">'+row(l,true)+'</div>'+(none?p(none[1]+(/^В/.test(none[1])?', добавил в список недостающего.':', вид оставил прежний.')):'') } }
     /* «нет, жареные без кожи» — уточнение того же продукта */
     var rw=r.split(' ').filter(Boolean);
     if(rw.length&&!/\d/.test(r)&&rw.every(function(w){ return DESCR.test(w)||PREP.test(w) })){
@@ -8750,6 +8790,15 @@ var MealBot=(function(){
   function headWord(l,x){
     var noun=function(w){ return w&&!W_ADJL.test(norm(w))&&!ADJ_POSS.test(norm(w))&&!/^\d/.test(w) }, own=String(l.spoken||'').split(' ').filter(noun)[0]; if(own) return own;
     return x&&tokensOf(nrm(x.said||'')).filter(function(w){ return noun(w)&&w.length>2&&!PREP.test(w)&&related(x.fid,[w]) })[0]||String(l.name||'').split(' ').filter(noun)[0]||'';   // «курица», а не «мясо» из «Мясо курицы…»
+  }
+  /* «обезжиренный 180 г», «пшённая, 180 грамм», «бурый 200» — вид и вес еды, названной только что: {kind, amount}; null — это не оно */
+  function kindAmount(text,noun,fid){
+    if(!SP||!LIVE||!noun) return null;
+    var t=nrm(SP.numbers(text)).replace(/[.!]+\s*$/,'').replace(/,(?!\d)/g,' ').replace(/\s+/g,' ').trim().replace(/^(?:(?:это|она|он|оно|они|был[аио]?|ну|а|да|и) )+/,'');
+    var m=/^((?:[а-я-]+ ){1,3})(\d+(?:[.,]\d+)?)(?: ?([а-я.]+))?$/.exec(t), ws=m?m[1].trim().split(' '):[];
+    if(!m||!ws.every(function(w){ return DESCR.test(w)||onlyAdj(w) })||(m[3]?!unitOf(m[3]):num9(m[2])<20)) return null;
+    var ns=String(noun).split(' ').filter(function(w){ return /^[а-я-]{3,}$/.test(w)&&!DESCR.test(w)&&!onlyAdj(w)&&!PREP.test(w) }), own=fid?words(fid).filter(function(w){ return ns.some(function(n){ return sim(norm(n),w)>=1.8 }) }):[];
+    return ns.length&&ws.every(function(w){ return ns.concat(own).some(function(n){ return LIVE.agree(w,n) }) })?{kind:ws.join(' '),amount:m[2]+' '+(m[3]||'г')}:null;
   }
   /* «вкусная», «домашняя», «свежая» — ничего не меняют в том, что записано */
   function plainWord(w){ var n=norm(w); return NOTKIND.test(n)||NEUTRAL.test(n)||/^сыр(?:ой|ая|ое|ые)$/.test(n) }
