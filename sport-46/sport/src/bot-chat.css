@@ -40,7 +40,6 @@ body:has(.sc-sug:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var
 .sc-sug::-webkit-scrollbar{display:none}
 .sc-sug:empty{display:none}
 .sc-chip{flex:none;padding:9px var(--happy-space-16);border-radius:var(--happy-radius-pill);font-size:14px;font-weight:400;background:var(--sc-pill-bg);border:thin solid var(--happy-line);color:var(--happy-ink);backdrop-filter:blur(var(--happy-blur-glass));-webkit-backdrop-filter:blur(var(--happy-blur-glass))}
-/* капсула 97 %, как на сайте: на 80 % сквозь неё светлеют белые облачки (Астамур 22.12 отверг 80 %) */
 .sc-row{display:flex;align-items:flex-end;gap:var(--happy-space-8);padding:calc(var(--happy-space-3) * 2);border-radius:var(--happy-radius-chat-composer);background:linear-gradient(180deg,rgba(86,205,252,.97),rgba(40,178,248,.97));border:thin solid rgba(255,255,255,.55);box-shadow:var(--happy-shadow-chat-composer);backdrop-filter:blur(var(--happy-blur-chat-composer));-webkit-backdrop-filter:blur(var(--happy-blur-chat-composer))}
 .sc-photo{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .sc-cb{flex:none;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer}
