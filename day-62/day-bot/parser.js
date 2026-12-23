@@ -180,6 +180,16 @@ const DaySpeech=(()=>{
         }
       }
     }
+    // Две шкалы без раздела, и в «Сейчас» нет ни одной: раздел тот, где стоят обе; таких несколько — вопрос (23.12.2026).
+    if (unqualified && !home && parts.length > 1 && correction.length === 1) {
+      const all = {scales:metrics.map(m=>m.k)};
+      const keys = parts.map(p => { const ks = new Set(interpret(p,all,metrics,w)?.options?.map(o=>o.metric.k)); return ks.size === 1 ? [...ks][0] : null; });
+      if (keys.every(k => k && !section?.scales?.includes(k))) {
+        const eligible = sections.filter(s=>keys.every(k=>s.scales?.includes(k)));
+        if (eligible.length === 1) section = eligible[0];
+        if (eligible.length > 1) return {needsSection:true,sectionChoices:eligible};
+      }
+    }
     if(!section){
       const intent=parts.length===1&&interpret(parts[0],{scales:metrics.map(m=>m.k)},metrics,w);
       if(intent?.unconfigured)return {unconfigured:intent.unconfigured};
@@ -361,13 +371,20 @@ const DaySpeech=(()=>{
       else if (partial.length > 1) return null;
     }
     if (!chosen.length || chosen.every(x => x.exact && x.full)) return null;
-    if (words.some((x, i) => !taken.has(i) && !glue.has(x) && !isValue(x))) return null;
-    const out = [];
+    // «Сухости нет, раздражения нет»: одна и та же подпись стоит у двух шкал.
+    const again = new Set(chosen.some(x => x.kind === 'scale') ? items.filter(x => x.kind === 'label' && x.exact && x.parts.length === 1 && chosen.some(c => c.kind === 'scale' && c.key === x.key)).map(x => x.parts[0]) : []);
+    if (words.some((x, i) => !taken.has(i) && !glue.has(x) && !isValue(x) && !again.has(x))) return null;
+    // Запятые между отметками остаются: «сухость слегка, раздражения нет» — две шкалы, а не одна (23.12.2026).
+    const gaps = String(raw).split(/[\p{L}\p{N}+−-]+/gu).slice(1);
+    let out = '', comma = false;
     words.forEach((x, i) => {
       const item = chosen.find(c => c.at.includes(i));
-      if (!item) out.push(x); else if (Math.min(...item.at) === i) out.push(item.name);
+      const said = !item ? x : Math.min(...item.at) === i ? item.name : null;
+      if (said) { out += (out ? comma ? ', ' : ' ' : '') + said; comma = false; }
+      const next = chosen.find(c => c.at.includes(i + 1));
+      if (/[,;]/u.test(gaps[i] || '') && !(item && item === next)) comma = true;
     });
-    return {text:out.join(' '), confirm};
+    return {text:out, confirm};
   }
   return {periods,parse,clean,dateHints,target,without,has,choices,repairDictation,days,ownNames,sameWord};
 })();
