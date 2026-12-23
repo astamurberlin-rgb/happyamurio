@@ -11,18 +11,10 @@
 | `phrases-ru.json` | 344 фразы и верное решение для каждой. `want` — карточки базы, верна любая из них; `also` — другие верные решения; `rule` — что ответили бы правила, числа скрыты; `prev` — прошлый вопрос и его карточка. Личных фраз нет: они придуманы или взяты из проверок этого же репозитория. |
 | `run.mjs` | Прогон фраз на самом Haiku и счёт: сколько решений верных, цена, время. |
 | `check-server.mjs` | Проверка серверной части без сети и ключей. |
-| `meal.patch` | Готовая правка для Meal поверх `lab-meal` `0673bd92`. Перенесли — файл удалить. |
+| `zadanie-meal.md` | Задание для Meal: как перенести правку, что проверить, в каком порядке выкладывать. Перенесли — удалить вместе с `meal.patch`. |
+| `meal.patch` | Готовая правка для Meal поверх `lab-meal` `0673bd92`. |
 
 `run.mjs` и `check-server.mjs` читают `know.ts`, поэтому заработают после переноса правки.
-
-## Как перенести правку
-
-1. В ветке задачи от свежей `lab-meal`: `git apply --3way bot-libraries/knowledge/haiku/meal.patch`.
-2. Если в `lab-meal` уже есть исправления ботов из ветки `claude/project-thread-938m3h`, разойдутся две строки, обе в конце файла: список функций `var api={…}` в `shared/happy-know.js` и `root.HappyKnowledge = {…}` в `shared/happy-knowledge.js`. Оставить функции из обоих списков: `sure, card` и `medical`; `card, top, near, titles, sure, whence, forget` и `selfHarm`.
-3. Пересобрать копии общих файлов, иначе текст с номером экстренной помощи будет пустым: `node scripts/sync-shared.mjs`, `python3 scripts/build-day-standalone.py`, `node sport-46/sport/scripts/build.mjs`, `node scripts/check-shared.mjs`.
-4. Удалить `meal.patch`, строку о нём в таблице выше и этот раздел.
-
-Кусок правки про ответ «Это не про еду, сюда не записал» (`aside` в `meal-34/amurio.js`) нужен только вместе с исправлениями ботов: до них Meal так не отвечает.
 
 ## Как менять инструкцию
 

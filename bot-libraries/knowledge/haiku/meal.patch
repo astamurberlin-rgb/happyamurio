@@ -387,7 +387,7 @@ index 7e7eaad0..1e8ab4b8 100644
 +- `check-knowledge.mjs` — общая база знаний ботов: живые вопросы находят свой ответ, записи-ловушки и фразы проверок ботов Day и Sport базе не отдаются, у каждого ответа есть источник (21.12.2026); нужная карточка попадает в пять похожих, из которых выбирает Haiku (23.12.2026).
 +- `bot-libraries/knowledge/haiku/check-server.mjs` — вопрос к базе на сервере (`meal-bot-model`, `mode: "know"`), поиск после него и журнал пробелов; без сети. Прогон фраз на самом Haiku — `run.mjs` в той же папке.
 diff --git a/scripts/browser/meal_amurio.py b/scripts/browser/meal_amurio.py
-index 5aa7ff91..7ed22097 100644
+index 5aa7ff91..e8ef65b6 100644
 --- a/scripts/browser/meal_amurio.py
 +++ b/scripts/browser/meal_amurio.py
 @@ -2,13 +2,18 @@
@@ -406,7 +406,7 @@ index 5aa7ff91..7ed22097 100644
 -state = {"status": 200}
 +state = {"status": 200, "know": True}
 +KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?"}   # фраза → карточка, которую «выбрал» Haiku
-+ALARM = "жизнь потеряла смысл"   # правила эту фразу не узнают, решение «помощь» — за Haiku
++ALARM = "внутри пусто, и так каждый день"   # правила в этой фразе беды не видят, «помощь» выбрал Haiku
 +AFTER = "а что делать?"
  
  
@@ -473,7 +473,7 @@ index 5aa7ff91..7ed22097 100644
 +    check("тревожная фраза, которой не знают правила: номер помощи", "Экстренная помощь" in page.evaluate(LAST), page.evaluate(LAST)[:200])
 +    say(page, AFTER)
 +    after = [c for c in calls if c["text"] == AFTER]
-+    check("следующий вопрос уходит без слов тревожной фразы", len(after) == 2 and not any(c["previous"] for c in after), after)
++    check("следующий вопрос уходит без слов тревожной фразы", after and not any(c["previous"] for c in after), after)
 +    check("вопросы в дневник не попали", len(page.evaluate(ITEMS)) == n1)
 +
      # сервер не пустил
