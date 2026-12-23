@@ -12,6 +12,14 @@ const plain=t=>numbers(L.clean(t,numbers,19)).replace(/\s+/g,' ').trim();
 /* день для проверки: 19:30, завтрак был в 08:20, обед в 13:30; о тренировке известно, только если она названа в примере */
 const world=x=>({now:1170,last:x.last??null,meal:k=>({am:500,pm:810})[k]??null,date:w=>/позавчера/.test(w)?-2:/вчера/.test(w)?-1:0,train:x.train?{a:x.train[0],b:x.train[1]}:null});
 for(const x of D.clean) check('оговорки',x.said,plain(x.said),x.expect);
+/* «съел банан после того как проснулся в 10» — слова о сне и дороге уходят, их час остаётся у еды */
+for(const x of D.moment) check('когда ел',x.said,L.moment(x.said,numbers,t=>foods.test(t)),x.expect);
+/* прогулка, сон и бег — не еда; их день, час и часть дня остаются у еды, названной следом */
+for(const x of D.days){ const r=L.aside(x.said,t=>foods.test(t),numbers); check('день и час',x.said,r&&{day:r.day,text:r.text},x.expect) }
+/* сорт: что разбирается вместо сказанного и каких сортов в базе нет */
+for(const x of D.sorts){ const r=L.sorts(x.said,()=>''); check('сорта',x.said,r&&{text:r.text,none:r.list.filter(e=>e.none).map(e=>e.name)},x.expect) }
+/* «молоко», следом «миндальное 200 мл» — слово о той же записи, если подходит к ней по роду */
+for(const x of D.agree) check('вид второй фразой',x.said,L.agree(...x.said.split(' ')),x.expect);
 /* описание без продукта: «жареное» — «Что жареное?», а не первый жареный продукт в базе */
 for(const x of D.bare) check('без продукта',x.said,L.bare(x.said)&&L.bare(x.said).ask,x.expect);
 for(const x of D.later) check('вес позже',x.said,L.unweighed(L.clean(x.said,numbers,19)),x.expect);

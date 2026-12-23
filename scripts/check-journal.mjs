@@ -52,6 +52,11 @@ ok('одна лента дня из трёх приложений, по врем
  assert.equal(J.day(PREV,{day:feed,meal,sport},null,'meal')[0].sub,'30 мин');
 });
 
+ok('перекусы — каждый своим временем, раздел целиком рядом не повторяется',()=>{
+ const m=F.summary([{id:DAY,value:{food:true,k:300,sec:{sn:{food:true,k:300,t0:'10:00',t1:'16:00'}},ev:[{s:'sn',t:'10:00',k:100},{s:'sn',t:'16:00',k:200}]},at:1},{id:'secs',value:[{k:'sn',t:'Перекус'}],at:1}]);
+ assert.deepEqual(J.day(DAY,{meal:m},null,'meal').map(x=>[x.t,x.title,x.sub].join(' ')),['10:00 Перекус 100 ккал','16:00 Перекус 200 ккал']);
+});
+
 ok('связь выключена — события соседа после выключения не берутся, до — остаются',()=>{
  const off=new Date(DAY+'T12:00:00').getTime(),links=[{pair:'day|sport',on:false,at:off,by:'sport'}];
  const d=J.day(DAY,{day:feed,meal,sport},links,'sport');

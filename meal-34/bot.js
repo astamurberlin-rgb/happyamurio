@@ -923,8 +923,8 @@ var MealBot=(function(){
         /* «вареники с вишней»: блюдо названо, а в вариантах только вишня — блюда нет в базе, ягоду вместо вареников не предлагать (Астамур, 23.11.2026) */
         if(l.st==='pick'&&!l.noAuto&&!l.gdAsk&&l.alts.length&&fw.length>1&&KINDHEAD.test(norm(fw[0]))&&!l.alts.some(function(a){ return related(a,[fw[0]])||words(a).some(function(w){ return norm(w).slice(0,5)===norm(fw[0]).slice(0,5) }) })){ l.st='none'; l.alts=[]; l.km=true }
         /* «салат с оливковым маслом 200 г» — не 200 г масла: название начинается с добавки, а блюдо, к которому её добавили, в начале не названо (карта ситуаций, 22.12.2026) */
-        if(SP&&!c.memPart&&!l.pin&&!l.gdAsk&&!l.tapFirst&&fw.length>1&&l.st!=='none'){ var wm=/^[^\d]*?([а-я]{3,})\s+со?\s+(?!⊙)([а-я].*)$/.exec(String(c.text).trim());
-          if(wm){ var hw=tokensOf(wm[1]), aw=tokensOf(wm[2]), onlyAdd=function(a){ return hw.length&&aw.length&&!headOk(a,hw)&&headOk(a,aw)&&!words(a).some(function(w){ return /^(?:бутерброд|тост|сэндвич|сендвич)/.test(w) }) };
+        if(SP&&!c.memPart&&!l.pin&&!l.gdAsk&&!l.tapFirst&&fw.length>1&&l.st!=='none'){ var added=/^[^\d]*?([а-я]{3,})\s+со?\s+(?!⊙)([а-я].*)$/.exec(String(c.text).trim());
+          if(added){ var hw=tokensOf(added[1]), aw=tokensOf(added[2]), onlyAdd=function(a){ return hw.length&&aw.length&&!headOk(a,hw)&&headOk(a,aw)&&!words(a).some(function(w){ return /^(?:бутерброд|тост|сэндвич|сендвич)/.test(w) }) };
             var fitA=l.alts.filter(function(a){ return !onlyAdd(a) });
             if(l.fid&&onlyAdd(l.fid)){ l.fid=null; l.g=null; l.alts=fitA; l.st=fitA.length?'pick':'none'; if(!fitA.length) l.km=true }
             else if(!l.fid&&fitA.length<l.alts.length){ l.alts=fitA; if(!fitA.length){ l.st='none'; l.km=true } } } }
@@ -1821,6 +1821,28 @@ var MealBot=(function(){
     c.undone=true; S.redo=c.add.length?{c:c,n:S.commits.length}:null; saveB();
     try{ if(typeof renderAll==='function') renderAll() }catch(e){}
     return true;
+  }
+  /* «жареная картошка», «отмени», «картошка» — снова обычная: вид по привычке бывает только у того, что в дневнике осталось.
+     Продукт BLS попадает в библиотеку человека с первой записью. Запись отменили, удалили или заменили, и больше он нигде не нужен —
+     уходит и он; вернули запись — возвращается (23.12.2026) */
+  function forgetGone(S){
+    if(typeof bindTmp!=='function'||typeof blsUse!=='function') return;
+    var gone={}, seen=S.seen||(S.seen={}), codes;   // seen — продукты BLS, которые в этом разговоре были в записях
+    S.commits.forEach(function(c){ c.add.concat(c.del||[]).forEach(function(a){
+      var id=a.item.fid;
+      if(/^bls:/.test(id)&&!(DB.bls||{})[id.slice(4)]&&day(a.date).items.indexOf(a.item)>=0) blsUse(id);
+      [id,a.line&&a.line.fid].forEach(function(x){ if(/^bls:/.test(x||'')) seen[x]=1 });
+    }) });
+    Object.keys(seen).forEach(function(id){ if((DB.bls||{})[id.slice(4)]) gone[id]=1 });
+    if(!Object.keys(gone).length) return;
+    function used(id){ delete gone[id] }
+    Object.keys(DB.days||{}).forEach(function(d){ ((DB.days[d]||{}).items||[]).forEach(function(x){ used(x.fid) }) });
+    (DB.favs||[]).concat(Object.keys(DB.units||{})).forEach(used);
+    (DB.taps||[]).forEach(function(c){ if(c) used(c.fid) });
+    (DB.recipes||[]).forEach(function(r){ (r.items||r.lines||[]).forEach(function(i){ used(i.fid) }) });
+    codes=Object.keys(gone).map(function(id){ return id.slice(4) }); if(!codes.length) return;
+    codes.forEach(function(k){ delete DB.bls[k] });
+    rebuildLib(); codes.forEach(bindTmp); touch();
   }
   /* «верни» после «отмени»: отменённая запись возвращается той же, что была */
   function redo(S){
@@ -4293,6 +4315,8 @@ var MealBot=(function(){
   function journalAsk(raw,self){
     var J=window.HappyJournal; if(!J||typeof MealData==='undefined'||!MealData.signedIn()) return '';
     function read(f){ try{ return f() }catch(e){ return null } }
+    /* сводка дня пишется чуть позже записи: «груша 200 г и покажи день» — сначала дописать, иначе груши в ответе нет */
+    read(saveNow);
     var feed=read(function(){ return MealData.store.neighbor('day','feed').all() })||[], sport=read(function(){ return MealData.store.neighbor('sport','summary').all() })||[];
     var own=read(function(){ return HappyFood.summary(MealData.store.doc('summary').all()) }), links=typeof MealAppLinks!=='undefined'?MealAppLinks.list():null;
     var a=J.answer(raw,{self:self||'meal',today:todayISO(),hour:new Date().getHours(),linked:function(x){ return x==='meal'||typeof MealAppLinks==='undefined'||MealAppLinks.on(x) },
@@ -5036,6 +5060,7 @@ var MealBot=(function(){
   function reply(chat,m){
     boot(); if(SP) SP.pairs(true);
     var S=state(chat);
+    if(!m.dry) forgetGone(S);
     /* слова о беде — раньше всего остального, даже посреди вопроса о еде */
     var help=inDanger(m)?healthReply(chat,S,m):null;
     if(help!=null) return help;
@@ -6705,7 +6730,8 @@ var MealBot=(function(){
       if(!ready.length&&!miss.length) return specH+othH+oldH;
     }
     var key=bare, h=specH;
-    if(!m.inbox&&!m.calculatedWeight&&S.last&&S.last.key===key&&now-S.last.at<120000&&ready.length&&!S.pend.length){
+    var lastIn=S.commits.filter(function(c){ return c.add.length }).pop(), stays=!lastIn||lastIn.add.some(function(a){ return day(a.date).items.indexOf(a.item)>=0 });   // прошлую запись уже отменили — это не повтор
+    if(!m.inbox&&!m.calculatedWeight&&S.last&&S.last.key===key&&now-S.last.at<120000&&ready.length&&!S.pend.length&&stays){
       ready.forEach(function(en){ en.line.ask='again' }); S.pend=ready.concat(asks); return askHTML(S);
     }
     var phraseId=null;
