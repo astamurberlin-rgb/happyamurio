@@ -168,6 +168,14 @@ const CASES=[
  [['жим 80 на 8','погоди, присед 100 на 5'],'barbell-bench-press 80/8/-/- | barbell-back-squat 100/5/-/-'],
  [['жим 80 на 8','погоди'],'barbell-bench-press 80/8/-/-','pause'],
  [['жим 80 на 8, подожди 5 минут'],'barbell-bench-press 80/8/-/-','record'],
+ // «минуты три» — три минуты и в длинной диктовке (23.12.2026)
+ [['жим 80 на 8, отдых минуты 3, присед 100 на 5'],'barbell-bench-press 80/8/-/- | barbell-back-squat 100/5/-/-','record'],
+ [['жим 80 на 8, отдых минуты три, присед 100 на 5'],'barbell-bench-press 80/8/-/- | barbell-back-squat 100/5/-/-','record'],
+ [['планка минуты три'],'forearm-plank -/-/180/-','record'],
+ [['планка минут пять'],'forearm-plank -/-/300/-','record'],
+ [['бег 5 км минут за тридцать'],'running -/-/1800/5000','record'],
+ [['с палками 5 км за час, минут десять стояла'],'nordic-walking -/-/3600/5000','record'],
+ [['с палками часа два, 8 км'],'nordic-walking -/-/7200/8000','record'],
 ];
 let bad=0;
 for(const [said,want,end,reply] of CASES){

@@ -63,6 +63,15 @@ function tokenize(s){
  for(const h of W().half||[]){const w=h.split(' ');
   for(let i=0;i<out.length;i++)if(out[i].n!=null&&w.every((x,k)=>out[i+1+k]&&out[i+1+k].n==null&&out[i+1+k].t===x)){out[i].n+=0.5;out.splice(i+1,w.length);}
  }
+ // «минуты три», «минут за двадцать», «секунд сорок»: единица раньше числа — 3 минуты, 20 минут, 40 секунд; «минуту двадцать» — 1:20, «минут пять-десять» — два числа, не трогаем (23.12.2026)
+ for(let i=0;i<out.length-1;i++){
+  const u=out[i];if(u.n!=null||(i&&out[i-1].n!=null))continue;
+  const short=/^(?:минут(?:ы|ок|ки)?|секунд(?:ы|очек|очки)?)$/.test(u.t);if(!short&&!/^час(?:а|ов)$/.test(u.t))continue;
+  const k=short&&/^(?:на|за)$/.test(out[i+1].t)?i+2:i+1,b=out[k],c=out[k+1];
+  if(!b||b.n==null||b.brk||(c&&!c.brk&&(c.n!=null?!/^(?:km|m|weight|reps)$/.test(unitOf(out[k+2])||''):unitOf(c))))continue;   // «часа два 8 км» — 8 своё
+  const n={...b};delete n.brk;if(u.brk)n.brk=true;
+  out.splice(i,k-i+1,n,{t:u.t});
+ }
  return out;
 }
 const textOf=tokens=>tokens.map(x=>x.n!=null?String(x.n):x.t).join(' ');
@@ -368,6 +377,7 @@ function spoken(text){
   .replace(/(?:^|\s)(?:с|от)\s+\d{1,2}[:.]\d\d\s+(?:до|по)\s+\d{1,2}[:.]\d\d/gi,' ')
   // «10 минут мы стояли у воды» — остановка, не ходьба
   .replace(/\d+(?:[.,]\d+)?\s*(?:минут\S*|мин\.?)\s+(?:мы\s+|я\s+)?(?:стоял\S*|постоял\S*|ждал\S*|отдыхал\S*|сидел\S*|останавлив\S*)/gi,' ')
+  .replace(/(?<!\d\s*|[а-я])минуты?\s+(?:на\s+)?([а-яё]+?(?:\s+[а-яё]+?)??|\d+)\s+(?:мы\s+|я\s+)?(?:стоял\S*|постоял\S*|ждал\S*|отдыхал\S*|сидел\S*|останавлив\S*)/gi,(m,w)=>/планк/i.test(t)||!w.split(/\s+/).every(x=>/^\d/.test(x)||numbers().has(x.toLowerCase().replaceAll('ё','е')))?m:' ')   // «минут десять стояла» — то же (23.12.2026)
   // «ходьба была одна», «одна прогулка» — не число подхода
   .replace(/(?:^|\s)(?:был[аио]?\s+|всего\s+|только\s+)?(?:одн[аоуи]|один)\s+(?=(?:прогулк|запис|тренировк|маршрут|ходьб)\S*)/gi,' ').replace(/(?:был[аио]?)\s+(?:одн[аоуи]|один)(?=[\s,.:;!?]|$)/gi,' ');
 }
