@@ -39,7 +39,7 @@ window.MealOwnProduct=(function(){
   function request(text){
     var d=data(); if(!d) return null;
     var t=nz(text).trim(), nouns=word(d.start_nouns), dish=word(d.dish_nouns);
-    if(d.not_start&&d.not_start.length&&new RegExp('^(?:а\\s+|ну\\s+)?('+d.not_start.map(rx).join('|')+')(?=$|[^а-яa-z0-9])').test(t)) return null;   // «удали мой продукт сырники» — убрать, а не завести (24.11.2026)
+    if(d.not_start&&d.not_start.length&&new RegExp('^(?:а\\s+|ну\\s+)?(?:(?:как|где|можно)\\s+(?:ли\\s+|мне\\s+|здесь\\s+|можно\\s+)?)?('+d.not_start.map(rx).join('|')+')(?=$|[^а-яa-z0-9])').test(t)) return null;   // «удали мой продукт сырники» — убрать, а не завести (24.11.2026); «как удалить свой продукт» — тоже (23.12.2026)
     var lead=new RegExp(d.how_question).exec(t);
     if(lead){
       var object=t.slice(lead[0].length).replace(new RegExp(d.how_owner),'');
@@ -160,6 +160,8 @@ window.MealOwnProductFlow=(function(){
   function similar(name){
     if(typeof searchLib!=='function') return [];
     /* «кекс от бабушки» целиком не найти — убираем слова с конца, пока не найдётся */
+    /* «антоновка» — это яблоко: у сорта, которого в базе нет, похожий продукт известен (live_speech.sorts) */
+    var L=window.MealBotLive, sort=L&&L.sorts&&L.sorts(name); if(sort&&sort.list.length) name=sort.text;
     var ws=String(name||'').trim().split(/\s+/), list=[];
     while(ws.length&&!list.length){ list=searchLib(ws.join(' ')).filter(function(f){ return f.src!=='Мои'&&(typeof MealSources==='undefined'||MealSources.available(DB,f)) }); ws.pop() }
     return list.slice(0,3);
@@ -167,11 +169,23 @@ window.MealOwnProductFlow=(function(){
   function likeError(st){
     var list=similar(st.v.name);
     if(!list.length) return {error:'Похожего в базе не нашёл. Можно сохранить без калорий и дописать потом в форме.',chips:[['@skipnut','Сохранить без калорий'],['@form','Заполню в форме']]};
+    st.like=list.map(function(f){ return [f.id,f.n] });
     return {error:'Возьму состав у похожего продукта из базы, название оставлю твоё. Какой ближе?',chips:list.map(function(f){ return ['@from:'+f.id,f.n] })};
+  }
+  function take(fid){ if(String(fid).indexOf('bls:')===0&&typeof blsUse==='function') blsUse(fid); return FOODS[fid]?{from:fid}:null }
+  /* на «Какой ближе?» ответили словами: «яблоко», «сушёное», «второй» — это выбор из показанных, а не съеденное */
+  function liked(st,text){
+    var w=M.words(text), list=st.like||[], hit, i;
+    if(!w.length||!list.length||/\d/.test(text)) return null;
+    hit=list.filter(function(x){ return M.words(x[1]).join(' ')===w.join(' ') });
+    if(!hit.length) hit=list.filter(function(x){ var n=M.words(x[1]); return w.every(function(v){ return n.indexOf(v)>=0 }) });
+    if(hit.length!==1){ i=w.length===1?['перв','втор','трет'].map(function(o){ return w[0].indexOf(o)===0 }).indexOf(true):-1; hit=list[i]?[list[i]]:[] }
+    return hit.length?take(hit[0][0]):null;
   }
   function nutParse(key){
     return function(text,st){
       if(O.unknown(text)) return key==='kcal'?likeError(st):{prot:null,fat:null,carb:null};
+      var like=key==='kcal'&&liked(st,text); if(like) return like;
       var r=fromNut(O.nutrition(text),key,text);
       return Object.keys(r).length?r:null;
     };
@@ -189,7 +203,7 @@ window.MealOwnProductFlow=(function(){
           return {name:capf(t).slice(0,200)} }},
       {key:'kcal',label:'Калории',when:function(st){ return !st.v.from },
         ask:function(){ return {text:'Сколько в нём калорий и БЖУ? Скажи, как на упаковке: «на 100 г 250 ккал, белки 10, жиры 15, углеводы 20».',chips:[['@like','Не знаю — возьми похожий'],['@form','Заполню в форме']]} },
-        parse:nutParse('kcal'),optional:true},
+        parse:nutParse('kcal'),optional:true,unsure:O.unknown},
       {key:'prot',label:'Белки',when:function(st){ return !st.v.from },
         ask:function(){ return {text:'А белки, жиры и углеводы? Можно тремя числами: «10 15 20».',chips:[['@nobju','Не знаю']]} },parse:nutParse('prot'),optional:true},
       {key:'fat',label:'Жиры',when:function(st){ return !st.v.from&&st.v.prot!==null },ask:function(){ return {text:'Сколько жиров?'} },parse:nutParse('fat'),optional:true},
@@ -213,12 +227,12 @@ window.MealOwnProductFlow=(function(){
       if(f) rows.push('Состав — как у «'+esc(f.n)+'»');
       else NUT.forEach(function(k){ rows.push(TITLE[k]+': '+(v[k]==null?'нет данных':n1(v[k])+' '+UNIT[k])) });
       var g=st.v.basis==='piece'?st.v.basisG:st.v.piece;
-      return {text:p('«'+esc(st.v.name)+'»'+(f?'':' — на 100 г:'))+'<ul class="mlHintList">'+rows.map(function(r){ return '<li>'+r+'</li>' }).join('')+'</ul>'+(g?p('Одна штука — '+n1(g)+' г.'):'')+p('Сохранить в «Мои продукты»?'),
+      return {text:p('«'+esc(st.v.name)+'»'+(f?'':' — на 100 г:'))+'<ul class="mlHintList">'+rows.map(function(r){ return '<li>'+r+'</li>' }).join('')+'</ul>'+(g?p('Одна штука — '+n1(g)+' г.'):'')+'<p class="mlHint">Это твоя запись, а не наша: её данные мы не проверяли.</p>'+p('Сохранить в «Мои продукты»?'),
         chips:[['@save','Сохранить'],['@edit','Поправить'],['@form','В форме'],['@cancel','Отмена']]};
     },
     command:function(name,st,S,args){
       if(name==='like') return M.chips?(function(){ var e=likeError(st); return p(e.error)+M.chips(e.chips.map(function(c){ return ['st:own:'+c[0],c[1]] })) })():null;
-      if(name==='from'){ var fid=args.join(':'); if(String(fid).indexOf('bls:')===0&&typeof blsUse==='function') blsUse(fid); return FOODS[fid]?{set:{from:fid}}:null }
+      if(name==='from'){ var set=take(args.join(':')); return set?{set:set}:null }
       if(name==='usename') return st.v.suggest?{set:{name:capf(st.v.suggest).slice(0,200)}}:null;
       if(name==='nobju') return {set:{prot:null,fat:null,carb:null}};
       if(name==='skipnut') return {set:{kcal:null,prot:null,fat:null,carb:null}};
