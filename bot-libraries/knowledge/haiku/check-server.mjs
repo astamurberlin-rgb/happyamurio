@@ -82,7 +82,11 @@ await test('команда в вопросе для правил не прохо
   says({ do: 'own', ask: 'как удалить запись' }); assert.equal((await post(know())).j.result.ask, 'как удалить запись');
 });
 await test('кривой запрос до модели не доходит', async () => {
-  for (const titles of [undefined, [], Array(401).fill('x'), ['a', ''], Array(300).fill('ж'.repeat(150))]) { says({ do: 'off' }); const r = await post(know({ titles })); assert.equal(r.s, 400); assert.ok(!r.model); }
+  for (const titles of [undefined, [], Array(1001).fill('x'), ['a', ''], Array(500).fill('ж'.repeat(150))]) { says({ do: 'off' }); const r = await post(know({ titles })); assert.equal(r.s, 400); assert.ok(!r.model); }
+});
+await test('база выросла до тысячи карточек: вопрос проходит', async () => {
+  const titles = Array(1000).fill('Сколько спать перед утренней тренировкой в зале?');
+  says({ do: 'card', card: 1000 }); const r = await post(know({ titles, cards: [] })); assert.equal(r.s, 200); assert.equal(r.j.result.card, 1000);
 });
 await test('лишние карточки отброшены: больше пяти и чужие номера', async () => {
   says({ do: 'off', ask: 'x' }); const m = (await post(know({ cards: [...Array(9).keys()].map((i) => ({ n: i || 999, a: 'текст' + i })) }))).model.messages[0].content;
