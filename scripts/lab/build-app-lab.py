@@ -30,9 +30,6 @@
 на claude.ai (scripts/lab/day-turns-cloud.js, коллекция day_turns, 30 дней): Claude читает их оттуда, как журнал Meal.
 Без базы (не claude.ai) скрипт молчит. «Да» Астамура 16.12.2026.
 
-Слово --guide (только Day) добавляет макет «чат показывает дорогу» (scripts/lab/day-guide/, Астамур 23.12.2026): свёрнутый чат
-поверх страницы, подсказки «нажми сюда» и показ сценария. Публикуется отдельной страницей, а не по постоянной ссылке Day.
-
 Решение Астамура 17.11.2026: в лаборатории — одно приложение, без выбора из трёх и без входа руками.
 
 ВАЖНО. Вход сам по себе делает только лабораторная копия: скрипт lab/app-autologin.js вставляется в страницу
@@ -50,8 +47,6 @@ journal = '--sample-journal' in sys.argv[4:]
 badge = '--keyboard-badge' in sys.argv[4:]
 trial = '--site-trial' in sys.argv[4:]
 haiku = '--haiku' in sys.argv[4:]
-guide = '--guide' in sys.argv[4:]
-assert not guide or (sys.argv[1] == 'day' and not trial), '--guide — только для лаборатории Day'
 assert not haiku or (trial and app == 'meal'), '--haiku — только для Meal и вместе с --site-trial'
 LABEL = ' Amurio' if haiku else ' проба'
 assert app in NAMES, 'приложение: day, meal или sport'
@@ -83,9 +78,7 @@ if haiku:
     t = t.replace(a, "(function(){var n=0,").replace(b, "if(!mi.lab){mi.on=0;")
     open(srv, 'w', encoding='utf-8').write(t)
 # Day: фразы чата дня — в облако страницы лаборатории на claude.ai (scripts/lab/day-turns-cloud.js, «Да» Астамура 16.12.2026).
-turns = app == 'day' and not trial and not guide
-if guide:
-    shutil.copytree(os.path.join(repo, 'scripts', 'lab', 'day-guide'), os.path.join(out, 'lab', 'day-guide'))
+turns = app == 'day' and not trial
 if turns:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'day-turns-cloud.js'), os.path.join(out, 'lab', 'day-turns-cloud.js'))
 if badge:
@@ -170,7 +163,7 @@ if app == 'meal' and not trial:
     open(lib, 'w', encoding='utf-8').write(t)
     print('meal: каталоги в лаборатории —', len(where), 'файлов,', round(sum(os.path.getsize(os.path.join(libs, f)) for f in os.listdir(libs)) / 1048576, 1), 'МиБ')
 
-title = 'Макет: чат показывает дорогу · Amurio Day' if guide else 'Лаборатория · Happy ' + NAMES[app]
+title = 'Лаборатория · Happy ' + NAMES[app]
 page = os.path.join(out, folder, 'index.html')
 s = open(page, encoding='utf-8').read()
 tag = '<script src="../lab/happy-lab-server.js"></script>'
@@ -182,8 +175,7 @@ s = s.replace(tag, tag + '\n<script src="../lab/lang-ru.js"></script>'
               + ('\n<script src="../lab/sample-journal.js" defer></script>' if journal else '')
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else '')
               + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else '')
-              + ('\n<script src="../lab/day-turns-cloud.js" defer></script>' if turns else '')
-              + (''.join('\n<link rel="stylesheet" href="../lab/day-guide/' + f + '.css">\n<script src="../lab/day-guide/' + f + '.js" defer></script>' for f in ('guide', 'demo')) if guide else ''))
+              + ('\n<script src="../lab/day-turns-cloud.js" defer></script>' if turns else ''))
 if haiku:
     # У кода чата и истории лаборатории свой выпуск, поэтому и адрес зависит от содержимого.
     for asset in ('../lab/haiku-chat.js', 'release-notes.js'):
@@ -241,11 +233,8 @@ s = s[:head.end()] + '\n<meta name="amurio-lab-build" content="' + stamp.replace
 s = re.sub(r'<title>[^<]*</title>', '<title>' + title + '</title>', s, count=1)
 open(page, 'w', encoding='utf-8').write(s)
 
-about = ('<meta name="claude:search" content="Интерактивный макет приложения Amurio Day на вымышленных записях. На вопрос «Где настроить новый раздел?» '
-         'приложение само открывает нужную страницу, а чат опускается вниз, становится полупрозрачным и ведёт по шагам: нажми сюда. '
-         'Три вида свёрнутого чата: лист, карточка, облачка. Чат-проводник, подсказки по экрану, прототип.">') if guide else ''
 with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as fh:
-    fh.write('<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8"><title>' + title + '</title>' + about +
+    fh.write('<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8"><title>' + title + '</title>'
              '<meta http-equiv="refresh" content="0;url=' + folder + '/index.html"></head>'
              '<body><script>location.replace("' + folder + '/index.html")</script>'
              '<p><a href="' + folder + '/index.html">Открыть Happy ' + NAMES[app] + '</a></p></body></html>\n')
