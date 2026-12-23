@@ -14,14 +14,16 @@ class Image {
 }
 const studio=JSON.parse(await read('../prototypes/happy-icon-studio-manifest.json'));
 for(const p of studio.planned.filter(x=>x.catalogId))assert.ok(catalog.find(x=>x.id===p.catalogId)?.aliases?.includes(p.id),'Missing Studio alias: '+p.id);
-const context=createContext({URL,Image,location:{href:'https://example.test/sport/',origin:'https://example.test'},SEED:{activities:seed.activities,icons:{'calendar-blank':'calendar',waves:'waves',barbell:'barbell'}},kindIcon:k=>({sea:'waves',bars:'person-simple',gym:'barbell'}[k]||'barbell')});
+const context=createContext({URL,Image,setTimeout,location:{href:'https://example.test/sport/',origin:'https://example.test'},SEED:{activities:seed.activities,icons:{'calendar-blank':'calendar',waves:'waves',barbell:'barbell'}},kindIcon:k=>({sea:'waves',bars:'person-simple',gym:'barbell'}[k]||'barbell')});
 runInContext((await read('src/sport-icons.js')).replace('__SPORT_ICON_CATALOG__',JSON.stringify(catalog)),context);
 const identity=await read('src/workout-identity.js');
 runInContext(identity.slice(0,identity.indexOf('function workoutIdentityForm')),context);
 const result=expr=>runInContext(expr,context);
 
-// All card images should be ready on the first display, with one request per file.
+// All card images are prepared once, with one request per file, a few at a time after the screen (23.12.2026).
 result('sportIconsWarm()');
+assert.equal(warmed.length,4,'Warm-up starts with a small batch');
+for(let i=0;i<400&&warmed.length<catalog.length;i++)await new Promise(r=>setTimeout(r,25));
 assert.equal(new Set(warmed).size,catalog.length);
 assert.equal(warmed.length,catalog.length);
 const pictures=catalog.filter(x=>x.cards);
@@ -31,9 +33,11 @@ assert.equal(pictures.flatMap(p=>p.cards).length,seed.exercises.length+seed.acti
 for(const {cards,src} of pictures){
   const file=await readFile(new URL(src,new URL('../../',import.meta.url)));
   assert.equal(file.toString('ascii',8,12),'WEBP',src);
-  assert.equal(file.toString('ascii',12,16),'VP8L',src);
-  const dims=file.readUInt32LE(21);
-  assert.deepEqual([(dims&0x3fff)+1,((dims>>>14)&0x3fff)+1,(dims>>>28)&1],[192,192,1],src);
+  // v6 (23.12.2026): WebP с потерями и прозрачностью — расширенный заголовок VP8X с каналом ALPH, холст 192 × 192.
+  assert.equal(file.toString('ascii',12,16),'VP8X',src);
+  assert.ok(file[20]&0x10,'alpha '+src);
+  assert.deepEqual([file.readUIntLE(24,3)+1,file.readUIntLE(27,3)+1],[192,192],src);
+  assert.ok(src.includes('/sport-icons/v6/'),src);
   assert.ok(warmed.includes(src));
   for (const id of cards) {
     const activity=seed.activities.find(a=>a.id===id);
