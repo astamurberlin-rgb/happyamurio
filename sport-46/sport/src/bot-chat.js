@@ -186,7 +186,7 @@
   for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
   const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets})),templateId:state.active.templateId||null,program:!!state.active.templateId}:null;
   const programs=(typeof templates==='function'?templates():[]).filter(t=>t&&t.id&&t.title).map(t=>({id:t.id,title:t.title}));
-  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null,asked,program:window.SportBotExtra?.programNow?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
+  return {today:dayNow(),library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null,asked,program:window.SportBotExtra?.programNow?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
  }
  function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
  function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
@@ -286,7 +286,7 @@
   // беда (вред себе, насилие, признаки инсульта, кровь не останавливается) — раньше любых подходов и вопросов: общий текст помощи с номером
   if(action.kind!=='health'){const help=helpText(text);if(help){bubble(help);return;}}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
-  if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague))ctx.pending=pending=null;
+  if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague||ctx.pending.field==='either'))ctx.pending=pending=null;
   asked=BOT.LOOKS.has(action.kind)?{text,action}:['refuse','offer','ask'].includes(action.kind)&&asked&&!asked.late?{...asked,late:true}:null;   // «а в пятницу?», «а присед?» — только сразу после вопроса (bot/commands-s15.js)
   if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.(action.kind);   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)

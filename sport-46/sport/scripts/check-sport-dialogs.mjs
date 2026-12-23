@@ -310,12 +310,25 @@ const CASES=[
  [['подтягивания 3 подхода по 10'],'pull-up -/10/-/- -/10/-/- -/10/-/-','record'],
  [['подтягивания 3 подхода по 10, потом 8'],'pull-up -/10/-/- -/10/-/- -/10/-/- -/8/-/-','record'],
  [['жим 80 на 8 3 подхода, 85 на 6, 90 на 4'],'barbell-bench-press 80/8/-/- 80/8/-/- 80/8/-/- 85/6/-/- 90/4/-/-','record'],
+ // чужое, план и другой день — не сегодняшний подход; ответ словами работает как кнопка (23.12.2026)
+ [['жим 80 на 8','брат пожал 120'],'barbell-bench-press 80/8/-/-','s11_say'],
+ [['жим 80 на 8','напарник сделал 100 на 5','85 на 6'],'barbell-bench-press 80/8/-/- 85/6/-/-','record'],
+ [['жим 80 на 8','завтра присед 100 на 5'],'barbell-bench-press 80/8/-/-','ask'],
+ [['завтра жим 80 на 8','да'],'','schedule'],
+ [['завтра жим 80 на 8','нет'],'','s11_say'],
+ [['завтра жим 80 на 8','жим 60 на 10'],'barbell-bench-press 60/10/-/-','record'],
+ [['в пятницу жим 80 на 8','сделано'],'','s12_past'],
+ [['в пятницу жим 80 на 8','уже сделал'],'','s12_past'],
+ [['в пятницу жим 80 на 8','план'],'','schedule'],
+ [['жим 60 на 10','20 декабря жим 80 на 8'],'barbell-bench-press 60/10/-/-','s12_past'],
+ [['в пятницу жал 80 на 8, в субботу присед 100 на 5'],'','s15_both'],
+ [['20 декабря жим 80 на 8, 21 декабря присед 100 на 5'],'','s15_both'],
 ];
 let bad=0;
 for(const [said,want,end,reply] of CASES){
  const state={active:null,lastExerciseIndex:null,pending:null};let last=null,lastEdit=null,status=null,kind='',asked=null;
  for(const p of said){
-  const ctx={...bot.contextOf(state,{library,own:[],history:{},recentIds:[],programs:[]}),lastRecord:last,lastEdit,lastStatus:status,asked};last=lastEdit=null;
+  const ctx={...bot.contextOf(state,{library,own:[],history:{},recentIds:[],programs:[]}),today:'2026-12-22',lastRecord:last,lastEdit,lastStatus:status,asked};last=lastEdit=null;
   const a=bot.parse(p,ctx);kind=a.kind;asked=bot.LOOKS.has(kind)?{text:p,action:a}:null;status=kind==='s10_status'?{what:a.what}:kind==='history'||kind==='rest'?{what:kind}:null;if(a.kind==='edit'&&a.index!=null)lastEdit=a.index;if(a.kind==='record'&&!a.next)last={exerciseId:a.exerciseId,count:a.sets.length};
   if(['record','edit','copy','remove','undo','nextWeight','plan','ask'].includes(a.kind))bot.apply(state,a,ctx);
  }

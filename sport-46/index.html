@@ -18143,7 +18143,7 @@ bot.parse=function(text,ctx={}){
    2. числа: «километров пять», «60 70 на 8» (вопрос «60 или 70?»), «сколько-то раз» (вопрос, а не числа прошлого раза),
       «на четвёртом делении» и «уровень 6» у силовых — в заметку, килограммы не придумываются;
    3. план, а не сделанное: «хочу сделать жим лёжа 80 на 5»; «80 не потянул, сделал 75» — записано только сделанное;
-      чужое («брат пожал 120»), день впереди («завтра жим 80 на 8»), «вместо приседа сделал выпады 12», рекорд словами, фунты и мили;
+      чужое («брат пожал 120»), день впереди («завтра жим 80 на 8») и прошлый без глагола («20 декабря бег 5 км»), «вместо приседа сделал выпады 12», рекорд словами, фунты и мили;
    4. поправка названного упражнения («в жиме было не 10, а 8» после приседа) и новый подход в той же фразе;
    5. прошлые тренировки: «запиши за субботу час велосипеда», «к вчерашней тренировке добавь отжимания 20»,
       «в последнем жиме было 82,5, а не 80»;
@@ -18396,17 +18396,65 @@ const SHALL='буду|будет|собираюсь|планирую|хочу|п
 const ISHALL=[['пожму|выжму','жим'],['присяду','присед'],['пробегу|побегу','бег'],['подтянусь','подтягивания'],['отожмусь','отжимания'],['проплыву|поплыву','плавание'],['пройду','ходьба'],['потяну|вытяну','тяга']];
 const noun=x=>{x=x.replace(new RegExp('^(?:(?:я|а|ну|и|тоже|еще|на|'+SHALL.replace(/\|(?:побегу|пробегу|пожму|присяду|поплыву|проплыву)/g,'')+'|сделать|поставить)\\s+)+'),'');for(const [f,to] of [...FORMS,...ISHALL])x=x.replace(new RegExp('^(?:'+f+')'+E),to);return TIDY(x);};
 const LATERSAY=say('Это на будущее, в тренировку не записал. Сделаешь — скажи, и запишу.','ahead');
+/* вопрос с двумя ответами: yes и no — [слова ответа, фраза]. «Да», «план», «сделано» работают как кнопки; сказано другое — вопрос снят, фраза разбирается как новая */
+const either=(question,yes,no)=>({kind:'ask',question,picks:[[yes[0],yes[2]],[no[0],no[2]]],pending:{field:'either',yes:[yes[1],yes[2]],no:[no[1],no[2]]}});
+function chosen(t,ctx,text){
+ const p=ctx.pending;if(p?.field!=='either')return null;
+ const c={...ctx,pending:null},x=t.replace(/[\s.!]+$/,'').replace(/^(?:(?:ну|а|это|да|нет)[\s,]+)+(?=\S)/,''),is=words=>[t.replace(/[\s.!]+$/,''),x].some(y=>new RegExp('^(?:'+words+')$').test(y));
+ return is(p.yes[0])?bot.parse(p.yes[1],c):is(p.no[0])?bot.parse(p.no[1],c):is(LEAVE)?bot.parse('ничего не надо',c):bot.parse(text,c);
+}
+const PUTIT='да|ага|угу|давай|хорошо|ок|окей|поставь|поставить|ставь|запланируй|в расписание',LEAVE='нет|не надо|не нужно|не ставь|не стоит|ничего|потом|отмена|отбой';
+const toPlan=when=>either('Это на '+when+', в тренировку не записал. Поставить тренировку в расписание?',['Поставить',PUTIT,'запланируй тренировку на '+when],['Не надо',LEAVE,'ничего не надо']);
+/* «в пятницу жим 80 на 8» — без «жал» и «буду» непонятно, о прошлой пятнице речь или о следующей: один вопрос, в сегодня не пишется */
+function which(day,x,ctx){
+ const r=recordOf(x,{...ctx,active:null,history:{}}),on=(day==='вторник'?'во ':'в ')+day;
+ return r?.exerciseId&&r.sets?.length?either('Это уже сделано или план?',['Сделано '+on,'(?:уже )?(?:сделано|сделал[аи]?|делал[аи]?|был[аои]?)|уже|да(?: сделано)?|прошл[а-я]+|в прошл[а-я]+(?: [а-я]+)?',on+' делал '+x],['План на '+day,'план|в плане|планирую|запланируй|буду|следующ[а-я]+|в следующ[а-я]+(?: [а-я]+)?|на будущее','запланируй тренировку на '+day]):null;
+}
+/* день назван, а глагола нет: «20 декабря бег 5 км», «жим 80 на 8 в прошлую пятницу», «три дня назад присед 100 на 5» — писалось в сегодня, а «20 декабря» становилось двадцатью минутами.
+   День в прошлом — запись за него, впереди — план, а «в пятницу» без «прошлую» — вопрос */
+const MONS=['январ','феврал','март','апрел','ма','июн','июл','август','сентябр','октябр','ноябр','декабр'],OFMON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const NTHDAY=['перв','втор','треть','четверт','пят','шест','седьм','восьм','девят','десят','одиннадцат','двенадцат','тринадцат','четырнадцат','пятнадцат','шестнадцат','семнадцат','восемнадцат','девятнадцат','двадцат'];
+const dayWords=t=>t.replace(new RegExp(B+'(?:(двадцать|тридцать)\\s+)?('+NTHDAY.join('|')+'|тридцат)(?:ого|его|ое|ье)(?=\\s+(?:'+MONTH+'|числа)'+E+')','g'),(m,a,b)=>String((a?a==='двадцать'?20:30:0)+(b==='тридцат'?30:NTHDAY.indexOf(b)+1)));
+const WDAY='понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье';
+/* «в пятницу жал 80 на 8, в субботу присед 100 на 5» — два дня, две записи: оба подхода шли в первый день, а «21 декабря» становилось двадцать одним повтором */
+function manyDays(t,ctx){
+ if(asks(t)||!digits(t)||/(?:^|\s)сегодня(?:\s|,|$)/.test(t))return null;
+ const D='(?:(?:в|во)\\s+(?:прошл[а-я]+\\s+)?(?:'+WDAY+')|\\d{1,2}(?:-?(?:е|го|ое|ого))?\\s+(?:'+MONTH+')|(?:поза)?вчера)'+E;
+ const parts=t.split(new RegExp('\\s*[,;.]\\s+(?:(?:а|и|потом|затем)\\s+)*(?='+D+')|\\s+(?:а|и)\\s+(?='+D+'\\s+\\S+\\s+\\S)')),at=new RegExp('^(?:(?:и|а|ну)\\s+)*'+D);
+ if(parts.length<2||parts.length>7||!parts.every(p=>at.test(p)&&digits(p.replace(at,' '))))return null;
+ const verb=DID.test(parts[0]),list=parts.map(p=>bot.parse(verb&&!DID.test(p)?p.replace(at,x=>x+' делал'):p,{...ctx,pending:null}));
+ return list.every(r=>r.kind==='s12_past')?{kind:'s15_both',list}:null;
+}
+const DAYMS=864e5,isoDay=x=>new Date(x).toISOString().slice(0,10),nowDay=ctx=>Date.parse((ctx.today||isoDay(Date.now()-new Date().getTimezoneOffset()*6e4))+'T00:00:00Z'),onDate=x=>new Date(x).getUTCDate()+' '+OFMON[new Date(x).getUTCMonth()];
+/* «что я делал три дня назад» — день числом: дальше его понимают прежние правила */
+const agoDay=(t,ctx)=>asks(t)?t.replace(new RegExp(B+'(?:('+N()+'|пару)\\s+)?(?:день|дня|дней)\\s+назад'+E),(all,n)=>{const k=n?num(n):1;return k>0&&k%1===0&&k<100?onDate(nowDay(ctx)-k*DAYMS):all;}):t;
+function dated(t,ctx){
+ if(asks(t)||!digits(t)||/(?:^|\s)(?:сегодня|сейчас|теперь|вчера|позавчера)(?:\s|,|$)|(?:^|\s)(?:запланир|постав|перенес|покаж|откр|удал|убер|исправ|измен|поправ|сотр|расписан|программ|рекорд)/.test(t))return null;
+ const WD=WDAY,day='(?:(?:в|во)\\s+((?:прошл[а-я]+|эт(?:от|у)|ближайш[а-я]+|следующ[а-я]+|будущ[а-я]+)\\s+)?('+WD+')|(?:за\\s+)?(\\d{1,2})(?:-?(?:е|го|ое|ого))?\\s+(?:('+MONTH+')|числа)|(\\d{1,2})[./](0?[1-9]|1[0-2])(?=\\s+[а-я]{3})|(?:('+N()+')\\s+)?(день|дня|дней|суток|неделю|недели|недель)\\s+назад)';
+ let m=new RegExp('^(?:(?:и|а|ну|еще|запиши|добавь|отметь)\\s+)*'+day+'[\\s,:—–-]+(.+)$').exec(t),x;
+ if(m)x=m[9];else{m=new RegExp('^(.+?)[\\s,]+'+day+'$').exec(t);if(!m)return null;x=m[1];m=[m[0],...m.slice(2)];}
+ const [,late,wd,num1,mon,num2,mon2,many,unit]=m;
+ if(!digits(x)||new RegExp(B+'(?:'+LATER+'|'+SHALL+')'+E).test(x))return null;
+ x=TIDY(x.replace(/^(?:(?:я|был[аои]?|сделан[аоы]?|у меня)\s+)+/,''));
+ const done=DID.test(x),put=on=>{const r=inner(on+(done?' ':' делал ')+x,{...ctx,pending:null});return r.kind==='s12_past'?r:null;};
+ if(!done&&!recordOf(x,{...ctx,active:null,history:{}})?.exerciseId)return null;
+ if(new RegExp('^и\\s+(?:в\\s+|во\\s+)?(?:'+WD+')'+E).test(x))return say('В сегодняшнюю тренировку не записал. Чтобы добавить за другой день, назови его: «вчера '+x.replace(/^и\s+(?:(?:в|во)\s+)?\S+\s+/,'')+'».','whichday');
+ if(wd)return /^прошл/.test(late||'')||done?put((wd==='вторник'?'во ':'в ')+wd):/^(?:следующ|будущ|ближайш)/.test(late||'')?toPlan(wd):which(wd,x,ctx);
+ const now=nowDay(ctx),Y=new Date(now).getUTCFullYear(),M=new Date(now).getUTCMonth();let at=null;
+ if(unit){const k=many?num(many):1;if(!(k>0)||k%1)return null;at=now-k*(/^недел/.test(unit)?7:1)*DAYMS;}
+ else{
+  const d=+(num1||num2),mo=mon?MONS.findIndex((w,i)=>i===4?/^ма[яй]$/.test(mon):mon.startsWith(w)):mon2?mon2-1:null;if(!d||d>31||mo===-1)return null;
+  const all=(mo==null?[M-1,M,M+1].map(k=>Date.UTC(Y,k,d)):[Y-1,Y,Y+1].map(k=>Date.UTC(k,mo,d))).filter(k=>new Date(k).getUTCDate()===d);
+  const was=Math.max(...all.filter(k=>k<=now)),will=Math.min(...all.filter(k=>k>now));at=!done&&will-now<=60*DAYMS&&will-now<now-was?will:was;if(!isFinite(at))return null;
+ }
+ const on=unit&&at===now-DAYMS?'вчера':unit&&at===now-2*DAYMS?'позавчера':onDate(at);
+ return at>now?toPlan(on):at===now?recordOf(x,ctx):put(on);
+}
 function ahead(t,ctx){
  if(asks(t)||ctx.pending||!digits(t))return null;
  /* «мечтаю подтянуться 20 раз», «в планах бег 10 километров» */
  const dream=/^(?:(?:я|а|ну|и|у меня|моя|мои|когда-нибудь)\s+)*(?:мечтаю|мечта|в планах|планы|когда-нибудь)[\s,:—–-]+(.+)$/.exec(t);
  if(dream)return recordOf(noun(dream[1]),{...ctx,active:null,history:{}})?.exerciseId?LATERSAY:null;
- /* «в пятницу жим 80 на 8» — без «жал» и «буду» непонятно, о прошлой пятнице речь или о следующей: один вопрос, в сегодня не пишется */
- const bare=new RegExp('^(?:(?:и|а|ну)\\s+)*(?:'+ONDAY+')[\\s,:—–-]+(.+)$').exec(t);
- if(bare&&!DID.test(bare[2])&&!new RegExp('^(?:(?:я|мне|нам|был[аои]?|сделан[аоы]?|'+SHALL+')\\s|'+LATER+')').test(bare[2])&&!/(?:^|\s)(?:сегодня|сейчас|вчера)(?:\s|$)/.test(t)){
-  const r=recordOf(bare[2],{...ctx,active:null,history:{}}),on=(bare[1]==='вторник'?'во ':'в ')+bare[1];
-  if(r?.exerciseId&&!r.next&&r.sets?.length)return {kind:'ask',question:'Это уже сделано или план?',picks:[['Сделано '+on,on+' делал '+bare[2]],['План на '+bare[1],'запланируй тренировку на '+bare[1]]],pending:null};
- }
  const put=/^(?:(?:и|а|ну|пожалуйста)\s+)*(?:запланируй|запланировать|поставь|внеси|добавь)\s+/.exec(t),m=re(LATER).exec(t)||new RegExp(B+ONDAY+(put?E:'(?=\\s+(?:я\\s+)?(?:'+SHALL+')'+E+')')).exec(t);if(!m)return null;
  const when=/завтра/.test(m[0])?m[0]:m[1]||null;
  if(put){   // «запланируй бег 5 километров на завтра»: в расписание, а не в сделанное
@@ -18418,7 +18466,7 @@ function ahead(t,ctx){
  if(before&&digits(before)&&!digits(x))return null;                                             // «жим 80 на 8, завтра отдыхаю»
  const r=recordOf(x,{...ctx,active:null,history:{}});if(!r)return null;
  if(before&&digits(before)){const now=recordOf(before,ctx);if(!now)return null;now.also='План на будущее не записал.';return now;}   // «жим 80 на 8, завтра бег 5 километров»
- return when?{kind:'ask',question:'Это на '+when+', в тренировку не записал. Поставить тренировку в расписание?',picks:[['Поставить','запланируй тренировку на '+when],['Не надо','ничего не надо']],pending:null}:LATERSAY;
+ return when?toPlan(when):LATERSAY;
 }
 const DIDIT='я|с?делал[аи]?|выполнил[аи]?|был[аои]?|взял[аи]?|поставил[аи]?|сегодня|пошел|пошла|решил[аи]?|сделать';
 function instead(t,ctx){
@@ -18538,9 +18586,9 @@ const NOWDAY=re('сегодня|сейчас|теперь|(?:в|на)\\s+это�
 function olden(t,ctx){
  if(asks(t)||ctx.pending)return null;
  t=t.replace(/^((?:(?:я|а|ну|и)\s+)*)(?:в среднем|как правило) (?=(?:я\s+)?(?:жму|бегаю|приседаю|тяну|плаваю|делаю|подтягиваюсь|отжимаюсь|хожу|поднимаю|прохожу|пробегаю))/,'$1обычно ');
- oldTimes=oldTimes||re('(?:(?:в|на)\\s+)?(?:поза)?(?:прошл|предыдущ)[а-я]+\\s+(?:раз|тренировк[а-я]+|недел[а-я]+|месяц[а-я]*|год[а-я]*|весной|осенью|зимой|летом)|на\\s+той\\s+неделе|в\\s+том\\s+(?:месяце|году)|(?:(?:'+N()+'|пару|несколько|полтора)\\s+)?(?:недел[а-я]+|месяц[а-я]*|год[а-я]*|лет|полгода|дн[а-я]+|день)\\s+назад'
+ oldTimes=oldTimes||re('(?:(?:в|на)\\s+)?(?:поза)?(?:прошл|предыдущ)[а-я]+\\s+(?:раз|тренировк[а-я]+|недел[а-я]+|месяц[а-я]*|год[а-я]*|весной|осенью|зимой|летом)|на\\s+той\\s+неделе|в\\s+том\\s+(?:месяце|году)|в\\s+(?:январе|феврале|марте|апреле|мае|июне|июле|августе|сентябре|октябре|ноябре|декабре)|(?:(?:'+N()+'|пару|несколько|полтора)\\s+)?(?:недел[а-я]+|месяц[а-я]*|год[а-я]*|лет|полгода|дн[а-я]+|день)\\s+назад'
   +'|раньше(?!\\s+(?:обычн|времени|срока|чем|на\\s))|обычно|когда-то|в\\s+(?:юности|молодости|детстве|школе|институте|универе|университете|армии)|до\\s+(?:травмы|отпуска|болезни|перерыва)|недавно(?=\\s+(?:я\\s+)?(?:по|с|при|вы|про)?(?:жал|делал|присед|тянул|бегал|бежал|плавал|поднимал|отжимал))');
- const m=oldTimes.exec(t);if(!m||/(?:^|\s)(?:как|и|чем|против|после|с|не)\s+$/.test(t.slice(0,m.index)))return null;   // «сделал как в прошлый раз» — подход сегодняшний
+ const m=oldTimes.exec(t)||NOWDAY.test(t)&&new RegExp(B+'(?:(?:в|во)\\s+прошл[а-я]+\\s+(?:'+WDAY+')|\\d{1,2}(?:-?(?:е|го))?\\s+(?:'+MONTH+'))'+E).exec(t);if(!m||/(?:^|\s)(?:как|и|чем|против|после|с|не)\s+$/.test(t.slice(0,m.index)))return null;   // «сделал как в прошлый раз» — подход сегодняшний
  const put=day=>t.slice(0,m.index)+day+t.slice(m.index+m[0].length);
  const named2=(x,c)=>named(x.replace(/\d+(?:[.,]\d+)?/g,' '),c);
  if(NOWDAY.test(put(' '))){
@@ -18554,7 +18602,7 @@ function olden(t,ctx){
  const r=inner(put(n===2?'позавчера':'вчера'),{...ctx,history:{}});if(r.kind!=='s12_past'||!r.record?.exerciseId)return null;
  if(n===1||n===2)return r;
  const id=r.record.exerciseId,s=r.record.sets?.[0]||{};if(/(?:раз|тренировк[а-я]+)$/.test(m[0]))return {kind:'history',exerciseId:id,ask:'last'};
- return say('В сегодняшнюю тренировку не записал. Чтобы добавить за другой день, назови его: «в пятницу '+nameOf(ctx,id).toLowerCase()+(s.weight>0&&s.reps>0?' '+show(s.weight)+' на '+s.reps:s.reps>0?' '+s.reps+' раз':s.distance>0?' '+(s.distance%1000?s.distance+' м':s.distance/1000+' км'):s.seconds>0?(s.seconds%60?' '+s.seconds+' секунд':' '+s.seconds/60+' минут'):'')+'».','whichday');
+ return say('В сегодняшнюю тренировку не записал. Чтобы добавить за другой день, назови его: «вчера '+nameOf(ctx,id).toLowerCase()+(s.weight>0&&s.reps>0?' '+show(s.weight)+' на '+s.reps:s.reps>0?' '+s.reps+' раз':s.distance>0?' '+(s.distance%1000?s.distance+' м':s.distance/1000+' км'):s.seconds>0?(s.seconds%60?' '+s.seconds+' секунд':' '+s.seconds/60+' минут'):'')+'».','whichday');
 }
 /* «исправь вчерашний жим на 70», «на прошлой тренировке жим был 82,5»: прежнее число не названо — бот покажет подходы и спросит, в каких исправить */
 function loneFix(t,ctx){
@@ -18682,6 +18730,11 @@ function agenda(t,ctx){
  return r.kind==='s4_schedule'?(/сколько/.test(t)?{kind:'s15_agenda',schedule:r}:r):null;
 }
 /* «что было на тренировке в понедельник»: прошедшее время — журнал, а не расписание */
+/* «что я делал 20 декабря», «что было в прошлую пятницу» — журнал того дня, как и на «что я делал вчера», а не «в справочнике нет: декабря» */
+function thatDay(t){
+ const m=new RegExp('^(?:(?:а|ну|и|скажи|покажи|напомни)[\\s,]+)*что\\s+(?:(?:я|у меня|там|тогда)\\s+)*(?:с?делал[аи]?|был[оаи]?)\\s+(?:(?:за|в|во)\\s+)?('+DAY+')[\\s?.!]*$').exec(t);
+ return m&&/прошл|\d/.test(m[1])?{...question(),asked:'что я делал '+inDay(m[1])}:null;
+}
 function openDay(t,ctx){
  const been=!ctx.pending&&/^(?:(?:а|ну|и|скажи|напомни)[\s,]+)*(?=.*(?:(?<![а-я])ли(?![а-я])|\?))(?=.*(?<![а-я])(?:был[аои]?|тренировался|тренировалась|занимался|занималась|ходил[аи]?)(?![а-я]))(?=.*(?<![а-я])(?:тренировк[аиуе]|зал[еу]?|спортзал[еу]?|тренировал[а-я]+|занимал[а-я]+)(?![а-я]))/.test(t)&&!/\d|чем|почему|сколько|какая|какой|когда|как /.test(t);
  if(been){   // «была ли у меня тренировка вчера», «был ли я в зале в субботу» — запись того дня или «тренировок в журнале нет»
@@ -18695,9 +18748,9 @@ function openDay(t,ctx){
  if(prev&&!ctx.pending&&!(/раз(?:\s+(?:в (?:спорт)?зале|на тренировке))?[\s?.!]*$/.test(t)&&(ctx.active||/^(?:(?:а|ну|и)\s+)*как(?![а-я])/.test(t)))&&!named(t.replace(re(TRAIN+'|(?:поза|пред)?(?:прошл|последн)[а-я]+','g'),' '),{...ctx,active:null}))return /^(?:поза|пред)/.test(prev[1])?{kind:'s15_last',back:1}:{kind:'s10_status',what:'last',exerciseId:null};
  if(FUTURE.test(t)||!/^(?:(?:а|ну|и|скажи|покажи|напомни)[\s,]+)*(?:что|какая|какие|какой|чем|как|сколько)(?![а-я])/.test(t))return null;
  const amount=/(?:^|\s)сколько(?![а-я])/.test(t)&&(DID.test(t)||/(?:^|\s)(?:длил[а-я]+|шла|был[аи]? (?:в зале|на тренировке))(?![а-я])/.test(t))||/(?:^|\s)как(?:ой|им) вес(?:ом)?(?![а-я]).*(?<![а-я])(?:брал|делал|жал|приседал|тянул|поднимал|был)[аи]?(?![а-я])/.test(t);   // «сколько я пробежал в воскресенье»: подходы того дня
- if(!amount&&!/(?:был[аои]?|делал[аи]?|сделал[аи]?|тренировал[а-я]*|занимал[а-я]*|прошл[аоу]|прошел|натренировал[аи]?)(?![а-я])/.test(t))return null;
+ if(!amount&&!/(?:был[аои]?|делал[аи]?|сделал[аи]?|качал[аи]?|тренировал[а-я]*|занимал[а-я]*|прошл[аоу]|прошел|натренировал[аи]?)(?![а-я])/.test(t))return null;
  const day=new RegExp(B+'(?:(?:в|во|за)\\s+)?('+DAY+')'+E).exec(t);if(!day)return null;
- const left=t.replace(day[0],' ');if(amount?/(?:калори|ккал|белк|воды|сна|спал|съел|выпил)/.test(t):!re(TRAIN+'|делал[аи]?|сделал[аи]?').test(left)||named(left.replace(re(TRAIN+'|прош[а-я]+','g'),' '),{...ctx,active:null}))return null;
+ const left=t.replace(day[0],' ');if(amount?/(?:калори|ккал|белк|воды|сна|спал|съел|выпил)/.test(t):!re(TRAIN+'|делал[аи]?|сделал[аи]?|качал[аи]?').test(left)||named(left.replace(re(TRAIN+'|прош[а-я]+|качал[аи]?','g'),' '),{...ctx,active:null}))return null;
  // «что я делал вчера» без слова о тренировке — общий журнал трёх приложений, как и «что я делал сегодня»
  if(/^\s*(?:(?:а|ну|и|скажи|покажи|напомни)[\s,]+)*что\s+я\s+делал[аи]?(?:\s+(?:утром|днем|вечером|ночью|весь день))?[\s?.!]*$/.test(left))return null;
  const ref=dayRef(day[1],ctx);return ref?{kind:'s15_day',...ref}:null;
@@ -19044,15 +19097,15 @@ const WRONG=/^(?:(?:ой|а|ну|но|да|это|бот|ты|опять|сно�
 /* Шаги по порядку. Второе значение — какие уже узнанные команды прежних пачек шаг может перебить; true — фраза узнаётся целиком,
    сверять не с чем. Остальные шаги берут только то, что прежние пачки не поняли или приняли за подход. */
 const WEAK=['refuse','offer','help','ask','notFound','record','plan','empty'];
-const STEPS=[[instead,true],[alien,true],[ahead,true],[best,true],[again,['history','s10_status']],[canYou,['s2_setDone','remove','undo','history','s4_dynamics','s4_schedule','s10_status']],[cancel,['undo']],[reps,['s10_status']],[ways,['s10_status','s11_say']],[waiting,true],[here,true],[agree,true],[much,true],[wrong,true],[oops,['edit','s9_metrics']],[(t,ctx)=>total(t,{...ctx,plain:true}),['copy']],[how,true],[loaded,[]],[relative,['edit']],[row,[]],[was,['edit']],[closed,true],[meter,['s8_pulse','s9_metrics']],[brief,true],[feeling,true],[pain,[]],[when,['edit','s9_metrics','rest','editTime']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[olden,['s15_last']],[past,['s3_addPast']],
- [recordAsk,['s10_status']],[wish,[]],[division,[]],[paces,['edit']],[bodyOnly,[]],[muscles,[]],[growth,[]],[lastTime,['s10_status','history','s11_say']],[period,['s10_status','s2_setDone','s3_counter']],[agenda,['schedule']],[openDay,['s4_schedule','s2_setDone','s10_status','history']],[rule,t=>/фунт|паунд/.test(t)?['s6_metric']:[]],[daily,['s4_repeat']],
+const STEPS=[[chosen,true],[instead,true],[alien,true],[manyDays,true],[dated,true],[ahead,true],[best,true],[again,['history','s10_status']],[canYou,['s2_setDone','remove','undo','history','s4_dynamics','s4_schedule','s10_status']],[cancel,['undo']],[reps,['s10_status']],[ways,['s10_status','s11_say']],[waiting,true],[here,true],[agree,true],[much,true],[wrong,true],[oops,['edit','s9_metrics']],[(t,ctx)=>total(t,{...ctx,plain:true}),['copy']],[how,true],[loaded,[]],[relative,['edit']],[row,[]],[was,['edit']],[closed,true],[meter,['s8_pulse','s9_metrics']],[brief,true],[feeling,true],[pain,[]],[when,['edit','s9_metrics','rest','editTime']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[olden,['s15_last']],[past,['s3_addPast']],
+ [recordAsk,['s10_status']],[wish,[]],[division,[]],[paces,['edit']],[bodyOnly,[]],[muscles,[]],[growth,[]],[lastTime,['s10_status','history','s11_say']],[period,['s10_status','s2_setDone','s3_counter']],[agenda,['schedule']],[thatDay,['history']],[openDay,['s4_schedule','s2_setDone','s10_status','history']],[rule,t=>/фунт|паунд/.test(t)?['s6_metric']:[]],[daily,['s4_repeat']],
  [programs,['s9_goals','s3_createProgram','schedule']],[pick,['s9_describe']],[others,['s12_past']],[vague,[]]];
 const keep=(r,ctx)=>{const e=current(ctx),s=last(e);if(r.kind==='nextWeight'&&s?.weight>0)nextUp={id:e.id,weight:Math.round((s.weight+r.delta)*100)/100,after:e.sets.filter(x=>x.done).length};return r;};
 bot.parse=function(text,ctx={}){
  if(ctx.noCommands||ctx.spoken)return inner(text,ctx);
  let t=low(text);
  if(!t||new RegExp(W().intents.health.replaceAll('\\b',B),'u').test(bot.clean(t)))return inner(text,ctx);   // острая жалоба — раньше всего
- const told=[],u=units(t,told);if(u!==t)text=t=u;
+ const told=[],u=units(agoDay(dayWords(t),ctx),told);if(u!==t)text=t=u;
  const x=times(clock(order(t),ctx),ctx).replace(/(?<![а-я])между ними(?![а-я])/g,'между подходами');if(x!==t)text=t=x;
  let r=null;
  for(const [step,over] of STEPS){const x=step(t,ctx,text);if(!x)continue;if(over===true)return keep(x,ctx);r=r||inner(text,ctx);if(WEAK.includes(r.kind)||(typeof over==='function'?over(t):over).includes(r.kind))return keep(x,ctx);}
@@ -20153,7 +20206,7 @@ window.HappyChatSelect={attach:attach};
   for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
   const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets})),templateId:state.active.templateId||null,program:!!state.active.templateId}:null;
   const programs=(typeof templates==='function'?templates():[]).filter(t=>t&&t.id&&t.title).map(t=>({id:t.id,title:t.title}));
-  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null,asked,program:window.SportBotExtra?.programNow?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
+  return {today:dayNow(),library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null,asked,program:window.SportBotExtra?.programNow?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
  }
  function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
  function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
@@ -20253,7 +20306,7 @@ window.HappyChatSelect={attach:attach};
   // беда (вред себе, насилие, признаки инсульта, кровь не останавливается) — раньше любых подходов и вопросов: общий текст помощи с номером
   if(action.kind!=='health'){const help=helpText(text);if(help){bubble(help);return;}}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
-  if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague))ctx.pending=pending=null;
+  if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague||ctx.pending.field==='either'))ctx.pending=pending=null;
   asked=BOT.LOOKS.has(action.kind)?{text,action}:['refuse','offer','ask'].includes(action.kind)&&asked&&!asked.late?{...asked,late:true}:null;   // «а в пятницу?», «а присед?» — только сразу после вопроса (bot/commands-s15.js)
   if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.(action.kind);   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
