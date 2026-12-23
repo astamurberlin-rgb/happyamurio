@@ -6252,7 +6252,6 @@ var MealBot=(function(){
     /* «сколько калорий в 100 г риса?» — вопрос о продукте, а не об итоге дня: ответ из базы, в дневник ничего не идёт */
     if(m.kind!=='photo'&&!m.inbox){ var ta=trainAsk(ORIG.trim()); if(ta) return ta }
     if(m.kind!=='photo'&&!m.inbox){ var ja=journalAsk(ORIG.trim()); if(ja) return ja }   // «как я спал», «была ли тренировка», «что было вчера» — из журналов Day и Sport (21.12.2026)   // «хватит ли белка на силовую», «можно ли уже тренироваться» — из дневника и замеров (17.12.2026)
-    if(m.kind!=='photo'&&!m.inbox&&!m.comp){ var kr=knowRule(ORIG.trim()); if(kr) return kr }   // «как недосып влияет на аппетит» — знания правил с источниками (shared/happy-know.js, 21.12.2026)
     if(m.kind!=='photo'&&!m.inbox){ var ck=cookAsk(ORIG.trim(),asked); if(ck) return ck }   // «сколько варить гречку» — справочник готовки
     if(m.kind!=='photo'&&!m.inbox){ var nq=nutrAsk(ORIG.trim()); if(nq) return nq;
       if(actRx((window.HappyMealSpeechData.nutrient_own||{}).lack_other).test(ORIG.trim())) return offTopic() }   // «мне не хватает сна» — не еда и не вещество (22.12.2026)
@@ -6261,10 +6260,15 @@ var MealBot=(function(){
     if(/сколько\s+(я\s+)?(уже\s+|сегодня\s+|всего\s+)*(калори|ккал|набрал|съел)/.test(ORIG)||/(калори\S*|ккал)\s+(я\s+)?(уже\s+)?(набрал|съел|за сегодня|сегодня)/.test(ORIG)) return todayTotals();
     if(/что\s+(я\s+)?(уже\s+|сегодня\s+)*(записал|записано|съел|ел)(\s|$)/.test(ORIG)||/^(покажи|что)\s+(записи|день|записано|за сегодня)/.test(ORIG)) return todayList();
     if(/(список|чего)\s+(недостающ|не хватает|нет в базе)|что\s+не\s+нашел|ненайденн/.test(bare)&&!/(^|\s)(эт(ому|ой)|блюд\S*|рецепт\S*)(\s|$)/.test(bare)) return missShow();
-    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&!/\d/.test(bare)){ var kg=knowGap(chat,ORIG.trim()); if(kg) return kg }   // вопрос вне знаний правил: не запись; ответ модели или «пока не знаю» (Астамур 21.12.2026)
     var opq=typeof MealOwnProduct!=='undefined'&&!m.inbox&&(MealOwnProduct.request(m.text)||m.text!==bare&&MealOwnProduct.request(bare));
     if(opq&&opq.dish) return p('Своё блюдо собирается в чате «Рецепт»: продиктуй состав, например «салат: огурец 150 г, помидоры 200 г, ложка масла», и сохрани в «Мои рецепты».')+chips([['recipechat:x','Открыть «Рецепт»']]);
     if(opq&&opq.how&&typeof MealOwnProductFlow!=='undefined'&&MealOwnProductFlow) return p(esc(portionData.own_product.how_reply))+chips([['st:own:@start','Завести продукт']]);
+    /* Meal 34.110 · знания и «пока не знаю» — после справки о приложении и ответов из данных: «что ты умеешь», «куда записать вес» —
+       справка; «сколько белка в миндале» — числа продукта; знания — только на вопрос (Д153-01, «банан съел…» — запись), 23.12.2026 */
+    if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped){ var hp1=appHelp(m.text); if(hp1) return hp1+(S.pend.length?askHTML(S):'') }
+    if(m.kind!=='photo'&&!m.inbox&&!m.comp&&window.HappyKnow&&HappyKnow.isQuestion(ORIG.trim(),true)){ var kr=knowRule(ORIG.trim()); if(kr) return kr }   // «как недосып влияет на аппетит» — знания правил с источниками (shared/happy-know.js, 21.12.2026)
+    var QLEAD=/^(сколько|почему|зачем|как|какой|какая|какие|чего|чем|можно ли|посоветуй|что лучше)(\s|$)/;   // такой вопрос разбирается ниже: о еде — «пока не знаю» или модель, не о еде — короткий отказ (23.12.2026)
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&!/\d/.test(bare)&&!QLEAD.test(bare)){ var kg=knowGap(chat,ORIG.trim()); if(kg) return kg }   // вопрос вне знаний правил: не запись; ответ модели или «пока не знаю» (Астамур 21.12.2026)
     /* Meal 34.52 · «рис вместо гречки», «да не, рис вместо гречки, гречки не было» — новое названо первым; если рис только что добавлен
        поправкой «нет, рис», эта порция убирается, а рис встаёт на место гречки с её весом (Астамур, 02.12.2026) */
     var rv=!m.inbox&&bare.match(/^(?:(?:да|ну|ой|нет|не|так)[\s,.!]+)*([а-яё][^,]*?)\s+вместо\s+([а-яё][^,]*?)(?:\s*[,.!].*)?$/);
@@ -6336,12 +6340,13 @@ var MealBot=(function(){
       }
       return deferred(why[1]);
     }
-    if(asked||/^(сколько|почему|зачем|как|какой|какая|какие|чего|чем|можно ли|посоветуй|что лучше)(\s|$)/.test(bare)){
+    if(asked||QLEAD.test(bare)){
       /* вопрос без единого слова о еде («какая погода завтра») — не по теме: короткий отказ. Разбор хлеба и круп 22.11.2026 */
       var QW=/^(сколько|почему|зачем|как|какой|какая|какие|какое|чего|чем|можно|посоветуй|что|лучше|для|при|без)$/, qf=false;
       try{ qf=work.split(/[^а-яёa-z0-9-]+/).filter(function(w){ return w.length>2&&!QW.test(w) }).some(function(w){
         var l=(parseText(w).lines||[])[0]; if(!l) return false; if(l.fid&&l.st==='ok') return true;
         var st=norm(w).slice(0,4); return (l.alts||[]).some(function(id){ return FOODS[id]&&norm(FOODS[id].n).indexOf(st)===0 }) }) }catch(e){ qf=true }
+      if(qf&&m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&!/\d/.test(bare)){ var kg2=knowGap(chat,ORIG.trim()); if(kg2) return kg2 }   // вопрос о еде вне знаний правил — модель или «пока не знаю» (Астамур 21.12.2026)
       return qf?deferred('вопрос о питании'):offTopic();
     }
     var multi=tt.hits.length>1, clauses;
