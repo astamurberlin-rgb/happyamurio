@@ -66,6 +66,9 @@ with sync_playwright() as p:
     check("свайп влево — время, а не выбор", not picking())
     hold()
     check("подержал сообщение — выбор, строка ввода спрятана", picking() and not typing())
+    check("«Готово» и «Очистить переписку» — не под перепиской, чёрточки под ними нет", page.evaluate(
+        """()=>{const q=s=>document.querySelector(s),h=q('#sport-chat .hcsHead').getBoundingClientRect(),g=q('#sport-chat>.grip');return h.height>0
+          &&q('#sport-chat .sc-thread').getBoundingClientRect().top>=h.bottom-1&&(getComputedStyle(g).visibility==='hidden'||getComputedStyle(g).display==='none')}"""))
     tap(-1)
     check("снял последнюю галочку — чат обычный", not picking() and typing() and end())
     hold()
