@@ -385,7 +385,7 @@ var MealBot=(function(){
      «зелёная редька с гранатом, салат» — если в базе есть одно блюдо со всеми этими словами */
   var J_INS=/^[а-я-]{3,}(?:ой|ей|ом|ем|ами|ями|ью)$/, J_ADJ=/^[а-я-]{3,}(?:ым|им|ой|ей|ыми|ими)$/,
       J_GEN=/^(масла|соли|сахара|сыра|мяса|лука|чеснока|молока|майонеза|сметаны|кожи|костей|глютена|лактозы|яиц|яйца|соуса|заправки|сливок|меда|жира|хлеба|начинки|глазури|крема|перца|специй|сиропа|курдюка|кетчупа|горчицы|зелени|укропа|кинзы|петрушки|орехов|изюма|фундука|сала|теста|риса|картошки|картофеля|грибов|кофеина)$/,
-      J_DESC=/^(обжарен|жарен|поджарен|варен|отварн|тушен|запечен|печен|копчен|солен|малосол|маринов|сушен|вялен|свеж|домашн|охлажд|горяч|тепл|холодн|все$|весь$|вся$)/,
+      J_DESC=/^(обжарен|жарен|поджарен|варен|отварн|тушен|запечен|печен(?=[ыоау])|копчен|солен|малосол|маринов|сушен|вялен|свеж|домашн|охлажд|горяч|тепл|холодн|все$|весь$|вся$)/,
       J_KIND=/^(салат|суп|супчик|каша|кашка|напиток|десерт|блюдо|пирог|бульон|рагу|запеканк|закуск|соус)/,
       J_MARK=/[¶⊗⊖▽◇△]/;
   function instrList(C){ var w=C.split(' '), a=w[0]||'', b=w[1]||'';
@@ -552,7 +552,8 @@ var MealBot=(function(){
     if(sz){ if(!new RegExp(CUP).test(t)) o.size=/^(маленьк|небольш)/.test(sz[1])?'маленький':/^средн/.test(sz[1])?'средний':'большой'; t=t.replace(sz[0],' ') }
     o.noUnit=!t.trim().split(/\s+/).some(function(w){ return kindOf(w)==='U' });
     /* «борщ без сметаны», «чурчхела без фундука», «мамалыга без сыра»: чего нет в блюде, того в нём и не ищем; блюдо, где оно есть, не подходит (22.11.2026).
-       «Без масла», «без сахара», «без кожи», «без соуса» — как раньше: такие варианты в базе так и названы. «Без мяса» — тоже как раньше */
+       «Без масла», «без сахара», «без кожи», «без соуса» — как раньше: такие варианты в базе так и названы. «Без мяса», «без глютена» — lacksFix */
+    var lk=SP&&LIVE?LIVE.lacks(t.trim()):null; if(lk){ o.lacks=lk; if(lk.plain) t=' '+lk.text+' ' }
     if(SP){ var wo=[], two=t.replace(/(^|\s)без\s+((?:[а-я-]+(?:ого|его|ой|ей|ых|их)\s+)?)([а-я-]{3,})(?=\s)/g,function(m,a,adj,x){
         if(typeof COND_W!=='undefined'&&(COND_W.test(x)||adj&&COND_W.test(adj.trim()))||/^(мяс|рыб|овощ|фрукт|ягод|молоч|животн|глютен|лактоз|кофеин|газ|добав)/.test(x)) return m;
         wo.push(woStem(x)); return a+' ' });
@@ -961,6 +962,7 @@ var MealBot=(function(){
             if(cl.length===1){ l.fid=cl[0]; l.st='ok'; l.g=gramsFor(l.fid,l.q,l.u) }
           }
         }
+        if(c.lacks) lacksFix(l,c.lacks);
         if(c.cookDish) l.cookDish=true;
         if(SP){ var e0=EATEN; if(c.cookDish||inDish(l,c)) EATEN=true; rawNow(l,fw,c.comp); methodFix(l,fw); EATEN=e0 }   // блюдо в соусе — готовое, а не сырое
         if(SP) speechLine(l,c);
@@ -1545,6 +1547,29 @@ var MealBot=(function(){
     return !norm(f.n).split(/[,—(]/).some(function(seg){ var neg=false;
       return seg.split(/[^a-zа-я0-9%]+/).filter(Boolean).some(function(w){ if(w==='без') neg=true;
         return !neg&&wo.some(function(s){ return s.length>=3&&w.indexOf(s)===0&&!(s==='сыр'&&typeof W_RAW!=='undefined'&&W_RAW.test(w)) }) }) });
+  }
+  /* «суп без мяса», «капучино без сахара», «хлеб без глютена»: продукт, в названии которого это есть, не подходит. Берём подходящий из найденных,
+     потом то же блюдо по всей базе; нет ни одного — так и скажем, похожее молча не пишем (карта ситуаций 225) */
+  function lacksFix(l,k){
+    var ok=function(id){ var f=availableFood(id); return !!f&&LIVE.fits(k.rules,f.n) };
+    if(l.st==='none'||(l.fid?ok(l.fid):!l.alts.length||l.alts.every(ok))) return;
+    var asked=!l.fid, good=withVariants(l.alts).filter(ok), p=good.length?null:parseText(k.bare).lines[0];
+    if(p) good=[p.fid].concat(p.alts||[]).filter(function(x,i,a){ return x&&a.indexOf(x)===i&&ok(x) });
+    if(!good.length) good=lacksNamed(k,ok);
+    l.asBefore=l.fav=l.tapFirst=l.generic=false; l.bls=0;
+    if(!good.length){ l.fid=null; l.alts=[]; l.st='none'; l.km=true; l.name+=' без '+k.words.join(' и '); return }
+    if(asked&&good.length>1){ l.alts=good.slice(0,3); return }
+    l.fid=good[0]; l.alts=good.slice(0,4); l.st='ok'; l.picked=good.length>1; l.g=gramsFor(l.fid,l.q,l.u);
+  }
+  /* готовые продукты базы с названными словами («хлеб», «плов»), которые подходят: сначала названные ровно так, потом короче */
+  function lacksNamed(k,ok){
+    var ws=tokensOf(k.bare.replace(FILL,' ')).filter(function(w){ return kindOf(w)==='F' }), out=[], seen={}; if(!ws.length) return out;
+    function add(n,id){ var nw=norm(n).split(/[^a-zа-я0-9%]+/).filter(Boolean);
+      if(!nw.length||seen[n]||/(?:^|[^а-я])(?:сух(?:ой|ая|ое|ие)|сыр(?:ой|ая|ое|ые)|замороженн|неприготовл|полуфабрикат|смесь)/.test(norm(n).replace(/сухие, без глютена, приготовл/,''))||!LIVE.fits(k.rules,n)||!ws.some(function(w){ return sim(w,nw[0])>=1.8 })||!ws.every(function(w){ return nw.some(function(x){ return sim(w,x)>=1.8 }) })) return;
+      seen[n]=1; out.push({id:id,exact:tokensOf(n.split(/[,(—]/)[0].replace(/ без .*$/,'')).length===ws.length?0:1,len:n.length}) }
+    Object.keys(FOODS).forEach(function(id){ var f=FOODS[id]; if(f&&f.n&&MealSources.available(DB,f)) add(f.n,id) });
+    if(typeof BLS!=='undefined'&&BLS&&BLS.f) BLS.f.forEach(function(r){ if(MealSources.codeEnabled(DB,r[0])) add(r[1],'bls:'+r[0]) });
+    return out.sort(function(a,b){ return a.exact-b.exact||a.len-b.len }).map(function(x){ return x.id }).filter(ok).slice(0,4);
   }
   /* блюдо есть в базе — оно в приоритете (решение Астамура 22.11.2026): «праздничный плов с говядиной, нутом и изюмом» — сразу
      «Праздничный плов с говяжьей лопаткой, нутом и изюмом», а не вопрос «какой?». Только когда все слова есть в названии (dishOk) */
@@ -5049,6 +5074,11 @@ var MealBot=(function(){
       night:new Date().getHours()<5,medical:C.answer_medical,food:liveFood,
       /* о чём был прошлый ответ («где много железа» — where); замер тела назван и ни слова о еде */
       context:function(){ var q=S.q; return !q?'':q.kind==='dayQuestion'&&q.base===((actData()||{}).past_days||{}).food_question?'eatenDay':q.kind||'' },
+      /* что человек заказал или собирался съесть: «заказал борщ» и через час «съел». Помним три часа и пока эта еда не записана */
+      later:function(food){ S.soon={food:food,at:m.at?+new Date(m.at):Date.now()} },
+      ordered:function(used){ var z=S.soon, w; if(used) S.soon=null; if(!z||used||(m.at?+new Date(m.at):Date.now())-z.at>108e5) return null;
+        w=tokensOf(nrm(z.food).replace(FILL,' ')).filter(function(x){ return kindOf(x)==='F' })[0];
+        return w&&S.commits.some(function(c){ return !c.undone&&(c.at||0)>=z.at&&c.add.some(function(a){ return words(a.item.fid).concat(tokensOf(nrm(a.item.said||''))).some(function(o){ return sim(norm(w),norm(o))>=1.8 }) }) })?null:z.food },
       measure:function(t){ var tk=nrm(t).trim().split(/[\s?!.,]+/).filter(Boolean), B=bodyData(); return !!B&&!/(?:^|\s)(?:съ|по|до)?(?:ел|кушал|пил|выпил)[аи]?(?=\s|$)/.test(nrm(t))&&tk.some(function(w,i){ return B.places.some(function(x){ return !!bodyAt(tk,i,bodyWords(x.words)) }) }) },
       card:function(t){ return adviceAsk(t)||knowRule(t) },
       nutrition:function(t){ return typeof MealOwnProduct!=='undefined'?MealOwnProduct.nutrition(t):null },
@@ -6084,6 +6114,7 @@ var MealBot=(function(){
       /* «встал в шесть, в семь кофе, вечером устал» — еда сюда, про остальное сказать, где это отмечают (карта ситуаций 123, 124, 191) */
       var liveTail='';
       if(st==null&&!m.dry&&!S.steps){ var as=liveAside(m);
+        if(as&&as.soon.length&&!m.inbox) S.soon={food:as.soon.join(', '),at:m.at?+new Date(m.at):Date.now()};
         if(as&&as.text){ liveTail=liveAsideHTML(as); m=Object.assign({},m,{text:as.text,wake:as.wake,woke:as.woke}) }
         else if(as&&!S.ask&&!S.pend.length&&!S.offer) st=liveAsideHTML(as) }
       if(st==null&&prevQ&&prevQ.kind==='eatenDay'&&S.pend.length&&!m.inbox&&!m.dry&&m.kind!=='photo'){
