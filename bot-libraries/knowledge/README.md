@@ -6,8 +6,10 @@
 Новый вопрос сверять с соседними карточками и с ответами самого Meal, когда вес, рост, цели и дневник заполнены. Вопрос, записанный в базе слово в слово, карточка забирает первой, и числа человека пропадают. Поэтому «что такое ИМТ», «где взять йод», «сколько калия нужно в день» в примеры не берём: на них Meal отвечает сам.
 Карточка о продукте или о чувстве молчит на вопросы о готовке и о самом приложении: «сколько варить», «чем заменить», «как удалить», «как настроить напоминание». Для этого слова в `not` и группа `APP_ASK`, проверяет `check-knowledge.mjs`.
 О ком спрашивают: карточка с нормой взрослого молчит, когда спрашивают для ребёнка, беременной или кормящей (группы `KID_ASK`, `PREG`, `NURSING` в `not`), у них свои карточки. «Из-за ребёнка сплю пять часов» — вопрос о себе, на него отвечает обычная карточка.
+Спрашивают с болезнью: общий совет рассчитан на здоровых взрослых. Карточка, в которой о такой болезни ни слова, молчит (группы `ILL_*` в `not`), отвечает `ill-doctor-med`: с этим вопросом обычно идут к врачу.
+Человека не оцениваем: ни похвалы, ни упрёка, ни приказа. Наблюдение и выбор: «можно начать с малого». Цифре и выводу нужны два источника (Астамур, 17 и 23.12.2026).
 Ответы написаны своими словами. Основа — справочники для населения: госорганы здравоохранения разных стран и подведомственные им учреждения, профилактика страховых компаний. Научные обзоры и позиции профессиональных обществ — подкрепление и цифры. Чужие тексты не копировались.
-Бот берёт один, самый подходящий к вопросу ответ (`shared/happy-knowledge.js`). На «откуда это?» после ответа называет его источники.
+Бот берёт один, самый подходящий к вопросу ответ (`shared/happy-knowledge.js`). На «откуда это?» после ответа называет его источники. С включённым Amurio из пяти похожих ответов нужный выбирает Haiku: `bot-libraries/knowledge/haiku/`.
 Ответы о настроении, стрессе и самочувствии с пометкой «нужна проверка специалистом» ждут проверки психолога или врача. Тревожные фразы («не хочется жить», «мне очень плохо, помогите») справочного ответа не получают: только текст помощи с номером экстренной службы по стране.
 Вопрос о здоровье с симптомами или лекарствами (пометка «вопрос о здоровье») — ответ общий, и в нём есть врач: человек спросил сам. Острые признаки на нагрузке — текст безопасности с номером скорой по стране.
 
@@ -26,9 +28,9 @@
 Что предложить отметить: «подъём тяжёлый» в Amurio Day.
 
 Справочники для населения:
+- CNN, США: [What experts say about exercising when you're tired](https://amp.cnn.com/cnn/2023/01/20/health/exercise-when-tired-wellness) — подтверждает частично
 - AOK (страховая), Германия: [Schlechter Schlaf nach Sport: Wann Training die Nachtruhe stört](https://www.aok.de/pk/magazin/wohlbefinden/schlaf/schlechter-schlaf-nach-sport-wann-training-die-nachtruhe-stoert/) — подтверждает частично
 - DAK (страховая), Германия: [Schlaf dich fit](https://www.dak.de/dak/gesundheit/bewegung-und-sport/regeneration/schlaf-dich-fit-_14182) — подтверждает частично
-- CNN, США: [What experts say about exercising when you're tired](https://amp.cnn.com/cnn/2023/01/20/health/exercise-when-tired-wellness) — подтверждает частично
 Научные источники:
 - Craven J et al. Effects of Acute Sleep Loss on Physical Performance: A Systematic and Meta-Analytical Review. Sports Medicine, 2022. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/35708888/)
 - Fullagar HHK et al. Sleep and athletic performance: the effects of sleep loss on exercise performance, and physiological and cognitive responses to exercise. Sports Medicine, 2015. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/25315456/)
@@ -54,7 +56,7 @@
 
 Умеренная вечерняя тренировка в среднем сну не мешает. Исключение — интенсивная нагрузка, законченная меньше чем за час до сна: засыпание может стать дольше, а сон короче. NHS при бессоннице советует не тренироваться в последние 4 часа перед сном.
 
-Проверено: 23.12.2026.
+Проверено: 21.12.2026.
 
 Что предложить отметить: «пробежка 30 минут» в Amurio Sport.
 
@@ -78,8 +80,8 @@
 - AOK (страховая), Германия: [Schlechter Schlaf nach Sport: Wann Training die Nachtruhe stört](https://www.aok.de/pk/magazin/wohlbefinden/schlaf/schlechter-schlaf-nach-sport-wann-training-die-nachtruhe-stoert/)
 Научные источники:
 - Kredlow MA et al. The effects of physical activity on sleep: a meta-analytic review. Journal of Behavioral Medicine, 2015. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/25596964/)
-- Stutz J et al. Effects of Evening Exercise on Sleep in Healthy Participants: A Systematic Review and Meta-Analysis. Sports Medicine, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/30374942/)
 - Bu et al., BMJ Evid Based Med, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/40664502/)
+- Stutz J et al. Effects of Evening Exercise on Sleep in Healthy Participants: A Systematic Review and Meta-Analysis. Sports Medicine, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/30374942/)
 
 ## Почему после тяжёлой тренировки плохо спится?
 
@@ -135,9 +137,9 @@
 Что предложить отметить: «подъём тяжёлый» в Amurio Day.
 
 Справочники для населения:
+- NHS, Великобритания: [Insomnia](https://www.nhs.uk/conditions/insomnia/) — подтверждает частично
 - AOK (страховая), Германия: [Powernap: Nickerchen für mehr Energie bei der Arbeit](https://www.aok.de/fk/betriebliche-gesundheit/gesunde-pausen-und-erholungsfaehigkeit/powernap-nickerchen-fuer-mehr-energie-bei-der-arbeit/)
 - DAK (страховая), Германия: [Mittagstief: Was gegen die Müdigkeit nach dem Essen hilft](https://www.dak.de/dak/gesundheit/familie-leben/arbeiten/mittagstief_224176)
-- NHS, Великобритания: [Insomnia](https://www.nhs.uk/conditions/insomnia/) — подтверждает частично
 Научные источники:
 - Lovato N, Lack L. The effects of napping on cognitive functioning. Progress in Brain Research, 2010. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/21075238/)
 
@@ -201,7 +203,7 @@
 
 Обычно советуют не есть большую порцию прямо перед сном. Тем, у кого бывает изжога, NHS советует заканчивать есть за 3–4 часа до сна. Если перед сном голодно, лёгкий перекус сну обычно не мешает. В небольших исследованиях рацион с клетчаткой и меньшим количеством сахара и насыщенных жиров был связан с более глубоким сном.
 
-Проверено: 23.12.2026.
+Проверено: 21.12.2026.
 
 Что предложить отметить: «творог 200 г» в Amurio Meal.
 
@@ -246,7 +248,7 @@
 
 Данные смешанные и слабые. В части исследований углеводная еда за несколько часов до сна немного ускоряла засыпание, а в других рацион с большим количеством сахара был связан с более поверхностным сном. Справочники советуют в первую очередь не есть большую порцию прямо перед сном.
 
-Проверено: 23.12.2026.
+Проверено: 21.12.2026.
 
 Что предложить отметить: «творог 200 г» в Amurio Meal.
 
@@ -597,7 +599,7 @@
 
 Можно, если самочувствие нормальное. На тренировках короче часа разницы в результате почти нет, на долгих выносливых еда перед ними помогает. Больше жира натощак во время тренировки сгорает, но за сутки при равных калориях потеря жира одинаковая.
 
-Проверено: 23.12.2026.
+Проверено: 21.12.2026.
 
 Что предложить отметить: «пробежка 30 минут» в Amurio Sport.
 
@@ -1125,8 +1127,8 @@ EFSA называет для взрослых около 2 л воды в ден
 - ACSM (Американский колледж спортивной медицины), брошюра для населения, США: [ACSM Information on Selecting and Effectively Using Hydration for Fitness](https://kennesaw.edu/employee-wellness/docs/acsm-hydration-for-fitness.pdf) — подтверждает частично
 Научные источники:
 - Sawka MN et al. American College of Sports Medicine position stand. Exercise and fluid replacement. Medicine & Science in Sports & Exercise, 2007. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/17277604/)
-- Thomas DT, Erdman KA, Burke LM. American College of Sports Medicine Joint Position Statement. Nutrition and Athletic Performance. Medicine & Science in Sports & Exercise, 2016. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/26891166/)
 - Barnes et al., J Sports Sci, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/31230518/)
+- Thomas DT, Erdman KA, Burke LM. American College of Sports Medicine Joint Position Statement. Nutrition and Athletic Performance. Medicine & Science in Sports & Exercise, 2016. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/26891166/)
 
 ## Как понять обезвоживание и как оно влияет на тренировку?
 
@@ -1318,8 +1320,8 @@ EFSA называет для взрослых около 2 л воды в ден
 - Australian Institute of Sport (государственный), Австралия: [Isolated Protein Supplement](https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/isolated-protein-supplement2) — подтверждает частично
 Научные источники:
 - Jäger R et al. International Society of Sports Nutrition Position Stand: protein and exercise. Journal of the International Society of Sports Nutrition, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28642676/)
-- Kerksick CM et al. International society of sports nutrition position stand: nutrient timing. Journal of the International Society of Sports Nutrition, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28919842/)
 - Paterson et al., J Int Soc Sports Nutr, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/42897977/)
+- Kerksick CM et al. International society of sports nutrition position stand: nutrient timing. Journal of the International Society of Sports Nutrition, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28919842/)
 
 ## Какие добавки можно принимать вместе?
 
@@ -1372,14 +1374,14 @@ EFSA называет для взрослых около 2 л воды в ден
 Что предложить отметить: «тревожность слегка» в Amurio Day.
 
 Справочники для населения:
-- Techniker Krankenkasse (TK), Германия: [Was ist Stressessen, und was lässt sich dagegen tun?](https://www.tk.de/techniker/gesundheit-foerdern/gesunde-ernaehrung/essen-und-wissen/essen-und-psyche-2119986) — подтверждает частично
-- Mind (благотворительная организация), Великобритания: [Signs and symptoms of stress](https://www.mind.org.uk/information-support/types-of-mental-health-problems/stress/signs-and-symptoms-of-stress/) — подтверждает частично
 - Cambridge University Hospitals (NHS), Великобритания: [A brief guide to tackling emotional eating](https://www.cuh.nhs.uk/patient-information/a-brief-guide-to-tackling-emotional-eating/)
 - Harvard Health Publishing, США: [How to curb your stress eating](https://www.health.harvard.edu/diet-and-nutrition/how-to-curb-your-stress-eating)
+- Techniker Krankenkasse (TK), Германия: [Was ist Stressessen, und was lässt sich dagegen tun?](https://www.tk.de/techniker/gesundheit-foerdern/gesunde-ernaehrung/essen-und-wissen/essen-und-psyche-2119986) — подтверждает частично
+- Mind (благотворительная организация), Великобритания: [Signs and symptoms of stress](https://www.mind.org.uk/information-support/types-of-mental-health-problems/stress/signs-and-symptoms-of-stress/) — подтверждает частично
 Научные источники:
 - Adam TC, Epel ES. Stress, eating and the reward system. Physiology & Behavior, 2007. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/17543357/)
-- Spiegel K et al. Brief communication: Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite. Annals of Internal Medicine, 2004. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/15583226/)
 - Smith et al., Int J Environ Res Public Health, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/36768088/)
+- Spiegel K et al. Brief communication: Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite. Annals of Internal Medicine, 2004. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/15583226/)
 
 ## Как уснуть, когда в голове крутятся мысли?
 
@@ -2115,7 +2117,7 @@ EFSA называет для взрослых около 2 л воды в ден
 
 Быстрая ходьба — около 5 км/ч, когда получается говорить, но не петь, — это умеренная аэробная нагрузка, и она идёт в зачёт 150 минут в неделю. Силовые упражнения она не заменяет: по рекомендациям их добавляют отдельно минимум 2 дня в неделю.
 
-Проверено: 23.12.2026.
+Проверено: 21.12.2026.
 
 Что предложить отметить: «быстрая ходьба 30 минут» в Amurio Sport.
 
@@ -2545,8 +2547,6 @@ EFSA называет для взрослых около 2 л воды в ден
 
 Проверено: 22.12.2026.
 
-Что предложить отметить: «бокал вина» в Amurio Meal.
-
 Справочники для населения:
 - ВОЗ (Европейское бюро), международная: [No level of alcohol consumption is safe for our health](https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health)
 - NHS, Великобритания: [Alcohol support](https://www.nhs.uk/live-well/alcohol-advice/alcohol-support/)
@@ -2555,7 +2555,7 @@ EFSA называет для взрослых около 2 л воды в ден
 
 По данным NHS, плохое настроение бывает у большинства людей и часто проходит за несколько дней или недель. Помогают сон, движение, регулярная еда и разговор с тем, кому доверяешь. Если оно держится дольше двух недель или справляться трудно, это повод обратиться к врачу.
 
-Проверено: 23.12.2026.
+Проверено: 22.12.2026.
 
 Справочники для населения:
 - NHS, Великобритания: [Low mood, sadness and depression](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/)
@@ -2695,7 +2695,7 @@ EFSA называет для взрослых около 2 л воды в ден
 Научные источники:
 - Attaluri et al., Aliment Pharmacol Ther, 2011. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/21323688/)
 
-## Как понять, что не переносишь лактозу? · вопрос о здоровье
+## Как понять, что не переносишь лактозу? · вопрос о здоровье · нужна проверка специалистом
 
 Похоже на непереносимость, если через несколько минут или часов после молочного болит или урчит живот, появляются вздутие, газы, понос или тошнота. Причина в молочном сахаре, лактозе. Многие спокойно переносят около 12 г лактозы, это примерно стакан молока, а в йогурте и твёрдом сыре её меньше, пишет институт NIDDK (США). Есть и безлактозное молоко. Подтверждает непереносимость врач. Совсем исключать молочное без врача или диетолога NHS не советует. Отёк губ, языка или горла после еды — это уже аллергия, нужна скорая.
 
@@ -3042,9 +3042,9 @@ RPE — это оценка усилия по ощущениям, обычно �
 
 Справочники для населения:
 - FDA, США: [Interactive Nutrition Facts Label: Total Fat](https://www.accessdata.fda.gov/scripts/interactivenutritionfactslabel/assets/InteractiveNFL_TotalFat_October2021.pdf)
+- NHS, Великобритания: [Calories in alcohol](https://www.nhs.uk/live-well/alcohol-advice/calories-in-alcohol/)
 - FDA, США: [Interactive Nutrition Facts Label: Protein](https://www.accessdata.fda.gov/scripts/interactivenutritionfactslabel/assets/InteractiveNFL_Protein_October2021.pdf)
 - FDA, США: [Interactive Nutrition Facts Label: Total Carbohydrate](https://www.accessdata.fda.gov/scripts/interactivenutritionfactslabel/assets/InteractiveNFL_TotalCarbohydrate_October2021.pdf)
-- NHS, Великобритания: [Calories in alcohol](https://www.nhs.uk/live-well/alcohol-advice/calories-in-alcohol/)
 
 ## Что такое тоннаж в тренировке?
 
@@ -3079,13 +3079,14 @@ RPE — это оценка усилия по ощущениям, обычно �
 
 ## Что нельзя есть при беременности? · вопрос о здоровье
 
-В списке NHS: сырое и непрожаренное мясо, печень, сырая рыба и суши с ней, сырые моллюски, рыба-меч, непастеризованное молоко, мягкие сыры с плесенью без тепловой обработки. Рыбу холодного копчения сначала хорошо прогревают. Можно суши с готовой рыбой, твёрдый сыр, приготовленные креветки. Кофеина — не больше 200 мг в день, это около двух чашек растворимого кофе. Сёмги и другой жирной рыбы — до двух порций в неделю, тунца — до 4 банок. Алкоголь NHS советует исключить. Личные ограничения подскажет врач.
+В списке NHS: сырое и непрожаренное мясо, печень, сырая рыба и суши с ней, сырые моллюски, рыба-меч, непастеризованное молоко, мягкие сыры с плесенью без тепловой обработки. Рыбу холодного копчения сначала хорошо прогревают. Можно суши с готовой рыбой, твёрдый сыр, приготовленные креветки, а арахис и орехи, если на них нет аллергии. Кофеина — не больше 200 мг в день, это около двух чашек растворимого кофе. Сёмги и другой жирной рыбы — до двух порций в неделю, тунца — до 4 банок. Алкоголь NHS советует исключить. Личные ограничения подскажет врач.
 
 Проверено: 23.12.2026.
 
 Справочники для населения:
 - NHS, Великобритания: [Foods to avoid in pregnancy](https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/)
 - NHS, Великобритания: [Drinking alcohol while pregnant](https://www.nhs.uk/pregnancy/keeping-well/drinking-alcohol-while-pregnant/)
+- NHS, Великобритания: [Food allergies in babies and young children](https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/)
 
 ## Что делать, если ненавидишь своё тело? · вопрос о здоровье · нужна проверка специалистом
 
@@ -3257,9 +3258,9 @@ RPE — это оценка усилия по ощущениям, обычно �
 Проверено: 23.12.2026.
 
 Справочники для населения:
+- NHS, Великобритания: [Others: vitamins and minerals](https://www.nhs.uk/conditions/vitamins-and-minerals/others/)
 - Harvard Health, США: [Putting potassium in perspective](https://www.harvardhealth.org/heart-health/putting-potassium-in-perspective)
 - NIH Office of Dietary Supplements, США: [Potassium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/Potassium-Consumer/)
-- NHS, Великобритания: [Others: vitamins and minerals](https://www.nhs.uk/conditions/vitamins-and-minerals/others/)
 
 ## Чем заменить упражнение?
 
@@ -3524,9 +3525,9 @@ FDA (США) считает глутамат натрия, он же E621, бе�
 Проверено: 23.12.2026.
 
 Справочники для населения:
+- Европейская комиссия, Европейский союз: [Goodbye E171: The EU bans titanium dioxide as a food additive](https://ec.europa.eu/newsroom/sante/items/732079/en)
 - EFSA, Европейский союз: [Food additives](https://www.efsa.europa.eu/en/topics/topic/food-additives)
 - EFSA, Европейский союз: [Titanium dioxide: E171 no longer considered safe when used as a food additive](https://www.efsa.europa.eu/en/news/titanium-dioxide-e171-no-longer-considered-safe-when-used-food-additive)
-- Европейская комиссия, Европейский союз: [Goodbye E171: The EU bans titanium dioxide as a food additive](https://ec.europa.eu/newsroom/sante/items/732079/en)
 
 ## Полезнее ли сырое молоко?
 
@@ -3776,7 +3777,7 @@ NHS советует больше жирной рыбы, цельнозерно�
 - NHS, Великобритания: [How to lower your cholesterol](https://www.nhs.uk/conditions/high-cholesterol/how-to-lower-your-cholesterol/)
 - NHS, Великобритания: [Cholesterol levels](https://www.nhs.uk/conditions/high-cholesterol/cholesterol-levels/)
 
-## Что снижает давление, кроме лекарств? · вопрос о здоровье
+## Что снижает давление, кроме лекарств? · вопрос о здоровье · нужна проверка специалистом
 
 NHS перечисляет такие привычки: меньше соли, алкоголя и кофеина, здоровая еда, от 150 минут движения в неделю, снижение лишнего веса и отказ от курения. Высоким обычно считают давление от 140/90 на приёме у врача и от 135/85 дома. Один высокий результат ещё не диагноз: это проверяет врач. Лекарства, которые он назначил, сами не отменяют. Внезапная боль в груди, которая не проходит, — повод сразу вызвать скорую.
 
@@ -4068,6 +4069,7 @@ VO2max, или МПК, — это сколько кислорода тело м�
 
 Научные источники:
 - Singh et al., Healthcare, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/39685110/)
+- Gardner et al., Br J Gen Pract, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/23211256/)
 
 ## Вредно ли переставлять будильник?
 
@@ -4227,8 +4229,8 @@ VO2max, или МПК, — это сколько кислорода тело м�
 
 Справочники для населения:
 - CDC, США: [Nicotine Pouches](https://www.cdc.gov/tobacco/nicotine-pouches/index.html)
-- CDC, США: [Health Effects of Smokeless Tobacco](https://www.cdc.gov/tobacco/other-tobacco-products/smokeless-tobacco-health-effects.html)
 - FDA, США: [FDA Authorizes Marketing of 20 ZYN Nicotine Pouch Products](https://www.fda.gov/news-events/press-announcements/fda-authorizes-marketing-20-zyn-nicotine-pouch-products-after-extensive-scientific-review)
+- CDC, США: [Health Effects of Smokeless Tobacco](https://www.cdc.gov/tobacco/other-tobacco-products/smokeless-tobacco-health-effects.html)
 
 ## Помогает ли вода худеть?
 
@@ -4350,8 +4352,8 @@ VO2max, или МПК, — это сколько кислорода тело м�
 
 Справочники для населения:
 - USDA FoodData Central, США: [Apples, granny smith, with skin, raw](https://fdc.nal.usda.gov/food-details/1750342/nutrients)
-- USDA FoodData Central, США: [Apples, fuji, with skin, raw](https://fdc.nal.usda.gov/food-details/1750340/nutrients)
 - NHS, Великобритания: [Sugar: the facts](https://www.nhs.uk/live-well/eat-well/food-types/how-does-sugar-in-our-diet-affect-our-health/)
+- USDA FoodData Central, США: [Apples, fuji, with skin, raw](https://fdc.nal.usda.gov/food-details/1750340/nutrients)
 
 ## Помогает ли психотерапия? · нужна проверка специалистом
 
@@ -4409,9 +4411,9 @@ VO2max, или МПК, — это сколько кислорода тело м�
 - NHS, Великобритания: [Salt in your diet](https://www.nhs.uk/live-well/eat-well/food-types/salt-in-your-diet/)
 - NHS, Великобритания: [Sugar: the facts](https://www.nhs.uk/live-well/eat-well/food-types/how-does-sugar-in-our-diet-affect-our-health/)
 
-## Сколько нужно двигаться ребёнку и подростку?
+## Сколько двигаться ребёнку и сколько можно экрана?
 
-Норму для детей считают в минутах, а не в шагах. В 1–4 года NHS советует не меньше трёх часов движения в день, и сюда входят прогулки и любая игра. С 5 до 18 лет: в среднем не меньше часа в день такого движения, от которого дышат чаще, например бег, велосипед, футбол, танцы или плавание. Полезно и то, что укрепляет мышцы и кости: прыжки, гимнастика, отжимания. Время у экрана в 2–4 года ВОЗ советует держать в пределах часа в день, а до двух лет обходиться без него.
+Норму для детей считают в минутах, а не в шагах. В 1–4 года NHS советует не меньше трёх часов движения в день, и сюда входят прогулки и любая игра. С 5 до 18 лет: в среднем не меньше часа в день такого движения, от которого дышат чаще, например бег, велосипед, футбол, танцы или плавание. Полезно и то, что укрепляет мышцы и кости: прыжки, гимнастика, отжимания. Время у экрана в 2–4 года ВОЗ советует держать в пределах часа в день, а до двух лет обходиться без него. После 5 лет NHS советует меньше сидеть и разбивать долгое сидение движением.
 
 Проверено: 23.12.2026.
 
@@ -4603,3 +4605,295 @@ NHS советует две добавки. Фолиевую кислоту, 400
 Научные источники:
 - Teixeira et al., Int J Behav Nutr Phys Act, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/22726453/)
 - Baz-Valle et al., PLoS One, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/31881066/)
+
+## Можно ли это при болезни, после операции или с лекарствами? · вопрос о здоровье
+
+С этим вопросом обычно идут к врачу: он знает диагноз, анализы и назначения, а общие советы здесь рассчитаны на здоровых взрослых. NHS советует поговорить с врачом и перед тем, как начинать тренироваться, если есть болезнь. После операции, когда возвращаться к делам и чего избегать, обычно спрашивают перед выпиской или у своего врача. С добавками осторожнее: FDA (США) пишет, что витамины, минералы и травы могут менять действие лекарств. О таком сочетании можно спросить и фармацевта.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Physical activity guidelines for adults aged 19 to 64](https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/)
+- FDA, США: [Mixing Medications and Dietary Supplements Can Endanger Your Health](https://www.fda.gov/consumers/consumer-updates/mixing-medications-and-dietary-supplements-can-endanger-your-health)
+- NHS, Великобритания: [Having an operation (surgery): After surgery](https://www.nhs.uk/tests-and-treatments/having-surgery/afterwards/)
+- NHS, Великобритания: [Herbal medicines](https://www.nhs.uk/tests-and-treatments/herbal-medicines/)
+
+## Чем пищевая аллергия отличается от непереносимости? · вопрос о здоровье · нужна проверка специалистом
+
+При аллергии на еду реагирует иммунная система. Кроме живота это часто кожа и дыхание: зуд, сыпь, отёк губ или лица, насморк, кашель, обычно в первые минуты или часы. При непереносимости продукт плохо переваривается: вздутие, газы, боль в животе, понос, чаще через несколько часов. Проверяет это врач, а помогает ему дневник еды и самочувствия. Домашние тесты на непереносимость NHS не советует: их точность не доказана. Убирать продукты из рациона без врача тоже не советуют. Если губы, язык или горло быстро отекают или трудно дышать, вызывают скорую.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Food allergy](https://www.nhs.uk/conditions/food-allergy/)
+- NHS, Великобритания: [Food intolerance](https://www.nhs.uk/conditions/food-intolerance/)
+- FDA, США: [Food Allergies](https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies)
+
+## Какие продукты чаще вызывают аллергию и как найти их в составе?
+
+Чаще всего это молоко, яйца, рыба, ракообразные, орехи, арахис, пшеница, соя и кунжут: таков список FDA (США). При аллергии такой продукт убирают совсем, вместе с блюдами, где он есть. В составе у него бывает другое имя: казеин и сыворотка — это молоко. Молоко встречается в маргарине, колбасах и тёмном шоколаде, арахис — в азиатских соусах, выпечке и нуге. В странах Евразийского союза аллерген указывают при любом количестве, а если следы нельзя исключить, пишут и об этом. Рецепт могут изменить, поэтому состав обычно читают при каждой покупке.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- FDA, США: [Have Food Allergies? Read the Label](https://www.fda.gov/consumers/consumer-updates/have-food-allergies-read-label)
+- ЕАЭС, Евразийский союз: [ТР ТС 022/2011 «Пищевая продукция в части её маркировки»](https://eec.eaeunion.org/upload/medialibrary/9db/TrTsPishevkaMarkirovka.pdf)
+- Health Canada, Канада: [Milk: a priority food allergen](https://www.canada.ca/content/dam/hc-sc/documents/services/food-nutrition/reports-publications/food-safety/2017-milk-lait-eng.pdf)
+- Health Canada, Канада: [Peanuts: a priority food allergen](https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/peanuts-priority-food-allergen.html)
+- NHS, Великобритания: [Food allergy](https://www.nhs.uk/conditions/food-allergy/)
+
+## Что делать при сильной аллергии на еду? · вопрос о здоровье · нужна проверка специалистом
+
+Скорую (112) вызывают, если после еды быстро отекают губы, язык или горло, трудно дышать или глотать, кожа или губы синеют или бледнеют, человек вдруг путается или теряет сознание. Если врач выписал шприц-ручку с адреналином, её применяют сразу, а скорую вызывают, даже если стало легче. До приезда врачей обычно лежат, а если трудно дышать, садятся, но не встают и не ходят. Так советует NHS. Чаще аллергия на еду протекает легко: сыпь, зуд, насморк. С ней обычно идут к врачу без спешки.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Anaphylaxis](https://www.nhs.uk/conditions/anaphylaxis/)
+- NHS, Великобритания: [Food allergy](https://www.nhs.uk/conditions/food-allergy/)
+
+## Когда давать ребёнку продукты, на которые бывает аллергия? · вопрос о здоровье · нужна проверка специалистом
+
+NHS советует знакомить с ними примерно с 6 месяцев, вместе с прикормом и по одному, чтобы заметить реакцию: это яйца, молоко, пшеница, рыба, соя, а орехи и арахис дают молотыми или пастой. Если отложить арахис и яйца дольше, чем до года, риск аллергии может вырасти. Если у ребёнка уже есть аллергия или экзема, сначала обычно говорят с педиатром. С ним же решают, убирать ли молоко: без него ребёнку может не хватить нужных веществ. Аллергию на молоко и яйца многие дети перерастают. Если ребёнку трудно дышать или отекает горло или язык, вызывают скорую.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Food allergies in babies and young children](https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/)
+- NHS, Великобритания: [Food allergy](https://www.nhs.uk/conditions/food-allergy/)
+
+## Как похудеть и с чего начать?
+
+Обычно помогают небольшие перемены, и лучше по одной за раз. Из того, что перечисляет NHS: больше овощей и фруктов, вода вместо сладких напитков, меньше сладкого и жирного, еда без пропусков, чтобы потом не перекусывать больше, и около 150 минут движения в неделю. Сон тоже влияет: при недосыпе худеть труднее. Спокойный темп — 0,5–1 кг в неделю, а резких диет NHS не советует. Если есть болезнь или было расстройство пищевого поведения, сначала обычно говорят с врачом.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Tips to help you lose weight](https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/)
+- NHS, Великобритания: [How to lose weight (Better Health)](https://www.nhs.uk/better-health/lose-weight/)
+
+## Пропущен день: привычка сломалась?
+
+Один пропуск привычку не ломает. В исследовании Университетского колледжа Лондона люди каждый день повторяли новое дело: если один раз не вышло, привычка продолжала складываться. Не закреплялась она у тех, кто повторял совсем нерегулярно. Трудные дни бывают у всех, и NHS напоминает: это не значит, что всё вернулось к началу. Можно просто продолжить при следующем удобном случае.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- Университетский колледж Лондона, Великобритания: [How long does it take to form a habit?](https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit)
+- NHS, Великобритания: [Staying on top of things](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/staying-on-top-of-things/)
+Научные источники:
+- Gardner et al., Br J Gen Pract, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/23211256/)
+
+## Что делать, если пропала мотивация? · нужна проверка специалистом
+
+Мотивация приходит и уходит, это обычное дело. Дольше держится привычка: если привязать действие к месту или времени, например «после завтрака», его легче повторять и без особого желания, пишут исследователи из Лондона. По словам NHS, слишком трудную цель хочется бросить, а маленькую проще продолжать. И чаще остаётся то, что самому приятно. Если не хочется вообще ничего и так больше двух недель, с этим обычно идут к врачу.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Be active for your mental health](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/be-active-for-your-mental-health/)
+- NHS, Великобритания: [Low mood, sadness and depression](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/)
+Научные источники:
+- Gardner et al., Br J Gen Pract, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/23211256/)
+
+## С чего начать перемены: всё сразу или понемногу?
+
+Можно и так, и так: в обзоре шести опытов, где люди меняли питание, движение или бросали курить, оба пути помогали примерно одинаково. Когда сил немного, проще начать с малого. NHS при плохом настроении советует не браться за всё сразу, а ставить небольшие цели, которых легко достичь. К тому же простое дело, вроде стакана воды, входит в привычку быстрее сложного.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Low mood, sadness and depression](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/)
+- Университетский колледж Лондона, Великобритания: [The science of habits](https://www.ucl.ac.uk/epidemiology-health-care/research/behavioural-science-health/research/healthy-habits/science-of-habits)
+Научные источники:
+- James et al., Prev Med, 2016. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/27311332/)
+- Gardner et al., Br J Gen Pract, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/23211256/)
+
+## Отдых — это лень?
+
+Нет. Отдых возвращает силы: по обзору 2022 года, даже паузы до десяти минут немного добавляют бодрости и снимают усталость. Вина за отдых знакома многим, пишет британский Фонд психического здоровья. В четырёх исследованиях 2021 года люди, которые считали досуг пустой тратой времени, меньше ему радовались и чаще жили с тревогой и стрессом. NHS тоже советует оставлять время на то, что приятно, или просто на отдых.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Top tips to improve your mental wellbeing](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/top-tips-to-improve-your-mental-wellbeing/)
+- Фонд психического здоровья (Mental Health Foundation), Великобритания: [Rethinking rest](https://www.mentalhealth.org.uk/sites/default/files/2022-06/Rethinking-Rest-guide-from-the-Mental-Health-Foundation.pdf)
+- Рутгерский университет, США: [Viewing leisure as wasteful undermines enjoyment (Tonietto et al., 2021)](https://business.rutgers.edu/sites/default/files/documents/tonietto-viewing-leisure-as-wasteful-undermines-enjoyment.pdf)
+Научные источники:
+- Albulescu P, et al., PLOS ONE, 2022. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/36044424/)
+
+## Как перестать сравнивать себя с другими? · нужна проверка специалистом
+
+Чужая жизнь видна не целиком: то, чем люди делятся, редко показывает всю картину, пишет британская организация Mind. Она советует проводить меньше времени в соцсетях. По сводке 54 исследований, кто чаще сравнивает себя в сети с теми, у кого «всё лучше», тот чаще подавлен и тревожен; что тут причина, а что следствие, пока неясно. А о движении NHS пишет, что соревноваться не нужно ни с кем, даже с собой.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- Mind (благотворительная организация), Великобритания: [Tips to improve your self-esteem](https://www.mind.org.uk/information-support/types-of-mental-health-problems/self-esteem/tips-to-improve-your-self-esteem/)
+- NHS, Великобритания: [Be active for your mental health](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/be-active-for-your-mental-health/)
+Научные источники:
+- Lei et al., Front Psychol, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/42220404/)
+
+## Перфекционизм, «всё или ничего»: что помогает? · нужна проверка специалистом
+
+«Всё или ничего» — это когда дело либо идеально, либо провал, а середины нет. NHS относит такой взгляд к мыслям, которые мешают, и предлагает три шага: заметить мысль, проверить её фактами, поискать более спокойную. Помогает вопрос, что можно было бы сказать другу, который так думает. Сделать часть тоже имеет смысл: о движении NHS пишет, что немного уже хорошо. Если планка не даёт покоя, с этим обычно идут к психологу: по сводке 15 опытов, когнитивно-поведенческая терапия смягчает перфекционизм.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Reframing unhelpful thoughts](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/)
+- NHS, Великобритания: [Get active](https://www.nhs.uk/better-health/get-active/)
+Научные источники:
+- Galloway et al., Cogn Behav Ther, 2022. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/34346282/)
+
+## Как перестать себя ругать? · нужна проверка специалистом
+
+Обычно помогает представить, что можно было бы сказать другу в похожей ситуации: это предлагает NHS. Мягкость к себе не расслабляет. В четырёх опытах 2012 года люди, которые после ошибки отнеслись к себе по-доброму, сильнее хотели исправиться, например дольше готовились к повторному тесту. Этому можно научиться: по сводке 19 исследований, такие занятия заметно снижали самокритику. Если ругать себя приходится постоянно, с этим обычно идут к психологу.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Raise low self-esteem](https://www.nhs.uk/mental-health/self-help/tips-and-support/raise-low-self-esteem/)
+Научные источники:
+- Breines & Chen. Pers Soc Psychol Bull, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/22645164/)
+- Wakelin et al., Clin Psychol Psychother, 2022. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/33749936/)
+
+## Как поднять самооценку? · нужна проверка специалистом
+
+NHS советует записывать строгие мысли о себе, а рядом то, что им противоречит. Ещё помогает список хотя бы из пяти вещей, которые в себе нравятся или которые ценят другие: его держат на виду и понемногу дополняют. Там же пишут, что настроение поднимают дела, которые хорошо получаются, и люди, которые относятся по-доброму. Если низкая самооценка не отпускает, помогают психотерапия и консультации.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Raise low self-esteem](https://www.nhs.uk/mental-health/self-help/tips-and-support/raise-low-self-esteem/)
+- Mind (благотворительная организация), Великобритания: [Tips to improve your self-esteem](https://www.mind.org.uk/information-support/types-of-mental-health-problems/self-esteem/tips-to-improve-your-self-esteem/)
+
+## Как вернуться к тренировкам после перерыва?
+
+Обычно возвращаются постепенно. Harvard Health советует начинать с лёгких занятий по 20–30 минут, два-три раза в неделю. Студентам-спортсменам после паузы от двух недель американские объединения тренеров советуют в первую неделю половину прежнего объёма, а во вторую — на 30 % меньше прежнего. Форма возвращается быстрее, чем набиралась: в опыте 2024 года после 10 недель паузы хватило пяти. Если перерыв был из-за болезни, травмы или операции, срок и нагрузку обычно решает врач.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- Harvard Health Publishing, США: [Returning to an old exercise routine? Not so fast](https://www.harvardhealth.org/blog/returning-old-exercise-routine-not-fast-2017122812952)
+- Объединения тренеров CSCCa и NSCA, США: [Joint Consensus Guidelines for Transition Periods](https://dxpprod.nsca.com/contentassets/202023e9d6c440dab582d9d87c0f3729/cscca_and_nsca_joint_consensus_guidelines_for.1.pdf)
+Научные источники:
+- Halonen et al., Scand J Med Sci Sports, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/39364857/)
+
+## Как отдохнуть после тяжёлого дня или работы?
+
+Силы возвращает время, когда мысли не о работе. По сводке 86 публикаций, кто после работы от неё отключается, тот меньше устаёт, лучше спит и чаще доволен жизнью. NHS советует оставлять немного времени для себя, например на хобби, ванну или встречу с близкими, а короткую прогулку называет хорошей передышкой для головы. И напоминает: трудные дни бывают у всех.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Top tips to improve your mental wellbeing](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/top-tips-to-improve-your-mental-wellbeing/)
+- NHS, Великобритания: [Be active for your mental health](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/be-active-for-your-mental-health/)
+Научные источники:
+- Wendsche & Lohmann-Haislah. Front Psychol, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28133454/)
+
+## Что делать, если надоела рутина? · нужна проверка специалистом
+
+Обычно помогает немного нового: другой маршрут, встреча, занятие, которого раньше не было. В исследовании 2020 года настроение у людей было лучше в те дни, когда они бывали в более разных местах. Новые умения NHS называет среди пяти шагов к хорошему самочувствию, вместе с общением, движением, помощью другим и вниманием к настоящему моменту. Если безразлично всё и так больше двух недель, с этим обычно идут к врачу.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [5 steps to mental wellbeing](https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/)
+- NHS, Великобритания: [Low mood, sadness and depression](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/)
+Научные источники:
+- Heller et al., Nat Neurosci, 2020. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/32424287/)
+
+## Мысли по кругу: как остановить? · нужна проверка специалистом
+
+NHS предлагает назначить тревожным мыслям время: 10–15 минут в день, чтобы записать их и поискать решение. Если мысль приходит раньше, её откладывают до этих минут. С тем, что можно решить, помогает короткий план: что, как и когда сделать. В опыте 2013 года две недели похожей практики уменьшили тревогу и улучшили сон. Если тревога держится неделями, с ней обычно идут к врачу или психологу.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Tackling your worries](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-worries/)
+Научные источники:
+- McGowan & Behar. Behav Modif, 2013. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/22977265/)
+
+## Слишком много дел: с чего начать?
+
+Обычно помогает выписать всё на бумагу и выбрать то, что действительно важно. NHS советует наименее важное оставлять напоследок и принять, что времени на всё не хватит. Трудное дело легче начать в те часы, когда сил больше, или попробовать всего пять минут. Сам план тоже снимает груз: в опытах 2011 года незаконченные дела переставали лезть в голову, когда человек решал, как именно их сделает.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [10 stress busters (Tips to reduce stress)](https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/tips-to-reduce-stress/)
+- NHS, Великобритания: [Tackling your to-do list](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-to-do-list/)
+Научные источники:
+- Masicampo & Baumeister. J Pers Soc Psychol, 2011. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/21688924/)
+
+## Как перестать стесняться в зале?
+
+Новичкам часто кажется, что все на них смотрят, это обычное чувство, пишет клиника Кливленда. На деле окружающие замечают меньше, чем кажется: в опытах 2000 года люди переоценивали, сколько человек обратили внимание на их одежду и слова. Клиника советует заранее посмотреть зал, приходить в часы, когда людей меньше, позвать друга, взять пару занятий с тренером или попробовать групповое.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- Cleveland Clinic, США: [How to overcome gym anxiety (gymtimidation)](https://health.clevelandclinic.org/how-to-overcome-gym-anxiety-gymtimidation)
+Научные источники:
+- Gilovich et al., J Pers Soc Psychol, 2000. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/10707330/)
+
+## Как перестать винить себя за еду? · вопрос о здоровье · нужна проверка специалистом
+
+Вина редко помогает питаться лучше. В новозеландском исследовании люди, у которых торт связан с виной, а не с праздником, реже чувствовали, что управляют своей едой, и за полтора года хуже удерживали вес. Обычно помогает относиться к себе мягче и просто вернуться к привычной еде. А если вина приходит часто, особенно после переедания, когда трудно остановиться, с этим обычно идут к врачу: такое лечится, пишет NHS.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Binge eating disorder](https://www.nhs.uk/mental-health/conditions/binge-eating/overview/)
+- NHS, Великобритания: [Raise low self-esteem](https://www.nhs.uk/mental-health/self-help/tips-and-support/raise-low-self-esteem/)
+Научные источники:
+- Kuijer & Boyce. Appetite, 2014. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/24275670/)
+
+## Как не переесть и не набрать вес на праздниках?
+
+За зимние праздники взрослые прибавляют в среднем 0,4–0,9 кг, это немного. CDC и клиника Мэйо советуют не голодать перед застольем: с сильного голода легче переесть. Ещё они предлагают есть не спеша, половину тарелки занять овощами и выбрать то, что по-настоящему нравится. В британском опыте помогли короткие советы и взвешивание хотя бы дважды в неделю: разница с остальными вышла около половины килограмма.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- CDC, США: [5 healthy eating tips for the holidays](https://www.cdc.gov/diabetes/healthy-eating/5-healthy-eating-tips-holidays.html)
+- Mayo Clinic, США: [10 healthy holiday nutrition tips](https://newsnetwork.mayoclinic.org/discussion/10-healthy-holiday-nutrition-tips/)
+Научные источники:
+- Díaz-Zavala et al., J Obes, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28744374/)
+- Mason et al., BMJ, 2018. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/30530821/)
+
+## Почему ничего не хочется? · вопрос о здоровье · нужна проверка специалистом
+
+Так бывает от усталости, недосыпа, стресса или после трудных событий. По данным NHS, плохое настроение часто проходит за несколько дней или недель. Дела в это время откладываются сами, но от этого настроение поднимается медленнее. Поэтому обычно советуют одно небольшое посильное или приятное дело, хотя бы на пять минут, а не всё сразу. Если так больше двух недель или почти ничего не радует, с этим обычно идут к врачу: такое состояние лечится.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Low mood, sadness and depression](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/)
+- NHS, Великобритания: [Tackling your to-do list](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-to-do-list/)
+Научные источники:
+- Uphoff et al., Cochrane Database Syst Rev, 2020. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/32628293/)
+
+## Сорвался и закурил: всё сначала?
+
+Не всё сначала. Это бывает у многих, пишет NHS, и главное тут — попробовать снова: каждая попытка приближает к жизни без сигарет. По канадским данным, с первого раза бросить удаётся редко, обычно нужно много попыток. С поддержкой специалиста и средствами с никотином бросить легче; подобрать их поможет врач или фармацевт.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Staying smoke free](https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/)
+- NHS, Великобритания: [Ready to quit smoking](https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/)
+Научные источники:
+- Chaiton et al., BMJ Open, 2016. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/27288378/)
+
+## Зачем вести дневник?
+
+Записи помогают замечать своё. По сводке 138 исследований, люди, которые отмечали, как продвигаются к цели, чаще её достигали, особенно когда записывали, а не держали в голове. А тревожные мысли NHS советует выписывать на бумагу или в телефон: так в голове становится яснее и легче разобрать их по одной.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Tackling your worries](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-worries/)
+Научные источники:
+- Harkin et al., Psychol Bull, 2016. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/26479070/)
