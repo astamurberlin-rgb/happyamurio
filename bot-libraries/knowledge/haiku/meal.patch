@@ -292,10 +292,10 @@ index d4107349..c3796fcd 100644
 +window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!amurioOn())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(whenceTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;if(svcTurn(chat,m,ctx))return true;if(knowAsk(chat,m)){knowTurn(chat,m,ctx,m.text);return true}turn(chat,m.text,ctx,m);return true}};
  })();
 diff --git a/meal-34/bot.js b/meal-34/bot.js
-index a1099c64..2f79ad72 100644
+index a1099c64..3433a989 100644
 --- a/meal-34/bot.js
 +++ b/meal-34/bot.js
-@@ -4244,14 +4244,42 @@ var MealBot=(function(){
+@@ -4244,14 +4244,55 @@ var MealBot=(function(){
    /* Знание правил и вопрос, которого правила не знают (Астамур, 21.12.2026: «это наша тема… где у нас нету знаний, хайку
       отправить», shared/happy-know.js). Ответ модели — только текст, кладётся на место «Ищу ответ…» в том же сообщении. */
    function knowSrc(list,word){ return list&&list.length?'<p class="mlHint">'+esc(word)+': '+list.map(function(x){ return /^https:\/\//.test(x.url)?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>':esc(x.t) }).join('; ')+'</p>':'' }
@@ -308,10 +308,23 @@ index a1099c64..2f79ad72 100644
 +  }
 +  /* вопрос записан в базе слово в слово: ответ известен точно, поэтому он раньше советов по питанию и чисел за сегодня («кофе на ночь норм?» — не об ужине,
 +     «какой дефицит делать» — не о витаминах). Вопроса во фразе нет, а разбор записал бы еду («паста на ужин и сон») — остаётся запись */
-+  function knowExact(m){
-+    var B=window.HappyKnowledge, K=window.HappyKnow, t=String(m.text).trim(); if(!B||!B.sure||!K||!B.sure(t)) return null;
++  function knowExact(S,m){
++    var K=window.HappyKnow, B=window.HappyKnowledge, t=knowSaid(m); if(!t||!K) return null;
 +    if(!m.haiku&&!B.isQuestion(t)&&namesFood(nrm(t))){ var eats=probe(m).n>0; if(SP) SP.on(true); if(eats) return null }
-+    return ownCard(t)||knowHTML(K.sure(t,'meal'))||null;
++    return ownCard(t)||knowNorm(S,t)||knowHTML(K.sure(t,'meal'))||null;
++  }
++  /* ищем так, как сказано: уборка оговорок меняет слова («на ночь» — «вечером», «что такое» — «что»), а в базе вопрос записан живыми словами */
++  function knowSaid(m){
++    var B=window.HappyKnowledge; if(!B||!B.sure) return '';
++    return [m.heard,m.text].map(function(x){ return typeof x==='string'?x.trim():'' }).filter(function(x){ return x&&B.sure(x) })[0]||'';
++  }
++  /* «какая у меня норма калорий», «сколько калорий мне надо в день», «норма жиров в сутки»: норма задана — отвечает дневник, не задана — база и подсказка, где её задать */
++  function knowNorm(S,t){
++    if(HappyKnowledge.direct(t)) return '';
++    var e=HappyKnowledge.find(t,true), mine=e&&e.id==='k30-12'&&/(^|\s)(мне|у меня)\s/.test(nrm(t));
++    var own=goalAsk(nrm(questionWording(S,{kind:'text',text:t}).text).trim())||(mine?goalLeft('k'):'');
++    if(!/пока не задан/.test(own)) return own;
++    var k=knowHTML(HappyKnow.sure(t,'meal')); return k?k.replace(/<p class="mlHint">[^<]*<\/p>$/,'')+own:'';
 +  }
 +  /* о том же есть и утверждённый совет самого Meal («сколько соли в день», «за сколько до сна ужинать»): отвечает он, и под нормой видно число за сегодня из дневника.
 +     «И где её взять» — вопрос шире нормы: на него отвечает база */
@@ -342,13 +355,12 @@ index a1099c64..2f79ad72 100644
      var id='kn'+(++knowSeq)+'-'+Date.now().toString(36);
      var first=K.gap(raw,'meal',function(r){
        var html='<p>'+r.lines.map(esc).join('<br>')+'</p>'+knowSrc(r.sources,r.sourcesWord)+(r.note?'<p class="mlHint">'+esc(r.note)+'</p>':'');
-@@ -4956,10 +4984,11 @@ var MealBot=(function(){
+@@ -4956,10 +4997,10 @@ var MealBot=(function(){
      if(m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string'||S.ask||S.pend.length||S.offer||S.steps)return replyPart(chat,m);
      var mix=liveMix(S,m);
      if(mix) return replyPart(chat,Object.assign({},m,{text:mix.fix}))+replyPart(chat,Object.assign({},m,{text:mix.rest}));
 -    var parts=splitRequests(m.text);
-+    var B=window.HappyKnowledge, whole=B&&B.sure&&B.sure(m.text)&&!B.direct(m.text);   // «сколько клетчатки в день и где её взять» есть в базе целиком — это один вопрос, а не два
-+    var parts=whole?null:splitRequests(m.text);
++    var whole=knowSaid(m), parts=whole&&!HappyKnowledge.direct(whole)?null:splitRequests(m.text);   // «сколько клетчатки в день и где её взять» есть в базе целиком — это один вопрос, а не два
      if(!parts)return replyPart(chat,m);
      var safety=healthReply(chat,S,m);
 -    if(safety!=null)return safety;
@@ -356,16 +368,25 @@ index a1099c64..2f79ad72 100644
      var C=window.HappyMealSpeechData.two_requests, eligible=new Set(day(curDate).items.map(x=>x.id));
      var more=splitRequests(parts[1].text);
      if(more)parts[1]=more[0];
-@@ -5816,7 +5845,7 @@ var MealBot=(function(){
+@@ -5792,7 +5833,7 @@ var MealBot=(function(){
+     boot(); meatMode(m,state(chat));
+     if(LIVE&&!m.liveDone&&typeof m.text==='string'){
+       var LS=state(chat); LS.said=m.heard||m.text;
+-      var lt=liveTurn(chat,LS,m);
++      var sure=!m.inbox&&!m.dry&&!LS.steps&&knowSaid(m), lt=sure&&HappyKnowledge.find(sure,true)?{text:m.text}:liveTurn(chat,LS,m);   // вопрос из базы слово в слово — не рассказ и не поправка
+       if(lt&&lt.topic&&!m.inbox) LS.topic={id:m.id,text:lt.topic};
+       if(lt&&lt.html!=null){ if(!m.inbox) LS.turn=(LS.turn||0)+1; return lt.html }
+       if(lt&&lt.after!=null){ var la=replyPart(chat,Object.assign({},m,{liveDone:true})); var lq=LS.ask&&LS.ask.q&&LS.ask.q.line; return typeof la==='string'&&!m.inbox&&lq&&lq.ask==='pick'?la+lt.after:la }
+@@ -5816,7 +5857,7 @@ var MealBot=(function(){
          if(cleared) return cleared;
        }
        if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
 -      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
-+      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'){ st=healthReply(chat,S,m); if(st==null&&!m.eaten&&!S.steps) st=knowExact(m); if(st!=null) S.final=m.id }
++      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'){ st=healthReply(chat,S,m); if(st==null&&!m.eaten&&!S.steps) st=knowExact(S,m); if(st!=null) S.final=m.id }
        if(st==null&&!m.inbox&&!m.dry&&!m.eaten&&m.kind!=='photo'&&typeof m.text==='string'){
          var wording=window.HappyMealSpeechData.question_wording, query=nrm(m.text).trim().replace(/[?!.…]+$/,'');
          var weekly=actRx(wording.weekly).exec(query), mine=actRx(wording.my_food).exec(query);
-@@ -6277,12 +6306,17 @@ var MealBot=(function(){
+@@ -6277,12 +6318,17 @@ var MealBot=(function(){
      var opq=typeof MealOwnProduct!=='undefined'&&!m.inbox&&(MealOwnProduct.request(m.text)||m.text!==bare&&MealOwnProduct.request(bare));
      if(opq&&opq.dish) return p('Своё блюдо собирается в чате «Рецепт»: продиктуй состав, например «салат: огурец 150 г, помидоры 200 г, ложка масла», и сохрани в «Мои рецепты».')+chips([['recipechat:x','Открыть «Рецепт»']]);
      if(opq&&opq.how&&typeof MealOwnProductFlow!=='undefined'&&MealOwnProductFlow) return p(esc(portionData.own_product.how_reply))+chips([['st:own:@start','Завести продукт']]);
@@ -388,7 +409,7 @@ index a1099c64..2f79ad72 100644
      /* Meal 34.52 · «рис вместо гречки», «да не, рис вместо гречки, гречки не было» — новое названо первым; если рис только что добавлен
         поправкой «нет, рис», эта порция убирается, а рис встаёт на место гречки с её весом (Астамур, 02.12.2026) */
      var rv=!m.inbox&&bare.match(/^(?:(?:да|ну|ой|нет|не|так)[\s,.!]+)*([а-яё][^,]*?)\s+вместо\s+([а-яё][^,]*?)(?:\s*[,.!].*)?$/);
-@@ -6356,12 +6390,10 @@ var MealBot=(function(){
+@@ -6356,12 +6402,10 @@ var MealBot=(function(){
      }
      if(asked||QLEAD.test(bare)){
        /* вопрос без единого слова о еде («какая погода завтра») — не по теме: короткий отказ. Разбор хлеба и круп 22.11.2026 */
@@ -405,7 +426,7 @@ index a1099c64..2f79ad72 100644
      }
      var multi=tt.hits.length>1, clauses;
      if(live) clauses=live.map(function(c){ return {text:fixes(' '+c.text+' '),hit:c.t?{t:c.t,approx:c.approx,shift:0,amb:0}:null,dayShift:c.shift,meal:c.meal,note:c.note} });
-@@ -6692,6 +6724,13 @@ var MealBot=(function(){
+@@ -6692,6 +6736,13 @@ var MealBot=(function(){
        .replace('{fast}',f.on?'Сейчас включён: '+ck(f.a)+'–'+ck(f.b)+'.':'Сейчас выключен.').replace(/\s+$/,'');
    }
    function helpReply(e){ return p(esc(helpFill(e.answer)))+chips([['go:'+e.id,e.button]])+'<p class="mlHint">Это справка. В дневник ничего не записал.</p>' }
@@ -419,7 +440,7 @@ index a1099c64..2f79ad72 100644
    function helpFood(t){ var u; FILLOK=false; try{ u=core(fixes(' '+t+' ')) }catch(err){ return false } return !!(u&&u.lines.some(function(l){ return l.fid||(l.alts&&l.alts.length) })) }
    /* Явный вопрос о разделе — до запуска мастера и разбора еды. Общие слова вроде
       «дневник» сами по себе ничего не перехватывают. Ответы и переходы общие. */
-@@ -8809,5 +8848,5 @@ var MealBot=(function(){
+@@ -8809,5 +8860,5 @@ var MealBot=(function(){
    MORE_API.findItem=findItem;
    MORE_API.tapDo=tapDo;
    MORE_API.undo=undo;
