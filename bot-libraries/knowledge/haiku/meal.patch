@@ -25,7 +25,7 @@ index 0f6eb77a..41eefc6d 100644
       'Вопрос о здоровье с симптомами или лекарствами (пометка «вопрос о здоровье») — ответ общий, и в нём есть врач: человек спросил сам. Острые признаки на нагрузке — текст безопасности с номером скорой по стране.',
       '', 'Правится `knowledge-ru.json`, потом `python3 bot-libraries/knowledge/build.py` (пишет `shared/happy-knowledge-ru.js` и этот файл). Проверка: `node scripts/check-knowledge.mjs`.', '',
 diff --git a/meal-34/amurio.js b/meal-34/amurio.js
-index d4107349..19511318 100644
+index d4107349..aed84806 100644
 --- a/meal-34/amurio.js
 +++ b/meal-34/amurio.js
 @@ -78,24 +78,151 @@ function change(chat,c,t){
@@ -177,7 +177,7 @@ index d4107349..19511318 100644
 + }
 + if(d.do==='fact'&&d.text){say(line(d.text,KSAY.fact),KSAY.plain);return}
 + if(d.do==='doctor'){say(line(KSAY.doctor));return}
-+ if(d.do==='off'&&again){show(chat,slot,again+meta(j),ctx);return}
++ if((d.do==='off'||d.do==='own')&&again){show(chat,slot,again+meta(j),ctx);return}
 + if(d.do==='off'){say(away?rule:line(KSAY.off));return}
 + slot.text='Ищу в интернете';ctx.render();
 + return webTurn(chat,q,ctx,slot,at,t,{ask:d.ask,id:j.gap_id,v:B.version()});
@@ -214,14 +214,15 @@ index d4107349..19511318 100644
  async function turn(chat,text,ctx,m){
   var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Amurio думает'};
   chat.msgs.push(slot);chat.busy++;ctx.render();
-@@ -505,20 +646,25 @@ async function turn(chat,text,ctx,m){
+@@ -505,20 +646,26 @@ async function turn(chat,text,ctx,m){
   NOTE=[];if(j.turn_id)slot.turn={id:j.turn_id,at:at};
   var res=j.result,h='',ask=null,wrote=false;
   var acts=(res.commands||[]).filter(function(c){return c.op!=='none'});
 - if(QUESTION[res.kind]&&!acts.length&&ctx.respond&&m){
 + /* «чувствую себя одиноко»: разбор видит, что фраза не о еде и не о приложении, записывать нечего — чем ответить, решает knowTurn.
-+    «в виноградном соке тоже есть танины» разбор не понял: это замечание, а не запись, на него годится короткая справка. Нечего сказать — прежнее «Повтори, что съел?» */
-+ var vague=res.kind==='unclear'&&!!m&&canKnow()&&remark(m.text),off=(res.kind==='off_topic'||vague)&&!!m&&canKnow()&&!ORDER.test(m.text);
++    «в виноградном соке тоже есть танины» разбор не понял, «не успеваю завтракать» отнёс к еде, хотя записывать нечего: это замечание или жалоба, а не запись.
++    Нечего сказать — прежнее «Повтори, что съел?» */
++ var vague=(res.kind==='unclear'||res.kind==='food_log')&&!acts.length&&!!m&&canKnow()&&remark(m.text),off=(res.kind==='off_topic'||vague)&&!!m&&canKnow()&&!ORDER.test(m.text);
 + if(vague)slot.vague=res.reply;
 + if((QUESTION[res.kind]||off)&&!acts.length&&ctx.respond&&m){
    /* вопрос — сначала бот приложения: «Как готовить», состав, записи дневника */
@@ -247,7 +248,7 @@ index d4107349..19511318 100644
    if(res.kind!=='records_question'){slot.text='Ищу в интернете';ctx.render();return webTurn(chat,text,ctx,slot,at,t)}
    show(chat,slot,(bh||'<p>Не нашёл ответа.</p>')+meta(j),ctx);return;
   }
-@@ -584,6 +730,7 @@ function talkTurn(chat,m,ctx){
+@@ -584,6 +731,7 @@ function talkTurn(chat,m,ctx){
  function askLike(t){t=String(t||'').toLowerCase().trim();return /\?[\s.!…]*$/.test(t)||/^(?:а\s+|и\s+|слушай[,\s]+)?(?:ты\s+)?(?:можешь|сможешь|умеешь|мог\s+бы|сколько|какой|какая|какое|какие|что|почему|зачем|как|где|когда|можно|хватит|хватило|достаточно|посмотри|найди|узнай)(?=[\s,]|$)/.test(t)}
  function rulesOwn(chat,m){
   if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
@@ -255,7 +256,7 @@ index d4107349..19511318 100644
   var S=MealBot.state(chat);
   /* открыта карточка «не нашёл X», а человек спрашивает («ты можешь посмотреть вальшнеп в интернете, хотя бы сколько белка?») — это не ответ
      карточке: вопрос идёт обычным путём, правила о составе или Haiku и поиск (17.12.2026; было: правила писали «В базе нет: «посмотреть…»») */
-@@ -599,17 +746,23 @@ function rulesOwn(chat,m){
+@@ -599,17 +747,23 @@ function rulesOwn(chat,m){
   if(MealBot.minusLike&&MealBot.minusLike(m.text))return true;
   /* одна мера без еды («Тарелка», «одну миску») — переспрашивают правила («тарелка — чего?»), тогда и ответ разбирают они (11.12.2026: ответ «Суп шурпа» на вопрос Haiku дал лишнюю соль) */
   if(/^[\s,]*(?:(?:одн[аауо]|одну|ещ[её])\s+)?(?:больш\S*\s+|маленьк\S*\s+|глубок\S*\s+)?(?:тарелк|миск|чашк|кружк|стакан|порци|пиал|бокал|кус(?:ок|очек|ка|ки)|ложк|половник)\S*[\s.,!?…]*$/i.test(m.text))return true;
@@ -282,7 +283,7 @@ index d4107349..19511318 100644
   show(chat,slot,h+'<p class="mlHint">Правила бота · без Haiku · $0</p>',ctx);return true;
  }
  /* бот ответил сам — команда, справка, данные приложения («поставь 1800 калорий», «вес 82», «удали последнее»): отвечают правила (08.12.2026, пачка 3 настроек).
-@@ -638,5 +791,5 @@ async function spendShow(){
+@@ -638,5 +792,5 @@ async function spendShow(){
  }
  (function(){var sw=document.getElementById('mealAmurioSwitch');if(sw)sw.addEventListener('change',function(){setTimeout(spendShow,50)})})();
  setTimeout(spendShow,1500);
@@ -387,10 +388,10 @@ index 7e7eaad0..1e8ab4b8 100644
 +- `check-knowledge.mjs` — общая база знаний ботов: живые вопросы находят свой ответ, записи-ловушки и фразы проверок ботов Day и Sport базе не отдаются, у каждого ответа есть источник (21.12.2026); нужная карточка попадает в пять похожих, из которых выбирает Haiku (23.12.2026).
 +- `bot-libraries/knowledge/haiku/check-server.mjs` — вопрос к базе на сервере (`meal-bot-model`, `mode: "know"`), поиск после него и журнал пробелов; без сети. Прогон фраз на самом Haiku — `run.mjs` в той же папке.
 diff --git a/scripts/browser/meal_amurio.py b/scripts/browser/meal_amurio.py
-index 5aa7ff91..e8ef65b6 100644
+index 5aa7ff91..15b69c45 100644
 --- a/scripts/browser/meal_amurio.py
 +++ b/scripts/browser/meal_amurio.py
-@@ -2,13 +2,18 @@
+@@ -2,13 +2,19 @@
  Настоящую модель из облака не позвать, поэтому функция meal-bot-model подменена: сценарий смотрит, кто отвечает и что уходит
  на сервер. Проверяем: выключен — amurio.js не грузится и к функции не ходим; включён — грузится; понятное записывают правила
  без Haiku; непонятное уходит к функции с пропуском входа Meal, строку разбора записывает бот; сервер не пустил — понятный
@@ -405,13 +406,14 @@ index 5aa7ff91..e8ef65b6 100644
  FN = BACKEND + "/functions/v1/meal-bot-model"
 -state = {"status": 200}
 +state = {"status": 200, "know": True}
-+KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?"}   # фраза → карточка, которую «выбрал» Haiku
++NOFOOD = "не успеваю завтракать"   # разбор относит фразу к еде, хотя записывать нечего
++KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?", NOFOOD: "Нужно ли завтракать?"}   # фраза → карточка, которую «выбрал» Haiku
 +ALARM = "внутри пусто, и так каждый день"   # правила в этой фразе беды не видят, «помощь» выбрал Haiku
 +AFTER = "а что делать?"
  
  
  def check(title, ok, detail=""):
-@@ -19,7 +24,8 @@ def fn(route, request):
+@@ -19,7 +25,8 @@ def fn(route, request):
      if request.method == "OPTIONS":
          return route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"})
      body = _json.loads(request.post_data or "{}")
@@ -421,7 +423,7 @@ index 5aa7ff91..e8ef65b6 100644
      h = {"access-control-allow-origin": "*", "content-type": "application/json"}
      if body.get("mode") == "spend":
          return route.fulfill(status=200, headers=h, body=_json.dumps({"today": 0.0013, "month": 0.0174, "phrases_month": 66}))
-@@ -27,7 +33,20 @@ def fn(route, request):
+@@ -27,7 +34,22 @@ def fn(route, request):
          return route.fulfill(status=200, headers=h, body=_json.dumps({"ok": True}))
      if state["status"] != 200:
          return route.fulfill(status=state["status"], headers=h, body=_json.dumps({"error": "forbidden"}))
@@ -439,10 +441,12 @@ index 5aa7ff91..e8ef65b6 100644
      res = {"kind": "food", "commands": [{"op": "add", "product": "гречка варёная", "amount": 150, "unit": "г"}]}
 +    if body.get("text") in (ALARM, AFTER):
 +        res = {"kind": "off_topic", "commands": []}
++    if body.get("text") == NOFOOD:
++        res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
      return route.fulfill(status=200, headers=h, body=_json.dumps({"result": res, "cost_usd": 0.0003, "ms_model": 900, "turn_id": 1}))
  
  
-@@ -95,6 +114,36 @@ with sync_playwright() as p:
+@@ -95,6 +117,40 @@ with sync_playwright() as p:
      check("строку разбора записал бот: гречка 150 г", any("реч" in i["n"].lower() and abs(i["g"] - 150) < 1 for i in items), items)
      check("подпись Amurio · Haiku", "Amurio · Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
  
@@ -456,6 +460,10 @@ index 5aa7ff91..e8ef65b6 100644
 +    check("вопрос к базе: оглавление, пять карточек и ответ правил без чисел", len(asked) == 1 and len(asked[0]["titles"]) > 150 and len(asked[0]["cards"]) == 5
 +          and asked[0].get("rule") and not re.search(r"\d", asked[0]["rule"]), {k: v for k, v in (asked or [{}])[0].items() if k != "titles"})
 +    check("показана карточка базы с источниками", "Источник" in last and "Amurio · Haiku" in last, last[:300])
++    fresh(page)
++    say(page, NOFOOD)
++    last = page.evaluate(LAST)
++    check("жалоба, которую разбор принял за еду: карточка, а не «Что съел?»", "Источник" in last and "Что съел" not in last, last[:300])
 +    fresh(page)
 +    say(page, "портит ли кофе зубы")
 +    check("ответа нет ни у правил, ни в базе: поиск", "окрашивает эмаль" in page.evaluate(LAST) and [c["mode"] for c in calls if c["mode"] in ("know", "web")][-2:] == ["know", "web"], page.evaluate(LAST)[:200])
