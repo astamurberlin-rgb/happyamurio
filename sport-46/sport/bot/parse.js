@@ -99,6 +99,7 @@ function similar(a,b){
  if(a===b)return true;
  if(a.length<4||b.length<4)return false;
  if(/^план(?:а|у|е|ом)?$/.test(a)||/^план(?:а|у|е|ом)?$/.test(b))return false;                    // «по плану» — не «планка»
+ if(/^молок[оаеу]м?$/.test(a)||/^молок[оаеу]м?$/.test(b))return false;                             // «кроме молока» — не «молотки»
  let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
  return p>=Math.max(4,Math.max(a.length,b.length)-3,Math.min(a.length,b.length)-2);   // «молодец» — не «молотки"
 }

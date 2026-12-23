@@ -85,6 +85,7 @@
   const day=dayOf(a);if(!day){ui.bubble('Такой даты нет.');return;}
   const list=journal().filter(w=>dayStr(w)===day).reverse();
   if(!list.length){ui.bubble(ruDateText(day)+': тренировок в журнале нет.');return;}
+  if(a.ids&&!list.some(w=>(w.exercises||[]).some(e=>a.ids.includes(e.id)&&doneSets(e).length)))ui.bubble(ui.nameOf(a.ids[0])+', '+ruDateText(day)+': подходов нет. В тот день было:');   // «я вчера приседал?»
   for(const w of list.slice(0,3)){
    const box=ui.bubble(w.title+' · '+ruDateText(day)+', '+String(w.start).slice(11,16)),ex=(w.exercises||[]).filter(e=>doneSets(e).length);
    for(const e of ex.slice(0,8))ui.line(box,shown(e.id,doneSets(e),ctx));
