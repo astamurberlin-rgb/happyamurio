@@ -156,6 +156,16 @@ function weightLike(n,ref){
 }
 /* плавание: голое число от 100, а если метры во фразе уже названы, то и 25, 50, 75 — метры, не минуты («500 метров кролем, 200 брассом», 22.12.2026) */
 function swimMetres(n,prev,profile){return /swim/.test(profile||'')&&prev?.t!=='за'&&(n>=100||(/metres/.test(profile)&&n>=25&&n%25===0));}
+/* «минута», «минуту», «час» без числа — отдельное время (секунды), если рядом есть другое время и слова вокруг не говорят о чём-то ещё: «последнюю минуту еле держал», «погоди минутку» — не подход. Иначе 0 (23.12.2026) */
+function soloTime(tokens,i,after,profile){
+ const a=W().unitAlone[tokens[i].t],p=tokens[i-1],x=tokens[i+1];
+ if(!(a>0)||/^километр/.test(tokens[i].t)||(p&&p.n!=null))return 0;
+ const link=t=>!t||/^(?:и|а|потом|затем|еще|дальше)$/.test(t.t);
+ if(after?!(tokens[i].brk||link(p)):/^(?:по$|через|кажд|последн|перв|втор|трет|эт|погоди|подожди|постой|стой|дай|отдых|отдох)/.test(p?.t||''))return 0;
+ if(!p&&x?.brk&&/^мину(?:тк|точк)/.test(tokens[i].t))return 0;                                              // «минутку, планка 40 секунд»
+ if(!(link(x)||x.brk||x.n!=null||(/hold|timed/.test(profile||'')&&/^(?:держал|продержал|простоял|постоял|стоял|провисел|повисел|висел)/.test(x.t))))return 0;
+ return a;
+}
 /* ref — прошлый подход упражнения; cont — продолжение перечисления («10, 8, 6»). Число, которому не нашлось места,
    не теряется: v.stop — с какого слова начинается следующий подход. */
 function readValues(tokens,profile,ref,cont){
@@ -165,9 +175,19 @@ function readValues(tokens,profile,ref,cont){
  const halt=i=>{const b=bare.find(b=>b.i>lastPut&&!used.has(b.i));v.stop=b?Math.min(b.i,i):i;};
  const put=(k,x,i)=>{if(v[k]!=null){halt(i);return false;}v[k]=x;used.add(i);lastPut=i;return true;};
  const before=(i,list)=>{const s=' '+textOf(tokens.slice(0,i));return list.some(p=>s.endsWith(' '+p));};
- const skip=new Set();
+ const skip=new Set(),rank={hour:3,min:2,sec:1};
+ // время складывается только от большего к меньшему («минута 40 секунд»); то же или большее, «потом …» и 60 секунд после минуты — уже следующий подход
+ const nextTime=(i,u,n)=>times.has(u)||(v.seconds!=null&&!times.size)||[...times].some(x=>rank[x]<=rank[u])||(times.size>0&&(u!=='hour'&&n>=60||/^(?:потом|затем)$/.test(tokens[i-1]?.t||'')));
  for(let i=0;i<tokens.length&&v.stop<0;i++){
-  const tok=tokens[i];if(tok.n==null||skip.has(i))continue;
+  const tok=tokens[i];if(skip.has(i))continue;
+  if(tok.n==null){                                                // «минута, полторы минуты» — 1:00 и 1:30: «минута» без числа рядом с другим временем не теряется (23.12.2026)
+   const a=soloTime(tokens,i,v.seconds!=null,profile);if(!a)continue;
+   const u=a>=3600?'hour':'min',b=tokens[i+1],c=tokens[i+2];
+   if(nextTime(i,u,1)){halt(i);break;}
+   times.add(u);v.seconds=(v.seconds||0)+a;used.add(i);lastPut=i;
+   if(b&&b.n!=null&&Number.isInteger(b.n)&&b.n<60&&!(b.brk&&b.n<10)&&!unitOf(c)&&!/^(?:на|по)$/.test(c?.t||'')){v.seconds+=u==='hour'?b.n*60:b.n;times.add(u==='hour'?'min':'sec');used.add(i+1);lastPut=i+1;skip.add(i+1);}   // «минута тридцать»; «минуту, две» — разные
+   continue;
+  }
   const n=tok.n,next=tokens[i+1],prev=tokens[i-1],prev2=tokens[i-2],u=unitOf(next),po=!!prev&&prev.t==='по';
   if(stemAt(next,D.notCount||[]))continue;                                                                    // «одну руку», «двумя гантелями» — не повторы
   const each=po&&prev2&&prev2.n==null&&/^(гантел|гир|блин)/.test(prev2.t)&&v.weight==null;                     // «гантели по 16»
@@ -186,8 +206,7 @@ function readValues(tokens,profile,ref,cont){
     put('reps',n,i);continue;}
    if(u==='km'){put('distance',Math.round(n*1000),i);continue;}
    if(u==='m'){put('distance',n,i);continue;}
-   const rank={hour:3,min:2,sec:1};
-   if(times.has(u)||(v.seconds!=null&&!times.size)||[...times].some(x=>rank[x]<=rank[u])){halt(i);break;}   // «1 час 40 минут, то есть 100 минут» — второе время, не сумма                                            // «40 секунд, 35 секунд» — два подхода
+   if(nextTime(i,u,n)){halt(i);break;}   // «1 час 40 минут, то есть 100 минут» — второе время, не сумма                                            // «40 секунд, 35 секунд» — два подхода
    times.add(u);v.seconds=(v.seconds||0)+Math.round(n*(u==='min'?60:u==='hour'?3600:1));used.add(i);lastPut=i;
    // «час десять», «1 час 15» — минуты без слова «минут»
    const mm=tokens[i+2];if(u==='hour'&&mm&&mm.n!=null&&Number.isInteger(mm.n)&&mm.n<60&&!unitOf(tokens[i+3])){v.seconds+=mm.n*60;times.add('min');used.add(i+2);lastPut=i+2;skip.add(i+2);}
