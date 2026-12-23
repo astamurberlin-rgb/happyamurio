@@ -169,11 +169,23 @@ window.MealOwnProductFlow=(function(){
   function likeError(st){
     var list=similar(st.v.name);
     if(!list.length) return {error:'Похожего в базе не нашёл. Можно сохранить без калорий и дописать потом в форме.',chips:[['@skipnut','Сохранить без калорий'],['@form','Заполню в форме']]};
+    st.like=list.map(function(f){ return [f.id,f.n] });
     return {error:'Возьму состав у похожего продукта из базы, название оставлю твоё. Какой ближе?',chips:list.map(function(f){ return ['@from:'+f.id,f.n] })};
+  }
+  function take(fid){ if(String(fid).indexOf('bls:')===0&&typeof blsUse==='function') blsUse(fid); return FOODS[fid]?{from:fid}:null }
+  /* на «Какой ближе?» ответили словами: «яблоко», «сушёное», «второй» — это выбор из показанных, а не съеденное */
+  function liked(st,text){
+    var w=M.words(text), list=st.like||[], hit, i;
+    if(!w.length||!list.length||/\d/.test(text)) return null;
+    hit=list.filter(function(x){ return M.words(x[1]).join(' ')===w.join(' ') });
+    if(!hit.length) hit=list.filter(function(x){ var n=M.words(x[1]); return w.every(function(v){ return n.indexOf(v)>=0 }) });
+    if(hit.length!==1){ i=w.length===1?['перв','втор','трет'].map(function(o){ return w[0].indexOf(o)===0 }).indexOf(true):-1; hit=list[i]?[list[i]]:[] }
+    return hit.length?take(hit[0][0]):null;
   }
   function nutParse(key){
     return function(text,st){
       if(O.unknown(text)) return key==='kcal'?likeError(st):{prot:null,fat:null,carb:null};
+      var like=key==='kcal'&&liked(st,text); if(like) return like;
       var r=fromNut(O.nutrition(text),key,text);
       return Object.keys(r).length?r:null;
     };
@@ -220,7 +232,7 @@ window.MealOwnProductFlow=(function(){
     },
     command:function(name,st,S,args){
       if(name==='like') return M.chips?(function(){ var e=likeError(st); return p(e.error)+M.chips(e.chips.map(function(c){ return ['st:own:'+c[0],c[1]] })) })():null;
-      if(name==='from'){ var fid=args.join(':'); if(String(fid).indexOf('bls:')===0&&typeof blsUse==='function') blsUse(fid); return FOODS[fid]?{set:{from:fid}}:null }
+      if(name==='from'){ var set=take(args.join(':')); return set?{set:set}:null }
       if(name==='usename') return st.v.suggest?{set:{name:capf(st.v.suggest).slice(0,200)}}:null;
       if(name==='nobju') return {set:{prot:null,fat:null,carb:null}};
       if(name==='skipnut') return {set:{kcal:null,prot:null,fat:null,carb:null}};
