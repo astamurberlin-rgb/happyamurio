@@ -26,6 +26,8 @@ function pad(n){return String(n).padStart(2,'0')}
 function localNow(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function nameOf(x){var f=x.fid&&FOODS[x.fid];return f?f.n:(x.name||x.n||'продукт')}
+/* порция словами, как на экране: «3 ломтика», а не ключ меры каталога «3 slice (4" dia…» — эту строку читает голос (ошибка от проекта Meal, 24.12.2026) */
+function nameAmount(x){return nameOf(x)+(x.q!=null?', '+(x.fid&&FOODS[x.fid]?amtShort(x):x.q+' '+(x.u||'')):'')}
 function records(today){
  var out=[];
  Object.keys(DB.days||{}).forEach(function(d){
@@ -313,7 +315,7 @@ function mend(chat,c,t,guess){
   var g=findItem(x.id);if(g)takeOff(g.date,x.id);Object.keys(x).forEach(function(k){delete x[k]});Object.assign(x,was.item);if(g)DB.days[was.date].items.splice(was.at,0,x);
   if(a){Object.keys(a.line).forEach(function(k){delete a.line[k]});Object.assign(a.line,was.line);a.en=was.en;a.date=was.date}};
  refresh();
- var fid=x.fid!==was.item.fid;NOTE.push((fid?'Заменил «'+now+'» на: ':'Поправил: ')+nameOf(x)+' '+x.q+' '+(x.u||'')+(move?' в '+x.t:''));
+ var fid=x.fid!==was.item.fid;NOTE.push((fid?'Заменил «'+now+'» на: ':'Поправил: ')+nameAmount(x)+(move?' в '+x.t:''));
  return {item:x,back:back,none:none,html:'<p>'+(fid?'Заменил:':move?'Перенёс на '+esc(x.t||'')+':':'Поправил:')+'</p><div class="mlRows">'+MealBot.rowHTML({fid:x.fid,q:x.q,u:x.u,g:x.g})+'</div>'};
 }
 /* «убрать помидор» и «добавить помидор» в одном ответе — та же запись с другим числом: правим её на месте */
@@ -391,7 +393,7 @@ function write(chat,c,t,result,batch){
  var after=allIds(),ids=Object.keys(after).filter(function(id){return !before[id]});
  if(result)result.ids=ids;
  ids.forEach(function(id){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
-  var f=findItem(id);if(f)NOTE.push('Записал: '+nameOf(f.item)+(f.item.q!=null?' '+f.item.q+' '+(f.item.u||''):'')+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))});
+  var f=findItem(id);if(f)NOTE.push('Записал: '+nameAmount(f.item)+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))});
  ids.forEach(function(id){sayTold(chat,id)});
  return h;
 }
@@ -1297,7 +1299,7 @@ function rulesTurn(chat,m,ctx,svc){
  if(open&&idle&&/жду ответа/.test(plain(h))){rewind(S,kept);turn(chat,m.text,ctx,m,open);return true}
  if(svc&&!pending&&aside(m,h)&&was===acted(MealBot.state(chat))){knowTurn(chat,m,ctx,m.text,null,h);return true}
  var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
-  var f=findItem(id);if(f)NOTE.push('Записал: '+nameOf(f.item)+(f.item.q!=null?' '+f.item.q+' '+(f.item.u||''):'')+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
+  var f=findItem(id);if(f)NOTE.push('Записал: '+nameAmount(f.item)+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
  Object.keys(after).forEach(function(id){if(!before[id])sayTold(chat,id)});
  if(asks&&judged(chat,m,h,was,Object.keys(before).sort().join()===Object.keys(after).sort().join())){knowTurn(chat,m,ctx,m.text,null,h);return true}
  prev=alarm(m.text)?null:{ms:Date.parse(t+'Z'),text:m.text};
