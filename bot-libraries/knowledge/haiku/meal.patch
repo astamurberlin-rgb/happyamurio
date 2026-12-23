@@ -752,7 +752,7 @@ index 6589b55b..589988d0 100644
  root.HappyKnow=api;
  })(typeof window!=='undefined'?window:globalThis);
 diff --git a/shared/happy-knowledge.js b/shared/happy-knowledge.js
-index 0f1e4b84..c4019c98 100644
+index 0f1e4b84..4eb9767f 100644
 --- a/shared/happy-knowledge.js
 +++ b/shared/happy-knowledge.js
 @@ -197,12 +197,15 @@
@@ -779,7 +779,7 @@ index 0f1e4b84..c4019c98 100644
    }
 +  /* Отбор для Haiku: пять самых похожих карточек вместо одной, выбирает из них Haiku. all — у карточки сработали все ворота.
 +     Складываются три доли от лучшей карточки: общие слова, общие группы слов базы («зал», «треня», «качаться» — одно и то же)
-+     и пройденные ворота. Ворота здесь не закрывают карточку, а только прибавляют ей веса. */
++     и пройденные ворота. Ворота здесь не закрывают карточку, а только прибавляют ей веса, пройденные все — ещё больше. */
 +  const groupNames = specs => (specs || []).flatMap(x => x.split('|')).filter(x => /^[A-Z_]+$/.test(x));
 +  const groupsIn = s => { const text = norm(s), list = tokens(text), G = D().G; return Object.keys(G).filter(g => G[g].some(t => term(t, text, list))); };
 +  // Общее у фразы с каждой карточкой: редкое слово весит больше частого, у лучшей карточки — 1.
@@ -799,7 +799,7 @@ index 0f1e4b84..c4019c98 100644
 +    const words = SHELF.words(stems(raw)), groups = SHELF.groups(new Set(groupsIn(raw)));
 +    return E.map((e, i) => {
 +      const gates = gatesHit(e, text) / (e.need.length || 1);
-+      return {id: e.id, all: gates === 1, score: e.not && group(e.not, text, list) ? 0 : words[i] + 1.5 * groups[i] + 2 * gates};
++      return {id: e.id, all: gates === 1, score: e.not && group(e.not, text, list) ? 0 : words[i] + 1.5 * groups[i] + 2 * gates + (gates === 1 ? 1.5 : 0)};
 +    }).filter(x => x.score > 0).sort((x, y) => y.score - x.score).slice(0, count);
 +  }
 +  // В базе есть карточка об этом: у одной из пяти сработали все ворота или её находит обычный поиск.
