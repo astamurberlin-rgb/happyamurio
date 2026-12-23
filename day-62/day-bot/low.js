@@ -103,8 +103,8 @@
   chat.classList.add('dcl');document.body.classList.add('dcl-over');
   S.over=true;S.y=0;S.low=0;S.own=true;
   try{go(S.under);}finally{S.own=false;}
-  if(page())page().scrollTop=S.scroll;
-  S.low=lowTop();put(0);label();micSays();
+  S.low=lowTop();put(0);if(page())page().scrollTop=S.scroll;   // запас снизу уже есть — место у конца страницы не теряется
+  label();micSays();
  }
  function drop(){
   halt();S.over=false;S.rest='off';S.y=0;S.head=null;
@@ -118,14 +118,15 @@
   if(!S.over){if(!chat.classList.contains('on'))return false;lift();}
   chat.classList.add('dcl-low');S.rest='low';S.low=lowTop();
   const ok=await slide(S.low,time==null?ms('sheet'):time);
-  if(ok)refit(160);
+  if(ok){refit(160);fitted.forEach(f=>f());}
   return ok;
  }
  async function full(){
   if(!S.over)return;
   chat.classList.remove('dcl-low','dcl-hint');S.rest='moving';
   if(!await slide(0,ms('sheet')))return;
-  drop();go('day-chat');S.rest='full';
+  const at=page()?page().scrollTop:0;                                          // запас снизу сейчас уйдёт, и страница подпрыгнет — место помним до этого
+  drop();go('day-chat');S.scroll=at;S.rest='full';
  }
  async function close(){
   if(!S.over||chat.classList.contains('dcl-away'))return;

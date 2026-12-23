@@ -122,7 +122,10 @@
     }
     if ((m = q.match(/^(?:убери|удали|удалить|сотри)\s+(?:раздел|период)\s+(.+)$/))) return {kind:'d3_section_delete', name: m[1]};
     m = q.match(/^(?:добавь|создай|заведи|сделай)\s+(?:новый\s+)?(?:раздел|период)(?:\s+(.+))?$/) || q.match(/^новый\s+(?:раздел|период)(?:\s+(.+))?$/);
-    return m ? {kind:'d3_section_add', name: m[1] || ''} : null;
+    if (!m) return null;
+    // «заведи раздел Учёба с 10 до 18» — время не часть названия (23.12.2026)
+    const t = m[1] && m[1].match(new RegExp('^(.+?)\\s+' + SPAN + '$')), h = t && span(t, 2);
+    return h ? {kind:'d3_section_add', name: t[1], from: h.from, to: h.to} : {kind:'d3_section_add', name: m[1] || ''};
   }
   function match(text) {
     const lo = norm(text).replace(/\s+/g, ' ').trim();
@@ -174,7 +177,7 @@
   const secs = said => { const s = said.replace(/^(?:раздела?|периода?)\s+/, ''), w = (DB.sections || []).filter(x => x.w && norm(x.w) === s); return w.length ? w : pickBy(DB.sections || [], s, x => x.t); };
   // Раздел по названию; не нашёл и слова «раздел» во фразе не было — фраза идёт дальше (false).
   function withSec(api, name, sure, act) {
-    const f = secs(name);
+    const f = name && name.k ? [name] : secs(name);   // раздел известен точно — его ведёт дорога (guide.js)
     if (f.length) return choose(api, 'Какой раздел?', f, s => s.t, act);
     if (!sure) return false;
     api.bubble('Не нашёл раздел «' + name + '». Есть: ' + (DB.sections || []).map(s => s.t).join(', ') + '.');
@@ -208,6 +211,20 @@
     }};
     last = rec;
     api.undoButton(box, [rec], undone || 'Отменено · как было');
+    return box;
+  }
+
+  // Куда встаёт новый раздел с названным временем: сутки без пропусков, соседи отдают своё. Не помещается — free: что можно.
+  function fitIn(a) {
+    if (typeof DayPeriods === 'undefined' || !DayPeriods.tile) return null;
+    const r15 = x => Math.round(x / 15) * 15, A = r15(a.from), B = r15(a.to), own = DB.sections.filter(s => !locked(s));
+    const w = DayPeriods.tile(own.map(s => ({s, k: s.k, a: s.a, b: s.b}))), n = w.length;
+    if (!n || w[n - 1].b > 1440) return null;                                        // раздел через полночь: место выберется само
+    let i = -1; while (i + 1 < n && w[i + 1].a < A) i++;
+    const prev = w[i], next = w[i + 1];
+    if (B - A >= 15 && (!prev || A - prev.a >= 15) && (!next || next.b - B >= 15)) return {a: A, b: B, prev: prev && prev.s, next: next && next.s};
+    const from = prev ? prev.a + 15 : 0, to = next ? next.b - 15 : 1440;
+    return {free: 'Можно, например, с ' + clock(from) + ' до ' + clock(to) + '.'};
   }
 
   // Вид шкалы — те же правила, что у переключателей в настройке шкалы (вид, отсчёт, число делений).
@@ -344,13 +361,27 @@
     },
     // Новый раздел встаёт как от кнопки «＋ Добавить период»: половина самого длинного своего раздела, место — по времени.
     d3_section_add(a, api, answer) {
-      if (!a.name) { api.bubble('Как назвать раздел? Например: «добавь раздел Полдник».'); return; }
+      if (!a.name) { const say = 'Как назвать раздел? Например: «добавь раздел Полдник».'; if (globalThis.DayGuide) DayGuide.self({say}); else api.bubble(say); return; }   // название можно ответить следом
       const t = cap(orig(answer, a.name)).slice(0, 40);
       if (DB.sections.some(s => norm(s.t) === norm(t))) { api.bubble('Раздел «' + t + '» уже есть.'); return; }
-      let N;
-      edit(api, 'sections', 'Раздел добавлен', () => '«' + t + '»' + (N.a != null ? ' · ' + clock(N.a) + '–' + clock(N.b) : '') + ' · шкалы и теги пока не выбраны', () => {
+      let N, near = '';
+      const w = a.from != null && fitIn(a);
+      if (w && !w.a) {
+        api.bubble('С ' + clock(a.from) + ' до ' + clock(a.to) + ' раздел «' + t + '» не помещается между соседними. ' + w.free);
+        if (globalThis.DayGuide) DayGuide.waitTime(t);
+        return;
+      }
+      const box = edit(api, 'sections', 'Раздел добавлен', () => '«' + t + '»' + (N.a != null ? ' · ' + clock(N.a) + '–' + clock(N.b) : '') + near + ' · шкалы и теги пока не выбраны', () => {
         N = {k: 's' + Date.now(), t, h:'', scales:[], tags:[]};
         let at = DB.sections.length;
+        if (w) {
+          const was = new Map(DB.sections.map(s => [s, s.a + '-' + s.b]));
+          N.a = w.a; N.b = w.b; if (w.prev) w.prev.b = N.a; if (w.next) w.next.a = N.b;
+          DayPeriods.tile(DB.sections.filter(s => !locked(s)).concat(N));
+          const moved = DB.sections.filter(s => !locked(s) && was.get(s) !== s.a + '-' + s.b).map(s => s.t + ' ' + clock(s.a) + '–' + clock(s.b));
+          if (moved.length) near = ' · соседние: ' + moved.join(', ');
+          const r = DayPeriods.rows().find(x => typeof x.a === 'number' && x.a > N.a); if (r) at = DB.sections.indexOf(r.s);
+        } else
         if (typeof DayPeriods !== 'undefined' && DayPeriods.tile) {
           const len = o => Math.min(o.b, 1440) - o.a; let L = null;
           DayPeriods.tile(DB.sections.filter(s => !locked(s))).forEach(o => { if (!L || len(o) > len(L)) L = o; });
@@ -361,6 +392,7 @@
         }
         DB.sections.splice(at < 0 ? DB.sections.length : at, 0, N);
       }, 'Отменено · раздел «' + t + '» убран');
+      if (box && globalThis.DayGuide) api.button(box, 'Покажи', () => { DayGuide.see(N.k); });
     },
     d3_section_rename(a, api, answer) {
       return withSec(api, a.from, a.sure, S => {
