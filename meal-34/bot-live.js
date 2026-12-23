@@ -183,7 +183,10 @@ var MealBotLive=(function(){
     if((m=rx(O.meal_did).exec(r))) return {text:'что я ел '+(P.to===-1?'вчера ':'')+'на '+(T.meal_word[m[1]]||m[1]||m[2])};
     if(rx(O.norm).test(flat)) return null;   // «сколько рыбы нужно есть» — о норме, а не о записях
     /* «сколько белка в среднем», «сколько железа на этой неделе» — среднее за неделю бот уже считает */
-    if((m=rx(O.average).exec(r))&&(P.kind==='week'||P.kind==='month'||/в среднем/.test(r))&&A.nutrient(m[1])&&!rx(O.food).test(m[1])) return P.kind&&/^сколько [а-я]+ за (?:неделю|месяц)$/.test(flat)?null:{text:'сколько '+m[1]+' за '+(P.kind==='month'?'месяц':'неделю')};
+    if((m=rx(O.average).exec(r))&&(P.kind==='week'||P.kind==='month'||/в среднем/.test(r))&&A.nutrient(m[1])&&!rx(O.food).test(m[1])){
+      var far=P.kind==='month', short=/^(?:калор|ккал)/.test(m[1])?far:/^(?:жир|углевод)/.test(m[1]), mean='сколько '+m[1]+(short?'':' в среднем')+' за '+(far?'месяц':'неделю');   // вещества и белок — без сегодняшнего дня
+      return flat===mean||P.kind&&/^сколько [а-я]+ за (?:неделю|месяц)$/.test(flat)?null:{text:mean};
+    }
     r=r.replace(/(?:^|\s)(?:в|за) (?:день|сутки)(?=\s|$)/,function(){ perDay=true; return '' }).trim();
     var kind=null, food=null, now=false;
     if((m=rx(O.did).exec(r))){ kind='did'; food=m[1] }
