@@ -1729,6 +1729,7 @@ var MealBot=(function(){
         return;
       }
       var x={id:'i'+MealData.id(),sec:en.sec,fid:l.fid,q:l.q,u:l.u,g:l.g,t:en.t||null,said:l.raw||''}; if(en.tm&&en.t) x.tm=1;
+      twoOf(l);
       var nt=noteOf(l); if(nt) x.note=nt; if(l.approx) x.approx=1; if(l.said) x.how=1;   // how — способ приготовления (или «сырое») человек назвал сам
       if(en.oilOf&&en.oilOf._x){ x.of=en.oilOf._x.id; x.ofr=en.oilRate }   // масло для жарки идёт за своим продуктом (oilFollow)
       en._x=x; day(en.date).items.push(x); add.push({date:en.date,item:x,line:l,en:en});
@@ -1877,10 +1878,10 @@ var MealBot=(function(){
     var rows=[], items=[];
     S.commits.forEach(c=>{
       if(c.undone)return;
-      c.add.forEach(a=>{
+      c.add.forEach((a,i)=>{
         if(a.en.phraseId!==id||!day(a.date).items.some(x=>x.id===a.item.id))return;
         items.push(a.item);
-        rows.push({en:a.en,saved:a,commitId:c.id});
+        rows.push({en:a.en,saved:a,commitId:c.id,at:i});
       });
     });
     S.pend.filter(q=>q.phraseId===id).forEach(q=>rows.push({en:q}));
@@ -1894,7 +1895,8 @@ var MealBot=(function(){
     var body=rows.map(r=>r.saved?savedFoodRow(S,r.saved,r.commitId):pendingFoodRow(S,r.en)).join('');
     var total=sumOf(items);
     return '<div data-edit-phrase="'+esc(id)+'">'+p(esc(heading))+'<div class="chatFoods">'+body+'</div>'+
-      (items.length?'<p class="mbSum">'+Math.round(total.k)+' ккал · Б '+fmt(total.p)+' · Ж '+fmt(total.f)+' · У '+fmt(total.c)+'</p>'+tookLine(rows.filter(r=>r.saved&&!r.saved.hide).map(r=>r.saved)):'')+
+      (items.length?'<p class="mbSum">'+Math.round(total.k)+' ккал · Б '+fmt(total.p)+' · Ж '+fmt(total.f)+' · У '+fmt(total.c)+'</p>'+tookLine(rows.filter(r=>r.saved&&!r.saved.hide).map(r=>r.saved))+
+        twoAsk(rows.filter(r=>r.saved&&!r.saved.hide).map(r=>({a:r.saved,c:r.commitId,i:r.at}))):'')+
       (phrase.addOpen?'<div class="mrSearch phraseSearch"><div class="mrField"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>'+
       '<input type="text" data-add-search placeholder="Найти продукт" aria-label="Найти продукт" autocomplete="off" inputmode="search"><button type="button" class="mrClose" data-close-add aria-label="Закрыть поиск продукта">×</button></div><div class="mlRes" aria-live="polite"></div></div>':'')+
       '<div class="mbPhraseFooter phraseActions"><button type="button" class="phraseAdd" data-add-product aria-expanded="'+!!phrase.addOpen+'"><span aria-hidden="true">＋</span> Добавить</button>'+
@@ -2131,10 +2133,21 @@ var MealBot=(function(){
     var body='<div data-food-receipt="'+esc(c.id)+'" data-omit-undo="'+(omitUndo?1:0)+'"></div>';
     return phrasePart(id&&c.add.every(a=>a.en.phraseId===id)?id:null,body)+nightPanel(c);
   }
+  /* «200 или 250» — вопрос с двумя кнопками под записью: запись его не ждёт, пока в ней середина. Вопрос один:
+     ответил про первое, видно следующее. Поправил вес словами — вопрос уходит (законы бота, 23.12.2026) */
+  function twoOf(l){ var two=l.approx&&!l.usual&&!l.two&&SP&&SP.pairs()[l.q]; if(two){ l.two=two; l.mid=l.q } }
+  function twoDone(l,x){ if(l.two){ delete l.two; delete l.mid; l.approx=false; delete x.approx } }   // число назвали — «≈» и вопрос уходят
+  function twoRows(c){ return c.undone?[]:c.add.map(function(a,i){ return {a:a,c:c.id,i:i} }) }
+  function twoAsk(rows){
+    var on=rows.filter(function(r){ var l=r.a.line; return l&&l.two&&!r.a.hide&&r.a.item.fid===l.fid&&r.a.item.q===l.mid&&day(r.a.date).items.includes(r.a.item) }), r=on[0]; if(!r) return '';
+    var l=r.a.line, said=l.two.map(function(q){ return amt({fid:l.fid,q:q,u:l.u,g:gramsFor(l.fid,q,l.u)}).split(' · ')[0] });
+    return '<p class="mlHint">'+esc((rows.length>1?foodName(l)+': ':'')+fmt(l.two[0])+' или '+said[1]+'? '+(on.length>1?'Где названы два числа, пока записал середину.':'Пока записал середину.'))+'</p>'+
+      chips(said.map(function(t,k){ return ['both:'+r.c+':'+r.i+':'+k,t] }));
+  }
   function receiptHTML(S,c,omitUndo){
     var undoButton=omitUndo?[]:[['undo:'+c.id,c.choiceLabel||'Отменить']];
     var onDay=c.undone?[]:c.add.filter(function(a){ return !a.hide&&day(a.date).items.includes(a.item) }), took=tookLine(onDay);
-    if(sameMealGroup(c))return '<div data-chat-foods="'+esc(c.id)+'"></div>'+took+chips(undoButton);
+    if(sameMealGroup(c))return '<div data-chat-foods="'+esc(c.id)+'"></div>'+took+twoAsk(twoRows(c))+chips(undoButton);
     var groups=[], h='';
     c.add.forEach(function(a){ var k=whenText(a.en), g=groups.filter(function(x){ return x.k===k })[0]; if(!g){ g={k:k,rows:[]}; groups.push(g) } g.rows.push(a) });
     groups.forEach(function(g){
@@ -2151,7 +2164,7 @@ var MealBot=(function(){
     var sw=[]; c.add.forEach(function(a,i){ if(a.line.picked) a.line.alts.slice(1,a.line.took?2:3).forEach(function(x,k){ if(FOODS[x]) sw.push(['swap:'+c.id+':'+i+':'+(k+1),FOODS[x].n]) }) });
     var near=c.add.filter(function(a){ return a.line.picked&&!a.line.took&&FOODS[a.line.alts[1]] })[0];
     if(near) h+='<p class="mlHint">Взял самое близкое. Другое — нажми или скажи: «нет, второй», «нет, '+esc(String(FOODS[near.line.alts[1]].n).toLowerCase().split(/[,(—]/)[0].trim())+'».</p>';
-    h+=took;
+    h+=took+twoAsk(twoRows(c));
     var lm=c.add.some(function(a){ return a.line.usual&&day(a.date).items.indexOf(a.item)>=0 })?[['less:'+c.id,'Меньше'],['more:'+c.id,'Больше']]:[];
     return h+chips(sw.concat(lm,undoButton));
   }
@@ -4927,7 +4940,7 @@ var MealBot=(function(){
     }) }catch(e){ return null } });
   }
   function reply(chat,m){
-    boot();
+    boot(); if(SP) SP.pairs(true);
     var S=state(chat);
     /* слова о беде — раньше всего остального, даже посреди вопроса о еде */
     var help=inDanger(m)?healthReply(chat,S,m):null;
@@ -6581,6 +6594,7 @@ var MealBot=(function(){
       ready.forEach(function(en){ en.line.ask='again' }); S.pend=ready.concat(asks); return askHTML(S);
     }
     var phraseId=null;
+    asks.forEach(function(en){ twoOf(en.line) });
     if(MEAT==='сыр') asks.forEach(function(en){ en.line.cook=STOVE?'stove':'weigh' });   // «взвешиваю мясо» → «Какое?» → «говядина»: всё ещё сырое
     var entries=ready.concat(asks), first=entries[0];
     var fromComposer=!m.inbox&&m.id&&(m.kind==='text'||m.kind==='voice');
@@ -8219,7 +8233,7 @@ var MealBot=(function(){
     var x=ad.item, l=ad.line, fx=FOODS[x.fid], nm=fx?norm(fx.n).split(/[^a-zа-я0-9]+/).filter(Boolean):[];
     function isLast(w){ return nm.some(function(n){ return sim(norm(w),n)>=1.8 })||String(l.spoken||l.name||'').split(' ').some(function(n){ return n&&sim(norm(w),norm(n))>=1.8 }) }
     function setG(g,q,u){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
-      x.q=q!=null?q:g; x.u=u||'г'; x.g=u?gramsFor(x.fid,x.q,x.u):g; l.q=x.q; l.u=x.u; l.g=x.g; l.explicit=true; touch();
+      x.q=q!=null?q:g; x.u=u||'г'; x.g=u?gramsFor(x.fid,x.q,x.u):g; l.q=x.q; l.u=x.u; l.g=x.g; l.explicit=true; twoDone(l,x); touch();
       return p('Поправил:')+'<div class="mlRows">'+row(l,true)+'</div>' }
     if(weights) return setG(newWeight);
     /* Meal 34.40 · поправки прошлой записи (аудит Codex A1, 29.11.2026):
@@ -8423,7 +8437,7 @@ var MealBot=(function(){
       var w=amountFor(x.fid,u.orphan,x); if(!w) return null;
       if(w.ask) return p('Сколько? Скажи, например: «нет, 250 г».');
       if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
-      x.q=w.q; x.u=w.u; x.g=gramsFor(x.fid,x.q,x.u); l.q=x.q; l.u=x.u; l.g=x.g; touch(); learn(l);
+      x.q=w.q; x.u=w.u; x.g=gramsFor(x.fid,x.q,x.u); l.q=x.q; l.u=x.u; l.g=x.g; twoDone(l,x); touch(); learn(l);
       return p('Поправил:')+'<div class="mlRows">'+row(l,true)+'</div>';
     }
     if(u.lines.length===1){
@@ -8604,6 +8618,10 @@ var MealBot=(function(){
       h=undo(S,c)?p(c.msg||(c.del?'Вернул запись.':'Отменил. Этих записей в дневнике больше нет.')):null }
     else if(a[0]==='swap'){ var c2=S.commits.filter(function(x){ return x.id===a[1] })[0], ad=c2&&!c2.undone&&c2.add[+a[2]]; if(!ad) return;
       h=swapTo(S,ad,ad.line.alts[+a[3]]) }
+    else if(a[0]==='both'){ var c4=S.commits.filter(function(x){ return x.id===a[1] })[0], ad4=c4&&!c4.undone&&c4.add[+a[2]], two=ad4&&ad4.line.two;   // «200 или 250?» — нажатое число вместо середины
+      if(!two||day(ad4.date).items.indexOf(ad4.item)<0||writeGuard()) return;
+      var l4=ad4.line; l4.q=ad4.item.q=two[+a[3]]; l4.g=ad4.item.g=gramsFor(l4.fid,l4.q,l4.u); twoDone(l4,ad4.item);
+      touch(); h=p('Поправил:')+'<div class="mlRows">'+row(l4,true)+'</div>'+twoAsk(twoRows(c4)) }
     else if(a[0]==='less'||a[0]==='more'){ var c3=S.commits.filter(function(x){ return x.id===a[1] })[0]; if(!c3||c3.undone||writeGuard()) return;
       var kf=a[0]==='less'?0.5:1.5; c3.add.forEach(function(ad){ var l=ad.line; if(!l.usual) return; l.q=Math.round(l.q*kf*100)/100; l.g=gramsFor(l.fid,l.q,l.u); ad.item.q=l.q; ad.item.g=l.g });
       touch(); h=commitHTML(c3) }

@@ -328,7 +328,9 @@ const num=n=>String(n).replace('.',',');
 // «10 или 8», «десять наверное или восемь», «6 а может 5», «6 а мож 5»: два числа, между ними «или/либо/может» и не больше трёх слов
 function altNumbers(tokens){
  const ALT=new Set(['или','либо','может','мож','можеть']),out=[];
- for(let i=0;i<tokens.length;i++){if(tokens[i].n==null)continue;
+ for(let i=0;i<tokens.length;i++){
+  if(/^(?:минут[ау]|час|километр)$/.test(tokens[i].t||'')&&tokens[i-1]?.n==null&&ALT.has(tokens[i+1]?.t)&&tokens[i+2]?.n!=null){out.push({i,j:i+2,a:1,b:tokens[i+2].n,bare:true});i+=2;continue;}   // «минуту или полторы»: первое число — сама мера
+  if(tokens[i].n==null)continue;
   for(let j=i+1;j<tokens.length&&j<=i+4;j++){
    if(tokens[j].n!=null){const mid=tokens.slice(i+1,j);if(mid.some(t=>ALT.has(t.t))&&mid.every(t=>t.n==null)){out.push({i,j,a:tokens[i].n,b:tokens[j].n});i=j;}break;}
   }
@@ -409,6 +411,7 @@ function notASet(r,text,ctx){
  if(!open&&r.sets.some(x=>x.reps>0||x.seconds>0||x.distance>0||x.weight>0&&!r.weightFromPast))return r;
  if(has('или')&&has('пишешь|пишете|записываешь|записываете'))return act?{kind:'s10_status',what:'workout'}:ask;
  if(has('или нет')&&has('сделал\\S*|закрыл\\S*|закончил\\S*|записал\\S*|записано|отметил\\S*'))return here?done:ask;
+ if(r.kind==='record'&&r.ask?.values)return r;                                 // «пробежал 5 или 6 км»: число спрошено, запись остаётся
  if(has('или'))return ask;
  if(act&&(has('вместо|замени\\S*|поменя\\S*')||has('друг(?:ое|ую|ой)')&&has('давай|поставь|сделаем|хочу')))return {kind:'ask',question:W().replies.askSwap};
  if(act&&has('останови|остановите|приостанови|приостановите'))return {kind:'pause'};
@@ -572,28 +575,39 @@ function parseCore(text,ctx={}){
    const drop=new Set(),open=[];
    for(const alt of alts){
     const later=tokens.slice(alt.j+1).some(t=>t.n!=null&&(t.n===alt.a||t.n===alt.b));
-    for(let k=later?alt.i:alt.i+1;k<=alt.j;k++)drop.add(k);
+    for(let k=later?alt.i:alt.i+1;k<=alt.j;k++)if(later||k===alt.j||!unitOf(tokens[k])||unitOf(tokens[alt.j+1]))drop.add(k);   // «час или полтора»: мера одна на оба числа
     if(!later)open.push(alt);
    }
    const r=parse(spelled(tokens.filter((t,k)=>!drop.has(k))),{...ctx,noAlt:true});
    if(!open.length)return r;
    const q=alt=>num(alt.a)+' или '+num(alt.b)+'?';
+   // километры и минуты хранятся в метрах и секундах: «5 или 6 км», «30 или 40 минут» (законы бота, 23.12.2026: из двух названных чисел не выбирает)
+   const UNITS={reps:[1],weight:[1],seconds:[60,1,3600],distance:[1000,1]},unit=(x,f,n)=>n>0&&x[f]>0?UNITS[f].find(u=>x[f]===n*u):undefined;
    if(r.kind==='edit'&&r.answer&&ctx.pending)return {kind:'ask',question:q(open[0]),values:[open[0].a,open[0].b],pending:{...ctx.pending,values:[open[0].a,open[0].b]}};
    if(r.kind==='record'&&r.sets?.length){
     // каждое спорное число — своё поле своего подхода; «2 подхода по 10 или 8» — все подходы фразы
     // и своё упражнение: «присед 100 на 5, потом жим 80 раз 10 или 8» — вопрос о жиме
     const asks=[],claimed=new Set(),nodes=[];for(let x=r;x;x=x.next)if(x.kind==='record'&&x.sets?.length)nodes.push(x);
     for(const alt of open){
-     const free=(x,f)=>!claimed.has(x)&&x[f]===alt.a,node=nodes.find(z=>['reps','weight','seconds','distance'].some(f=>z.sets.some(x=>free(x,f))));if(!node)continue;
+     const free=(x,f)=>!claimed.has(x)&&unit(x,f,alt.a)!=null,node=nodes.find(z=>['reps','weight','seconds','distance'].some(f=>z.sets.some(x=>free(x,f))));
+     // «два или три подхода по 10»: меньшее число подходов сделано точно, о последнем — вопрос
+     if(!node||tokens[alt.j+1]&&unitOf(tokens[alt.j+1])==='sets'){
+      const z=nodes.at(-1),few=Math.min(alt.a,alt.b),many=Math.max(alt.a,alt.b);
+      if(unitOf(tokens[alt.j+1])==='sets'&&z.sets.length===alt.a&&few>=1&&many-few<=3&&z.sets.every(x=>JSON.stringify(x)===JSON.stringify(z.sets[0]))){
+       z.sets.length=few;asks.push({field:'sets',question:num(alt.a)+' или '+num(alt.b)+' подхода?'.replace('подхода',alt.b>4?'подходов':'подхода'),buttons:[alt.a,alt.b],values:[alt.a,alt.b],backs:[0],more:{exerciseId:z.exerciseId,set:{...z.sets[0]},have:few}});
+      }
+      continue;
+     }
      const same=node.sets.every(x=>JSON.stringify(x)===JSON.stringify(node.sets[0])),k=['reps','weight','seconds','distance'].find(f=>node.sets.some(x=>free(x,f)));
-     if(k!=='reps'&&k!=='weight')continue;
+     const u=unit(node.sets.find(x=>free(x,k)),k,alt.a),e=lib(ctx,node.exerciseId),timed=k==='seconds'||k==='distance',vals=[alt.a*u,alt.b*u],labels=timed?vals.map(x=>sayValue(k,x,e)):null,tail=/ \D+$/;
      const idx=same?node.sets.map((x,n)=>n):[node.sets.findIndex(x=>free(x,k))];
      for(const n of idx){claimed.add(node.sets[n]);node.sets[n][k]=null;}
      if(k==='weight')node.weightFromPast=false;
      const on=node===nodes.at(-1)?null:node.exerciseId;
-     asks.push({field:k,question:(on?lib(ctx,on)?.name+': ':'')+q(alt),buttons:[alt.a,alt.b],values:[alt.a,alt.b],backs:idx.map(n=>node.sets.length-1-n).reverse(),...(on?{on}:{})});
+     const ask=!timed?q(alt):(labels[0].match(tail)?.[0]===labels[1].match(tail)?.[0]?labels[0].replace(tail,''):labels[0])+' или '+labels[1]+'?';
+     asks.push({field:k,question:(on?lib(ctx,on)?.name+': ':'')+ask,buttons:vals,values:vals,...(timed?{labels,unit:u}:{}),backs:idx.map(n=>node.sets.length-1-n).reverse(),...(on?{on}:{})});
     }
-    if(asks.length){const [first,...rest]=asks;r.ask={...first,pending:{field:first.field,target:'last',backs:first.backs,values:first.values,...(first.on?{on:first.on}:{}),queue:rest}};}
+    if(asks.length){const [first,...rest]=asks;r.ask={...first,pending:{field:first.field,target:'last',backs:first.backs,values:first.values,...(first.on?{on:first.on}:{}),...(first.unit?{unit:first.unit}:{}),...(first.more?{more:first.more}:{}),queue:rest}};}
    }
    return r;
   }
@@ -602,7 +616,13 @@ function parseCore(text,ctx={}){
  // это ответ на вопрос, а не правка веса (было: вес 40 стал 8). Пишется только спрошенное поле.
  const answer=(p,val)=>{const [next,...queue]=p.queue||[];
   return {kind:'edit',target:p.target||'last',changes:{[p.field]:val},answer:true,...(p.backs?{backs:p.backs}:{}),...(p.on?{on:p.on}:{}),
-   ...(next?{ask:{...next,pending:{field:next.field,target:'last',backs:next.backs,values:next.values,...(next.on?{on:next.on}:{}),queue}}}:{})};};
+   ...(next?{ask:{...next,pending:{field:next.field,target:'last',backs:next.backs,values:next.values,...(next.on?{on:next.on}:{}),...(next.unit?{unit:next.unit}:{}),...(next.more?{more:next.more}:{}),queue}}}:{})};};
+ // «6» на «5 или 6 км?», «полторы» на «1 или 1:30 мин?», «три» на «2 или 3 подхода?»: названо одно из предложенных
+ if((ctx.pending?.unit||ctx.pending?.more)&&!findOwn(tokens,ctx)&&!findRule(tokens)&&!re('remove').test(str)){
+  const p=ctx.pending,said=tokens.filter((t,k)=>t.n!=null&&tokens[k-1]?.t!=='не').map(t=>t.n),n=said.length?said.at(-1):/^(?:минут[ау]|час|километр)$/.test(tokens.at(-1)?.t||'')?1:null;
+  if(p.more&&p.values.includes(n))return n>p.more.have?{kind:'record',exerciseId:p.more.exerciseId,sets:Array.from({length:n-p.more.have},()=>({...p.more.set}))}:{kind:'s11_say',reply:'Хорошо, подходов: '+num(n)+'.',what:'sets'};
+  if(p.unit){const v=[n*p.unit,n].find(x=>n!=null&&p.values.includes(x));if(v!=null)return answer(p,v);}
+ }
  // «Прошлый подход был 85 кг, а не 80. Что записать?» — «оба по 80», «прошлый тоже 80»: ошибкой был и прошлый подход, правятся оба
  if(ctx.pending?.same&&/(?:^| )(?:оба|обоих|обе|везде|прошл\S*|предыдущ\S*|там|тот)(?= |$)/.test(str)){
   const p=ctx.pending,said=tokens.filter((t,k)=>t.n!=null&&tokens[k-1]?.t!=='не').map(t=>t.n),big=p.field==='distance'?1000:p.field==='seconds'?60:1;
@@ -912,17 +932,25 @@ function pieces(tokens,ctx){
  const edge=j=>j>0&&(!!tokens[j].brk||(tokens[j-1].n==null&&D.then.includes(tokens[j-1].t)));
  const nextEdge=j=>{let e=j+1;while(e<tokens.length&&!edge(e))e++;return e;};
  const idle=idleWords(),plain=part=>part.every(t=>t.n!=null||unitOf(t)||idle.has(t.t)||valued(t)||D.then.includes(t.t)||D.warmup.concat(D.work).some(st=>t.t.startsWith(st)));
- const group=x=>findRule(x)?.rule.group,list=[{at:0}];
+ const list=[{at:0}];
+ // «жим 60 на 10, 20 минут на дорожке»: два разных упражнения, хотя у дорожки своей группы нет
+ const who=x=>{const r=findRule(x);if(r)return r.rule.group||r.id||'';const l=findLibrary(x,ctx),id=l?.ids.length===1?l.ids[0]:null;return id&&/distance_time/.test(lib(ctx,id)?.profile||'')?id:'';};
+ const other=(a,b)=>{const x=who(a),y=who(b);return !!x&&!!y&&x!==y;};
  for(let j=1;j<tokens.length;j++){
   const from=list.at(-1).at,left=tokens.slice(from,j),t=tokens[j],pr=tokens[j-1];
   if(!left.some(valued))continue;
   // слева должно быть упражнение; числа без названия в начале фразы — к тому, которое делают сейчас
   if(!nameIn(left,ctx)&&!(from===0&&plain(left)&&currentExercise(ctx)))continue;
+  // «три подхода приседаний по 12» посреди жима: подходы — у приседаний, а не три пустых подхода жима
+  if(from===0&&left.filter(valued).length===1&&left.some((x,i)=>x.n!=null&&unitOf(left[i+1])==='sets')&&!nameIn(left,ctx))continue;
+  // «три подхода по 12 присед 60», «12 раз присед 60» одной фразой: вес сказан после названия, всё о приседе
+  if(from===0&&!edge(j)&&t.n==null&&!nameIn(left,ctx)&&nameIn(tokens.slice(j),ctx)==='known'&&tokens.slice(j).filter(valued).length===1&&left.some((x,i)=>x.n!=null&&(['sets','reps'].includes(unitOf(left[i+1]))||left[i-1]?.t==='по')))continue;
   const e=nextEdge(j),chunk=tokens.slice(j,e);
   if(edge(j)){
    const name=nameIn(chunk,ctx);
    if(name&&t.n==null&&has(j,e)){list.push({at:j,name});continue;}
-   if(name==='known'&&t.n!=null&&!has(chunk.findIndex(x=>x.n==null&&!unitOf(x)&&!idle.has(x.t))+j,e)&&(tokens[from].n!=null||group(left)&&group(chunk)&&group(left)!==group(chunk))){list.push({at:j,name});continue;}   // «80 на 8 жим, 100 на 5 присед», «жим 80 на 8 и 20 минут на велике»
+   if(name==='known'&&t.n!=null&&!has(chunk.findIndex(x=>x.n==null&&!unitOf(x)&&!idle.has(x.t))+j,e)&&(tokens[from].n!=null||other(left,chunk))){list.push({at:j,name});continue;}   // «80 на 8 жим, 100 на 5 присед», «жим 80 на 8 и 20 минут на велике»
+   if(name==='known'&&t.n!=null&&unitOf(tokens[j+1])==='sets'&&(other(left,chunk)||((a,b)=>a&&b&&a!==b)(findRule(left)?.id,findRule(chunk)?.id))){list.push({at:j,name});continue;}   // «жим 60 на 10, 3 подхода приседаний по 12»: подходы — у приседаний
    // «присед, 100 на 5»: название отдельно, числа следом
    if(name==='known'&&!has(j,e)&&e<tokens.length&&plain(chunk.filter(x=>!first.some(s=>starts(x.t||'',s))))&&has(e,nextEdge(e))&&!nameIn(tokens.slice(e,nextEdge(e)),ctx)){list.push({at:j,name});continue;}
   }

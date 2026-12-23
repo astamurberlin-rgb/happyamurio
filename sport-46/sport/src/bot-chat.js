@@ -274,6 +274,11 @@
  let asked=null;   // прошлый вопрос о записях
  function say(text,shown=text){
   turn++;lockChoices();bubble(shown,true);
+  const two=BOT.factAsk?.(text,context());   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
+  if(two){hear(two.fact);hear(two.ask);return;}
+  hear(text);
+ }
+ function hear(text){
   const ctx=context();let action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons&&!action.said)action.said=text;   // said — кусок длинной диктовки
   }catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}

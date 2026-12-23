@@ -445,7 +445,10 @@ var MealBotLive=(function(){
     if(A.pending&&(m=is('drop_name'))){ var off=A.asked(m[1]); if(off) return {html:A.p(A.esc(fill(Y.dropped,{what:nrm(off)})))+A.again()}; var just1=A.last(); if(just1&&just1.items.some(function(i){ return A.same(i,m[1]) })) return {text:'убери '+m[1]} }
     /* «нет», «никакой» на вопрос в списке выше — ничего ещё не записано; «любой» — первый вариант */
     if(A.pending&&is('no')){ var wait=A.waiting(); if(wait) return {html:wait} }
-    if(A.pending&&is('any')&&A.asks('pick')) return {text:'первый'};
+    if(A.pending&&(is('any')||is('unsure'))&&A.asks('pick')) return {text:'первый'};
+    if(A.pending&&A.asks('pick')&&(m=is('edge'))&&(m[1]=A.askedNow())) return {text:m[0].indexOf('верхн')===0?'первый':m[1].alts.length>2?'третий':'второй'};
+    /* «не помню сколько», «неважно» после записи: она остаётся; ни о чём — коротко, без поиска продукта */
+    if(!A.pending&&!A.steps&&(is('any')||is('unsure'))){ if(A.last()&&A.fresh()) return say(T.unsure_kept); if(!/ (?:сколько|как[а-я]+|что)(?= |$)/.test(' '+flat)) return say(T.unsure_none) }
     /* «нет» ни на что: спорить не с чем. После удаления — подсказать, как вернуть */
     if(!A.pending&&is('more_bare')) return say(Y.ate_only);
     if(!A.pending&&is('no_only')&&(A.deleted()||!(A.last()&&A.fresh()&&A.wrote()))) return say(A.deleted()?Y.undo:Y.ok);
@@ -480,7 +483,7 @@ var MealBotLive=(function(){
     if(A.pending){
       if((m=is('plain'))&&A.asks('pick')) return {text:m[1]};
       /* «салат 200» — какой? — «овощной»: среди вариантов такого нет, ищем «овощной салат 200» */
-      if(!q&&A.asks('pick')&&ADJ.test(flat)&&(m=A.askedNow())&&!m.alts.some(function(x){ return nrm(x).indexOf(flat.slice(0,-2))>=0 })){ var full=A.asked(m.name.split(' ')[0]); if(full) return {text:flat+' '+nrm(full)} }
+      if(!q&&A.asks('pick')&&ADJ.test(flat)&&!is('ordinal')&&(m=A.askedNow())&&!m.alts.some(function(x){ return nrm(x).indexOf(flat.slice(0,-2))>=0 })){ var full=A.asked(m.name.split(' ')[0]); if(full) return {text:flat+' '+nrm(full)} }
       /* «стакан компота» — какой? — «компот был вишнёвый»: тот же стакан, а не второй */
       if((m=is('refine'))){ var pend=A.asked(m[1]); if(pend) return {text:nrm(pend).split(' ').map(function(w){ return w.length>3&&w.slice(0,Math.max(4,m[1].length-1))===m[1].slice(0,Math.max(4,m[1].length-1))?m[1]:w }).join(' ')+' '+m[2]} }
       return null;

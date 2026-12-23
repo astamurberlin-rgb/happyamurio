@@ -192,6 +192,7 @@ var MealSpeech=(function(){
     return nums.length===2&&nums[0]<nums[1]?nums[0]+'–'+nums[1]:nums.join(' ');
   }
 
+  var PAIRS={};   // «200 или 250» последней фразы: середина → оба числа
   function prepare(raw){
     if(!D) return raw;
     var s=' '+nz(raw).replace(/[«»"“”]/g,' ').replace(/\s+/g,' ').trim()+' ', keep=[], NV=D.named_volumes||{}, N=D.numbers||{};
@@ -293,7 +294,11 @@ var MealSpeech=(function(){
     /* диапазон: середина и «≈» */
     function mid(a,b){ a=num(a); b=num(b); return a<b&&b<=a*4?out((a+b)/2):null }
     s=s.replace(/(^|\s)от\s+(\d+(?:,\d+)?)\s+до\s+(\d+(?:,\d+)?)(?=\s)/g,function(m,p,a,b){ var x=mid(a,b); return x?p+'≈ '+x:m });
-    s=s.replace(/(\d+(?:,\d+)?)\s*(?:[–—-]|\sили\s)\s*(\d+(?:,\d+)?)(?![\d:])(?!\s*[–—-]\s*\d)/g,function(m,a,b){ var x=mid(a,b); return x?'≈ '+x:m });
+    /* «200 г или 250», «стакан или полтора»: мера одна на оба числа. Пишется середина, под записью вопрос с двумя кнопками
+       (законы бота, 23.12.2026: из двух названных чисел не выбирает); «ну или 250» — поправка, она раньше, в bot.js */
+    s=s.replace(/(^|\s)(стакан|кружк[ау]|чашк[ау]|тарелк[ау]|кусок|кусочек|ломтик|ложк[ау]|порци[яю]|штук[ау]|банк[ау]|бутылк[ау])\s+или\s+(\d+(?:,\d+)?)(?=\s)(?!\s*(?:г|гр|грам+[а-я]*|мл|кг|л|литр[а-я]*)(?=\s))/g,'$11 или $3 $2');
+    s=s.replace(/(\d+(?:,\d+)?)\s*(г|гр|грам+[а-я]*|мл|мил+илитр[а-я]*|кг|шт|штук[аи]?)\s+или\s+(\d+(?:,\d+)?)(?=\s)(?!\s*(?:%|процент|\d))/g,function(m,a,u,b){ return a+' или '+b+(new RegExp('^\\s*'+u+'(?=\\s)').test(s.slice(s.indexOf(m)+m.length))?'':' '+u) });
+    s=s.replace(/(\d+(?:,\d+)?)\s*([–—-]|\sили\s)\s*(\d+(?:,\d+)?)(?![\d:])(?!\s*[–—-]\s*\d)/g,function(m,a,how,b){ var x=mid(a,b); if(x&&/или/.test(how)) PAIRS[num(x)]=[num(a),num(b)]; return x?'≈ '+x:m });
     /* названный объём посуды важнее меры: «2-литровая бутылка», «пол-литровая кружка» */
     var cont='(?:'+(NV.containers||[]).map(rx).join('|')+')[а-я]*';
     s=s.replace(new RegExp('(\\d+(?:,\\d+)?)\\s*-?\\s*х?\\s*-?\\s*литров[а-я]*\\s+'+cont,'g'),function(m,n){ return out(num(n)*1000)+' мл' });
@@ -588,7 +593,7 @@ var MealSpeech=(function(){
     return e?{id:e.id,history:new RegExp(e.history),search:e.default_search||null,ask:!!e.ask,options:e.ask_options||(e.first_search?[e.first_search]:[])}:null;
   }
   build();
-  return {ready:function(){ return !!D }, version:function(){ return D?D.dictionary_version:'' }, prepare:prepare, intakeStory:intakeStory, storyFoodLookup:storyFoodLookup, cookedIntake:cookedIntake, numbers:function(t){ if(!CARDRE) return String(t); var s0=' '+String(t)+' '; return s0.replace(CARDRE,function(m,a,run){ return a+numberRun(run) }).trim() }, group:group, weight:weight, usdaUnit:usdaUnit, usual:usual, ownUnit:ownUnit,
+  return {ready:function(){ return !!D }, version:function(){ return D?D.dictionary_version:'' }, prepare:prepare, pairs:function(clear){ if(clear) PAIRS={}; return PAIRS }, intakeStory:intakeStory, storyFoodLookup:storyFoodLookup, cookedIntake:cookedIntake, numbers:function(t){ if(!CARDRE) return String(t); var s0=' '+String(t)+' '; return s0.replace(CARDRE,function(m,a,run){ return a+numberRun(run) }).trim() }, group:group, weight:weight, usdaUnit:usdaUnit, usual:usual, ownUnit:ownUnit,
     wordForms:function(){ return (D&&D.dish_word_forms)||[] }, advice:function(){ return (D&&D.dish_advice)||null }, recipe:recipe, generic:generic, composite:composite, partAs:partAs, missing:missing, similarKind:similarKind, pin:pin, eaten:eaten, weighed:weighed, cooked:cooked, unitKnown:function(t){ return U2[t]||null }, choice:function(){ return CHOICE },
     otherEater:function(){ return D&&D.other_eater },
     on:function(v){ active=!!v }, isOn:function(){ return active },

@@ -256,6 +256,15 @@ const CASES=[
  [['проснулся в семь, поел, в девять присед 90 на 6'],'barbell-back-squat 90/6/-/-','record'],
  [['сил полно, открой пустую тренировку'],'','plan'],
  [['я вчера приседал?'],'','s15_day'],
+ // законы бота (23.12.2026): из двух названных чисел не выбирает
+ [['пробежал 5 или 6 км','6'],'running -/-/-/6000','edit'],
+ [['пробежал пять или шесть километров за полчаса','5'],'running -/-/1800/5000','edit'],
+ [['бег 30 или 40 минут','сорок'],'running -/-/2400/-','edit'],
+ [['планка минуту или полторы','полторы'],'forearm-plank -/-/90/-','edit'],
+ [['жим 60 на 10','сделал два или три подхода приседаний по 12','три'],'barbell-bench-press 60/10/-/- | squat -/12/-/- -/12/-/- -/12/-/-','record'],
+ [['сделал два или три подхода отжиманий по 15','2'],'push-up -/15/-/- -/15/-/-','s11_say'],
+ [['жим 60 на 10','можешь отменить последний подход?'],'barbell-bench-press 60/10/-/-','ask'],
+ [['жим 60 на 10','ещё 65 на 8','отмени последний подход'],'barbell-bench-press 60/10/-/-','remove'],
 ];
 let bad=0;
 for(const [said,want,end,reply] of CASES){
@@ -267,6 +276,14 @@ for(const [said,want,end,reply] of CASES){
  }
  const got=(state.active?.exercises||[]).filter(e=>e.sets.length).map(e=>e.id+' '+e.sets.filter(s=>s.done).map(s=>[s.weight,s.reps,s.seconds,s.distance].map(x=>x??'-').join('/')).join(' ')).join(' | ');
  if(got!==want||(end&&kind!==end)||(reply&&state.reply!==reply)){bad++;console.log('ОШИБКА: '+said.join(' → ')+'\n  ждали: '+want+'\n  вышло: '+got+' ['+kind+']'+(reply?' '+state.reply:''));}
+}
+// «жим 60 на 10, а сколько было в прошлый раз?»: подход и вопрос по отдельности (законы бота: факт в той же фразе записывается)
+const none=bot.contextOf({active:null,lastExerciseIndex:null,pending:null},{library,own:[],history:{},recentIds:[],programs:[]}),name=library.find(e=>e.id==='barbell-bench-press').name;
+for(const [said,want] of [
+ ['жим лёжа 60 на 10, а сколько было в прошлый раз?',{fact:'жим лёжа 60 на 10',ask:'сколько было в прошлый раз '+name}],
+ ['жим лёжа 60 на 10. Когда была последняя тренировка?',{fact:'жим лёжа 60 на 10',ask:'Когда была последняя тренировка?'}],
+ ['жим лёжа 60 на 10, это рекорд?',null],['жим лёжа 60 на 10',null],['сколько я жал в прошлый раз',null]]){
+ const got=bot.factAsk(said,none);if(JSON.stringify(got)!==JSON.stringify(want)){bad++;console.log('ОШИБКА: '+said+'\n  ждали: '+JSON.stringify(want)+'\n  вышло: '+JSON.stringify(got));}
 }
 console.log(`беседы: верно ${CASES.length-bad} · ошибка ${bad} · всего ${CASES.length}`);
 if(bad)process.exit(1);
