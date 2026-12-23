@@ -4193,3 +4193,39 @@ NHS перечисляет: инфаркт и инсульт, болезни п�
 - CDC, США: [Nicotine Pouches](https://www.cdc.gov/tobacco/nicotine-pouches/index.html)
 - CDC, США: [Health Effects of Smokeless Tobacco](https://www.cdc.gov/tobacco/other-tobacco-products/smokeless-tobacco-health-effects.html)
 - FDA, США: [FDA Authorizes Marketing of 20 ZYN Nicotine Pouch Products](https://www.fda.gov/news-events/press-announcements/fda-authorizes-marketing-20-zyn-nicotine-pouch-products-after-extensive-scientific-review)
+
+## Помогает ли вода худеть?
+
+Немного помогает, если пить её перед едой. В трёх опытах взрослые с лишним весом, часть из них на диете, выпивали примерно по пол-литра перед каждым основным приёмом пищи и за 3–12 месяцев худели заметнее остальных. В одном из опытов разница за 12 недель составила 1,3 кг. Опытов мало, и авторы обзора называют данные ограниченными. Скачки на килограмм-два за день — тоже вода: её задерживают соль и углеводы, а жир за день не меняется.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NHS Grampian, Великобритания: [Weight fluctuation](https://nhsgrampian.org/service-hub/eating-disorder-mcn/patients--carers/anorexia---further-information/weight-fluctuation) — подтверждает частично
+Научные источники:
+- Hakam et al., JAMA Netw Open, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/39585691/)
+- Kreitzman SN, Coxon AY, Szaz KF. Glycogen storage: illusions of easy weight loss, excessive weight regain, and distortions in estimates of body composition. American Journal of Clinical Nutrition, 1992. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/1615908/)
+
+## Есть ли польза от матчи?
+
+Есть, но скромная. По обзору 2023 года, в опытах на людях матча немного улучшала внимание и память и снижала стресс, а на настроение не влияла. Опытов мало, поэтому твёрдых выводов авторы не делают, а влияние на вес проверяли только на животных. Кофеина в чашке 38–89 мг, пишет Harvard Health: обычно больше, чем в зелёном чае, и меньше, чем в кофе. Матча на воде обходится без сахара, а в напитках с матчей из кофеен его бывает 20–50 г.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- Harvard Health Publishing, США: [Matcha: A look at possible health benefits](https://www.health.harvard.edu/staying-healthy/matcha-a-look-at-possible-health-benefits)
+- Cleveland Clinic, США: [Matcha Health Benefits](https://health.clevelandclinic.org/matcha-health-benefits)
+Научные источники:
+- Sokary et al., Curr Res Food Sci, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/36582446/)
+
+## Помогает ли массаж уснуть?
+
+Может помочь, но доказательств мало. В обзоре десяти исследований с пациентами реанимации массаж, особенно стоп, улучшал сон по их ощущениям, а надёжность этих данных авторы назвали низкой. Похожий результат был у людей, перенёсших рак. Здоровых в этих обзорах не было, поэтому обещать им то же самое нельзя. Риск вреда от массажа низкий, пишет NCCIH (США): редкие тяжёлые осложнения бывали, часть из них после жёсткого, глубокого массажа.
+
+Проверено: 23.12.2026.
+
+Справочники для населения:
+- NCCIH (NIH), США: [Massage Therapy: What You Need To Know](https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know) — подтверждает частично
+Научные источники:
+- Fang et al., J Clin Nurs, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/36823692/)
+- Samuel et al., J Cancer Surviv, 2021. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/33269414/)
