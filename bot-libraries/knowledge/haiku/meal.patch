@@ -469,7 +469,7 @@ index 647b0dd8..97a44e4e 100644
 +- `check-knowledge.mjs` — общая база знаний ботов: живые вопросы находят свой ответ, записи-ловушки и фразы проверок ботов Day и Sport базе не отдаются, у каждого ответа есть источник (21.12.2026); каждый вопрос записан у одной карточки и находит её, а нужная карточка попадает в пять похожих, из которых выбирает Haiku (23.12.2026). Тревожные фразы получают текст помощи, похожие безобидные — нет: список `bot-libraries/knowledge/crisis-ru.json`, новую фразу дописывать туда (23.12.2026).
 +- `bot-libraries/knowledge/haiku/check-server.mjs` — вопрос к базе на сервере (`meal-bot-model`, `mode: "know"`), поиск после него и журнал пробелов; без сети. Прогон фраз на самом Haiku — `run.mjs` в той же папке.
 diff --git a/scripts/browser/meal_amurio.py b/scripts/browser/meal_amurio.py
-index 5aa7ff91..72b38207 100644
+index 5aa7ff91..838dfd69 100644
 --- a/scripts/browser/meal_amurio.py
 +++ b/scripts/browser/meal_amurio.py
 @@ -2,13 +2,19 @@
@@ -535,7 +535,7 @@ index 5aa7ff91..72b38207 100644
 +    say(page, "недосып мешает похудению?")
 +    check("выключен: на вопрос о сне и весе отвечает база, а не «я помогаю только с едой»", "Источник" in page.evaluate(LAST), page.evaluate(LAST)[:200])
 +    fresh(page)
-+    say(page, "почему зеваю на тренировке")
++    say(page, "почему в зале холодные гантели")
 +    check("выключен: карточки нет — честное «не знаю»", "не знаю" in page.evaluate(LAST) and "помогаю только" not in page.evaluate(LAST), page.evaluate(LAST)[:200])
 +    fresh(page)
  
@@ -1050,10 +1050,10 @@ index 0cdbe4be..bc0741b7 100644
    const key = Deno.env.get(spec.keyEnv);
 diff --git a/supabase/functions/meal-bot-model/know.ts b/supabase/functions/meal-bot-model/know.ts
 new file mode 100644
-index 00000000..2dbfb577
+index 00000000..30a9d068
 --- /dev/null
 +++ b/supabase/functions/meal-bot-model/know.ts
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,90 @@
 +// Вопрос к базе знаний (mode "know", 23.12.2026): чем ответить, если правила бота промолчали или ответили, но похожая карточка есть и в базе.
 +// Телефон присылает оглавление базы, пять самых похожих карточек с ответами и ответ правил без чисел. Haiku возвращает только решение:
 +// текст карточки, её источники и ответ правил показывает телефон. Самих записей дневника здесь нет: ответ правил может назвать продукт
@@ -1099,7 +1099,8 @@ index 00000000..2dbfb577
 +  additionalProperties: false,
 +};
 +
-+const MAX_TITLES = 400, MAX_TITLES_CHARS = 40_000, MAX_CARDS = 5;
++// Предел с запасом: в базе 1.3 199 карточек, в 1.4 уже 371 (14 000 знаков в названиях). Больше предела — отказ на каждый вопрос.
++const MAX_TITLES = 1000, MAX_TITLES_CHARS = 60_000, MAX_CARDS = 5;
 +
 +const line = (v: unknown, n: number) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 +
