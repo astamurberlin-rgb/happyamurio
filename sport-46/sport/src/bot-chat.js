@@ -274,7 +274,7 @@
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
   if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(text);if(j){const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
   // знание правил («как недосып влияет на тренировку») и вопрос, которого правила не знают: ответ, а не запись (21.12.2026, shared/happy-know.js)
-  if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(text,action.kind!=='help',action.question))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js)
+  if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(action.query||text,action.kind!=='help',action.question))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js); query — тот же вопрос словами базы (bot/commands-s15.js)
   answer(action,ctx);
  }
  /* Астамур 21.12.2026: «Как недосып влияет на качество тренировки — это наша тема»; где знаний нет — «хайку отправить» и собирать
@@ -335,6 +335,7 @@
     const past=lines.filter(([a])=>a.weightFromPast);
     if(past.length)hint(box,'Вес — как в прошлый раз'+(lines.length>1?': '+past.map(([a])=>nameOf(a.exerciseId)).join(', '):'')+'.');
     if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
+    for(let x=action.next;x;x=x.next)if(x.kind==='rest'&&x.between>1&&x.seconds)hint(box,'Отдых между подходами '+clock(x.seconds)+'.');   // «два по 5, отдых между ними полторы минуты» (23.12.2026)
     if(action.effort)window.SportBotExtra?.effortNote?.(action.effort,box,ui);
     window.SportBotExtra?.settingsNote?.(lines,box,ui);   // скорость, наклон, сопротивление, стиль плавания — в заметку (22.12.2026)
     withUndo(box,'Отменить');

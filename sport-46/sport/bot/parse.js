@@ -1095,7 +1095,9 @@ function apply(state,action,ctx){
   case 'rest':{                                           // «жим 80 на 8, отдых 2 минуты»: перерыв у последнего отмеченного подхода (задание 2, 19.12.2026)
    const list=state.active?.exercises||[];const e=action.exerciseId?list.findLast(x=>x.id===action.exerciseId):lastEx();
    const s=e?[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1):null;if(!s||!action.seconds){state.reply='К какому подходу перерыв?';return state;}
-   log();s.restSeconds=Math.max(1,Math.min(3600,Math.round(action.seconds)));s.restDone=false;
+   log();const n=Math.max(1,Math.min(3600,Math.round(action.seconds)));
+    if(action.between>1)for(const x of e.sets.filter(x=>x.done).slice(-action.between,-1)){x.restSeconds=n;x.restDone=false;}   // «отдых между ними»: после последнего подхода перерыва не было (23.12.2026)
+    else{s.restSeconds=n;s.restDone=false;}
    if(action.next)apply(state,action.next,ctx);return state;
   }
   case 'ask':{state.pending=action.pending||null;state.reply=action.question;return state;}
