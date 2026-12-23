@@ -3544,8 +3544,11 @@
       const on = d => metric ? marks(d, metric).some(r => !label || r.label === label) : tag ? tagsOn(d).has(tag) : amount(d) > 0;
       const head = name + (label ? ' «' + label + '»' : '');
       if (name && !hard && W.dayList.test(text)) {
-        const p = span_ || {from:shift(today, -29), to:today}, list = days(p.from, p.to).filter(on).reverse();
-        bubble(head + ', ' + span(p.from, p.to) + ': ' + (list.length ? list.length + ' ' + dayWord(list.length) + '. ' + (list.length > 10 ? 'Последние: ' : '') + list.slice(0, 10).map(ruDate).join(', ') : S.none) + '.');
+        // Дни подряд — промежутком: «14–23 декабря», а не десять дат.
+        const p = span_ || {from:shift(today, -29), to:today}, all = days(p.from, p.to), list = all.filter(on), parts = [];
+        for (const d of list) { const last = parts.at(-1); if (last && shift(last[1], 1) === d) last[1] = d; else parts.push([d, d]); }
+        bubble(head + ', ' + span(p.from, p.to) + ': ' + (!list.length ? S.none : list.length === all.length && all.length > 1 ? 'каждый день' :
+          list.length + ' ' + dayWord(list.length) + ' из ' + all.length + '. ' + (parts.length > 8 ? 'Последние: ' : '') + parts.slice(-8).map(r => span(...r)).join(', ')) + '.');
         return true;
       }
       if (name && !hard && !span_ && one && W.when.test(text)) {

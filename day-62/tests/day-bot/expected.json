@@ -985,7 +985,7 @@
     "21": {"reply":[{"text":"29 ноября\nОбед: энергия — вяло\nШот кофе: 1","buttons":[]}],"added":[],"removed":[],"wrote":false},
     "22": {"reply":[{"text":"29 ноября · Шот кофе: 1","buttons":[]}],"added":[],"removed":[],"wrote":false},
     "23": {"reply":[{"text":"Энергия — 29 ноября, «Обед»: вяло.","buttons":[]}],"added":[],"removed":[],"wrote":false},
-    "24": {"reply":[{"text":"Шот кофе, 1–30 ноября: 1 день. 29 ноября.","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "24": {"reply":[{"text":"Шот кофе, 1–30 ноября: 1 день из 30. 29 ноября.","buttons":[]}],"added":[],"removed":[],"wrote":false},
     "25": {"reply":[{"text":"Шот кофе — 1 день подряд, 29 ноября. Сегодня ещё нет.","buttons":[]}],"added":[],"removed":[],"wrote":false},
     "26": {"reply":[{"text":"Так посчитать пока не могу. Могу показать отметки «Энергия»:","buttons":["За сегодня","За неделю","За месяц"]}],"added":[],"removed":[],"wrote":false},
     "27": {"reply":[{"text":"Шот кофе: вчера 1, сегодня 0","buttons":[]}],"added":[],"removed":[],"wrote":false},
