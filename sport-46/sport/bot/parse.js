@@ -850,6 +850,11 @@ function parseCore(text,ctx={}){
   if(x.warmup==null)x.warmup=p.warmup;
   series.push(x);from=x.stop<0?-1:from+x.cut;
  }
+ // «3 подхода: 10, 8, 6» — подходов столько, сколько чисел названо следом: у каждого своё; «3 подхода по 10, потом 8» — три по 10 и ещё один (23.12.2026)
+ if(series.length>1&&v.sets===series.length&&series.slice(1).every(x=>x.sets==null)){
+  const i=tokens.findIndex((t,k)=>t.n===v.sets&&unitOf(tokens[k+1])==='sets'),x=tokens[i+2],ahead=tokens.slice(0,Math.max(i,0)).filter(t=>t.n!=null).length;
+  if(i>=0&&x&&(x.n!=null||W().unitAlone[x.t]!=null)&&ahead<=(metricsOf(profile).includes('weight')?1:0))v.sets=1;
+ }
  if(series.some(x=>x.lost))return {kind:'ask',question:R.askAgain,pending:ctx.pending||null};
  // ответ на «Какое упражнение?»: числа были названы раньше
  if(ctx.pending?.field==='exercise'&&exerciseId&&!hasAny(v)){
