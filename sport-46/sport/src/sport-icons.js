@@ -9,11 +9,12 @@ function sportCardIcon(id){return sportCardSources.has(id)?'card:'+id:''}
 // экрана, и те ждали в общей очереди. Теперь сначала грузится экран (событие load), потом остальные по SPORT_ICON_WARM_BATCH
 // за раз, с низким приоритетом и в паузах между кадрами. Рисунки, которые экран уже взял, повторно не запрашиваются.
 const sportIconWarm=[],SPORT_ICON_WARM_BATCH=4;
-// 23.12.2026, поиск: какие рисунки уже есть в памяти. Готовые в списках рисуются сразу, остальные — только у видимых
-// строк (loading="lazy"): длинный список после первой буквы не запрашивает сотни картинок ниже экрана.
-const sportIconReady=new Set();
+// 23.12.2026, поиск: какие рисунки уже есть в памяти. Готовые в списках рисуются сразу. Ещё не загруженные: первые
+// строки списка (их видно сразу) — с высоким приоритетом, остальные — с низким, чтобы сотни картинок ниже экрана
+// не задерживали видимые. loading="lazy" не берём: замер 23.12 показал, что с ним видимые появляются позже.
+const sportIconReady=new Set(),SPORT_ICON_LIST_FIRST=12;
 globalThis.document?.addEventListener?.('load',ev=>{const t=ev.target;if(t?.classList?.contains('sport-icon'))sportIconReady.add(t.getAttribute('src'))},true);
-function sportIconLazy(html){return String(html).replace(/<img class="icon sport-icon" src=\x22([^\x22]*)\x22/g,(m,src)=>sportIconReady.has(src.replaceAll('&amp;','&'))?m:m+' loading="lazy" decoding="async"')}
+function sportIconLazy(html){let n=0;return String(html).replace(/<img class="icon sport-icon" src=\x22([^\x22]*)\x22/g,(m,src)=>sportIconReady.has(src.replaceAll('&amp;','&'))?m:m+(n++<SPORT_ICON_LIST_FIRST?' fetchpriority="high"':' fetchpriority="low"'))}
 function sportIconsWarm(){
  if(sportIconWarm.length||typeof Image!=='function')return;
  const doc=globalThis.document,taken=new Set();

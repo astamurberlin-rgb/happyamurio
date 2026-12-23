@@ -58,10 +58,10 @@ result("sportStudioState.placements={'exercise:band-row':{kind:'catalog',id:'spo
 assert.match(result("sportIconMarkup(exerciseSportIcon({id:'band-row'}))"),/22_tennis.webp/);
 assert.match(result("sportIconMarkup(workoutIconName({title:'Баскетбол'}))"),/21_volleyball.webp/);
 result('sportStudioState.placements={}');
-// 23.12.2026: в списках поиска готовые рисунки рисуются сразу, не готовые — только у видимых строк.
+// 23.12.2026: в списках поиска готовые рисунки рисуются сразу, не готовые — первые строки раньше остальных.
 assert.doesNotMatch(result('sportIconLazy(sportIconMarkup(exerciseSportIcon({id:"squat"})))'),/loading=/,'ready picture renders at once');
 result('sportIconReady.clear()');
-assert.match(result('sportIconLazy(sportIconMarkup(exerciseSportIcon({id:"squat"})))'),/loading="lazy" decoding="async"/,'picture not yet loaded waits for its row');
+assert.match(result('sportIconLazy(sportIconMarkup(exerciseSportIcon({id:"squat"})))'),/fetchpriority="high"/,'first rows not yet loaded go first');
 for(const p of pictures)result('sportIconReady.add('+JSON.stringify(p.src)+')');
 console.log('Passed: '+pictures.length+' card images, one warm-up per WebP and explicit choices retained.');
 
