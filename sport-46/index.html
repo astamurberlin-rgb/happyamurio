@@ -27126,8 +27126,10 @@ function day(date,src,links,self){
  var M=S.meal&&S.meal.days?S.meal.days[date]:null;
  if(M){
   var names={},order=[];(S.meal.secs||[]).forEach(function(s){names[s.k]=s.t;order.push(s.k)});
+  /* у перекусов каждый приём — своё событие (ev): раздел целиком рядом с ними показал бы ту же еду дважды */
+  var single={};(M.ev||[]).forEach(function(e){single[e.s]=1});
   Object.keys(M.sec||{}).forEach(function(k){
-   var s=M.sec[k];if(!s||!s.food)return;var t=hm(s.t0||s.t||s.t1);
+   var s=M.sec[k];if(!s||!s.food||single[k])return;var t=hm(s.t0||s.t||s.t1);
    if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[k]||W.meal,sub:num(s.k)?Math.round(s.k)+' '+W.kcal:''});
   });
   (M.ev||[]).forEach(function(e){var t=hm(e.t);if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[e.s]||W.snack,sub:num(e.k)?Math.round(e.k)+' '+W.kcal:''})});
