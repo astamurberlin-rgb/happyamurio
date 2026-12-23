@@ -27150,6 +27150,7 @@ function say(key,o){var w=WORDS[lang()][key];return w.replace(/\{(\w+)\}/g,funct
 function topicOf(text,self,today){
  var t=clean(text);if(!t||/\d+\s*(г|гр|грамм\S*|мл|кг|шт\S*|раз|подход\S*)(\s|$)/.test(t))return null;
  if(/(калори\S*|ккал|белк\S*|белок|жир\S*|углевод\S*) (в|во|у) /.test(t))return null;   // «сколько калорий в банане» — вопрос о продукте
+ if(/(^|\s)(по)?влия|(^|\s)связ(ь|ан)|завис(ит|ят)|помога(ет|ют)|меша(ет|ют)/.test(t))return null;   // «как тренировки влияют на энергию» — о связи, а не о записях дня
  var names=['all','supps','sport','sleep','food','marks'],day=when(t,today);if(!day)return null;
  for(var i=0;i<names.length;i++){var k=names[i];if(TOPIC[k].test(t)||TOPIC[k].test(day.rest)||MARKED[k]&&/\?\s*$/.test(String(text))&&MARKED[k].test(day.rest)){if(OWNER[k]===self)return null;return {topic:k,ago:day.ago}}}
  return null;
