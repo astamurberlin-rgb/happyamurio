@@ -213,6 +213,11 @@ var MealBotLive=(function(){
       var own=t.slice(o.index+o[0].length), first=o[1].replace(/^\S+ /,'');
       if(food(first)&&food(own)&&!first.split(' ').some(function(w){ return w.length>3&&own.indexOf(w.slice(0,4))>=0 })){ hit=true; out.later.push(o[1]); t=t.slice(0,o.index)+' '+own }
     }
+    if(!hit&&F.ordered_left&&(o=rx(F.ordered_left).exec(t))){   // «взял курицу 200 г и рис 90 г, рис не съел» — съедено остальное
+      var had=o[1].replace(/^\S+ (?:(?:себе|нам|с собой) )*/,'').split(/\s*,\s*|\s+и\s+/).filter(Boolean), key=o[2].split(' ').filter(function(w){ return w.length>2&&food(w) }).map(function(w){ return w.slice(0,w.length>3?4:3) });
+      var ate1=had.filter(function(x){ return !key.some(function(k){ return rx('(?:^|\\s)'+k).test(x) }) });
+      if(key.length&&ate1.length&&ate1.length<had.length&&had.every(function(x){ return food(x) })){ hit=true; t=t.slice(0,o.index)+' съел '+ate1.join(' и ')+' ' }
+    }
     if(!hit&&F.ordered_ate&&(o=rx(F.ordered_ate).exec(t))){   // «заказал борщ и чай, выпил чай» — съедено названное после глагола, и один раз
       var ate=o[2]+t.slice(o.index+o[0].length), verb=o[1].split(' ')[0], meal='', part=o[1].replace(/^\S+ (?:(?:себе|нам|с собой) )*/,'').replace(/^(?:на )?(завтрак|обед|ужин|перекус)[ :—–-]+/,function(x,m){ meal='на '+m+' '; return '' }).split(/\s*,\s*|\s+и\s+/).filter(Boolean);
       var said=function(x,where){ return x.split(' ').some(function(w){ return w.length>2&&food(w)&&rx('(?:^|\\s)'+w.slice(0,w.length>3?4:3)).test(where) }) };
