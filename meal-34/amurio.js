@@ -1147,13 +1147,15 @@ function unsure(chat,m,adds,left){
    такую правку Haiku не принимаем, человек увидел бы лишнюю замену */
 function kin(a,b){return alike(a,b)||a.length>3&&b.length>3&&a.slice(0,4)===b.slice(0,4)}
 function rawOf(n){return /сыр(?:ой|ая|ое|ые)(?![а-я])|сух(?:ой|ая|ое|ие)(?![а-я])|хлопья(?! вар)/i.test(n)?'сырое':STATE.test(n)||/каша|готов/i.test(n)?'готовое':''}
+/* «пожарил 400 г фарша, съел 100»: съедено готовое, правила так и записали. «Сырой» здесь берём, только если это слово сказал человек (24.12.2026) */
+var MADE=/(?:^|[^а-яё])(?:[а-яё]{0,3}(?:варил|жарил|тушил|готовил|пекл|пёк|пек)[аи]?|разогрел[аи]?)(?![а-яё]).*(?:съел|поел|скушал|себе|отрезал|попробовал)/i,RAWSAID=/(?:^|[^а-яё])(?:сыр|сух)(?:ой|ая|ое|ые|ие|ого|ую|ых|их|ым|им|ом|ем)(?![а-яё])/i;
 function matters(c,x,text){
  var now=nameOf(x),old=letters(now),want=rawOf(c.product||''),u=c.unit||'',gram=/^(?:г|гр|мл)?\.?$/.test(u);
  /* «ложка ткемали» записана порцией: число то же, мера другая. Другую меру берём, только если человек её назвал */
  var said=/л\.$/.test(u)?/ложк|ложеч/i.test(text):letters(u).some(function(w){return letters(text).some(function(o){return alike(w,o)})});
  var same=c.amount===x.q&&(u===x.u||gram&&/^(?:г|мл)$/.test(x.u)||!u||!said)||c.amount===x.g&&gram;
  if(c.whole||c.amount!=null&&!same||c.time&&c.time!==x.t||c.date)return true;
- return !!c.product&&(!!want&&want!==rawOf(now)||letters(c.product).some(function(w){return w.length>2&&letters(text).some(function(o){return kin(w,o)})&&!old.some(function(o){return kin(w,o)})}));
+ return !!c.product&&(!!want&&want!==rawOf(now)&&!(want==='сырое'&&MADE.test(text)&&!RAWSAID.test(text))||letters(c.product).some(function(w){return w.length>2&&letters(text).some(function(o){return kin(w,o)})&&!old.some(function(o){return kin(w,o)})}));
 }
 /* Haiku пересказал уже записанное вместо того, чтобы промолчать: второй раз не пишем */
 function repeats(c,adds){
