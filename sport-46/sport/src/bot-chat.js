@@ -286,8 +286,9 @@
   // беда (вред себе, насилие, признаки инсульта, кровь не останавливается) — раньше любых подходов и вопросов: общий текст помощи с номером
   // задыхается после орехов, отравление, упавший сахар, лишние таблетки, перекошенное лицо — тоже он, а не «остановись и отдохни» (карта ситуаций 219)
   if(action.kind!=='health'||window.HappyKnowledge?.acute?.(text)||new RegExp(window.HappySportSpeechData.intents.notStrain).test(text.toLowerCase())){const help=helpText(text);if(help){bubble(help);return;}}
-  // вопрос записан в базе слово в слово — её ответ раньше своих команд: «что делать при обмороке», «съел неизвестный гриб, что делать» (24.12.2026)
-  const known=!ctx.pending&&!BOT.ownShow(action,text,state.active)&&window.HappyKnow?.first?.(text,'sport');if(known){asked=null;fact(known);return;}
+  // фраза записана в базе слово в слово — её ответ раньше своих команд: «что делать при обмороке», «съел неизвестный гриб, что делать»,
+  // «каждый час делать паузу это правильно» — вопрос, а не час отдыха; что Sport оставляет себе — bot/commands-s15.js (24.12.2026)
+  const known=!ctx.pending&&!BOT.ownShow(action,text,state.active)&&window.HappyKnow?.first?.(text,'sport',null,null,!BOT.ownStory(action,text));if(known){asked=null;fact(known);return;}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
   if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague||ctx.pending.field==='either'))ctx.pending=pending=null;
   asked=BOT.LOOKS.has(action.kind)?{text,action}:['refuse','offer','ask'].includes(action.kind)&&asked&&!asked.late?{...asked,late:true}:null;   // «а в пятницу?», «а присед?» — только сразу после вопроса (bot/commands-s15.js)

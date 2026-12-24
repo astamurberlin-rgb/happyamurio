@@ -19098,7 +19098,12 @@ bot.LOOKS=new Set(['history','s15_last','s15_day','s15_period','s15_agenda','s15
 /* Вопрос записан в базе знаний слово в слово — отвечает она (src/bot-chat.js), кроме мест, где показ Sport полезнее справки: техника названного
    упражнения («как правильно приседать»), чем его заменить, упражнения на мышцу («чем качать широчайшие»), а посреди тренировки —
    «остановись и отдохни». Спрашивают о боли («как делать становую, чтобы не болела спина») — отвечает база (24.12.2026). */
-bot.ownShow=(a,text,active)=>a.kind==='health'?!!active:!re('бол(?:ь|и|ью|ит|ят|ел[аио]?|еть)|травм[а-я]*').test(low(text))&&(a.kind==='s5_find'?!!a.muscle&&!a.query:['s3_instructions','s5_howto','s15_similar'].includes(a.kind)&&!!a.exerciseId);
+const PAIN=re('бол(?:ь|и|ью|ит|ят|ел[аио]?|еть)|травм[а-я]*');
+bot.ownShow=(a,text,active)=>a.kind==='health'?!!active:!PAIN.test(low(text))&&(a.kind==='s5_find'?!!a.muscle&&!a.query:['s3_instructions','s5_howto','s15_similar'].includes(a.kind)&&!!a.exerciseId);
+/* Рассказ, записанный в базе («болит голень после бега», «прогресс в зале остановился»), — тоже ей: дневника у Sport нет, а его команды ловят
+   в такой фразе отдых или бег. Себе Sport оставляет «остановись и отдохни», заметку о самочувствии посреди тренировки, «программа бега
+   для новичка» и подбор упражнений, если речь не о боли (24.12.2026). */
+bot.ownStory=(a,text)=>['health','s12_effort','s3_createProgram'].includes(a.kind)||a.kind==='s5_find'&&!PAIN.test(low(text));
 const WHEN=new RegExp('^(?:(?:в|во|за|на|про|с)\\s+)?('+DAY+'|сегодня|завтра|послезавтра)$'),SPAN=/^(?:(?:на|за|в)\s+)?((?:эт|прошл)[а-я]+)?\s*(недел[а-я]+|месяц[а-я]*)?$/;
 const daySched=(d,ctx)=>{const r=inner('покажи расписание на '+(/^(?:завтра|послезавтра|сегодня)$/.test(d)?d:d.replace(/^прошл[а-я]+\s+/,'')),{...ctx,pending:null});return r.kind==='s4_schedule'?r:null;};
 function again(t,ctx){
@@ -20625,8 +20630,9 @@ window.HappyChatSelect={attach:attach};
   // беда (вред себе, насилие, признаки инсульта, кровь не останавливается) — раньше любых подходов и вопросов: общий текст помощи с номером
   // задыхается после орехов, отравление, упавший сахар, лишние таблетки, перекошенное лицо — тоже он, а не «остановись и отдохни» (карта ситуаций 219)
   if(action.kind!=='health'||window.HappyKnowledge?.acute?.(text)||new RegExp(window.HappySportSpeechData.intents.notStrain).test(text.toLowerCase())){const help=helpText(text);if(help){bubble(help);return;}}
-  // вопрос записан в базе слово в слово — её ответ раньше своих команд: «что делать при обмороке», «съел неизвестный гриб, что делать» (24.12.2026)
-  const known=!ctx.pending&&!BOT.ownShow(action,text,state.active)&&window.HappyKnow?.first?.(text,'sport');if(known){asked=null;fact(known);return;}
+  // фраза записана в базе слово в слово — её ответ раньше своих команд: «что делать при обмороке», «съел неизвестный гриб, что делать»,
+  // «каждый час делать паузу это правильно» — вопрос, а не час отдыха; что Sport оставляет себе — bot/commands-s15.js (24.12.2026)
+  const known=!ctx.pending&&!BOT.ownShow(action,text,state.active)&&window.HappyKnow?.first?.(text,'sport',null,null,!BOT.ownStory(action,text));if(known){asked=null;fact(known);return;}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
   if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague||ctx.pending.field==='either'))ctx.pending=pending=null;
   asked=BOT.LOOKS.has(action.kind)?{text,action}:['refuse','offer','ask'].includes(action.kind)&&asked&&!asked.late?{...asked,late:true}:null;   // «а в пятницу?», «а присед?» — только сразу после вопроса (bot/commands-s15.js)
@@ -28052,13 +28058,13 @@ function sure(text,app,forced){
    «сколько раз в день чистить зубы»), а о первой помощи — и без вопроса («ребёнка ударило током»). null — дальше правила приложения: это беда,
    «сколько спать» со своей справкой выше или такого вопроса в базе нет. personal() не спрашиваем: «сколько раз в день чистить зубы» похоже
    на вопрос о записях, но записано в базе. links:false — у Day нет записей о такой паре, и «влияет ли погода на настроение» тоже
-   отвечает база (24.12.2026). */
+   отвечает база. story:true — и на рассказ: «болит голень после бега» в Day — отметка, а в Sport отмечать тут нечего (24.12.2026). */
 // Записанный вопрос узнаём и без «?»: по первому слову («что значат сны», «когда вырастут мышцы») и по концу («ряженка это что», «грипп, когда к врачу»).
 var ASKED=/^(?:к чему|за что|из чего|чего|насколько) | (?:это что|это что вообще|что это|что это значит|простыми словами|причины|когда (?:идти )?к врачу|что не так|что с этим делать)$| (?:что|чем|как|куда|за что) (?:[а-я]+ )?[а-я]+(?:ть|ться|ти|чь)(?: прямо сейчас)?$/;
-function first(text,app,forced,links){
+function first(text,app,forced,links,story){
  var B=root.HappyKnowledge,e=B&&B.same&&B.same(text),k=e&&topicOf(text);
  if(!e||crisisOf(text)||k&&k.k==='sleep_hours'&&e.id==='sleep-hours')return null;
- if(!B.isQuestion(text)&&!asked(text,true)&&!ASKED.test(norm(text))&&!e.aid)return null;   // рассказ: «просыпаюсь каждый час»
+ if(!story&&!B.isQuestion(text)&&!asked(text,true)&&!ASKED.test(norm(text))&&!e.aid)return null;   // рассказ: «просыпаюсь каждый час»
  return fromBase(text,app,lang(forced),true,links);
 }
 function card(id,app,forced){var L=lang(forced),B=root.HappyKnowledge,r=L==='ru'&&B&&B.card?B.card(id,{app:app||''}):null;return r?shape(r,L):null}

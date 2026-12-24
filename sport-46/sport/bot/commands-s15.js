@@ -780,7 +780,12 @@ bot.LOOKS=new Set(['history','s15_last','s15_day','s15_period','s15_agenda','s15
 /* Вопрос записан в базе знаний слово в слово — отвечает она (src/bot-chat.js), кроме мест, где показ Sport полезнее справки: техника названного
    упражнения («как правильно приседать»), чем его заменить, упражнения на мышцу («чем качать широчайшие»), а посреди тренировки —
    «остановись и отдохни». Спрашивают о боли («как делать становую, чтобы не болела спина») — отвечает база (24.12.2026). */
-bot.ownShow=(a,text,active)=>a.kind==='health'?!!active:!re('бол(?:ь|и|ью|ит|ят|ел[аио]?|еть)|травм[а-я]*').test(low(text))&&(a.kind==='s5_find'?!!a.muscle&&!a.query:['s3_instructions','s5_howto','s15_similar'].includes(a.kind)&&!!a.exerciseId);
+const PAIN=re('бол(?:ь|и|ью|ит|ят|ел[аио]?|еть)|травм[а-я]*');
+bot.ownShow=(a,text,active)=>a.kind==='health'?!!active:!PAIN.test(low(text))&&(a.kind==='s5_find'?!!a.muscle&&!a.query:['s3_instructions','s5_howto','s15_similar'].includes(a.kind)&&!!a.exerciseId);
+/* Рассказ, записанный в базе («болит голень после бега», «прогресс в зале остановился»), — тоже ей: дневника у Sport нет, а его команды ловят
+   в такой фразе отдых или бег. Себе Sport оставляет «остановись и отдохни», заметку о самочувствии посреди тренировки, «программа бега
+   для новичка» и подбор упражнений, если речь не о боли (24.12.2026). */
+bot.ownStory=(a,text)=>['health','s12_effort','s3_createProgram'].includes(a.kind)||a.kind==='s5_find'&&!PAIN.test(low(text));
 const WHEN=new RegExp('^(?:(?:в|во|за|на|про|с)\\s+)?('+DAY+'|сегодня|завтра|послезавтра)$'),SPAN=/^(?:(?:на|за|в)\s+)?((?:эт|прошл)[а-я]+)?\s*(недел[а-я]+|месяц[а-я]*)?$/;
 const daySched=(d,ctx)=>{const r=inner('покажи расписание на '+(/^(?:завтра|послезавтра|сегодня)$/.test(d)?d:d.replace(/^прошл[а-я]+\s+/,'')),{...ctx,pending:null});return r.kind==='s4_schedule'?r:null;};
 function again(t,ctx){

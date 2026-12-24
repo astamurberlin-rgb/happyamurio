@@ -182,13 +182,13 @@ function sure(text,app,forced){
    «сколько раз в день чистить зубы»), а о первой помощи — и без вопроса («ребёнка ударило током»). null — дальше правила приложения: это беда,
    «сколько спать» со своей справкой выше или такого вопроса в базе нет. personal() не спрашиваем: «сколько раз в день чистить зубы» похоже
    на вопрос о записях, но записано в базе. links:false — у Day нет записей о такой паре, и «влияет ли погода на настроение» тоже
-   отвечает база (24.12.2026). */
+   отвечает база. story:true — и на рассказ: «болит голень после бега» в Day — отметка, а в Sport отмечать тут нечего (24.12.2026). */
 // Записанный вопрос узнаём и без «?»: по первому слову («что значат сны», «когда вырастут мышцы») и по концу («ряженка это что», «грипп, когда к врачу»).
 var ASKED=/^(?:к чему|за что|из чего|чего|насколько) | (?:это что|это что вообще|что это|что это значит|простыми словами|причины|когда (?:идти )?к врачу|что не так|что с этим делать)$| (?:что|чем|как|куда|за что) (?:[а-я]+ )?[а-я]+(?:ть|ться|ти|чь)(?: прямо сейчас)?$/;
-function first(text,app,forced,links){
+function first(text,app,forced,links,story){
  var B=root.HappyKnowledge,e=B&&B.same&&B.same(text),k=e&&topicOf(text);
  if(!e||crisisOf(text)||k&&k.k==='sleep_hours'&&e.id==='sleep-hours')return null;
- if(!B.isQuestion(text)&&!asked(text,true)&&!ASKED.test(norm(text))&&!e.aid)return null;   // рассказ: «просыпаюсь каждый час»
+ if(!story&&!B.isQuestion(text)&&!asked(text,true)&&!ASKED.test(norm(text))&&!e.aid)return null;   // рассказ: «просыпаюсь каждый час»
  return fromBase(text,app,lang(forced),true,links);
 }
 function card(id,app,forced){var L=lang(forced),B=root.HappyKnowledge,r=L==='ru'&&B&&B.card?B.card(id,{app:app||''}):null;return r?shape(r,L):null}
