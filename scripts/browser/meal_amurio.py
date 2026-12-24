@@ -229,8 +229,8 @@ with sync_playwright() as p:
     n1 = len(page.evaluate(ITEMS))
     say(page, "сплю по пять часов и срываюсь на всех")
     asked, last = know(), page.evaluate(LAST)
-    check("вопрос к базе: оглавление, пять карточек и ответ правил без чисел", len(asked) == 1 and len(asked[0]["titles"]) > 150 and len(asked[0]["cards"]) == 5
-          and asked[0].get("rule") and not re.search(r"\d", asked[0]["rule"]), {k: v for k, v in (asked or [{}])[0].items() if k != "titles"})
+    check("вопрос к базе: оглавление и пять карточек, «это не про еду» от правил — не ответ", len(asked) == 1 and len(asked[0]["titles"]) > 150 and len(asked[0]["cards"]) == 5
+          and not asked[0].get("rule"), {k: v for k, v in (asked or [{}])[0].items() if k != "titles"})
     check("показана карточка базы с источниками", "Источник" in last and "Amurio · Haiku" in last, last[:300])
     fresh(page)
     say(page, NOFOOD)
@@ -258,6 +258,8 @@ with sync_playwright() as p:
     state["know"] = False
     fresh(page)
     say(page, "сколько литров воды пить каждый день")
+    rule = know()[-1].get("rule")
+    check("ответ правил Haiku получает без чисел", rule and not re.search(r"\d", rule), rule)
     check("нет связи: остаётся ответ правил", len(know()) == k + 1 and "NHS" in page.evaluate(LAST) and "без Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
     fresh(page)
     say(page, "почему вес вырос за день")   # у правил на это только «Замеров пока нет»
