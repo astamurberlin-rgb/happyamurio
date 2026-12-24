@@ -106,7 +106,7 @@ function linksDiary(isoOf){
   }
   return days;
 }
-async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
+async function trial([id,phrase,profile='base',choice], sequence=null, base=0, talk=null){
   const dom=new Element('section','dc-screen'), thread=new Element('div','dc-thread'),form=new Element('form'),field=new Element('textarea'),send=new Element('button');
   send.type='submit';form.append(field,send);
   dom.append(thread,form,new Element('button','dc-clear'),new Element('button','dc-rules'));
@@ -242,6 +242,27 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
     for(const e of result.selfCare?.entries||[]){events.push([e.date||e.d,'Дневник',e.text]);for(const a of e.additions||[])events.push([a.date,'Дневник · дописано',a.text]);}
     return events;
   }
+  /* Ответ на сообщение (Астамур 24.12.2026), набор --reply (reply.json). Шаг: {say} — фраза, {to} — цитата: последнее сообщение
+     с этими словами, {press} — кнопка; bot — что должно быть в ответе бота, saved — записи после шага, pills — живые кнопки в переписке. */
+  if(talk){
+    for(const [i,step] of talk.entries()){
+      offset+=60000;
+      const where=id+' · шаг '+(i+1)+' · '+(step.say||step.press||'');
+      if(step.to){
+        const box=thread.children.filter(n=>n.className.includes('dc-msg')&&n.textContent.includes(step.to)).at(-1);assert(box,where+': нет сообщения «'+step.to+'»');
+        c.DayScaleChat.quote(box);
+      }
+      const shown=grab().length;
+      if(step.say)await respond(step.say);else await press(step.press);
+      const reply=grab().slice(shown).map(x=>x.text), saved=persisted().map(e=>e.map(x=>x==='2026-11-30'?'сегодня':x==='2026-11-29'?'вчера':x).join(' · ')).sort();
+      const pills=thread.querySelectorAll('[data-choice]').filter(live).map(b=>b.textContent);
+      if(process.env.DAY_BOT_DUMP){console.log(where+(step.to?'  ⟵ «'+step.to+'»':'')+'\n   бот: '+JSON.stringify(reply)+'\n   записи: '+JSON.stringify(saved)+'\n   кнопки: '+JSON.stringify(pills));continue;}
+      if(step.bot)assert(reply.join('\n').includes(step.bot),where+': ждали «'+step.bot+'», а бот: '+JSON.stringify(reply));
+      if(step.saved)assert.deepEqual(saved,[...step.saved].sort(),where);
+      if(step.pills)assert.deepEqual(pills,step.pills,where);
+    }
+    return;
+  }
   if(sequence){
     const results=[];
     let id=base;
@@ -322,7 +343,11 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   return result;
 }
 try{
-  if(sequential){
+  if(process.argv.includes('--reply')){
+    const talks=JSON.parse(fs.readFileSync(path.join(here,'reply.json'),'utf8'));
+    for(const [name,{who,talk}] of Object.entries(talks)){offset=0;await trial([name,null,who||'base'],null,0,talk);}
+    if(!process.env.DAY_BOT_DUMP)console.log(`Ответ на сообщение: ${Object.keys(talks).length} разговоров`);
+  }else if(sequential){
     const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n').filter(line=>!line.startsWith('= '));
     const lines=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');
     let ids=[];

@@ -47,4 +47,44 @@ body.hcsOn .hcsHost>.grip{visibility:hidden}
 .hcsCopy svg,.hcsBin svg{width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hcsCopy svg{stroke:var(--happy-ink)}
 .hcsBin svg{stroke:var(--happy-on-accent)}
-@media (prefers-reduced-motion:reduce){.hcsThread.hcsTimes>*{transition:none}}
+/* ── ответ на сообщение (Астамур 24.12.2026): меню, цитата над полем, цитата в облачке ──
+   Меню — то же стекло и контур, что у облачка бота. Фон не темнеет: бледнеют остальные сообщения, подержанное остаётся ярким. */
+.hcsVeil{position:absolute;inset:0;z-index:5;-webkit-user-select:none;user-select:none}
+.hcsMenu{position:absolute;z-index:6;box-sizing:border-box;width:var(--happy-size-chat-menu-w);overflow:hidden;border:thin solid var(--happy-line);border-radius:var(--happy-radius-chat-bubble);
+  background:var(--happy-chat-bot-bg);-webkit-backdrop-filter:blur(var(--happy-blur-glass));backdrop-filter:blur(var(--happy-blur-glass));color:var(--happy-ink)}
+.hcsVeil[hidden],.hcsMenu[hidden],.hcsQuote[hidden],.hcsQuoteOpts[hidden]{display:none}
+.hcsMenu button{display:flex;align-items:center;gap:var(--happy-space-12);box-sizing:border-box;width:100%;min-height:var(--happy-size-chat-menu-row);margin:0;padding:0 var(--happy-space-chat-bubble-x);border:0;background:none;color:inherit;
+  font:inherit;font-size:var(--happy-type-chat-message-size);font-weight:400;text-align:left;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hcsMenu .hcsReply{font-weight:700;border-bottom:var(--happy-size-select-rule) solid var(--happy-select-divider)}
+.hcsMenu svg,.hcsArrow svg,.hcsQuoteX svg{flex:none;width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hcsThread>*{transition:opacity var(--happy-motion-switch)}
+.hcsThread.hcsFade>*{opacity:var(--happy-chat-menu-fade)}
+.hcsThread.hcsFade>.hcsOwn{opacity:var(--happy-chat-menu-fade-mine)}
+.hcsThread.hcsFade>.hcsSrc{opacity:1}
+.hcsDim{opacity:var(--happy-chat-menu-dim)!important}
+
+/* потянул вправо: сообщение едет за пальцем, слева от него проступает стрелка */
+.hcsThread>.hcsPull{transform:translateX(var(--hcs-pull,0px));transition:transform var(--happy-motion-swipe-back) ease}
+.hcsThread>.hcsPull.hcsDrag{transition:none}
+.hcsArrow{position:absolute;right:calc(100% + var(--happy-space-12));top:50%;width:var(--happy-size-chat-reply-arrow);height:var(--happy-size-chat-reply-arrow);transform:translateY(-50%);border-radius:50%;background:var(--happy-glass);color:var(--happy-ink);
+  display:grid;place-items:center;opacity:var(--hcs-pull-at,0);pointer-events:none}
+
+/* цитата над полем — внутри строки ввода */
+.hcsQuote{flex:0 0 100%;box-sizing:border-box;min-width:0;display:flex;flex-wrap:wrap;align-items:center;padding:0 0 0 var(--happy-space-10);color:var(--happy-ink)}
+.hcsQuoteGo{flex:1;width:0;min-width:0;min-height:var(--happy-size-chat-control);margin:0;padding:0 0 0 var(--happy-space-10);border:0;border-left:var(--happy-size-chat-quote-line) solid var(--happy-ink);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.hcsQuoteGo b,.hcsQuoteGo span,.hcsRef b,.hcsRef span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;line-height:1.35}
+.hcsQuoteGo b,.hcsRef b{font-size:var(--happy-type-chat-hint-size)}
+.hcsQuoteGo span{font-size:var(--happy-type-chat-message-size)}
+.hcsQuoteX{flex:none;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);margin:0;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.hcsQuoteOpts{flex:0 0 100%;box-sizing:border-box;min-width:0;display:flex;gap:var(--happy-space-8);overflow-x:auto;padding:var(--happy-space-8) var(--happy-space-10) var(--happy-space-4) 0;scrollbar-width:none;touch-action:pan-x}
+.hcsQuoteOpts::-webkit-scrollbar{display:none}
+.hcsQuoteOpt{position:relative;flex:none;box-sizing:border-box;min-height:var(--happy-size-tag);margin:0;padding:var(--happy-space-4) var(--happy-space-chat-bubble-x);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--happy-glass);
+  color:inherit;font:inherit;font-size:var(--happy-type-chat-message-size);font-weight:400;white-space:nowrap;cursor:pointer}
+.hcsQuoteOpt::after{content:'';position:absolute;left:0;right:0;top:50%;height:var(--happy-size-chat-control);transform:translateY(-50%)}
+
+/* цитата в отправленном сообщении */
+.hcsRef{display:block;box-sizing:border-box;width:100%;min-height:var(--happy-size-chat-control);margin:0 0 var(--happy-space-8);padding:var(--happy-space-4) var(--happy-space-10);border:0;border-left:var(--happy-size-chat-quote-line) solid currentColor;border-radius:var(--happy-space-8);
+  background:color-mix(in srgb,currentColor 10%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.hcsRef span{font-size:var(--happy-type-button-size)}
+.hcsFlash{box-shadow:0 0 0 var(--happy-size-chat-quote-line) var(--happy-ink)!important}
+@media (prefers-reduced-motion:reduce){.hcsThread>*,.hcsThread.hcsTimes>*,.hcsThread>.hcsPull{transition:none}}

@@ -109,6 +109,9 @@
   --happy-time-draft-pill-bg:rgba(255,255,255,.95);
   --happy-drum-band:rgba(255,255,255,.22);
   --happy-wheel-band:rgba(255,255,255,.22);
+  --happy-chat-menu-fade:.22;
+  --happy-chat-menu-fade-mine:.12;
+  --happy-chat-menu-dim:.5;
   --happy-chat-low-glass:rgba(255,255,255,.3);
   --happy-chat-low-bubble:74%;
   --happy-chat-low-dark:.26;
@@ -259,6 +262,10 @@
   --happy-size-chat-fade:44px;
   --happy-size-chat-time:56px;
   --happy-size-chat-check:24px;
+  --happy-size-chat-menu-w:236px;
+  --happy-size-chat-menu-row:52px;
+  --happy-size-chat-reply-arrow:32px;
+  --happy-size-chat-quote-line:3px;
   --happy-size-chat-low-rise:40px;
   --happy-size-chat-low-melt:60px;
   --happy-size-chat-low-head:30px;
