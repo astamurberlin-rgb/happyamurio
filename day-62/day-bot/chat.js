@@ -1108,7 +1108,7 @@
     const n = DayQuantity.number(DaySpeech.without(m[1], [...W.bareFillers, ...(last.kind === 'tap' ? [...Q.times, ...Q.servings] : Object.keys(Q.durationUnits))]));
     if (!(n > 0) || last.kind === 'tap' && !Number.isInteger(n)) return null;
     if (last.kind === 'tap') return {last, n};
-    const unit = units[0] || last.unit || (last.said < 60 ? 1 : null);
+    const unit = units[0] || (n > 16 ? 1 : last.unit) || (last.said < 60 ? 1 : null);   // «работал 2 часа» — «нет, 30»: минуты, а не 30 часов
     return unit ? {last, n:n * unit, unit} : null;
   }
   // Единица, которой человек назвал время: «массаж 15 минут» → «нет, 20» — тоже минуты.
@@ -4682,7 +4682,7 @@
     const n = DayQuantity.number(rest);
     if (!(n > 0) || item.kind === 'tap' && !Number.isInteger(n)) return null;
     if (item.kind === 'tap') return {last:item, n};
-    const unit = units[0] || item.unit || (item.said < 60 ? 1 : 60);
+    const unit = units[0] || (n > 16 ? 1 : item.unit) || (item.said < 60 ? 1 : 60);   // «30» — минуты, а не 30 часов
     return {last:item, n:n * unit, unit};
   }
   /* Новая оценка из поправки: подпись деления или его число — у шкалы этой записи. */
