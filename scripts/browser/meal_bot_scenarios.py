@@ -5660,7 +5660,7 @@ ACTS += [
  dict(id="Цп11", setup=WHYG, msgs=['почему у меня 2520 калорий', 'а если я женщина было бы меньше?'], reply='2280 ккал', ok=WHYNOREC),
  dict(id="Цп12", setup=WHYG, msgs=['что за диапазон 0,5 кг'], reply='зона поддержания', ok=WHYNOREC),
  dict(id="Цп13", msgs=['мне 17, почему не считает норму'], reply='19–78 лет', ok=WHYNOREC),
- dict(id="Цп14", msgs=['что значит 16/8'], reply='16 часов без еды', ok=WHYNOREC),
+ dict(id="Цп14", msgs=['что значит 16/8'], reply='вся еда за 8 часов, в остальные 16 вода', ok=WHYNOREC),
  dict(id="Цп15", msgs=['что такое своя мера кружка'], reply='моя кружка 350 мл', ok=WHYNOREC),
  dict(id="Цп16", msgs=['что значит треугольник в журнале'], reply='Значок ⚠', ok=WHYNOREC),
  dict(id="Цп17", msgs=['сколько калорий в грамме жира'], reply='в грамме жира — 9 ккал', ok=WHYNOREC),
