@@ -5307,7 +5307,8 @@ var MealBot=(function(){
       more:function(){ var h=lastHTML(); return /data-bot="advmore/.test(h)||S.adv&&S.adv.html&&h.indexOf(S.adv.html)>=0?tapInner(chat,S,['advmore']):null },
       /* «а из курицы», «без рыбы» сразу под подборкой — та же подборка с новым условием */
       refine:function(t){ return S.adv&&S.adv.html&&lastHTML().indexOf(S.adv.html)>=0?advice(S,t,S.adv.want):null },
-      avoid:function(t){ avoidNote(S,t,true) },
+      /* «у меня аллергия на рыбу» под подборкой или рядом с просьбой («…, быстрый ужин») — подборка без рыбы; иначе только запомнить до конца дня */
+      avoid:function(t){ avoidNote(S,t,true); return allergyDish(chat,S,t) },
       /* сказанное — то же, что уже записано: «борщ» и «да, свекольный», «гречка 200 г» и «да, 200 грамм» */
       same:function(it,t){ var f=FOODS[it.fid]; if(!f) return false; var x=nrm(t), num=(x.match(/\d+(?:[.,]\d+)?/g)||[]).map(num9), own=words(it.fid).concat(tokensOf(nrm(it.said||'')));
         var ws=tokensOf(x.replace(/\d+(?:[.,]\d+)?/g,' ').replace(FILL,' ')).filter(function(w){ return kindOf(w)==='F' });
@@ -5878,6 +5879,7 @@ var MealBot=(function(){
       }
       return null;
     }
+    var dish=allergyDish(chat,S,raw); if(dish) return dish;
     var combined=mixedAdvice(); if(combined!=null) return combined;
     var answer=guidance(raw);
     return answer?p(esc(answer)):null;
@@ -8397,8 +8399,8 @@ var MealBot=(function(){
     if(!cui||cui.from==='kav') return typeof KAV!=='undefined'&&KAV&&KAV.done;
     return typeof MealUzbek==='undefined'||MealUzbek.status()!=='loading';
   }
-  /* prev — прошлая подборка: «что на ужин», следом «а из курицы» */
-  function advice(S,raw,prev){
+  /* prev — прошлая подборка: «что на ужин», следом «а из курицы»; check — из-за аллергии: под подборкой строка «Проверь состав» */
+  function advice(S,raw,prev,check){
     var A=SP&&SP.advice?SP.advice():null; if(!A) return null;
     var R=A.reply_ru||{}, t=nrm(raw).replace(/[?!.,…]/g,' ').replace(/\s+/g,' ').trim(); if(SP.numbers) t=SP.numbers(t);
     var said=t, wo=withoutOf(A,t,raw); t=wo.rest; var T=' '+t.trim()+' ';
@@ -8409,9 +8411,10 @@ var MealBot=(function(){
     if(!strong&&wo.nots.length&&/(^|\s)(?:развал|получ[аи]т|выйд[уе]т|схват|держ[аи]т|подним[еу]т)/.test(T)) return null;   // «без яиц сырники не развалятся?» — о готовке, а не «посоветуй блюдо без яиц»
     var cui=cuisineOf(A,t), miss=cui?null:cuisineMissing(A,t), anyCui=!cui&&!miss&&has(t,A.cuisine_any), hv=has(T,A.have_forms), ings=ingsIn(A,t);
     if(!strong&&!weak&&ings.length&&(A.ask_with_food||[]).some(function(r){ return new RegExp('(^|\\s)'+r).test(t.trim()) })) strong=true;   // «курица и рис — что сделать?»
+    if(!strong&&!weak&&check&&/(?:^|\s)(?:рецепт|блюд)|(?:^|(?<!(?:^|\s)(?:после|за|на|во время|до|перед|с|от))\s)(?:завтрак|обед|ужин|перекус)/.test(t)) strong=true;   // «завтрак при аллергии на молоко», но не «после обеда аллергия на рыбу»
     if(!strong&&!weak&&!((cui||miss||anyCui||hv)&&askW)) return null;
     if(/(^|\s)(сколько|съел|съела|ел|ела|поел|поела|скушал|выпил|выпила|перекусил|перекусила|позавтракал|пообедал|поужинал|запиши|записал|записала|добавь)(\s|$)/.test(T)) return null;   // это запись или вопрос о продукте, а не совет
-    if(!prev) avoidNote(S,raw);
+    if(!prev||check) avoidNote(S,raw,false,check);
     if(wo.allergy) return p(esc(((window.HappyMealSpeechData||{}).health_replies||{}).answer_medical||''));   // «у ребёнка аллергия на рыбу, что на обед» — тот же ответ, что и об аллергии самого человека
     /* «мне нельзя орехи», «я веган» сказано раньше в этом разговоре: сегодня подбираем без них. Раньше первыми шли арахисовая паста и миндаль (24.12.2026) */
     var ban=S.avoid&&S.avoid.date===todayISO()?S.avoid:null;
@@ -8423,7 +8426,7 @@ var MealBot=(function(){
     if(cui&&!catOn()) return p(esc(R.cuisine_off||''));
     if(cui&&!catReady(cui)) return p(esc(R.cuisine_loading||''));
     if(anyCui&&!ings.length) return p(esc(R.cuisine_ask||''))+chips((A.cuisines||[]).map(function(c){ return ['advcui:'+c.id,cap(c.name_ru)] }));
-    var want={meal:null,max:null,protein:has(t,(A.protein||{}).forms),light:has(t,(A.light||{}).forms),filling:has(t,(A.filling||{}).forms),kmax:null,ing:null,ings:ings,nots:wo.nots,cui:cui,note:''};
+    var want={meal:null,max:null,protein:has(t,(A.protein||{}).forms),light:has(t,(A.light||{}).forms),filling:has(t,(A.filling||{}).forms),kmax:null,ing:null,ings:ings,nots:wo.nots,cui:cui,note:'',check:!!(check||ban&&ban.check)};
     if(!cui) (A.meals||[]).some(function(m){ if(has(t,m.forms)){ want.meal=m; return true } return false });   // у блюд каталога нет приёма пищи
     if(has(t,(A.no_cook||{}).forms)) want.max=(A.no_cook||{}).max_min||3;
     else if(has(t,(A.quick||{}).forms)) want.max=(A.quick||{}).max_min||15;
@@ -8447,21 +8450,50 @@ var MealBot=(function(){
     if(!w.cui) w.cui=o.cui;
     if(w.max==null) w.max=o.max;
     if(w.kmax==null){ w.kmax=o.kmax; w.left=o.left }
-    w.protein=w.protein||o.protein; w.light=light||!!o.light&&!filling; w.filling=filling||!!o.filling&&!light;
+    w.check=w.check||!!o.check; w.protein=w.protein||o.protein; w.light=light||!!o.light&&!filling; w.filling=filling||!!o.filling&&!light;
     if(!own){ w.ings=o.ings||[]; w.ing=o.ing } else if(also) w.ings=w.ings.concat((o.ings||[]).filter(function(g){ return w.ings.indexOf(g)<0 }));
     w.ings=w.ings.filter(function(g){ return !w.nots.some(function(n){ return advBans(n,g) }) });
     (o.nots||[]).forEach(function(n){ if(!w.nots.some(function(x){ return x.name_ru===n.name_ru })&&!w.ings.some(function(g){ return advBans(n,g) })) w.nots.push(n) });
     return w;
   }
-  /* «мне нельзя орехи», «у меня аллергия на рыбу», «я веган»: до конца дня подборки в этом разговоре без них. told — сказано отдельной фразой */
-  function avoidNote(S,raw,told){
-    var A=SP&&SP.advice?SP.advice():null, W=A&&A.without; if(!W||!W.avoid_keep||!new RegExp(W.avoid_keep).test(nrm(raw))) return;
-    var s=nrm(raw).replace(new RegExp(W.avoid_allergy,'g'),'нельзя'), wo=withoutOf(A,s.replace(/[?!.,…]/g,' ').replace(/\s+/g,' ').trim(),s), today=todayISO();
+  /* «мне нельзя орехи», «у меня аллергия на рыбу», «я веган»: до конца дня подборки в этом разговоре без них. told — сказано отдельной фразой; check — аллергия */
+  function avoidNote(S,raw,told,check){
+    var A=SP&&SP.advice?SP.advice():null, W=A&&A.without, al=W?allergyLine(W,raw):'', said=al||nrm(raw); if(!W||!W.avoid_keep||!new RegExp(W.avoid_keep).test(said)||!al&&new RegExp(W.allergy.none).test(said)) return;
+    var s=said.replace(new RegExp(W.avoid_allergy,'g'),'нельзя'), wo=withoutOf(A,s.replace(/[?!.,…]/g,' ').replace(/\s+/g,' ').trim(),s), today=todayISO();
     if(!told||new RegExp(W.avoid_drinks).test(wo.unknown)) wo.unknown='';   // «не пью кофе» — подборка блюд от этого не меняется
     if(!wo.nots.length&&!wo.unknown) return;
     if(!S.avoid||S.avoid.date!==today) S.avoid={date:today,nots:[],unknown:''};
     wo.nots.forEach(function(n){ if(!S.avoid.nots.some(function(x){ return x.name_ru===n.name_ru })) S.avoid.nots.push(n) });
     if(wo.unknown) S.avoid.unknown=wo.unknown;
+    if(check||al) S.avoid.check=true;
+  }
+  /* «Аллергия на орехи, а у мужа на рыбу» → «нельзя орехи, а у мужа нельзя рыбу»; '' — об аллергии не сказано или её нет */
+  function allergyLine(W,raw){
+    var L=W.allergy, s=(' '+nrm(raw)+' ').replace(/[,.!?;:…()«»"—–]+/g,' , ').replace(/\s+/g,' ').trim(), kept=[];
+    if(!L||!/(?:^|\s)аллерг/.test(s)||new RegExp(L.none).test(s)) return '';
+    s=s.replace(new RegExp('(^|\\s)'+L.drop+'(?=\\s|$)','g'),'$1').replace(new RegExp('(^|\\s)на (?!'+L.not_food+')','g'),'$1нельзя ');
+    s=usedOf(W,s,function(w){ return '#'+(kept.push(w)-1) });   // «приготовить из творога» — не аллерген
+    L.fix.forEach(function(f){ s=s.replace(new RegExp('(^|\\s)(?:'+f[0]+')(?=\\s|$)','g'),'$1'+f[1]) });
+    return s.replace(/#(\d+)/g,function(a,i){ return kept[i] }).replace(/\s+/g,' ').trim();
+  }
+  /* слова после «из», «с» и «на»: «из курицы, риса и сыра», «на сливках» — из чего готовить; f — чем их заменить */
+  function usedOf(W,s,f){
+    var skip=new RegExp(W.avoid_skip), use=false;
+    return s.split(' ').map(function(w){
+      if(/^(?:из|с|со|на)$/.test(w)){ use=true; return w }
+      if(w===','||/^(?:и|или)$/.test(w)) return w;
+      if(w==='нельзя'||skip.test(w)) use=false;
+      return use?f(w):w }).join(' ');
+  }
+  /* «У меня аллергия на орехи, что поесть» — подборка без орехов и строка «Проверь состав» (решение Астамура 24.12.2026). null — ответ прежний, «к врачу»:
+     в фразе есть что-то ещё (симптом, болезнь, лекарство, возраст), продукт не назван или в рецептах его не видно */
+  function allergyDish(chat,S,raw){
+    var A=SP&&SP.advice?SP.advice():null, W=A&&A.without, line=W?allergyLine(W,raw):''; if(!line) return null;
+    var L=W.allergy, t=line.replace(/,/g,' ').replace(/\s+/g,' ').trim(), wo=withoutOf(A,t,line); if(!wo.nots.length||wo.unknown) return null;
+    var plain=new RegExp(L.plain), hidden=new RegExp(L.hidden), rest=usedOf(W,wo.rest,function(w){ return ingsIn(A,w).length?'':w }).split(' ').filter(Boolean);
+    if(rest.some(function(w){ return !plain.test(w) })||t.split(' ').some(function(w){ return hidden.test(w)&&wo.rest.split(' ').indexOf(w)<0 })) return null;
+    var last=(chat.msgs||[]).filter(function(x){ return x.who!=='me'&&x.html }).pop(), prev=last&&S.adv&&S.adv.html&&last.html.indexOf(S.adv.html)>=0&&rest.indexOf('после')<0?S.adv.want:null;
+    return spoken(function(){ return advice(S,line,null,true)||(prev?advice(S,line,prev,true):null) });
   }
   /* «без молока», «без мяса и лука» (словарь dish_advice.without): {rest — фраза без этих слов, nots — чего не должно быть, unknown — чего в составе не видно} */
   function withoutOf(A,t,raw){
@@ -8583,6 +8615,7 @@ var MealBot=(function(){
       return '<div class="mbAdv"><b>'+esc(x.t)+'</b><div class="mbSum">'+esc(meta)+'</div>'+(need?'<div class="mbSum">'+esc(need)+'</div>':'')+
         chips((x.col||cat?[['advopen:'+key,'Открыть']]:[]).concat([['advlog:'+key,'Записать']]))+'</div>' }).join('');
     if(a.shown<a.list.length) h+=chips([['advmore','Ещё']]);
+    if(w.check) h+=p(esc(R.check||''));
     return a.html=h+(first?'<p class="mlHint">'+esc(R.hint||'')+'</p>':'');
   }
   function advTap(S,a){

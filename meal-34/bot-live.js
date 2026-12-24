@@ -632,7 +632,7 @@ var MealBotLive=(function(){
       var fixed=A.fix(pd,px,parseFloat((m[4]||m[5]).replace(',','.')),/\d ?(?:г|гр|грамм[а-я]*)(?=[\s,]|$)/.test(t)); return fixed?{html:fixed}:say(Y.past_grams);
     }
     if((m=is('why_past'))&&!A.pending) return whyDay(A.date(m[1]==='вчера'?-1:-2));
-    if(is('vegan')||(m=is('not_eat'))&&!/\d/.test(m[1])&&(A.food(m[1])||is('diet_word',m[1]))){ if(A.avoid) A.avoid(raw); return A.model?null:say(Y.not_eat,Y.not_eat_hint) }
+    if(is('vegan')||(m=is('not_eat'))&&!/\d/.test(m[1])&&(A.food(m[1])||is('diet_word',m[1]))){ var diet=A.avoid&&A.avoid(raw); return diet?{html:diet}:A.model?null:say(Y.not_eat,Y.not_eat_hint) }
     if(m=is('what_meal')) return {text:'что я ел '+(m[1]||m[3]?(m[1]||m[3])+' ':'')+'на '+T.meal_word[m[2]]};
     if((m=is('when_meal'))) return {text:'когда я '+(m[2]||m[4]?(m[2]||m[4])+' ':'')+T.meal_verb[m[1]||m[3]]};
     if(is('water_need')||(q||/(?:^|\s)ли(?=\s|$)/.test(flat))&&is('water_much')&&!A.eaten('вода',-6,0).length) return {text:T.water_need_text};
@@ -908,7 +908,7 @@ var MealBotLive=(function(){
       if(is('habit')&&(!num||is('often'))) return fact();
       if(num) return null;
       if((x=is('wish'))&&!is('wish_not',x[1])&&A.food(x[1])){ if(A.later) A.later(x[1]); return kept(D.future.text,'') }
-      if((x=is('banned'))&&!rx(T.may_ask).test(flat)&&(A.food(x[1])||is('diet_word',x[1]))){ if(A.avoid) A.avoid(raw); return kept(Y.not_eat,Y.not_eat_hint) }
+      if((x=is('banned'))&&!rx(T.may_ask).test(flat)&&(A.food(x[1])||is('diet_word',x[1]))){ var ban=A.avoid&&A.avoid(raw); return ban?{html:ban}:kept(Y.not_eat,Y.not_eat_hint) }
       if(!q&&!(D.ask&&rx(D.ask).test(t0))&&((x=is('love'))&&A.food(x[1])||is('state')&&A.food(flat))) return kept();   // «как понять, что овощи испортились» — вопрос
       return null;
     }
