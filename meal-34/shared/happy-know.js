@@ -193,7 +193,8 @@ function sure(text,app,forced){
 var ASKED=/^(?:к чему|за что|из чего|чего|насколько) | (?:это что|это что вообще|что это|что это значит|простыми словами|причины|когда (?:идти )?к врачу|что не так|что с этим делать)$| (?:что|чем|как|куда|за что) (?:[а-я]+ )?[а-я]+(?:ть|ться|ти|чь)(?: прямо сейчас)?$/;
 function first(text,app,forced,links,story){
  var B=root.HappyKnowledge,e=B&&B.same&&B.same(text),k=e&&topicOf(text);
- if(!e&&B&&B.direct&&B.direct(text)==='food-poisoning-med')return card('food-poisoning-med',app,forced);   // «съел тухлую рыбу, тошнит» — не жалоба на тренировке
+ var said=!e&&B&&B.direct?B.direct(text):'';
+ if(said==='food-poisoning-med'||said==='low-sugar-med')return card(said,app,forced);   // «съел тухлую рыбу, тошнит», «упал сахар» — не жалоба на тренировке
  if(!e||crisisOf(text)||k&&k.k==='sleep_hours'&&e.id==='sleep-hours')return null;
  if(!story&&!B.isQuestion(text)&&!asked(text,true)&&!ASKED.test(norm(text))&&!e.aid)return null;   // рассказ: «просыпаюсь каждый час»
  return fromBase(text,app,lang(forced),true,links);

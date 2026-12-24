@@ -5471,8 +5471,13 @@ var MealBot=(function(){
     var t=typeof m.text==='string'?m.text.trim():'', o=' '+nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ').trim()+' ';
     return !!t&&!m.inbox&&!m.dry&&!m.haiku&&m.kind!=='photo'&&ADVISE.test(o)&&!OF_BASE.test(o);
   }
+  /* «Не поел, сахар низкий, можно ли в зал», «гипогликемия, что съесть»: Meal считал, давно ли была еда, и подбирал ужин. О низком сахаре — раньше остального */
+  function lowSugar(m){
+    var B=window.HappyKnowledge, t=typeof m.text==='string'?m.text.trim():'';
+    return !!t&&!m.inbox&&!m.dry&&!m.haiku&&m.kind!=='photo'&&!!B&&!!B.find&&((B.find(t)||{}).id==='low-sugar-med'||B.direct(t)==='low-sugar-med');
+  }
   function heardReply(chat,m){
-    var t=knowHeard(m), plea=!t&&pleaAsk(m); if(!t&&!plea) return replyAll(chat,m);
+    var t=knowHeard(m), low=lowSugar(m), plea=!t&&!low&&pleaAsk(m); if(!t&&!low&&!plea) return replyAll(chat,m);
     boot();
     var S=state(chat), had=(S.commits||[]).length, steps=S.steps, open=!!S.ask||S.pend.length>0, miss=JSON.stringify(botBag('botMiss')), h=replyAll(chat,m);
     var unmiss=function(){ var bag=botBag('botMiss'); Object.keys(bag).forEach(function(k){ delete bag[k] }); Object.assign(bag,JSON.parse(miss)); botSave(); S.wordMiss=null; S.final=m.id };   // вопрос с ответом — не «недостающее»
@@ -5480,6 +5485,7 @@ var MealBot=(function(){
       if(typeof h!=='string'||h.indexOf('В базе нет: «')<0||(S.commits||[]).length!==had||S.ask||S.pend.length||S.steps) return h;
       unmiss(); return p(esc(HappyKnow.SAY[HappyKnow.lang()].none));
     }
+    if(low&&!open&&(S.commits||[]).length===had){ S.pend=[]; S.ask=S.steps=null; unmiss(); return knowCard('low-sugar-med') }
     if(WHOLE&&S.steps&&!steps){ S.steps=null; S.final=m.id; return knowCase(t)||toDoctor() }   // «кормлю грудью, сколько калорий нужно в день» — не мастер целей
     if(WHOLE&&S.pend.length&&!open&&(S.commits||[]).length===had&&asksIn(t)&&!/\d/.test(t)){ S.pend=[]; S.ask=null; S.final=m.id; return knowCase(t)||toDoctor() }   // «у меня гипертония как распознать инсульт» без запятой — вопрос, а не продукт из списка
     if(typeof h!=='string'||!gaveUp(h)||EATEN&&!HABIT.test(' '+nrm(t)+' ')||(S.commits||[]).length!==had||S.ask||S.pend.length||S.offer||S.steps) return h;
