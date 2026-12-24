@@ -627,14 +627,34 @@ var MealBot=(function(){
     seen.forEach(function(x){ if(!best||cnt[x.q+'|'+x.u]>cnt[best.q+'|'+best.u]) best=x });
     return {q:best.q,u:best.u};
   }
+  /* «Две котлеты», позже «котлета» — одна: еда, которую человек считал штуками, в единственном числе значит одна штука (решение Астамура 24.12.2026).
+     «Котлеты», «яйца» и собирательные «черешня», «картошка», «печенье» — сколько он обычно берёт, как и «кофе», «каша».
+     numSaid: 1 — названа одна, 2 — несколько, 0 — по слову не видно. Смотрим на слово самого человека (phrase): словарь речи меняет число —
+     «помидоры» → «помидор», «блин» → «блины». after — слово стоит после «с» */
+  var ONEU=/^(?:шт|маленький|средний|большой|крупный|(?:extra )?(?:small|medium|large)(?: \(.*\))?|patty|sandwich|cookie|roll|link|frankfurter|pancake|muffin|biscuit|egg|fruit|piece)$/;
+  function numSaid(food,fid,u,phrase,after){
+    var W=(window.HappyMealSpeechData||{}).one_piece; if(!W||!SP||!ONEU.test(u||'')||!FOODS[fid]) return 0;
+    var real=function(x){ return x.length>2&&!NEUTRAL.test(x) }, ws=String(food||'').split(' ').map(norm).filter(real), n=ws.filter(function(x){ return !ADJ.test(x)&&!ADJF.test(x) })[0]||ws[ws.length-1]; if(!n) return 0;
+    var own=norm(phrase).split(/[^а-я-]+/).filter(real), w=own.filter(function(x){ return x===n })[0]||own.filter(function(x){ return norm(SP.prepare(x)).split(' ').indexOf(n)>=0||sim(x,n)>=1.8 })[0]; if(!w) return 0;
+    var b=words(fid)[0]||'', stem=w.slice(0,-1);
+    if(new RegExp(W.mass).test(w)) return 0;
+    if(new RegExp(W.many).test(w)) return 2;
+    if(new RegExp(W.fixed).test(w)) return 1;                                             // «киви», «авокадо» не меняются
+    if(/(?:[ыи]|[ыи]х|[ыи]е|[ое]в|[аяыи]ми|[ая]х|[ая]м)$/.test(w)) return 2;               // «котлеты», «сосисками», «бананов»
+    if(/[ая]$/.test(w)) return b===stem?0:b===stem+'о'?2:1;                                // «банана», «яйца», «котлета»
+    if(/ей$/.test(w)) return after&&b===w.slice(0,-2)+'я'?1:0;                             // «с вафлей», но не «пельменей»
+    if(/[бвгджзклмнпрстфхцчшщ]$/.test(w)) return b===w+'а'||b===w+'я'||b===w+'о'?2:1;       // «котлет», «банан»
+    return 1;                                                                             // «котлету», «яблоко», «пирожное», «пельмень», «с котлетой»
+  }
   function habitFill(l){
     if(!SP||!l.fid||l.count||!FOODS[l.fid]||Object.keys(FOODS[l.fid].own||{}).length) return false;   // своя мера человека — первой
     var hb=habit(l.fid);
     /* «рыба»: готовой её бот пишет впервые, а порция человека известна по прежним записям, 150 г. Штуки не переносятся: «съел яйцо» — одно (24.12.2026) */
     if(!hb&&(l.took||l.cooked)&&(l.alts||[])[1]&&kindKey(l.alts[1])===kindKey(l.fid)){ hb=habit(l.alts[1]); if(hb&&hb.u!=='г') hb=null }
     if(!hb) return false;
-    var q=Math.round(hb.q*(l.vague||1)*100)/100, g=gramsFor(l.fid,q,hb.u); if(!(g>0)) return false;
-    l.q=q; l.u=hb.u; l.g=g; l.explicit=true; l.approx=true; l.usual=true; l.habit=true; return true;
+    var one=hb.q!==1&&!l.vague&&numSaid(l.spoken||l.name,l.fid,hb.u,l.phrase)===1;
+    var q=one?1:Math.round(hb.q*(l.vague||1)*100)/100, g=gramsFor(l.fid,q,hb.u); if(!(g>0)) return false;
+    l.q=q; l.u=hb.u; l.g=g; l.explicit=true; l.approx=true; l.usual=true; l.habit=!one; return true;
   }
   function isOwn(id){ return !!id&&(DB.foods||[]).some(function(f){ return f&&f.id===id&&!f.supplement }) }
   /* Meal 33.12 · слово человека → точный продукт базы (словарь, product_pins): «квашеная капуста» — капуста, а не её сок */
@@ -917,7 +937,7 @@ var MealBot=(function(){
         if(r.lines.length===1) pinLine(l,c);
         var f=FOODS[l.fid||l.alts[0]];
         if(c.size&&f&&f.por&&f.por[c.size]&&(l.u==='шт'||!l.explicit||l.u===defUnit(f))){ l.u=c.size; if(!l.explicit){ l.q=1 } l.explicit=true; l.g=gramsFor(l.fid||l.alts[0],l.q,l.u) }
-        l.ask=null; l.spoken=l.spoken||l.name;
+        l.ask=null; l.spoken=l.spoken||l.name; l.phrase=l.phrase||SAIDAS;
         if(minus){ l.whole=l.g; l.waste=minus; if(minus>=l.g){ l.ask='waste' } else { l.q=Math.round((l.g-minus)*10)/10; l.u='г'; l.g=l.q; l.explicit=true } minus=0 }
         var fw=String(l.name||'').split(' ').filter(Boolean);
         if(SP&&fw.length&&(SP.missing(fw[0])||fw.length>1&&SP.missing(fw.join(' ')))){ l.fid=null; l.alts=[]; l.st='none'; l.km=true }   // «пельмени», «овощи на гриле»: настоящих в базе нет — не подставлять похожее по слову
@@ -962,7 +982,8 @@ var MealBot=(function(){
         if(!ofp&&!fv&&fw.length===1&&GENW.test(fw[0])&&(l.fid||l.alts.length)&&!(gd&&l.fid&&(l.picked||l.asBefore))){
           var was=lastOf(fw[0]);
           if(was){ l.fid=was.fid; l.alts=[was.fid].concat(l.alts.filter(function(x){ return x!==was.fid })); l.st='ok'; l.asBefore=true; l.bls=0;
-            if(!l.explicit){ l.q=was.q; l.u=was.u; l.explicit=true; l.sameAs=true } l.g=gramsFor(l.fid,l.q,l.u) }
+            if(!l.explicit){ var one=numSaid(fw[0],was.fid,was.u,l.phrase)===1, ago=!one&&was.approx&&was.q===1&&ONEU.test(was.u)&&habit(was.fid)||was;   // после «котлета» — одна — «котлеты» снова как обычно
+              l.q=one?1:ago.q; l.u=ago.u; l.explicit=true; if(one&&was.q!==1) l.approx=l.usual=true; else l.sameAs=true } l.g=gramsFor(l.fid,l.q,l.u) }
           else if(l.alts.length>1){ l.fid=null; l.st='pick'; l.noAuto=true; l.bls=0 }
         }
         if(l.st==='ok'&&l.bls&&l.alts.length>1){
@@ -1720,6 +1741,9 @@ var MealBot=(function(){
       cp.ok=true; cp.fresh=FRESH===key; cps.push(cp);
       return mem.map(function(x,i){
         var q=x.q, u=x.u; if(FRESH!==key&&lead&&i===0){ q=num(lead[1]); u='г' } else if(k!==1){ q=Math.max(1,Math.round(x.g*k)); u='г' }
+        else if(FRESH!==key){   // «гречка с двумя котлетами», позже «гречка с котлетой» — одна, а «гречка с котлетами» — снова как обычно
+          var ns=0; ps.some(function(t,j){ return !/\d/.test(t)&&headOk(x.fid,tokensOf(t))&&!!(ns=numSaid(tokensOf(t).join(' '),x.fid,u,SAIDAS,j>0)) });
+          var us=ns===2&&q===1&&habit(x.fid); if(ns===1) q=1; else if(us&&us.u===u) q=us.q }
         return part(String(FOODS[x.fid].n).split(/[,(—]/)[0].toLowerCase(),{memPart:{fid:x.fid,q:q,u:u},mealFix:meal0}) });
     }
     /* 2. блюдо из словаря: части и граммы заданы */
