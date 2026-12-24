@@ -279,17 +279,20 @@
   const K=window.HappyKnow,x=K?.medical?.(text)?null:K?.beside?.(text);   // назвал болезнь — вопрос рядом с подходом не разбираем
   let two=BOT.factAsk?.(text,context(),x);   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
   if(two?.know!=null&&window.HappyKnowledge?.hurts?.(two.fact)&&!besideCard(text,two,x))two=BOT.factAsk(text,context());   // болит, а справки об этом нет: ответ прежний
-  if(two){if(!two.last)hear(two.fact);if(two.know==null||!besideKnow(text,two,x))hear(two.ask);if(two.last)hear(two.fact);return;}
+  if(two){
+   const done=!x?.habit;   // «обычно жму 60 на 10, сколько отдыхать» — привычка: ответить, подход не писать
+   if(done&&!two.last)hear(two.fact);if(two.know==null||!besideKnow(text,two,x))hear(two.ask);if(done&&two.last)hear(two.fact);return;
+  }
   const from=thread.lastElementChild;hear(text);painLine(text,from);
  }
  /* Подход записан, рядом вопрос: свои записи, технику и замену показывает Sport сам, остальное — база знаний. Не знает и она — так и говорит,
     но без «Ничего не записал»: подход-то записан */
  function besideCard(text,two,x){const K=window.HappyKnow,pick=q=>K.answer(q,'sport');return K.besideFind(text,x,pick)||K.besideFind(text,x,pick,two.name);}
  function besideKnow(text,two,x){
-  const K=window.HappyKnow,sure=two.know&&K.answer(two.know,'sport');if(sure)return fact(K.noted(sure));
+  const K=window.HappyKnow,shown=k=>fact(x?.habit?k:K.noted(k)),sure=two.know&&K.answer(two.know,'sport');if(sure)return shown(sure);
   const a=BOT.parse(two.ask,context());if(BOT.LOOKS.has(a.kind)||BOT.ownShow(a,two.ask,state.active)||a.kind==='advice')return false;
-  const k=besideCard(text,two,x);if(k)return fact(K.noted(k));
-  know(two.ask,true,true);const last=thread.lastElementChild,none=K.SAY[K.lang()].none;if(last?.textContent===none)last.textContent=none.split(/(?<=\.)\s/)[0];
+  const k=besideCard(text,two,x);if(k)return shown(k);
+  know(two.ask,true,true);const last=thread.lastElementChild,none=K.SAY[K.lang()].none;if(!x?.habit&&last?.textContent===none)last.textContent=none.split(/(?<=\.)\s/)[0];
   return true;
  }
  /* Беды в словах нет, бот фразу не понял, а в ней боль, кровь или температура: под ответом ещё строка, куда звонить
