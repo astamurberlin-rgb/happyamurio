@@ -179,8 +179,8 @@ var MealBotLive=(function(){
         x=rest.search(/,|(?: (?:и|а|но|потом|затем|еще))* (?:я )?(?:съел|сьел|поел|ел|выпил|пил|попил|перекусил|доел|допил)[аи]?(?=[ ,]|$)/); body=x<0?rest:rest.slice(0,x); rest=x<0?'':rest.slice(x);
         var bits=body.split(/ и /); for(x=1;x<bits.length&&!food(bits[x]);x++); if(x<bits.length){ rest=' и '+bits.slice(x).join(' и ')+rest; body=bits.slice(0,x).join(' и ') }
         /* «груша, когда проснулся, 200 г», «груша после того как проснулся 200 г» — вес о груше, а не о пробуждении (24.12.2026) */
-        var am=/\d/.test(main)?null:/^(.*[а-я]{3,}(?: (?:в|во|около|к) \d{1,2}(?::\d{2})?ʰ?)?(?: (?:утра|дня|вечера|ночи))?) (\d+(?:,\d+)? ?(?:г|гр|грамм[а-я]*|мл|миллилитр[а-я]*|кг|шт[а-я]*|стакан[а-я]*|чаш[а-я]*|круж[а-я]*|тарел[а-я]*|порци[а-я]*|кус[а-я]*)|\d{3,})$/.exec(body.trim());
-        if(am){ body=am[1]; main+=' '+am[2] }
+        var am=/\d/.test(main)?null:rx('^(.*[а-я]{3,}(?: (?:в|во|около|к) \\d{1,2}(?::\\d{2})?ʰ?)?(?: (?:утра|дня|вечера|ночи))?) ('+HOWMUCH+'|\\d{3,})$').exec(body.trim());
+        if(am&&!/(?:^|[\s\d])(?:раз|мин|подход|дн[яе]|день|недел|месяц|процент|%|полд)/.test(am[2])){ body=am[1]; main+=' '+am[2] }
       }
       body=body.replace(/,/g,' ').replace(/\s+/g,' ').trim();
       if(m[3]&&!rx(K.life).test(' '+body+' ')) return text;   // «когда», «пока» — только с глаголом: «пока шёл домой», а не «пока только кофе»
@@ -1051,7 +1051,9 @@ var MealBotLive=(function(){
     buf.forEach(function(b){ out.push(b) });
     return out;
   }
-  function amountOnly(list){ var t=textOf(list); return rx('^(?:с|со|без|из|на|по)\\s').test(t)||rx('^\\d+(?:,\\d+)?\\s*'+UNIT+'$').test(t) }
+  /* «200 г», «стакан», «полпачки», «половина» — сколько, а не новая еда */
+  var HOWMUCH='(?:(?:(?:\\d+(?:,\\d+)?|пол|половин[а-я]*|полтор[а-я]*)[ -]?)?(?:'+UNIT+'|(?:пач|бан(?:к|оч)|бутыл|горст|щепот|дол(?:ек|ьк))[а-я]*)|половин[а-я]*|полтор[а-я]*)';
+  function amountOnly(list){ var t=textOf(list); return rx('^(?:с|со|без|из|на|по)\\s').test(t)||rx('^'+HOWMUCH+'$').test(t) }
   /* «вчера рис 90 грамм, а сегодня 80», «кофе в 9, в 11 ещё один» — второе число о той же еде, что названа рядом */
   function repeated(items){
     var out=[], part=[], prev=null, one=new RegExp('^'+UNIT+'$');
@@ -1082,7 +1084,7 @@ var MealBotLive=(function(){
       var q=i+1, a=[]; if(/\d/.test(textOf(list))) return list;
       if(g[q]&&/^[,\u0001]$/.test(g[q].w||'')) q++;
       while(q<g.length&&!g[q].h&&!g[q].sep) a.push(g[q++]);
-      if(!rx('^\\d+(?:,\\d+)?(?:\\s*'+UNIT+')?$').test(textOf(a))) return list;
+      if(!rx('^(?:\\d+(?:,\\d+)?|'+HOWMUCH+')$').test(textOf(a))) return list;
       i=q-1; return list.concat(a);
     }
     function flush(){ if(cur){ cur.items=cur.items.concat(buf) } else if(words(buf)){ var last=segs[segs.length-1]; if(last&&last.tail&&last.items) last.items=last.items.concat(buf); else segs.push({h:{},items:buf,plain:true}) } buf=[] }
