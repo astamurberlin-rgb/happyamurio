@@ -325,9 +325,14 @@ function mend(chat,c,t,guess){
  var fid=x.fid!==was.item.fid;NOTE.push((fid?'Заменил «'+now+'» на: ':'Поправил: ')+nameAmount(x)+(move?' в '+x.t:''));
  return {item:x,back:back,none:none,html:'<p>'+(fid?'Заменил:':move?'Перенёс на '+esc(x.t||'')+':':'Поправил:')+'</p><div class="mlRows">'+MealBot.rowHTML({fid:x.fid,q:x.q,u:x.u,g:x.g})+'</div>'};
 }
+/* «горошек» без меры Haiku иногда пишет «1 порция». Сколько это граммов, правила не знают и спрашивают, а без меры берут обычную порцию сами (24.12.2026) */
+function unsaid(c,text){
+ if(c.amount!==1||!/^порци/i.test(c.unit||'')||/порци/i.test(text))return c;
+ c=Object.assign({},c);delete c.amount;delete c.unit;return c;
+}
 /* «убрать помидор» и «добавить помидор» в одном ответе — та же запись с другим числом: правим её на месте */
-function paired(chat,list){
- var out=(list||[]).slice();
+function paired(chat,list,text){
+ var out=(list||[]).map(function(c){return unsaid(c,text)});
  out.filter(function(c){return c.op==='delete'}).forEach(function(d){
   var f=findItem(d.target),a=f&&entryOf(MealBot.state(chat),f.item.id);if(!f)return;
   var own=letters(nameOf(f.item)).concat(a?letters(a.line.spoken):[]),n=out.filter(function(c){return c.op==='add'&&letters(c.product).some(function(w){return w.length>2&&own.some(function(o){return kin(w,o)})})})[0];
@@ -497,7 +502,7 @@ var TAKEN=/(?:^|\s)(?:с?ъел[аи]?|поел[аи]?|ел[аи]?|с?кушал
    «кофе обезвоживает или нет» — то же самое */
 function asksIt(t){return HappyKnow.isQuestion(t,true)||/^(?:(?:а|и|ну|скажи|подскажи)\s+)?[а-яё-]+\s+ли(?=[\s,?]|$)/i.test(t)||/\sили\s+нет[\s?!.]*$/i.test(t)}
 /* количество без названия еды («двумя ложками», «не 140, а 210») — уточнение для правил, а не жалоба */
-var PART=/\d|(?:^|\s)(?:грамм|гр(?=\s|$)|мл|литр|кило|штук|ложк|ложеч|тарел|полтарел|миск|стакан|чаш|круж|порци|кус(?:ок|оч|к)|полови|столько)/i;
+var PART=/\d|(?:^|\s)(?:грамм|гр(?=\s|$)|мл(?![а-яё])|литр|кило|штук|ложк|ложеч|тарел|полтарел|миск|стакан|чаш|круж(?:к|ек|еч)|порци|кус(?:ок|оч|к)|полови|столько)/i;
 /* привычка, а не запись: «пью мало воды», «ем много сладкого», «почти не ем овощи». Количества в ней нет, стакан воды из неё не запишешь */
 var HABIT=/(?:^|[\s,])(?:(?:мало|много|редко|часто|слишком|почти\s+не)\s+(?:ем|пью)|(?:ем|пью)\s+(?:мало|много|редко|часто|слишком))(?=[\s,.!?]|$)/i;
 function habit(t){return HABIT.test(t)&&!TAKEN.test(t)&&!PART.test(t)}
@@ -1066,7 +1071,7 @@ async function turn(chat,text,ctx,m,open){
   if(res.kind!=='records_question'){slot.text='Ищу в интернете';ctx.render();return webTurn(chat,text,ctx,slot,at,t)}
   show(chat,slot,(bh||'<p>Не нашёл ответа.</p>')+meta(j),ctx);return;
  }
- var batch='h'+(++BATCH),first=[],made=[],lost=[],alien=[],none=[],list=paired(chat,res.commands),part=partTime(list,text,t),mute=false;
+ var batch='h'+(++BATCH),first=[],made=[],lost=[],alien=[],none=[],list=paired(chat,res.commands,text),part=partTime(list,text,t),mute=false;
  if(open&&acts.length)closeOpen(chat);
  list.forEach(function(c){
   if(part&&part.fits(c))c=Object.assign({},c,{time:part.time,date:part.date,approx:true});
@@ -1157,6 +1162,15 @@ function matters(c,x,text){
  if(c.whole||c.amount!=null&&!same||c.time&&c.time!==x.t||c.date)return true;
  return !!c.product&&(!!want&&want!==rawOf(now)&&!(want==='сырое'&&MADE.test(text)&&!RAWSAID.test(text))||letters(c.product).some(function(w){return w.length>2&&letters(text).some(function(o){return kin(w,o)})&&!old.some(function(o){return kin(w,o)})}));
 }
+/* «готовит» значит сырой вес. Смысл Haiku видит сходу, а в команде пишет «минтай жареный на масле», «курица запечённая» или не пишет ничего: сырую пару
+   ставим сами, теми же словами, что и по верной команде. null — запись и так сырая или сырой такой еды в базе нет (24.12.2026) */
+var GRAIN=/(?:^|[^а-яё])(?:рис|греч|круп|каш|овсян|перлов|пш[её]н|булгур|кускус|киноа|полб|ячнев|манн|макарон|спагетти|паст|лапш|вермишел|чечевиц|фасол|нут|горох|маш)/i;
+function uncook(chat,a,t){
+ var f=findItem(a.item.id),now=f?nameOf(f.item):'',was=f&&Object.assign({},f.item);if(rawOf(now)!=='готовое')return null;
+ var x=mend(chat,{target:was.id,product:(GRAIN.test(now)?'сухой ':'сырой ')+(a.line.spoken||headOf(now)[0])},t,true);if(!x||x.same)return null;
+ if(rawOf(nameOf(x.item))==='сырое'&&sameFood(was,x.item)&&!x.none)return x;
+ x.back();NOTE.pop();refresh();return null;
+}
 /* Haiku пересказал уже записанное вместо того, чтобы промолчать: второй раз не пишем */
 function repeats(c,adds){
  var w=letters(c.product).filter(function(x){return x.length>2});
@@ -1190,7 +1204,7 @@ async function second(chat,m,ctx,adds,html,id){
   spent+=j.cost_usd||0;count++;setTimeout(spendShow,800);
   var S=MealBot.state(chat),own=NOTE,backs=[],named=[],made=[],lost=[],none='',fail=false,skip=false,twice=false,TURN={change:0,add:1,delete:2},miss=function(x){none=(none+' '+x).trim()};NOTE=[];
   var moved=(j.result.commands||[]).filter(function(c){return c.op==='change'&&fresh(c.target)&&c.amount!=null}).map(function(c){return {id:c.target,q:c.amount}});
-  if(!(S.ask||(S.pend||[]).length||S.offer))paired(chat,j.result.commands).filter(function(c){return c.op in TURN}).sort(function(a,b){return TURN[a.op]-TURN[b.op]}).forEach(function(c){
+  if(!(S.ask||(S.pend||[]).length||S.offer))paired(chat,j.result.commands,m.text).filter(function(c){return c.op in TURN}).sort(function(a,b){return TURN[a.op]-TURN[b.op]}).forEach(function(c){
    if(fail)return;
    if(c.op!=='delete')c=branded(c,t.slice(0,10),t.slice(0,10));
    /* «творог простоквашино 200 грамм»: творог записан порцией, а вес остался у марки. Это та же запись, а не вторая: вес ставим ей */
@@ -1218,6 +1232,8 @@ async function second(chat,m,ctx,adds,html,id){
     var f=remove(c.target);if(f){backs.push(dropped(f));if(named.indexOf(nameOf(f.item))>=0)twice=true;else named.push('убрал «'+nameOf(f.item)+'»')}}
    else if(c.op==='add'&&c.product){if(repeats(c,adds)){skip=true;return}var w={},sa=c.sort&&sorted(c,c.product,c.date||t.slice(0,10),t.slice(0,10)),no=sa?'':c.sort;h+=write(chat,sa||unsorted(c),t,w,null,made);made=made.concat(w.ids||[]);if(!(w.ids||[]).length)lost.push(c.product);else if(no)miss(noSort(no,nameOf(findItem(w.ids[0]).item)));if(!saysState(m.text))byGuess(w.ids)}
   });
+  if(!fail&&j.result.meaning==='готовит'&&!saysState(m.text)&&!MADE.test(m.text))adds.forEach(function(a){
+   var u=fresh(a.item.id)&&uncook(chat,a,t);if(u){backs.push(u.back);named.push(nameOf(u.item))}});
   /* одна правка не вышла — отменяем все: «курица с рисом» одним блюдом не нашлась, а рис отдельно уже убран */
   if(fail){backs.reverse().forEach(function(b){b()});unwrite(chat,made);refresh();backs=[];h='';NOTE=[]}
   var html2=html+'<p class="mlHint">Правила бота, проверил Haiku'+meta(j).replace(/^<p class="mlHint">Amurio · Haiku 5\.5/,'');
