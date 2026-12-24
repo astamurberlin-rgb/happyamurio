@@ -178,6 +178,9 @@ var MealBotLive=(function(){
       } else {
         x=rest.search(/,|(?: (?:и|а|но|потом|затем|еще))* (?:я )?(?:съел|сьел|поел|ел|выпил|пил|попил|перекусил|доел|допил)[аи]?(?=[ ,]|$)/); body=x<0?rest:rest.slice(0,x); rest=x<0?'':rest.slice(x);
         var bits=body.split(/ и /); for(x=1;x<bits.length&&!food(bits[x]);x++); if(x<bits.length){ rest=' и '+bits.slice(x).join(' и ')+rest; body=bits.slice(0,x).join(' и ') }
+        /* «груша, когда проснулся, 200 г», «груша после того как проснулся 200 г» — вес о груше, а не о пробуждении (24.12.2026) */
+        var am=/\d/.test(main)?null:/^(.*[а-я]{3,}(?: (?:в|во|около|к) \d{1,2}(?::\d{2})?ʰ?)?(?: (?:утра|дня|вечера|ночи))?) (\d+(?:,\d+)? ?(?:г|гр|грамм[а-я]*|мл|миллилитр[а-я]*|кг|шт[а-я]*|стакан[а-я]*|чаш[а-я]*|круж[а-я]*|тарел[а-я]*|порци[а-я]*|кус[а-я]*)|\d{3,})$/.exec(body.trim());
+        if(am){ body=am[1]; main+=' '+am[2] }
       }
       body=body.replace(/,/g,' ').replace(/\s+/g,' ').trim();
       if(m[3]&&!rx(K.life).test(' '+body+' ')) return text;   // «когда», «пока» — только с глаголом: «пока шёл домой», а не «пока только кофе»
@@ -1074,6 +1077,14 @@ var MealBotLive=(function(){
     heads.forEach(function(x){ if(x.h.digits) x.h.near=heads.some(function(y){ return y.h.amb&&y.h.h===x.h.h }) });
     for(i=0;i<g.length;i++){ if(g[i].h){ startHead=true; break } if(!g[i].sep&&!FILLER.test(g[i].w)) break }
     var endHead=!words(g.slice(g.lastIndexOf(heads[heads.length-1])+1));
+    /* «груша после тренировки 200 г», «съел грушу через час, 200 г» — вес после слов о времени остаётся при еде (24.12.2026) */
+    function weighed(list){
+      var q=i+1, a=[]; if(/\d/.test(textOf(list))) return list;
+      if(g[q]&&/^[,\u0001]$/.test(g[q].w||'')) q++;
+      while(q<g.length&&!g[q].h&&!g[q].sep) a.push(g[q++]);
+      if(!rx('^\\d+(?:,\\d+)?(?:\\s*'+UNIT+')?$').test(textOf(a))) return list;
+      i=q-1; return list.concat(a);
+    }
     function flush(){ if(cur){ cur.items=cur.items.concat(buf) } else if(words(buf)){ var last=segs[segs.length-1]; if(last&&last.tail&&last.items) last.items=last.items.concat(buf); else segs.push({h:{},items:buf,plain:true}) } buf=[] }
     for(i=0;i<g.length;i++){
       var x=g[i];
@@ -1117,10 +1128,10 @@ var MealBotLive=(function(){
       if(cur){
         if(cut<0&&!words(cur.items)){ if(canMerge(cur.h,x.h)) cur.h=mergeHead(cur.h,x.h); cur.items=cur.items.concat(buf); buf=[]; continue }
         var tail=buf.slice(cut+1); buf=buf.slice(0,cut+1); flush();
-        if(words(tail)) segs.push({h:x.h,items:tail,tail:true,inside:cur.h}); else if(canMerge(cur.h,x.h)) cur.h=mergeHead(cur.h,x.h);
+        if(words(tail)) segs.push({h:x.h,items:weighed(tail),tail:true,inside:cur.h}); else if(canMerge(cur.h,x.h)) cur.h=mergeHead(cur.h,x.h);
         cur=null; continue;
       }
-      if(words(buf)) segs.push({h:x.h,items:buf,tail:true}); buf=[];
+      if(words(buf)) segs.push({h:x.h,items:weighed(buf),tail:true}); buf=[];
     }
     flush();
     return segs.filter(function(q){ q.text=(q.text!=null?q.text:textOf(q.items)).replace(/^([а-я].*[а-я])\s+пил[аи]?$/,'$1'); return /[а-яa-z]{2,}/.test(q.text) });      // «воду пил в 9 и в 12» — вода
