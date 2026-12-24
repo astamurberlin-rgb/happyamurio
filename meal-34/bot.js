@@ -1061,8 +1061,9 @@ var MealBot=(function(){
             if(mNear.length){ l.alts=mNear; l.fid=null; l.st='pick'; l.ask=null; l.noAuto=true; l.methodMiss=mSt==='копч'?'Копчёного':'Вяленого'; l.name=mName(); l.methodName=true } } }
         if(c.unsure&&r.lines.length===1){ var al=[l.fid].concat(l.alts||[]).filter(function(x,i,a){ return x&&a.indexOf(x)===i }); if(al.length>1||missingKind&&al.length){ l.alts=al; l.fid=null; l.st='pick'; l.noAuto=true; l.missingKind=missingKind } }   // «того соуса» — какой, спросить
         if(c.range&&c.range[0]!==c.range[1]) l.range=c.range;
-        /* «масло 10», «сахар 5» — граммы: такое штуками не едят */
-        var inG=SP&&LIVE&&LIVE.data()&&l.q>=5&&LIVE.data().weighed.some(function(w){ return l.q>=w[0]&&actRx(w[1]).test(nrm(c.text).trim().replace(/^[а-я]{3,}(?:ый|ий|ой|ая|яя|ое|ее|ые|ие)\s+(?=[а-я])/,'')) });
+        /* «масло 10», «творог 200, сахар 10» — граммы: такое штуками не едят. Один «сахар 5,4» бывает о сахаре крови, поэтому без другой еды рядом бот спрашивает (24.12.2026) */
+        var beside=function(){ return !!c.comp||merged.some(function(x){ return x!==c&&norm(foodOf(x.text))!==norm(foodOf(c.text))&&parseText(x.text).lines.some(function(y){ return y.fid||(y.alts||[]).length }) }) };
+        var inG=SP&&LIVE&&LIVE.data()&&l.q>=5&&LIVE.data().weighed.some(function(w){ return l.q>=w[0]&&actRx(w[1]).test(nrm(c.text).trim().replace(/^[а-я]{3,}(?:ый|ий|ой|ая|яя|ое|ее|ые|ие)\s+(?=[а-я])/,''))&&(!w[2]||beside()) });
         if(l.st!=='none'&&l.explicit&&l.u==='г'&&l.q<=10&&c.noUnit&&!inG&&!(c.range&&c.range[0]!==c.range[1])){ l.count=l.q; l.explicit=false;
           var dk=l.fid||l.alts[0];
           if(SP&&l.q===Math.round(l.q)&&isDrink(dk)){ var df=FOODS[dk]; l.fid=dk; l.st='ok'; l.q=l.count; l.count=null;   // Meal 33.12
