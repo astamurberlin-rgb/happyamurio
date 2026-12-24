@@ -38,6 +38,8 @@
     };
     group.append(b);thread.scrollTop=thread.scrollHeight;return b;
   }
+  // Запись сменила другая (другая оценка, другой раздел): кнопки прежнего облачка уходят, чтобы «Отменить» не сработало второй раз.
+  function replaced(box, text) { box.textContent = text; if (box.dcOptions) box.dcOptions.hidden = true; }
   function ask(prompt, options, lines = []) {
     const box = bubble(prompt);
     // Строки пояснения под вопросом, до кнопок (удалить шкалу: два варианта).
@@ -111,18 +113,42 @@
         const old = box.dcSaved, choices = DaySpeech.choices(metric).filter(o => o.value !== rows[0].value);
         ask(B.otherPrompt.replace('%s', metric.t), choices.map(o => ({name:o.label, run:() => {
           try { receipt.undo(); } catch (e) { bubble(e.message); return; }
-          box.textContent = 'Заменено · ' + ruDate(date) + ' · ' + section.t + ' → ' + metric.t;
+          replaced(box, 'Заменено · ' + ruDate(date) + ' · ' + section.t + ' → ' + metric.t);
           commit({date, section}, [o]);
           if (old && lastSaved !== old) { old.gone = true; old.next = lastSaved; }
         }})).concat([{name:B.keep, run:() => bubble(B.kept)}]));
       });
     }
+    // Раздел бот выбрал сам (Астамур, 24.12.2026): рядом с «Отменить» — остальные разделы с этой шкалой.
+    if (context.others?.length && rows.length === 1 && !added) otherSection(box, context.others, s => {
+      receipt.undo?.();
+      replaced(box, 'Перенесено в «' + s.t + '» · ' + ruDate(date) + ' · ' + rows[0].metric.t);
+      commit({date, section:s}, rows);
+    });
     // После новой шкалы — куда идти дальше (сценарий Астамура, 03.12.2026).
     if (links && added) {
       button(box, 'Открыть настройки', () => { if (typeof go === 'function') go('sections'); });
       button(box, 'Открыть «' + section.t + '»', () => { if (typeof openSection === 'function') openSection(section.k); });
     }
   }
+
+  /* Раздел не назван, а подходит несколько (Астамур, 24.12.2026: «записать самое вероятное, дать «Отменить» и другие варианты»).
+     Привычный раздел человека, потом тот, что идёт сейчас, потом последний начавшийся, иначе первый. */
+  function likelySection(what, date, list) {
+    const usual = DayChatMarks.usualSection(what, date, list);
+    if (usual) return usual;
+    const all = DayChatMarks.sections(date).map(s => s.k), now = all.indexOf(nowSectionKey(todayISO(), DayChatMarks.sections(todayISO())));
+    return list.find(s => all.indexOf(s.k) === now) || [...list].reverse().find(s => all.includes(s.k) && all.indexOf(s.k) <= now) || list[0];
+  }
+  function otherSection(box, list, move) {
+    const W = DayScaleWords.likely, owner = DayData.account.current()?.uid;
+    button(box, W.other, () => ask(W.which, list.map(s => ({name:s.t, run:() => {
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      try { move(s); } catch (e) { bubble(e.message); }
+    }})).concat([{name:W.keep, run:() => bubble(W.kept)}])));
+  }
+  // Лекарства и добавки бот по догадке не отмечает: сначала вопрос (Астамур, 24.12.2026).
+  const isMedicine = tag => DaySpeech.clean(tag).split(' ').some(w => DayScaleWords.tags.genericDose.includes(w) || (DayScaleWords.tags.medicine || []).some(m => w.startsWith(m))) || DayChatMarks.doseChosen().has(tag);
 
   function offerNote(name, date, answer, done, prompt = 'В твоих разделах нет шкалы «' + name + '». Сохранить фразу в заметку дня?', first = []) {
     const owner = DayData.account.current()?.uid;
@@ -209,14 +235,8 @@
         actions.push(skip);
         if (intent.candidate) {
           const proposed = list.findIndex(o => o.value === intent.candidate.value);
-          if (proposed >= 0) {
-            show('Под «на ' + intent.position + '» ты имеешь в виду «' + intent.candidate.label + '»?', [
-              {name:'Да, ' + intent.candidate.label,run:actions[proposed].run},
-              {name:'Выбрать другую подпись',run:question},
-              {name:'Не записывать',run:skip.run}
-            ]);
-            return;
-          }
+          // «Энергия три» — деление по счёту: пишем сразу, рядом «Отменить» и «Другая оценка» (Астамур, 24.12.2026).
+          if (proposed >= 0) { actions[proposed].run(); return; }
         }
         if (intent.suggested) {
           const short = actions.filter(a=>intent.suggested.includes(a.name));
@@ -397,6 +417,7 @@
     if (result.prompt) { bubble(result.prompt); return; }
     if (result.unknown) { unknownTag(date, result, sections); return; }
     const picked = [];
+    let guessed = null;   // раздел тега бот выбрал сам: остальные — кнопкой «Другой раздел»
     function next(index) {
       if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
       const group = result.groups[index];
@@ -422,6 +443,11 @@
           }
           catch (e) { bubble(e.message); }
         });
+        if (guessed && rows.length === 1) otherSection(box, guessed.map(r => r.section), s => {
+          receipt.undo?.();
+          replaced(box, 'Перенесено в «' + s.t + '» · ' + ruDate(date) + ' · ' + rows[0].tag);
+          chooseTags(date, {groups:[{choices:[guessed.find(r => r.section.k === s.k)]}]}, sections);
+        });
         return;
       }
       const select = row => { picked.push(row); next(index+1); };
@@ -433,6 +459,10 @@
         const usual = DayChatMarks.usualSection({tag:choices[0].tag}, date, choices.map(r => r.section));
         const row = usual && choices.find(r => r.section.k === usual.k);
         if (row) { select(row); return; }
+        if (!isMedicine(choices[0].tag)) {
+          const near = likelySection({tag:choices[0].tag}, date, choices.map(r => r.section)), hit = choices.find(r => r.section.k === near.k);
+          guessed = choices.filter(r => r !== hit); select(hit); return;
+        }
       }
       let prompt = sameTag && !group.confirm ? 'В каком разделе отметить «'+choices[0].tag+'»?' : 'Какой тег отметить?';
       if (group.elsewhere) prompt = 'В разделе «'+group.location.t+'» такого тега нет. Где отметить?';
@@ -588,9 +618,10 @@
         bubble('«' + plan.phrase + '» осталось в чате. На этот день нет раздела с подходящей шкалой.');
         return next();
       }
-      ask('«' + plan.phrase + '» · В какой раздел записать?',plan.choices.map(row => ({
-        name:row.section.t,run:() => use(row)
-      })).concat([{name:'Пропустить',run:() => { bubble('Эта часть осталась в чате.'); next(); }}]));
+      // Раздел части не ясен — самый вероятный, остальные кнопкой «Другой раздел» (Астамур, 24.12.2026).
+      const list = plan.choices.map(row => row.section), key = plan.choices[0].intent.options?.[0]?.metric.k;
+      const near = likelySection({key}, date, list), hit = plan.choices.find(row => row.section.k === near.k);
+      choose({date,section:near,others:list.filter(s => s.k !== near.k)},[hit.intent],next);
     }
     next();
   }
@@ -1324,8 +1355,8 @@
       saidOwn = original;
       try { submit(text, null, true); } finally { saidOwn = null; }
     };
-    if (found.confirm) ask(O.ask.replace('%s', found.confirm), [{name:O.yes, run:() => again(found.confirm)}, {name:O.no, run:() => bubble(O.left)}]);
-    else again(found.text);
+    if (found.confirm && isMedicine(found.confirm)) ask(O.ask.replace('%s', found.confirm), [{name:O.yes, run:() => again(found.confirm)}, {name:O.no, run:() => bubble(O.left)}]);
+    else again(found.confirm || found.text);   // «йога» — «Йога для спины»: отмечаем сразу, есть «Отменить» (Астамур, 24.12.2026)
     return true;
   }
   // Бот понял из фразы одну шкалу и собрался спросить её деление, а с точными названиями фраза читается целиком (23.12.2026).
@@ -1442,7 +1473,7 @@
     const marks = marked(q).filter(id => !t.own || t.own.test(DaySpeech.clean(mark(id).name))), scales = (q.mk ? [q.mk] : q.scales?.length ? q.scales : q.near || (effect.k === 'sleep' ? DayScaleWords.period.sleepScales : [effect.k])).filter(scale);
     if (own?.q.ask === 'pair' && R.direct.test(spoken)) return false;
     const fact = R.facts[t.k]?.[effect.k], k = fact && globalThis.HappyKnowledge?.answer(fact, {app:'day'});
-    const head = k ? factText({topic:'kb:', title:k.text.split('\n')[0], lines:[]}) + (R.decide.test(spoken) ? ' ' + DayScaleWords.advise.decideSay : '') + factSources({sources:k.sources, sourcesWord:R.sources}) : '';
+    const head = k ? factText({topic:'kb:', title:k.text.split('\n')[0], lines:[]}) + factSources({sources:k.sources, sourcesWord:R.sources}) : '';
     // Речь о другом человеке («у подруги кофе вызывает тревожность»): справку даём, а его записей здесь нет.
     if (R.other.test(spoken)) { if (!head) return false; linksCtx = null; ownLanguage(bubble(head), original); return true; }
     const quote = list => list.map(x => '«' + x + '»').join(', ').replace(/, (?=«[^»]*»$)/u, ' и '), options = [];
@@ -1477,7 +1508,6 @@
   function sayAdvice(k, original, spoken) {
     const W = DayScaleWords.advise, decide = W.decide.test(spoken);
     let text = factText(k);
-    if (decide && !W.toDoctor.test(spoken) && !/Решение за тобой\.$/u.test(text)) text += ' ' + W.decideSay;
     const options = [], read = decide && linksRead(original);
     if (read && read.q.ask === 'advise' && read.q.fid) {
       const mark = read.layer.data.marks().find(f => f.id === read.q.fid);
@@ -1617,6 +1647,23 @@
     return !!(scale.needsSection && scale.metricKey);
   }
 
+  /* Замер, для которого в Day нет графика: слова человека — в заметку дня, и бот говорит об этом прямо. */
+  function vitals(original, spoken, date) {
+    const V = DayScaleWords.vitals, text = saidDay || original;
+    if (/\?\s*$/u.test(text) || !V.name.test(spoken) || !V.number.test(spoken)) return false;
+    const dated = Object.values(DayScaleWords.dates).flat().reduce((t, w) => DaySpeech.without(t, [w]), spoken);
+    if (!V.only.test(dated)) return false;
+    const own = [...DB.metrics.map(m => m.t), ...(DB.tags || []), ...DayChatMarks.counters().map(c => c.t)].map(t => DaySpeech.clean(t));
+    if (own.some(t => V.names.some(([re]) => re.test(t) && re.test(spoken)))) return false;
+    DayChatText.handle('Запиши в заметку дня ' + date + ': ' + text, ask, bubble, null, null, button);
+    const box = Array.from(thread.children).reverse().find(n => !/dc-mine|dc-options/u.test(String(n.className || '')));
+    const line = document.createElement('strong');
+    line.textContent = V.say.replace('%s', V.names.filter(([re]) => re.test(spoken)).map(([, t]) => t).join(' и '));
+    box?.append(line);
+    lastSaved = {kind:'text'};
+    return true;
+  }
+
   function processPhrase(answer, clock = new Date(), retry = null, done = () => {}, scalesOnly = false, piece = false) {
     // Фраза с подставленным своим названием: в заметку и дневник идут слова человека.
     const original = saidOwn || answer, owner0 = DayData.account.current()?.uid;
@@ -1677,6 +1724,7 @@
     if (message) { bubble(message + ' Фраза осталась в чате.'); done(); return; }
 
     const owner = DayData.account.current()?.uid;
+    if (!scalesOnly && !piece && vitals(original, spoken, date)) { done(); return; }
     // Про завтра отметки не ставим, даже если во фразе есть шкала, тег или счётчик (отчёт проверки, 09.12.2026).
     if (!original.trim().endsWith('?') && DayScaleWords.text.tomorrow.some(w => DaySpeech.has(spoken, w))) {
       const F = DayScaleWords.text.futureAsk, own = saidDay || original;
@@ -1829,6 +1877,10 @@
         // Раздел не назван, а шкала стоит в одном разделе (Астамур, 20.12.2026) — пишем туда сразу, с «Отменить».
         const unnamed = parsed.section?.k === DayChatMarks.current()?.k && !DaySpeech.has(DaySpeech.clean(answer), 'сейчас');
         if (unnamed && alternatives.length === 1 && eligible.filter(s => s.scales?.includes(missing.missingKey)).length === 1) { route(alternatives[0]); return; }
+        if (unnamed && !homeSection && alternatives.length > 1) {
+          const near = likelySection({key:missing.missingKey}, date, alternatives);
+          route(near, {others:alternatives.filter(s => s.k !== near.k)}); return;
+        }
         if (alternatives.length) { offerSections(missing.missing,alternatives,parsed.section,missing.missingKey); return; }
         if (!scalesOnly && !DB.metrics.some(m => m.k === missing.missingKey) && ownNames(original)) return;
         offerNote(missing.missing,date,original,done); return;
@@ -1852,14 +1904,11 @@
         const eligible = parsed.sectionChoices ?? sections;
         const usual = parsed.shortSectionQuestion && parsed.metricKey ? DayChatMarks.usualSection({key:parsed.metricKey}, date, eligible) : null;
         if (usual) route(usual);
-        else if (eligible.length && parsed.shortSectionQuestion) {
-          const when = eligible.map(s=>s.w || s.t.toLocaleLowerCase('ru')).join(' или ');
-          const older = date < spokenDate('yesterday') ? ruDate(date) + '. ' : '';
-          ask(older + parsed.metricName + ' — ' + when + '?',eligible.map(s=>({name:s.t,run:() => {
-            if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
-            route(s);
-          }})));
-        } else if (eligible.length && parsed.metricName) offerSections(parsed.metricName,eligible);
+        // Подходит несколько разделов — самый вероятный, остальные кнопкой «Другой раздел» (Астамур, 24.12.2026).
+        else if (eligible.length && (parsed.shortSectionQuestion || parsed.metricName)) {
+          const near = likelySection({key:parsed.metricKey}, date, eligible);
+          route(near, {others:eligible.filter(s => s.k !== near.k)});
+        }
         else if (eligible.length) ask(ruDate(date) + ' · В каком разделе отметить?', eligible.map(s => ({name:s.t, run:() => route(s)})));
         else bubble('Не нашёл раздел с этой шкалой. Ничего не записано.');
       } else if (parsed.section && parsed.intents) {
@@ -2054,7 +2103,7 @@
       return;
     }
     globalThis.HappyKnowledge?.miss(spoken + '?', 'day');
-    refuse(W.decide.test(spoken) ? T.noInfo : W.noInfoShort, spoken, metric && {line:'Отметить «' + metric.t + '»?', button:{name:'Отметить', run:() => processPhrase(metric.t)}});
+    refuse(W.noInfoShort, spoken, metric && {line:'Отметить «' + metric.t + '»?', button:{name:'Отметить', run:() => processPhrase(metric.t)}});
   }
   /* «Это плохо?», «это нормально?», «мне нужна помощь», «спасибо» (Астамур, «Да» 17.12.2026). Слова беды и «мне плохо»
      идут своим путём (помощь со 112), здесь их не трогаем. Ничего не записывается. */
@@ -2140,23 +2189,6 @@
 
   /* Теги по частям (Астамур, 07.12.2026): без раздела — сначала теги раздела, который идёт сейчас, короткими пилюлями;
      после отметки — «Ещё?» с остальными тегами этого раздела, «Другой раздел» и «Хватит». */
-  /* Запись за один прошлый день (Астамур, 21.12.2026): «надо понял так и записать, но обязательно это не должно быть тихо».
-     Бот называет день записи и пишет после «Записать» или слова согласия. Вопрос («?») идёт без карточки. */
-  function pastConfirm(answer, iso, run, andMore = false) {
-    // Фраза разобрана заново с точными названиями — день человек уже подтвердил, второй раз не спрашиваем (23.12.2026).
-    if (saidOwn) { run(); return; }
-    if (/\?\s*$/u.test(answer.trim()) || DayScaleWords.salvage.question.test(DaySpeech.clean(answer))) { run(); return; }
-    const U = DayScaleWords.understood, owner = DayData.account.current()?.uid, back = iso === spokenDate('yesterday') ? ' (вчера)' : '';
-    ask(U.pastPrompt.replace('%s', ruDate(iso) + back), [
-      {name:U.yes, also:U.yesWords, run:() => {
-        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
-        const before = turn, saved = savedTurn; run();
-        // Там, где фраза без карточки дала бы «Что ещё отметим?», он идёт и после «Записать».
-        if (andMore && savedTurn !== saved && turn === before && !pending && lastSaved?.kind === 'marks') more(lastSaved.date);
-      }},
-      {name:U.fix, also:U.fixWords, run:() => bubble(U.fixPast)}
-    ], [answer.trim()]);
-  }
   /* Ночь после полуночи (Астамур, 21.12.2026: «зависит от переключателя»). tail — у последнего раздела «через полночь»
      и сейчас его хвост после 00:00: день ещё вчерашний. early — раздел «до полуночи», а сейчас раньше 05:00. Фраза с днём — null. */
   function nightOf(answer) {
@@ -4954,9 +4986,8 @@
       if (chosen && prior?.includes(chosen)) { use(() => { chosen.run(); }); return; }
       if (day?.clock) {
         // Другой день идёт как «вчера»; в дневник уходят слова человека, а не подставленные.
-        // Запись за прошлый день — сначала «Понял так» с датой (Астамур, 21.12.2026: «не должно быть тихо»).
-        const past = new Date(day.clock); if (DaySpeech.has(DaySpeech.clean(day.text), 'вчера')) past.setDate(past.getDate() - 1);
-        pastConfirm(answer, isoOf(past), () => { saidDay = answer; try { processPhrase(day.text, day.clock); } finally { saidDay = null; } });
+        // Пишем сразу, дата стоит в ответе (Астамур, 24.12.2026; вместо карточки «Понял так» от 21.12.2026).
+        saidDay = answer; try { processPhrase(day.text, day.clock); } finally { saidDay = null; }
         return;
       }
       const spoken = DaySpeech.clean(answer);
@@ -5032,9 +5063,7 @@
       else if (!prior?.reply || !use(() => prior.reply(answer) || false)) {
         const startTurn = turn, night = nightOf(answer);
         // Ночь после полуночи (Астамур, 21.12.2026): у последнего раздела стоит «через полночь» — до его конца запись идёт во вчера.
-        const hints0 = DaySpeech.dateHints(answer, DayScaleWords);
         if (night === 'tail') { saidDay = answer; try { processPhrase('вчера ' + answer, new Date()); } finally { saidDay = null; } }
-        else if (hints0.length === 1 && hints0[0] === 'yesterday') pastConfirm(answer, spokenDate('yesterday'), () => processPhrase(answer,undefined,prior?.retry), true);
         else processPhrase(answer,undefined,prior?.retry);
         // «До полуночи» и раньше 05:00 — запись в новый день и кнопка «Это за вчера» (переносит отметку шкалы).
         if (night === 'early' && savedTurn === startTurn && lastSaved?.kind === 'marks' && fresh(lastSaved) && lastSaved.date === todayISO()) {
