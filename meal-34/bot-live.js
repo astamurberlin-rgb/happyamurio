@@ -206,6 +206,12 @@ var MealBotLive=(function(){
       var own=t.slice(o.index+o[0].length), first=o[1].replace(/^\S+ /,'');
       if(food(first)&&food(own)&&!first.split(' ').some(function(w){ return w.length>3&&own.indexOf(w.slice(0,4))>=0 })){ hit=true; out.later.push(o[1]); t=t.slice(0,o.index)+' '+own }
     }
+    if(!hit&&F.ordered_ate&&(o=rx(F.ordered_ate).exec(t))){   // «заказал борщ и чай, выпил чай» — съедено названное после глагола, и один раз
+      var ate=o[2]+t.slice(o.index+o[0].length), verb=o[1].split(' ')[0], part=o[1].replace(/^\S+ (?:(?:себе|нам) )?/,'').split(/\s*,\s*|\s+и\s+/).filter(Boolean);
+      var rest=part.filter(function(x){ return !x.split(' ').some(function(w){ return w.length>2&&food(w)&&rx('(?:^|\\s)'+w.slice(0,w.length>3?4:3)).test(ate) }) });
+      if(food(ate)&&part.every(function(x){ return food(x) })&&(rest.length<part.length||/^заказ/.test(verb))){
+        hit=true; t=t.slice(0,o.index)+' '+ate; if(rest.length){ out.later.push(verb+' '+rest.join(' и ')); if(!rx(F.far).test(t)) out.soon.push(rest.join(' и ')) } }
+    }
     bits=clauses(' '+t+' ');
     for(var i=0;i<bits.length;i+=2){
       var c=bits[i].trim(), k=c?asideKind(c):null;
