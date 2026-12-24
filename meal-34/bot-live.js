@@ -750,6 +750,12 @@ var MealBotLive=(function(){
     var N=D.not_so, tl=!q&&!A.steps&&N&&la&&A.wrote()&&A.retell&&(rx(N.tail_not).exec(flat)||rx(N.tail).exec(flat));
     if(tl){
       var was=A.told(), rt=was&&(!tl[1]||(' '+nrm(was)).indexOf(' '+tl[1].slice(0,4))>=0)?retail(was,tl[3]?tl[2]:'',tl[3]||tl[2],A.food):null;
+      /* «с молоком», «со сливками», «с сахаром» сами по себе не еда. Названо, что с чем («нет, кофе с молоком»), — это замена, как раньше; не названо — к напитку из прошлых слов */
+      if(rt&&rt.add&&rx(N.mix).test(rt.add)){
+        if(tl[1]) return {text:'нет, '+tl[1]+' '+rt.add};
+        var cup=/^со? молок/.test(rt.add)&&rx(N.cup).exec(' '+nrm(was)+' ');
+        if(cup) return {text:'нет, '+cup[1].replace(/^ча[яю]$/,'чай')+' '+rt.add};
+      }
       if(rt&&A.parts()) return {text:'нет, '+(tl[3]||tl[2])};
       if(rt) return rt.add?{text:rt.add}:A.retell(rt.text,tl[3]||tl[2]);
     }
