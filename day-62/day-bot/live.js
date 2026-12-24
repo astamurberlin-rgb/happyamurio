@@ -822,7 +822,7 @@
     const ask = sleepAsk(q) || sleepNoun(flat(hoursLong(raw))) || sleepSpan(q);
     if (ask) return ask;
     const sleptHow = !/\?/.test(String(raw)) && sleptFor(flat(hoursLong(raw)));   // «Спал плохо, часов пять», «спал 7:30»: длительность названа, шкала сна не нужна
-    if (sleptHow && (sleptHow.how || hoursLong(raw) !== String(raw))) return sleptHow;
+    if (sleptHow && (sleptHow.how || hoursLong(raw) !== String(raw) || sleptHow.kind === 'slept_for' && /(?<![а-яё])поспал/iu.test(raw))) return sleptHow;   // «поспал шесть часов» — ночь, а не дневной сон
     m = !/\?/.test(String(raw)) && JOT.exec(String(raw).trim());
     const book = m && /^в (?:мой )?дневник[е]?(?:\s*[:—–-]\s*|,?\s+)(\S.*)$/iu.exec(m[2]);
     if (book) return {kind:'as', text:'запиши в дневник: ' + book[1]};

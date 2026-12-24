@@ -56,7 +56,7 @@ const DayChatText = (() => {
       let body = after;
       const za = body.match(/^\s*за\s+(?:\d{4}-\d{2}-\d{2}|сегодня|вчера|позавчера)(?![\p{L}\d])/iu);
       if (za) { dayText = za[0]; body = body.slice(za[0].length); }
-      text = body.replace(W().that,'').replace(/^[\s,—–-]+/u,'');
+      text = body.replace(W().that,'').replace(/^[\s,.…;!—–-]+/u,'');   // «Запиши в дневник. Был тяжёлый день.»: точка после просьбы — не текст записи
     }
     return {kind:dest.kind, name:dest.name, preDay, dayText, text};
   }

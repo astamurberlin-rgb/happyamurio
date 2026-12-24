@@ -1239,6 +1239,7 @@
     const phrase = kind === 'tags' ? 'отметь ' + X.now : kind === 'time' && minutes ? X.now + ' ' + durRu(minutes) : [verb, X.now, mine && count > 1 ? count : ''].filter(Boolean).join(' ');
     return LIVE_API.undoLast(null, () => submit(phrase, null, true));
   }
+  const HOUR_SAID = /(?<![а-яё])(?:во?|к|до|после|с|перед)\s+(?:\d|один|два|две|три|четыр|пят|шест|сем|вос[еь]м|девят|десят|одиннадцат|двенадцат|полдень|полночь|пол)|\d\s*(?:утра|вечера|ночи|дня)(?![а-яё])|(?<![а-яё])раза?\s+(?:больше|меньше)/iu;
   function numberFix(answer) {
     if (notToday(answer)) return false;   // «должен был работать 8 часов» — не поправка
     const W = DayScaleWords.fix, Q = DayScaleWords.quantity;
@@ -1249,6 +1250,13 @@
     else if ((m = W.numberWas.exec(spoken))) { [, head, now] = m; form = 'was'; }
     else if ((m = W.numberLead.exec(spoken))) { now = m[1]; form = 'lead'; }
     else return false;
+    // «Кофе был в 8 и в 11», «нет, кофе в 8», «кофе исправь на 9 утра»: названо время, а не число чашек (24.12.2026).
+    if (form !== 'swap' && (HOUR_SAID.test(now) || /(?<![а-яё])время(?![а-яё])/u.test(head) && !/экран/u.test(head))) {
+      // «Выпил кофе», потом «нет, кофе в 8» — время этой же чашки. «Нет, в 8» без названия — вопрос о дневнике, как и раньше.
+      const hour = form === 'lead' && fresh(lastSaved) && lastSaved.kind === 'tap' && turn - savedTurn <= 1 && lastSaved.date === todayISO() && /^(.*?)(?:^|\s)(в \S+(?: (?:утра|дня|вечера|ночи))?)$/u.exec(now);
+      if (hour && nameScore(hour[1], lastSaved.counter.t)) { submit('последний ' + lastSaved.counter.t + ' был ' + hour[2], null, true); return true; }
+      return false;
+    }
     const amount = text => {
       const t = text.split(' ').filter(Boolean);
       for (let i = 0; i < t.length; i++) for (const n of [2, 1]) {
@@ -1812,7 +1820,16 @@
   }
   /* Счётчик или время среди других дел: «выпил кофе и гулял», «работал два часа, экран час», «кофе 2 экран 4 часа» (карта ситуаций 22,
      23.12.2026). Раньше часть терялась молча. Каждая часть идёт своим обычным путём; то, что не читается, — вопросом в конце. */
+  // «Два кофе в 8 и в 11»: два на оба часа, по одному на каждый; «три кофе в 8 и в 11» не делим (24.12.2026).
+  const AT_HOUR = '(?:в|около)\\s+(?:\\d{1,2}(?:[:.]\\d{2})?|[а-яё]+)(?:\\s+(?:утра|дня|вечера|ночи))?', EVEN = new RegExp('^(.*?)(?<![а-яё\\d])(два|две|2|три|3)\\s+([а-яё ]+?\\s+)(' + AT_HOUR + '(?:\\s*(?:,\\s*и|,|и)\\s*' + AT_HOUR + '){1,3})[\\s.!]*$', 'iu');
+  function evenHours(answer) {
+    const m = EVEN.exec(answer);
+    if (!m) return answer;
+    const hours = m[4].split(/\s*(?:,\s*и|,|\sи)\s+(?=(?:в|около)\s)/iu).length;
+    return hours === (/^(?:три|3)$/iu.test(m[2]) ? 3 : 2) ? m[1] + m[3] + m[4] : null;
+  }
   function countPlan(answer, date, sections, hints) {
+    if ((answer = evenHours(answer)) === null) return null;
     const w = DayScaleWords, M = w.mixed, clean = DaySpeech.clean, whole = clean(answer);
     if (!liveOn() || answer.includes('?') || w.blocked.test(whole) || w.correction.test(answer) || countPart(answer, date, sections) || ['slept_for', 'nap_for'].includes(DayLive.last(answer)?.kind)) return null;   // «спал семь часов и двадцать минут»
     if (DayQuantity.mixedDrinks(answer, DayChatMarks.counters(), sections)) return null;
@@ -5140,7 +5157,7 @@
       }
       if (plain !== answer) { bubble(answer, true); shown = true; answer = text = plain; }
       // «Ой, кофе»: разбору пауза мешает, а в дневник идёт вся фраза.
-      const start = DayLive.lead(neighborRule(answer) ? answer : DayLive.pauses(answer));   // «Съел борщ. Компот.» — целиком в Meal
+      const start = DayLive.lead(neighborRule(answer) || DayChatText.isCommand(answer) ? answer : DayLive.pauses(answer));   // «Съел борщ. Компот.» — целиком в Meal, «Вчера запиши в дневник. …» — слово в слово
       if (start !== answer) {
         if (!shown) bubble(answer, true);
         saidWhole = answer; try { submit(start, null, false, true); } finally { saidWhole = null; }
