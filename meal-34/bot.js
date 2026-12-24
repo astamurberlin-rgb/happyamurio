@@ -4329,8 +4329,8 @@ var MealBot=(function(){
     return '';
   }
   /* Совет подбирают слова «на ночь», «сколько воды», «можно кофе», а вопрос бывает о другом: «можно ли пить воду перед сном», «мешает ли телефон перед сном»,
-     «сколько пить на пробежке», «кофе вечером». Поиск базы нашёл карточку точнее — отвечает она. Справа карточки о том же, что и совет: при них остаётся совет (23.12.2026) */
-  var ADV_SAME={'adv-noch':'late-dinner carbs-dinner-sleep evening-sweets','adv-voda':'water-daily','adv-kofe':'coffee-max caffeine-hidden','adv-belok':'k30-17 protein-daily','adv-sahar':'k30-13','adv-chastota-edy':''};
+     «сколько пить на пробежке», «кофе вечером», «не завтракал, можно ли в зал». Поиск базы нашёл карточку точнее — отвечает она. Справа карточки о том же, что и совет: при них остаётся совет (23.12.2026) */
+  var ADV_SAME={'adv-noch':'late-dinner carbs-dinner-sleep evening-sweets','adv-voda':'water-daily','adv-kofe':'coffee-max caffeine-hidden','adv-belok':'k30-17 protein-daily','adv-sahar':'k30-13','adv-zavtrak':'breakfast-energy','adv-chastota-edy':''};
   function advCard(raw){ var B=window.HappyKnowledge, e=B&&B.find&&(B.find(raw,true)||B.find(raw)); return e?e.id:'' }
   function advOther(c,raw,o){
     var id=ADV_SAME[c.id]==null||ADV_MED.test(o)||c.id==='adv-kofe'&&/кофеин/.test(o)&&!/(тренир|креатин)/.test(o)?'':advCard(raw);   // о болезни, беременности и лекарствах — «к врачу», как раньше
