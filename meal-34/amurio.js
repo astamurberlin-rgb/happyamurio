@@ -1166,7 +1166,10 @@ function repeats(c,adds){
 var ONCE=/(?:если|не помню|кажется|вроде|может)[^.!?]*(?:запис|внес|внёс|добав|отмеч|там)|(?:уже|ещ[её] не)\s+(?:запис|внес|внёс|добав|отмеч)/i;
 var PLAIN=/^(?:мяс|филе|без|кож|кост|сыр(?:ой|ая|ое|ые)$|сух|вар|жар|туш|запеч|обжар|приготовл|масл|духовк|гриль|свеж|мышечн|ткань)/;
 function sameFood(a,b){var x=letters(nameOf(a)).filter(function(w){return w.length>2&&!PLAIN.test(w)}),y=letters(nameOf(b));return a.fid===b.fid||x.some(function(w){return y.some(function(o){return kin(w,o)})})}
+/* «кофе выпил, круассан не стал», «съел только котлету»: этого человек не ел, сам сказал. Хоть одна запись из фразы остаётся (24.12.2026) */
+var LEFT=/(?:^|[^а-яё])(?:не\s+(?:стал[аи]?|съел[аи]?|ел[аи]?|доел[аи]?|выпил[аи]?|пил[аи]?|допил[аи]?|осилил[аи]?|тронул[аи]?|притронул\S*|успел[аи]?|смог(?:ла|ли)?|буду|хочу|захотел[аи]?)|только|лишь|оставил[аи]?|отдал[аи]?|выбросил[аи]?|вернул[аи]?|отказал\S*)(?=[^а-яё]|$)/i;
 function spare(f,res,ids,text,a){
+ if(LEFT.test(text)&&ids.some(function(x){return x!==f.item.id&&findItem(x)}))return true;
  var guess=!a||!a.line.explicit||a.line.usual||a.line.habit||a.line.sameAs||a.line.approx;   // «разделываю курицу, филе 330»: «курица, 1 кусок» человек не взвешивал
  return res.meaning==='нечего писать'||(DB.days[f.date].items||[]).some(function(y){
   return y!==f.item&&!y.of&&(ids.indexOf(y.id)>=0&&y.t===f.item.t||ONCE.test(text)||guess&&y.fid===f.item.fid&&justNow(y.id)&&!AGAIN.test(text))&&(y.fid===f.item.fid||kin(letters(nameOf(y))[0]||'',letters(nameOf(f.item))[0]||'')||guess&&sameFood(f.item,y))})}
