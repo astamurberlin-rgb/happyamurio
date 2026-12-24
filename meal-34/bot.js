@@ -517,6 +517,8 @@ var MealBot=(function(){
     /* пометки словаря: ≈ примерно; ⊕ ⊘ множитель меры; ▽ ◇ △ количество без числа */
     (c.match(MK)||[]).forEach(function(x){ if(x==='⊙') o.own=true; else if(x==='⊚') o.other=true; else if(x==='≈') o.approx=true; else if(SP&&SP.marks.fac[x]) o.fac=SP.marks.fac[x]; else if(SP&&SP.marks.vague[x]) o.vague=SP.marks.vague[x] });
     c=c.replace(MK,' ');
+    /* «гречку не взвешивал», «не завтракал, на обед суп»: глагол уже убран, одинокое «не» — не часть названия. Раньше оно находило «Йогурт, не менее 3,5 % жира», и он записывался сам */
+    if(SP&&/(?:^|\s)н[еи]\s*$/.test(c)){ c=c.replace(/(?:^|\s)н[еи]\s*$/,'').replace(/\s+/g,' ').trim(); o.text=o.raw=c; if(!c) o.skip=true }
     var mn=c.match(/⊖([\d.]+)/); if(mn){ o.minus=+mn[1]; c=c.replace(mn[0],' ') }
     var tw=c.match(/⊜([\d.]+)/); if(tw){ o.each=+tw[1]; c=c.replace(/⊜[\d.]+/g,' ').replace(/\s+/g,' ').trim(); o.text=o.raw=c }   // «три котлеты по 80 г»: вес одной штуки
     var t=' '+c+' ';
@@ -901,6 +903,7 @@ var MealBot=(function(){
       if(c.mealFix&&!r.meal) r.meal=c.mealFix; if(r.meal){ res.meal=curMeal=r.meal; tailMeal=(c.mealOnly&&!r.lines.length)?r.meal:null }
       if(r.lines.length) tailMeal=null;
       if(c.memPart&&!r.lines.length) r.lines=[{id:'l'+(++SEQ),raw:c.text,q:null,u:null,fid:null,alts:[],st:'none',name:c.text,explicit:false}];
+      if(SP) r.lines=r.lines.filter(function(l){ return !/^н[еи]$/.test(norm(l.name||'').trim()) });   // «не обедал, съел яблоко»: «обедал» понято как приём, одинокое «не» — не «Йогурт, не менее 3,5 % жира»
       r.lines.forEach(function(l,li){
         l.meal=curMeal;
         if(c.memPart){ if(li) return; var mp=c.memPart, mc=!c.comp.fresh&&rawGuess(mp.fid)&&cookedId(mp.fid); if(mc) mp=Object.assign({},mp,{fid:mc});   // блюдо из частей, как человек записывал его раньше; мясо в нём готовое
@@ -6925,6 +6928,7 @@ var MealBot=(function(){
         else if(!l.ask&&en.early){ l.ask='early'; asks.push(en) }
         else if(!l.ask) ready.push(en);
         else if(l.ask==='name'&&!/[а-яё]/i.test(String(l.name||''))){ latin.push(en) }   // Meal 33.12: латиница без единого русского слова — не еда, в список недостающего не идёт
+        else if(l.ask==='name'&&!l.explicit&&!selected&&NOT_DID.test(nrm(l.name))) return;   // «всю ночь не спал, утром йогурт» — не еда: молча, а не «в базе нет: ночь не спал»
         else if(l.ask==='name'&&(!l.explicit||l.km)&&!selected&&!(SP&&SP.similarKind&&SP.similarKind(String(l.name||'')))) miss.push(l);
         /* Meal 34.12: напитка нет в базе («компот из фейхоа») — не просто «в базе нет», а вопрос с похожими того же вида (решение Астамура 24.11.2026) */   // «пельмени 200 г» — с весом тоже «в базе нет», а не «что это?» (хвосты разборов, 22.11.2026)
         else asks.push(en);
@@ -7112,6 +7116,9 @@ var MealBot=(function(){
   function missGet(){ var b=botBag('botMiss'); return Object.keys(b).map(function(k){ return b[k] }).filter(function(x){ return x&&typeof x==='object'&&x.name }).sort(function(a,b){ return String(a.at||'')<String(b.at||'')?-1:String(a.at||'')>String(b.at||'')?1:0 }) }
   function missPut(x){ var b=botBag('botMiss'); b[x.k]=x; var ks=Object.keys(b); if(ks.length>300){ missGet().slice(0,ks.length-300).forEach(function(y){ delete b[y.k] }) } botSave() }
   function missClear(){ if(typeof DB!=='undefined'&&DB&&typeof DB==='object') delete DB.botMiss; else delete BOTMEM.botMiss; botSave() }
+  /* «ночь не спал», «не успел поесть», «сколько, не знаю» — о дне и о весе, а не о продукте. «Компот не допил» сюда не входит: он назван */
+  var NOT_DID=new RegExp('^\\s(?:(?:вс[ея]|весь|всю|цел(?:ый|ую)|почти|пока|еще|уже|так|опять|снова|сегодня|вчера|ноч(?:ь|ью)|день|днем|утр(?:о|ом)|вечер(?:ом)?|сколько|вес|точно|я|мы|и|но|а|что|доп(?:ил|ивал)[аи]?|до(?:ел|едал)[аи]?)\\s)*н[еи]\\s'+
+      '(?:до конца|голод[а-я]*|(?:[а-я]+\\s)?(?:[а-я]{2,}л(?:а|о|и)?(?:ся|сь)?|с?мог(?:ла|ли|у)?|знаю|помню|хочу|буду|люблю|ем|пью|сплю|считаю|взвешиваю|успеваю|готовлю|работаю|хочется|спится|получается|надо|нужно))\\s');
   function missingFood(S,miss,recorded){
     miss.forEach(function(l){ missLog('нет в базе',l.name,l.raw) }); S.wordMiss={w:String(miss[miss.length-1].name||'').trim(),raw:miss[miss.length-1].raw||'',turn:S.turn||0};
     var names=esc(miss.map(function(l){ return l.name }).join(', '));
