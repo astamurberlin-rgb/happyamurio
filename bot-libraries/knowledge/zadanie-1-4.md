@@ -7,7 +7,7 @@
 Ветка `claude/project-thread-a0silh`. В ней уже лежат:
 
 - общая сборка Meal (`claude/project-thread-ibgi2a`, `7dc9a5e6`);
-- исправления ботов Day, Meal и Sport (`claude/project-thread-938m3h`, `1d2f8c71`, запрос 94): что в них меняется, описано там под номерами Д1–Д12 и С1–С13;
+- исправления ботов Day, Meal и Sport (`claude/project-thread-938m3h`, `4ed9982b`, запрос 94): что в них меняется, описано там под номерами Д1–Д12 и С1–С13;
 - база 1.4 и все правки её поиска;
 - правило «сначала база» для Day и Sport.
 
@@ -126,8 +126,8 @@ node scripts/check-shared.mjs
 | `node bot-libraries/skills/bystraya-zapis/check-server.mjs` | 11 из 11 |
 | `node meal-34/checks/check-bot-more.mjs` | 591 из 591 |
 | `node meal-34/checks/check-bot-live.mjs` | 716 из 716 |
-| `node --test day-62/tests/*.test.cjs` | 178 без ошибок |
-| `node day-62/tests/day-bot/replay.mjs --offtopic`, `--live` | 46 из 46, 251 из 251 |
+| `node --test day-62/tests/*.test.cjs` | 181 без ошибок |
+| `node day-62/tests/day-bot/replay.mjs --offtopic`, `--live` | 46 из 46, 267 из 267 |
 | `node sport-46/sport/scripts/check-sport-bot.mjs`, `check-sport-commands.mjs`, `check-sport-dialogs.mjs` | ошибок 0; команд 1 507, бесед 370 |
 | `node scripts/check-shared.mjs` | 0 ошибок, 4 известных расхождения |
 | `bash scripts/browser/run.sh day_chat day_links day_guide day_sections day_keyboard sport_chat` | везде PASS |

@@ -10,6 +10,7 @@
   // Раздел и день, из которых открыт чат (микрофон в открытом разделе, Астамур 03.12.2026): фраза без раздела и дня
   // пишется туда. Раздел, названный во фразе, главнее; шкалы в разделе нет — прежние правила.
   let home=null;
+  DayLive.openDay.past=()=>!!home&&home.date!==todayISO();
   const copy=x=>JSON.parse(JSON.stringify(x));
   /* 16.12 (Астамур «Да, на языке фразы»): ответы и кнопки бота — на языке фразы человека. Написал по-русски —
      пузыри бота не переводятся, даже если экран на другом языке; остальной экран — на своём языке.
@@ -1897,7 +1898,8 @@
     const plan = [];
     let last = '', place = null;
     // Дневной сон — обычная отметка с временем, за день фразы: «вчера выпил кофе, поспал днём полчаса». Нет такой отметки — обычный путь предложит её создать.
-    const napPart = a => { const text = day + 'дневной сон ' + (a.kind === 'nap' ? 'с ' + a.from + ' до ' + a.to : a.min + ' минут'); return countPart(text, date, sections) || {kind:'tag', text, direct:false}; };
+    // Ночью «спал с 14 до 15» — о вчерашнем дне, а план этой фразы о сегодняшнем.
+    const napPart = a => { if (a.kind === 'nap' && a.day && !yesterday) return {kind:'text'}; const text = day + 'дневной сон ' + (a.kind === 'nap' ? 'с ' + a.from + ' до ' + a.to : a.min + ' минут'); return countPart(text, date, sections) || {kind:'tag', text, direct:false}; };
     const read = said => {
       // «Проснулся в 7»: сказано время, а не оценка подъёма.
       const rise = DayLive.first(said.replace(M.after, ''));
@@ -1953,9 +1955,15 @@
       plan.push(...found);
       last = found.at(-1).kind === 'text' ? '' : found.at(-1).name && isCount(found.at(-1)) ? found.at(-1).name : last;
     }
-    // «Лёг в час, встал в восемь, кофе в девять…»: отбой и подъём — одна ночь.
-    const nights = plan.filter(p => p.kind === 'night' && p.action.kind === 'sleep'), one = nights.length === 2 && (nights[0].action.bed || date === todayISO()) ? DayLive.first(nights.map(p => p.text).join(', ')) : null;
-    if (one?.kind === 'sleep' && one.bed && one.rise && !one.rest) { Object.assign(nights[0], {text:nights.map(p => p.text).join(', '), action:one}); plan.splice(plan.indexOf(nights[1]), 1); }
+    // «Лёг в час, встал в восемь, кофе в девять…»: отбой и подъём — одна ночь, «лёг в 14, выпил кофе, встал в 15» — дневной сон.
+    // Годятся оба чтения («лёг в одиннадцать, встал в час») — часы не угадываем, это «Остальное не разобрал» (24.12.2026).
+    const nights = plan.filter(p => p.kind === 'night' && p.action.kind === 'sleep'), both = nights.length === 2 && nights[0].action.bed && !nights[1].action.bed;
+    if (both || nights.length === 2 && date === todayISO()) {
+      const text = nights.map(p => p.text).join(', '), action = DayLive.first(text);
+      const one = action?.kind === 'nap' ? napPart(action) : action?.kind === 'sleep' && action.bed && action.rise && !action.rest ? {kind:'night', text, action} : null;
+      if (one) { plan[plan.indexOf(nights[0])] = one; plan.splice(plan.indexOf(nights[1]), 1); }
+      else if (both) for (const p of nights) plan[plan.indexOf(p)] = {kind:'text'};
+    }
     // «Планирую работать 8 часов, тревога слегка»: план не отметка, а тревогу отмечаем. «Спал семь часов, энергия бодро» — и сон, и энергия.
     return plan.length > 1 && (plan.some(isCount) || plan.some(p => p.kind === 'night' && p.action.kind === 'slept_for') || plan.some(p => p.away) && plan.some(p => p.kind !== 'text' && p.kind !== 'not')) ? plan : null;
   }
@@ -5139,6 +5147,7 @@
      вопрос, просьбу или замечание, которые бот предлагал записать в дневник, и отвечает; чаще всего — той же просьбой в словах,
      которые бот уже понимал (submit с again: блокноты и сам live.js второй раз не спрашиваются). Здесь — всё, что ему нужно от чата. */
   const liveMemo = {};   // «лёг в час» до «встал в восемь»: живёт до очистки переписки
+  let phraseNo = 0;   // которая по счёту фраза человека: части одной фразы и кнопки под ней номер не меняют
   const LIVE_API = {...MORE_API, memo:liveMemo,
     again:prior => { if (typeof prior.retry === 'function') prior.retry(); else ask(prior.prompt, prior, prior.lines || []); },
     // Счётчик пишется не сразу, а пока он пишется, новая фраза не принимается: вторую часть начинаем после него.
@@ -5167,7 +5176,7 @@
       return true;
     },
     noFact(original, extra) { globalThis.HappyKnowledge?.miss(original, 'day'); linksCtx = null; refuse(DayScaleWords.advise.noInfoShort, original, extra); },
-    lastFact:() => lastFact && turn - lastFact.turn <= 2 ? lastFact.text : null, lastSources:() => lastFact && turn - lastFact.turn <= 2 ? lastFact.sources : null, turn:() => turn,
+    lastFact:() => lastFact && turn - lastFact.turn <= 2 ? lastFact.text : null, lastSources:() => lastFact && turn - lastFact.turn <= 2 ? lastFact.sources : null, turn:() => turn, phrase:() => phraseNo,
     offTopic(kind) { const box = bubble(DayScaleWords.offTopic.say[kind]); if (kind === 'about') button(box, 'Примеры фраз', () => go('day-chat-rules')); },
     exportData:linksExport, toApp, neighbor:mealSport, isNeighbor:text => !!neighborRule(text),
     justSaved:() => !!lastSaved && lastSaved.kind !== 'text' && turn - savedTurn <= 2 && fresh(lastSaved), removeLast,
@@ -5232,17 +5241,27 @@
     // Одно число («3» на вопрос об энергии) — тот же язык, что и раньше.
     if (!again && !chosen && /\p{L}/u.test(answer)) ownRu = /[А-Яа-яЁё]/u.test(answer);
     const fromPerson = !chosen && !again && liveOn();
+    const heardNo = phraseNo, newPhrase = fromPerson && !shown;
+    if (newPhrase) phraseNo++;
     // shown — слова человека уже в чате
     // «Подожди, сейчас скажу»: ничего не пишем и не спрашиваем, открытый вопрос и его кнопки остаются (карта ситуаций 206).
     // «Амурио» без дела — отклик, «Амурио, …» — та же фраза без имени (193); в тексте для дневника имя не трогаем.
     if (fromPerson && !pending?.textReply) {
       const plain = DayLive.unname(answer, ownNamed('амурио'));
       if (!plain || DayLive.waits(plain)) {
+        phraseNo = heardNo;
         clear.hidden = false; field.value = ''; fitField(); send.disabled = true;
         bubble(answer, true); bubble(plain ? DayLive.SAY.wait : DayLive.SAY.hello);
         return;
       }
       if (plain !== answer) { bubble(answer, true); shown = true; answer = text = plain; }
+      // Бот сам спросил «во сколько был подъём» — «в семь» и есть ответ (24.12.2026).
+      const rise = newPhrase && !pending && liveMemo.night?.asked === heardNo ? DayLive.riseSaid(answer, liveMemo.night.turn === turn) : null;
+      if (rise) {
+        if (!shown) bubble(answer, true);
+        saidWhole = answer; try { submit(rise, null, false, true); } finally { saidWhole = null; }
+        return;
+      }
       // «Ой, кофе»: разбору пауза мешает, а в дневник идёт вся фраза.
       const start = DayLive.lead(neighborRule(answer) || DayChatText.isCommand(answer) ? answer : DayLive.pauses(answer));   // «Съел борщ. Компот.» — целиком в Meal, «Вчера запиши в дневник. …» — слово в слово
       if (start !== answer) {
