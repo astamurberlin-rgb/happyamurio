@@ -189,6 +189,10 @@ var MealBotLive=(function(){
     var D=data(); if(!D||!D.aside||typeof text!=='string'||rx(D.aside.ask).test(nrm(text))||rx(D.aside.whole).test(nrm(text))) return null;
     var t=nrm(text), out={text:'',day:[],sport:[],later:[],soon:[],wake:null,woke:false}, keep=[], hit=false, when=null, lead=rx('^(?:(?:и|а|но|потом|затем|дальше|еще|ну|вот)\\s+)+'), F=D.future, o=F.ordered&&!rx(F.ordered_not).test(t)&&rx(F.ordered).exec(t), bits;
     if(o&&food(t.slice(o.index+o[0].length))){ hit=true; out.later.push(t.slice(o.index).replace(/^[\s,.;]+/,'')); if(!rx(F.far).test(t)) out.soon.push(t.slice(o.index+o[0].length)); t=t.slice(0,o.index) }   // «сижу в кафе, заказал борщ» — всё после «заказал» ещё не съедено
+    if(!o&&F.ordered_but&&(o=rx(F.ordered_but).exec(t))){   // «заказал суши, а съел борщ» — суши не съедены; «заказал плов, а съел 200 г» — плов съеден
+      var own=t.slice(o.index+o[0].length), first=o[1].replace(/^\S+ /,'');
+      if(food(first)&&food(own)&&!first.split(' ').some(function(w){ return w.length>3&&own.indexOf(w.slice(0,4))>=0 })){ hit=true; out.later.push(o[1]); t=t.slice(0,o.index)+' '+own }
+    }
     bits=clauses(' '+t+' ');
     for(var i=0;i<bits.length;i+=2){
       var c=bits[i].trim(), k=c?asideKind(c):null;
@@ -609,9 +613,9 @@ var MealBotLive=(function(){
         var inMeal=T.meal_in[fresh.sec], whole=fresh.date===A.date(0)&&A.items(fresh.date).filter(function(x){ return x.sec===fresh.sec }).length>fresh.items.length;
         return inMeal&&whole?{text:'сколько калорий в '+inMeal}:{html:A.total(fresh.items)+(fresh.items.length>1?A.rows(fresh.items):''),topic:'@ калорий'};
       }
-      /* «а сколько это калорий», «а белка?» — о том, что записано последним */
+      /* «а сколько это калорий», «а белка?» — о том, что записано последним; «и сахар» после кофе — ещё и сахар, а не вопрос о нём */
       if(about){
-        var nw=rx(T.nutr).exec(flat), aw=is('also')&&(q||is('also_lead')), rest0=period(flat.replace(rx(D.own.lead),''),A), w0=/@ (.+)/.exec(base);
+        var nw=rx(T.nutr).exec(flat), aw=is('also')&&(q||is('also_lead')&&!is('also_food')), rest0=period(flat.replace(rx(D.own.lead),''),A), w0=/@ (.+)/.exec(base);
         var what=is('also')?gen(is('also')[1]):'';   // «витамина c» целиком
         if(nw&&rest0.kind&&what) return {text:'сколько '+what+' '+rest0.said,topic:'сколько '+what+' '+rest0.said};
         /* «банан» и «сколько в нём белка» — один продукт и один показатель: бот отвечает сам */
@@ -625,7 +629,7 @@ var MealBotLive=(function(){
         var fw=follow(base);
         if(fw&&fw.html) return fw;
         if(fw){ var fd=leftOf(fw)?null:dated(fw,q,A)||diary(fw,q,A)||compOf(fw)||{text:fw}; if(!fd) fd={text:leftOf(fw)}; fd.topic=fw; return fd }
-        if(!base&&is('also')&&(q||is('also_lead'))) return {text:'сколько '+gen(is('also')[1])+' сегодня',topic:'сколько '+gen(is('also')[1])+' сегодня'};
+        if(!base&&is('also')&&(q||is('also_lead')&&!is('also_food'))) return {text:'сколько '+gen(is('also')[1])+' сегодня',topic:'сколько '+gen(is('also')[1])+' сегодня'};
       }
       /* «откуда ты это взял», «дай источник» — о прошлом ответе */
       if(!just&&!A.why&&(is('source')||is('why_item')&&!/^(?:а )?почему/.test(flat))){
@@ -1188,6 +1192,8 @@ var MealBotLive=(function(){
     for(var i=0;i<T.without.length;i++) if((m=rx(T.without[i]).exec(t))) return {what:m[1],plain:i===0};
     return null;
   }
-  return {data:data,name:name,moment:moment,refines:refines,agree:agree,joined:joined,no:no,without:without,lacks:lacks,fits:fits,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,made:made,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
+  /* «бородинский», «минеральная», «горький» — какая еда стоит за словом, когда она сама не названа: «хлеб», «вода», «шоколад»; '' — ни за каким */
+  function kindHome(w,ml){ var D=data(), H=D&&D.kind_home||{}, of=function(F){ return Object.keys(F||{}).filter(function(k){ return rx(F[k]).test(w) })[0] }; return of(H.foods)||ml&&of(H.poured)||'' }   // ml — вес в миллилитрах: «красное 150 мл» — вино
+  return {data:data,name:name,moment:moment,refines:refines,agree:agree,kindHome:kindHome,joined:joined,no:no,without:without,lacks:lacks,fits:fits,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,made:made,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=MealBotLive;
