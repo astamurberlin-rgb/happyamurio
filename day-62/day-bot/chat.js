@@ -3891,7 +3891,7 @@
         const metric = metricOf(m[1]);
         if (!metric) return false;
         const base = typeof DB_DEFAULTS === 'string' ? JSON.parse(DB_DEFAULTS).metrics?.find(x => x.k === metric.k)?.w : null;
-        if (!base) { bubble('У ' + of(metric) + ' нет обычных подписей: это твоя шкала. Подписи меняются в «Настройках».'); return true; }
+        if (!base) { settingsButton(bubble('У ' + of(metric) + ' нет обычных подписей: это твоя шкала. Подписи меняются в «Настройках».'), metric); return true; }
         if (base.join('|') === (metric.w || []).join('|')) { bubble('У ' + of(metric) + ' и так обычные подписи: ' + base.join(', ') + '.'); return true; }
         ask('Вернуть обычные подписи ' + of(metric) + ': ' + base.join(', ') + '?', [
           {name:'Вернуть', run:same(() => {
@@ -4146,7 +4146,7 @@
       const {target} = found;
       if (target.section) {
         const box = bubble('Раздел переименовать пока не умею. Это в «Настройки» → «Разделы дня».');
-        button(box, 'Открыть настройки', () => { if (typeof go === 'function') go('sections'); });
+        button(box, 'Открыть настройки', () => { if (globalThis.DayGuide && DayGuide.show('name')) return; if (typeof go === 'function') go('sections'); });
         return true;
       }
       const what = target.metric ? 'шкалу «' + target.metric.t + '»' : 'тег «' + target.tag + '»';
@@ -4608,7 +4608,7 @@
       if (hit.length === 1) { try { hit[0].run(); } catch (e) { bubble(e.message); } return; }
     }
     // Чат показывает дорогу (guide.js): название и время нового раздела, «не вижу», «сделай сам», «готово». Другой вопрос бота главнее.
-    if (!chosen && !again && (!prior || prior.guide) && globalThis.DayGuide && !DayScaleWords.inDistress(answer)) {
+    if (!chosen && !again && globalThis.DayGuide && (!prior || prior.guide || DayGuide.lost(answer)) && !DayScaleWords.inDistress(answer)) {
       try { if (DayGuide.hears(answer)) return; } catch (e) { bubble(e.message); return; }
     }
     // Вопрос бота о «Связях» с кнопками-названиями («О какой шкале рассказать?»): ответ «про энергию» — кнопка «Энергия».
