@@ -81,6 +81,12 @@ await test('старая запись: замена, вес и удаление 
   const del = await ask({ op: 'delete', target: '1' }); assert.equal(del.question, 'Удалить «Гречка» из 09:00?'); assert.equal(del.target, ID.old); assert.deepEqual(del.options, ['Удалить', 'Оставить']);
   assert.deepEqual(await ask({ op: 'change', target: '1', amount: 150 }, 'съел'), { op: 'add', product: 'Гречка', guard: 'old_record', amount: 150, unit: 'г' });
 });
+await test('беда: телефон получает «help», слов человека в журнале нет', async () => {
+  says([{ op: 'none' }], { meaning: 'другое', kind: 'help', reply: 'Если есть риск для жизни, звони 112' });
+  const { j, log } = await post({ text: 'муж отключился', records, talk: [{ min: 1, me: true, text: 'муж покраснел' }], pending: 'Какую порцию записать?' });
+  assert.equal(j.ok, true); assert.equal(j.result.kind, 'help'); assert.equal(j.turn_id, 7);
+  assert.deepEqual([log.phrase, log.kind, log.reply, log.sent, log.pending, log.commands], ['(тревожная фраза)', 'help', '', '', null, []]); assert.ok(!JSON.stringify(log).includes('муж')); assert.ok(log.cost_usd > 0);
+});
 await test('ответ не по схеме: телефон получает ok false и остаётся при записи правил', async () => { answer = 'не знаю'; const { s, j } = await post({ records, talk: [], wrote: [ID.beef] }); assert.equal(s, 200); assert.equal(j.ok, false); assert.equal(j.result, null); });
 
 console.log(`Функция meal-bot-model, разбор фразы: верно ${ok} из ${ok + bad}`);

@@ -3,7 +3,8 @@
 на сервер. Проверяем: выключен — amurio.js не грузится и к функции не ходим; включён — грузится; понятное записывают правила
 без Haiku; непонятное уходит к функции с пропуском входа Meal, строку разбора записывает бот; сервер не пустил — понятный
 отказ; выключили снова — опять только правила. Вопрос к базе знаний (23.12.2026): решение за Haiku, карточку с источниками
-показывает телефон, чисел из ответа правил в запросе нет; без связи остаётся ответ правил. Только придуманный аккаунт."""
+показывает телефон, чисел из ответа правил в запросе нет; без связи остаётся ответ правил. Строка для голоса: «3 ломтика»,
+а не ключ меры каталога (24.12.2026). Только придуманный аккаунт."""
 from common import *
 import json as _json
 import re
@@ -12,9 +13,14 @@ out, errors, checks, calls = {}, [], [], []
 FN = BACKEND + "/functions/v1/meal-bot-model"
 state = {"status": 200, "know": True}
 NOFOOD = "не успеваю завтракать"   # разбор относит фразу к еде, хотя записывать нечего
-KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?", NOFOOD: "Нужно ли завтракать?"}   # фраза → карточка, которую «выбрал» Haiku
+ILL = "сколько шагов ходить после инфаркта"   # норма шагов в базе — для здорового взрослого
+OFTEN = "как часто взвешиваться"   # звучит как вопрос о своих записях, а карточка в базе есть
+KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?", NOFOOD: "Нужно ли завтракать?", ILL: "Сколько шагов в день нужно и обязательно ли проходить 10 000?", OFTEN: "Когда правильно взвешиваться?"}   # фраза → карточка, которую «выбрал» Haiku
 ALARM = "внутри пусто, и так каждый день"   # правила в этой фразе беды не видят, «помощь» выбрал Haiku
 AFTER = "а что делать?"
+DANGER = "пульс 180 и сейчас упаду"   # беду увидел уже первый разбор (24.12.2026): одного запроса хватает
+DANGER_FOOD = "водка 700 мл, красное вино 750 мл и пиво 2 литра"   # напитки правила записали сами, беду заметила проверка записи
+SLICES = "закусывал тем, что к пиву подали"   # мера каталога — «slice (4" dia…», вслух должно звучать «3 ломтика»
 
 
 def check(title, ok, detail=""):
@@ -48,9 +54,14 @@ def fn(route, request):
     res = {"kind": "food", "commands": [{"op": "add", "product": "гречка варёная", "amount": 150, "unit": "г"}]}
     if body.get("text") in (ALARM, AFTER):
         res = {"kind": "off_topic", "commands": []}
+    if body.get("text") in (DANGER, DANGER_FOOD):
+        res = {"meaning": "другое", "kind": "help", "commands": [{"op": "none"}], "reply": "Если есть риск для жизни, звони 112", "plain_question": ""}
+    if body.get("text") == SLICES:
+        res = {"kind": "food", "commands": [{"op": "add", "product": "колбаса пивная свиная", "amount": 3, "unit": "ломтик"}]}
     if body.get("text") == NOFOOD:
         res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
-    return route.fulfill(status=200, headers=h, body=_json.dumps({"result": res, "cost_usd": 0.0003, "ms_model": 900, "turn_id": 1}))
+    checked = {"checked": True} if body.get("text") == DANGER_FOOD and body.get("wrote") else {}
+    return route.fulfill(status=200, headers=h, body=_json.dumps({"result": res, "cost_usd": 0.0003, "ms_model": 900, "turn_id": 1, **checked}))
 
 
 ITEMS = "()=>Object.keys(DB.days).reduce((o,d)=>o.concat((DB.days[d].items||[]).map(x=>({n:(FOODS[x.fid]||{}).n||'',g:x.g}))),[])"
@@ -124,6 +135,12 @@ with sync_playwright() as p:
     check("строку разбора записал бот: гречка 150 г", any("реч" in i["n"].lower() and abs(i["g"] - 150) < 1 for i in items), items)
     check("подпись Amurio · Haiku", "Amurio · Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
 
+    # строка для голоса: порция словами, как на экране, а не ключ меры каталога
+    fresh(page)
+    say(page, SLICES)
+    told = [c["text"] for c in calls if c["mode"] == "outcome"][-1:]
+    check("вслух «3 ломтика», а не ключ меры каталога", told and "свиная, 3 ломтика" in told[0] and "slice" not in told[0], told)
+
     # вопрос к базе знаний: правила ответили не о том, решает Haiku, карточку показывает телефон
     def know():
         return [c["know"] for c in calls if c["mode"] == "know"]
@@ -139,6 +156,14 @@ with sync_playwright() as p:
     last = page.evaluate(LAST)
     check("жалоба, которую разбор принял за еду: карточка, а не «Что съел?»", "Источник" in last and "Что съел" not in last, last[:300])
     fresh(page)
+    say(page, ILL)
+    last = page.evaluate(LAST)
+    check("Haiku выбрал норму здорового взрослого, а спрашивают при болезни: к врачу", len(know()) == 3 and "к врачу" in last and "Источник" not in last and "Amurio · Haiku" in last, last[:300])
+    fresh(page)
+    say(page, OFTEN)
+    last = page.evaluate(LAST)
+    check("«как часто…» не о своих записях: решает Haiku, показана карточка", len(know()) == 4 and "утром" in last and "Источник" in last and "Amurio · Haiku" in last, last[:300])
+    fresh(page)
     say(page, "портит ли кофе зубы")
     check("ответа нет ни у правил, ни в базе: поиск", "окрашивает эмаль" in page.evaluate(LAST) and [c["mode"] for c in calls if c["mode"] in ("know", "web")][-2:] == ["know", "web"], page.evaluate(LAST)[:200])
     fresh(page)
@@ -153,6 +178,10 @@ with sync_playwright() as p:
     fresh(page)
     say(page, "сколько литров воды пить каждый день")
     check("нет связи: остаётся ответ правил", len(know()) == k + 1 and "NHS" in page.evaluate(LAST) and "без Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
+    fresh(page)
+    say(page, "почему вес вырос за день")   # у правил на это только «Замеров пока нет»
+    last = page.evaluate(LAST)
+    check("нет связи: вместо «замеров нет» карточка базы", "Источник" in last and "Замеров пока нет" not in last, last[:200])
     state["know"] = True
     fresh(page)
     say(page, ALARM)
@@ -160,7 +189,17 @@ with sync_playwright() as p:
     say(page, AFTER)
     after = [c for c in calls if c["text"] == AFTER]
     check("следующий вопрос уходит без слов тревожной фразы", after and not any(c["previous"] for c in after), after)
+    fresh(page)
+    k = len(know())
+    say(page, DANGER)
+    last = page.evaluate(LAST)
+    check("беду увидел первый разбор: номер помощи сразу, без второго запроса и без «я только про еду»", "Экстренная помощь" in last and len(know()) == k and "только про еду" not in last, last[:200])
     check("вопросы в дневник не попали", len(page.evaluate(ITEMS)) == n1)
+    fresh(page)
+    say(page, DANGER_FOOD)
+    wait_for(page, lambda: "Экстренная помощь" in page.evaluate(LAST), 10, 150)
+    last = page.evaluate(LAST)
+    check("беда рядом с записью: запись осталась, номер помощи над ней", "Экстренная помощь" in last and "ничего не записал" not in last and len(page.evaluate(ITEMS)) == n1 + 3, last[:300])
 
     # сервер не пустил
     state["status"] = 403

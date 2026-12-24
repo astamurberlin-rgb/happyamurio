@@ -42,7 +42,7 @@
    else{const back={};for(const k of keys)back[k]=was.values[k]==null?'':String(was.values[k]);ch=HM.saveChanges(now,HM.compose(now,date,back,cur),date);}
    Promise.resolve(doc.putMany(ch)).catch(()=>{});
   });
-  Promise.resolve(w).catch(e=>{box.querySelector('.sc-options')?.remove();ui.line(box,'Не записано: '+reason(HM,e));});
+  Promise.resolve(w).catch(e=>{ui.dropOptions(box);ui.line(box,'Не записано: '+reason(HM,e));});
  }
  X.s5_measureAt=(a,ctx,ui)=>{
   const date=dayOf(a);if(!date){ui.bubble('За какой день записать замер? Например: «талия 82 вчера».');return;}

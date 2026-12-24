@@ -9,7 +9,8 @@
  *
  *   MealUSDAMeasures.label(portion, mode)        — подпись меры для кнопки: «банка (298 г)», «½ чашки США (118 мл)»
  *   MealUSDAMeasures.phrase(portion, q, mode)    — «2 чашки США (237 мл)» для дневника; null — если склонять нечего
- *   short — короткая подпись для строки дневника: без объёма чашки США («1 чашка США»), остальное как есть
+ *   short — короткая подпись для строки дневника: без объёма чашки США («1 чашка США») и без размеров
+ *           («3 ломтика», а не «3 ломтика (⌀ 10 см × толщина 0,3 см)»); полная подпись — на кнопке меры
  *   MealUSDAMeasures.latin(text)                 — латиница, которая осталась (кроме марок) — для проверки словаря
  *   portion = {amount, modifier, gramWeight} — как в USDA.
  * — Claude · 18.11.2026 */
@@ -885,9 +886,26 @@ function foreign(p){
  var a=p.amount&&p.amount!==1?count(p.amount):'';if(a&&I.lang==='en')a=a.replace(',','.');
  return (a?a+' ':'')+(tr||mod);
 }
+/* Размеры в строке записи не нужны: граммы рядом, а «⌀ 10 см × толщина 0,3 см» растягивала строку на четыре
+   (Астамур 24.12.2026). Из скобок уходят части с размером, пустые скобки — целиком; размер без скобок — тоже. */
+var FRC='½⅓⅔¼¾⅛⅜⅝⅞⅙⅚⅕',
+    HAS_SIZE=new RegExp('⌀|(?:\\d|['+FRC+'])\\s*(?:см|мм|″|")'),
+    DIM_RE=new RegExp('(?:≈\\s*)?(?:(?:⌀|длина|толщина|высота|ширина|основание)\\s*)?[\\d'+FRC+'][\\d,.'+FRC+'–-]*(?:\\s*[×x]\\s*(?:⌀\\s*)?[\\d'+FRC+'][\\d,.'+FRC+'–-]*)*\\s*(?:см|мм|″|")(?:\\s*квадрат)?','g');
+function noSize(s){
+ if(!s||!HAS_SIZE.test(s))return s;
+ var t=s.replace(/\(([^()]*)\)/g,function(all,inner){
+  var keep=inner.split(/,\s+/).filter(function(x){return !HAS_SIZE.test(x)}).join(', ');
+  return keep?'('+keep+')':'';
+ });
+ t=t.replace(DIM_RE,'').replace(/\s+(?=[,)]|$)/g,'').replace(/\s(?:≈|⌀|по|от|или меньше|×)(?=[,)]|$)/g,'');
+ /* непарная скобка после размера («(косичка) ≈ 13 × 6,4 × 3,8 см)») */
+ var open=(t.match(/\(/g)||[]).length,close=(t.match(/\)/g)||[]).length;
+ while(close>open&&/\)\s*$/.test(t)){t=t.replace(/\)\s*$/,'');close--}
+ return tidy(t.replace(/\s+—\s*$/,'').replace(/\s+—\s*(?=,|$)/,''));
+}
 function label(p,mode,short){
  var f=foreign(p);if(f!==null)return f;
- if(short){SHORT.on=true;try{return label(p,mode)}finally{SHORT.on=false}}
+ if(short){SHORT.on=true;try{return noSize(label(p,mode))}finally{SHORT.on=false}}
  mode=mode==='oz'?'oz':'metric';
  var r=parse(p),h=headText(r,mode,r.amount),rest=restText(r,mode,r.amount!==1,h);
  if(!r.head&&!r.headTok&&r.amount!==1)h=count(r.amount)+' ';
@@ -898,7 +916,7 @@ function label(p,mode,short){
 /* «2 чашки США (237 мл)» — для дневника; null — склонять нечего, тогда «2 × …» */
 function phrase(p,q,mode,short){
  if(foreign(p)!==null)return null;   // другой язык: склонять по-русски нечего, будет «2 × подпись»
- if(short){SHORT.on=true;try{return phrase(p,q,mode)}finally{SHORT.on=false}}
+ if(short){SHORT.on=true;try{var ph=phrase(p,q,mode);return ph&&noSize(ph)}finally{SHORT.on=false}}
  mode=mode==='oz'?'oz':'metric';
  var r=parse(p);
  if(q===1)return null;
