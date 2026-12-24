@@ -2532,8 +2532,6 @@ EFSA называет для взрослых около 2 л воды в ден
 
 Проверено: 22.12.2026.
 
-Что предложить отметить: «бокал вина» в Amurio Meal.
-
 Справочники для населения:
 - ВОЗ (Европейское бюро), международная: [No level of alcohol consumption is safe for our health](https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health)
 - NHS, Великобритания: [Alcohol support](https://www.nhs.uk/live-well/alcohol-advice/alcohol-support/)
