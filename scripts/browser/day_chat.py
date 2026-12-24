@@ -39,9 +39,14 @@ with sync_playwright() as p:
     def at(i):
         return page.evaluate("i=>{const r=[...document.querySelectorAll('#day-chat .dc-msg')].at(i).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}", i)
 
+    def still():
+        """Сняли цитату — переписка ещё пару кадров едет к концу. Место сообщения мерить, когда она встала."""
+        page.evaluate("""()=>new Promise(done=>{const t=document.querySelector('#day-chat .dc-thread');let y=-1,n=0;
+          const look=()=>{n=t.scrollTop===y?n+1:0;y=t.scrollTop;n>7?done():requestAnimationFrame(look)};look()})""")
+
     def menu(i=-1):
         page.evaluate("i=>[...document.querySelectorAll('#day-chat .dc-msg')].at(i).scrollIntoView({block:'center'})", i)
-        page.wait_for_timeout(120)
+        still()
         x, y = at(i)
         touch("touchStart", x, y)
         page.locator("#day-chat .hcsMenu").wait_for(state="visible")
