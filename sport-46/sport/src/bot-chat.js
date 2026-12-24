@@ -276,9 +276,21 @@
   turn++;lockChoices();bubble(shown,true);
   // беда — раньше любых подходов, вопросов и «остановись и отдохни», по всей фразе: текст по её виду с номером и первые шаги (карта ситуаций 219)
   const help=helpText(text);if(help){bubble(help);return;}
-  const two=BOT.factAsk?.(text,context());   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
-  if(two){hear(two.fact);hear(two.ask);return;}
+  const K=window.HappyKnow,x=K?.medical?.(text)?null:K?.beside?.(text);   // назвал болезнь — вопрос рядом с подходом не разбираем
+  let two=BOT.factAsk?.(text,context(),x);   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
+  if(two?.know!=null&&window.HappyKnowledge?.hurts?.(two.fact)&&!besideCard(text,two,x))two=BOT.factAsk(text,context());   // болит, а справки об этом нет: ответ прежний
+  if(two){if(!two.last)hear(two.fact);if(two.know==null||!besideKnow(text,two,x))hear(two.ask);if(two.last)hear(two.fact);return;}
   const from=thread.lastElementChild;hear(text);painLine(text,from);
+ }
+ /* Подход записан, рядом вопрос: свои записи, технику и замену показывает Sport сам, остальное — база знаний. Не знает и она — так и говорит,
+    но без «Ничего не записал»: подход-то записан */
+ function besideCard(text,two,x){const K=window.HappyKnow,pick=q=>K.answer(q,'sport');return K.besideFind(text,x,pick)||K.besideFind(text,x,pick,two.name);}
+ function besideKnow(text,two,x){
+  const K=window.HappyKnow,sure=two.know&&K.answer(two.know,'sport');if(sure)return fact(sure);
+  const a=BOT.parse(two.ask,context());if(BOT.LOOKS.has(a.kind)||BOT.ownShow(a,two.ask,state.active)||a.kind==='advice')return false;
+  const k=besideCard(text,two,x);if(k)return fact(k);
+  know(two.ask,true,true);const last=thread.lastElementChild,none=K.SAY[K.lang()].none;if(last?.textContent===none)last.textContent=none.split(/(?<=\.)\s/)[0];
+  return true;
  }
  /* Беды в словах нет, бот фразу не понял, а в ней боль, кровь или температура: под ответом ещё строка, куда звонить
     (Астамур, «Да, как в документе», 24.12.2026). from — облачко человека, раньше него не ищем. */

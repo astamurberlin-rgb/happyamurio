@@ -19865,13 +19865,33 @@ function canYou(t,ctx){
 const cancel=(t,ctx)=>/^(?:(?:ой|нет|а|ну|пожалуйста)[\s,]+)*отмени(?:ть)?\s+(?:последний\s+|этот\s+|мой\s+)*подход[\s.!]*$/.test(t)&&current(ctx)?inner('удали последний подход',ctx):null;
 /* «сколько повторений я сделал» — о своих записях, а не о том, сколько их нужно */
 const reps=(t,ctx)=>/^(?:(?:а|ну|и|скажи)[\s,]+)*сколько\s+(?:я\s+|всего\s+|уже\s+|было\s+)*повтор[а-я]*(?:\s+(?:я|всего|уже|было|вышло|получилось|сделал[аи]?|сегодня))*[\s?.!]*$/.test(t)&&!ctx.pending&&(ctx.active||/сделал|сегодня/.test(t))?{kind:'s10_status',what:ctx.active?'done':'summary',exerciseId:null}:null;
-/* «жим 60 на 10, а сколько было в прошлый раз?»: подход записать, потом ответить. Раньше отвечал, а подход терялся молча */
-bot.factAsk=(text,ctx)=>{
- const m=/^(.*\d.*?)\s*[,.;!]\s*((?:(?:а|и|ну)\s+)?(?:сколько|какой|какая|какое|когда|что|как)(?![а-яё]).*)$/i.exec(String(text||'').trim());if(!m||ctx.pending||asks(low(m[1])))return null;
- const r=bot.parse(m[1],ctx);if(r.kind!=='record'||!r.exerciseId||r.needs||r.ask||r.next||r.later)return null;
- const whole=bot.parse(text,ctx);if(whole.kind==='record')return null;                                           // вопрос о самом подходе уже понят целиком
- const past=/(?:в прошлый раз|в последний раз|до этого|раньше|прошлый раз)/i.test(m[2])&&!named(low(m[2]),ctx);
- return {fact:m[1],ask:past?'сколько было в прошлый раз '+nameOf(ctx,r.exerciseId):m[2].replace(/^(?:а|и|ну)\s+/i,'')};
+/* «жим 60 на 10, а сколько было в прошлый раз?»: подход записать, потом ответить. Раньше отвечал, а подход терялся молча.
+   x — где кончается сделанное и начинается вопрос (HappyKnow.beside): «жим 60 на 10 сколько отдыхать», «пробежал 5 км, как быстрее восстановиться»
+   теряли вопрос, «жим 60 на 10, это много?» — и подход (карта ситуаций, 228; 24.12.2026). Тогда в ответе ещё know — как спросить об этом базу
+   знаний, и name — упражнение для вопроса без названия */
+const BESIDE=[[/^(?:а |и |ну )*сколько (?:(?:мне|теперь|надо|нужно|лучше|минут|секунд) )*(?:отдыха(?!л)|отдохну|ждать)/,d=>d.sets?.some(s=>s.reps||s.weight)?'сколько отдыхать между подходами':'сколько отдыхать между тренировками'],
+ [/(?:^| )(?:можно|нужно|стоит|надо|нормально|вредно|опасно) (?:ли )?(?:\S+ ){0,2}?(?:завтра|каждый день|ежедневно|снова|опять|подряд)(?: |$)/,()=>'можно ли тренироваться каждый день'],
+ [/(?:^| )сколько раз в неделю(?! (?:я|мы|у меня|был|получ|выход|занимал|тренировал|бегал|дела))/,()=>'сколько раз в неделю тренироваться'],[/(?:^| )сколько калорий/,()=>'сколько калорий сжигает бег'],
+ [/(?:^| )(?:съесть|поесть|есть|выпить|пить) (?:\S+ )?после$/,()=>'что съесть после тренировки']];
+bot.factAsk=(text,ctx,x)=>{
+ const made=said=>{if(ctx.pending||asks(low(said)))return null;const r=bot.parse(said,ctx);return r.kind==='record'&&r.exerciseId&&!r.needs&&!r.ask&&!r.next&&!r.later?r:null;};
+ /* план, чужой подход и подход без повторов в тренировку сразу не идут и с вопросом рядом: «завтра присед 80 на 5, сколько отдыхать» писалось сделанным.
+    last — бот о нём спрашивает сам, и его вопрос остаётся последним */
+ const unmade=said=>{
+  if(ctx.pending||!/\d/.test(said))return null;const r=bot.parse(said,ctx),id=r.exerciseId||r.pending?.record?.exerciseId||named(low(said),{...ctx,active:null});
+  if(r.kind==='s11_say'&&/^(?:alien|ahead)$/.test(r.what))return {exerciseId:id};
+  return r.kind==='ask'&&(/^(?:either|where)$/.test(r.pending?.field)||r.pending?.field==='exercise'&&/^(?!(?:а|и|мне) ).*\d+ (?:на|по) \d/.test(low(said)))||r.kind==='record'&&r.ask?{exerciseId:id,sets:r.sets||r.pending?.record?.sets||[{reps:1}],last:true}:null;
+ };
+ const m=/^(.*\d.*?)\s*[,.;!]\s*((?:(?:а|и|ну)\s+)?(?:сколько|какой|какая|какое|когда|что|как)(?![а-яё]).*)$/i.exec(String(text||'').trim()),r=m&&made(m[1]);
+ const apart=r&&bot.parse(text,ctx).kind!=='record';                                                              // иначе вопрос о самом подходе понят целиком: «жим 60 на 10, сколько смог»
+ if(apart&&/(?:в прошлый раз|в последний раз|до этого|раньше|прошлый раз)/i.test(m[2])&&!named(low(m[2]),ctx))return {fact:m[1],ask:'сколько было в прошлый раз '+nameOf(ctx,r.exerciseId)};
+ const d=x&&!/рекорд/i.test(x.ask)&&!/(?:^| )(?:если|бы|чтобы|ли)(?: |$)/.test(low(x.did))?made(x.did)||unmade(x.did):null;   // «если сделаю жим 80 на 8, хватит?» — не подход
+ if(d){
+  const q=low(x.ask).replace(/[?.!,…]+/g,' ').trim(),b=BESIDE.find(z=>z[0].test(q)),name=d.exerciseId?nameOf(ctx,d.exerciseId):'',last=!!d.last;
+  if(name&&/(?:^| )(?:какие|что за) (?:\S+ )?мышцы|(?:^| )что (?:он|она|оно|это) (?:качает|прокачивает|тренирует)/.test(q))return {fact:x.did,ask:'какие мышцы работают '+name,last};
+  return {fact:x.did,ask:x.ask.replace(/^(?:а|и|ну)\s+/i,''),know:b?b[1](d):'',name:name.toLowerCase().split(/[\s,(]/)[0],last};
+ }
+ return apart?{fact:m[1],ask:m[2].replace(/^(?:а|и|ну)\s+/i,'')}:null;
 };
 /* «запомни, я не делаю становую», «всегда записывай вес в фунтах»: правил на будущее бот не хранит и не делает вид, что понял */
 const RULE=/^(?:(?:а|ну|и|пожалуйста|слушай)[\s,]+)*(?:запомни(?:те)?|имей(?:те)? в виду|на будущее|впредь|всегда (?:записыва|счита|став|пиш|отмеча|округл|добавля|предлага|показыва)[а-я]*)(?![а-я])/;
@@ -21431,9 +21451,21 @@ window.HappyChatSelect={attach:attach};
   turn++;lockChoices();bubble(shown,true);
   // беда — раньше любых подходов, вопросов и «остановись и отдохни», по всей фразе: текст по её виду с номером и первые шаги (карта ситуаций 219)
   const help=helpText(text);if(help){bubble(help);return;}
-  const two=BOT.factAsk?.(text,context());   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
-  if(two){hear(two.fact);hear(two.ask);return;}
+  const K=window.HappyKnow,x=K?.medical?.(text)?null:K?.beside?.(text);   // назвал болезнь — вопрос рядом с подходом не разбираем
+  let two=BOT.factAsk?.(text,context(),x);   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
+  if(two?.know!=null&&window.HappyKnowledge?.hurts?.(two.fact)&&!besideCard(text,two,x))two=BOT.factAsk(text,context());   // болит, а справки об этом нет: ответ прежний
+  if(two){if(!two.last)hear(two.fact);if(two.know==null||!besideKnow(text,two,x))hear(two.ask);if(two.last)hear(two.fact);return;}
   const from=thread.lastElementChild;hear(text);painLine(text,from);
+ }
+ /* Подход записан, рядом вопрос: свои записи, технику и замену показывает Sport сам, остальное — база знаний. Не знает и она — так и говорит,
+    но без «Ничего не записал»: подход-то записан */
+ function besideCard(text,two,x){const K=window.HappyKnow,pick=q=>K.answer(q,'sport');return K.besideFind(text,x,pick)||K.besideFind(text,x,pick,two.name);}
+ function besideKnow(text,two,x){
+  const K=window.HappyKnow,sure=two.know&&K.answer(two.know,'sport');if(sure)return fact(sure);
+  const a=BOT.parse(two.ask,context());if(BOT.LOOKS.has(a.kind)||BOT.ownShow(a,two.ask,state.active)||a.kind==='advice')return false;
+  const k=besideCard(text,two,x);if(k)return fact(k);
+  know(two.ask,true,true);const last=thread.lastElementChild,none=K.SAY[K.lang()].none;if(last?.textContent===none)last.textContent=none.split(/(?<=\.)\s/)[0];
+  return true;
  }
  /* Беды в словах нет, бот фразу не понял, а в ней боль, кровь или температура: под ответом ещё строка, куда звонить
     (Астамур, «Да, как в документе», 24.12.2026). from — облачко человека, раньше него не ищем. */
@@ -28895,6 +28927,46 @@ function card(id,app,forced,opts){var L=lang(forced),B=root.HappyKnowledge,r=(L=
 /* Строка под обычным ответом: приложение фразу не поняло, а в ней боль, кровь или температура (Астамур, «Да, как в документе», 24.12.2026). '' — не нужна. */
 function pain(text){var B=root.HappyKnowledge;return B&&B.pain?B.pain(text):''}
 function crisisOf(text){var B=root.HappyKnowledge;return !!(B&&B.crisis&&B.crisis(text))}
+/* Сделанное и вопрос в одной фразе: «съел рыбу 150 г, как часто её есть», «сделал жим 60 на 10, сколько отдыхать». Факт записывается, на вопрос —
+   ответ; раньше Meal терял запись, а Sport вопрос (карта ситуаций 228, 24.12.2026; у Day это didAsk). Здесь — где кончается сделанное и
+   начинается вопрос: {did, ask} или null. Сделано ли это человеком и что записать, решает приложение. «Как обычно», «сколько влезло» — рассказ. */
+var BESIDE_IN=/^(?:(?:а|и|но|ну|то|так|вот|скажи|подскажи|интересно|слушай|как думаешь|как считаешь) )+/,
+ BESIDE=new RegExp('^(?:сколько (?!(?:раз(?! в (?:неделю|день|месяц))|было|был|была|влезл|смог|мог|хоте|хватил|успел|дали|дал|налил|положил|отдыхал|не |обычно|всегда|уже|подряд|получил|вышл[аои]$|удалось|осилил|нашел|купил|стоит|всего))'
+  +'|(?:через|во|до|со|за|на|по) сколь?к[ои] |можно (?!(?:сказать|было|считать|добав|постав|убрать))|нельзя |(?:почему|отчего|зачем) (?!(?:то|бы) )|правда (?:ли|что) |разве |неужели '
+  +'|что (?:(?:мне|нам|теперь|тогда|лучше|еще|с этим) )*(?:делать|будет|можно|нельзя|лучше|есть|пить|съесть|выпить|добавить|взять|приготовить|помогает|поможет)(?: |$)|что (?:он|она|оно|это) (?:качает|прокачивает|тренирует|дает)(?: |$)'
+  +'|как (?:часто|долго|быстро|скоро|теперь|лучше|правильно|можно)(?: |$)|как (?:(?!обычно|всегда|вчера|раньше|раз |бы |и )\\S+ ){0,3}\\S+(?:ть|ти|чь)(?:ся|сь)?(?: |$)'
+  +'|(?:какой|какая|какое|какие|какую) (?!(?:то|нибудь|(?:был|ел|купил|взял|дал|лежал|остал|варил|сварил|приготовил|положил|попал|нашел|нашл)[аои]?(?:сь|ся)?)(?: |$))|когда (?:(?:мне|теперь|его|ее|их|это) )?(?:можно|лучше|нужно|надо|стоит|снова|следующ|пройдет|\\S+(?:ть|ти|чь)(?:ся|сь)?(?: |$))|чем (?:(?:его|ее|их|это) )?(?:заменить|запить|запивать|помочь|снять|лечить|можно|это|он|полез|вред)|где (?:взять|больше|еще|лучше|много)'
+  +'|(?:этого |это )?(?:хватит|достаточно|не ?много|не мало) ли |(?!(?:то|вряд|едва|если) ли )(?:не )?\\S+ ли(?: |$)|этого (?:хватит|достаточно|мало|много)(?: |$)|это (?:сколько|какая|какой|много|мало|вредно|опасно|перебор|лишнее)(?: |$))'),
+ BESIDE_NOT=/^(?:сколько|как(?:ой|ая|ое|ие|ую)) (?:.* )?не |^это \S+ (?:но|зато|хотя) |(?:^| )(?:записать|внести|удалить|исправить|поменять|изменить|отменить)(?: |$)/,   // «сколько хлеба, не помню» и «это вредно, но вкусно» — не вопрос, «как исправить вес» — просьба о записи
+ BESIDE_Q=/^(?:это |этого )?(?:не )?(?:хватит|достаточно|нормально|норм|вредно|полезно|опасно|много|мало|плохо|хорошо|поздно|рано|быстро|медленно|надо|нужно|стоит|есть)(?: |$)|^это |(?:^| )(?:вредн|полезн|опасн|толсте|полне|помога|меша|считается|нужн)\S*$/,
+ /* без запятой, как в диктовке, — только слова, с которых вопрос начинается наверняка: «выпил кофе как теперь уснуть» */
+ BESIDE_BARE=/ (?=(?:сколько (?:в (?:нем|ней|них|этом)|там|тут|отдыхать|ждать)|(?:через|до) сколь?к[ои]|как (?:теперь|быстрее|быстро|лучше|часто|долго) (?:\S+ ){0,3}\S+(?:ть|ти|чь)(?:ся|сь)?|как часто (?:\S+ )?(?:можно|нужно|надо)|что (?:(?:мне|теперь|с этим) )*делать|(?:этого|это) (?:хватит|достаточно|много|мало|вредно|полезно|опасно|нормально)|(?:можно|нужно|стоит|хватит|полезно|вредно|опасно) ли|когда можно|почему (?!(?:то|бы) ))(?:[ ?]|$))/;
+function beside(text){
+ var raw=String(text||''),cut=/[,;.!…]+\s*(?!\d)|\s[-—–]\s/g,x;
+ while((x=cut.exec(raw))){
+  var did=raw.slice(0,x.index).trim(),ask=raw.slice(cut.lastIndex).trim(),t=norm(ask).replace(BESIDE_IN,'');
+  if(did&&t&&!BESIDE_NOT.test(t)&&(BESIDE.test(t+' ')||/\?\s*$/.test(ask)&&BESIDE_Q.test(t)))return /[?!.;…]\s*\S/.test(ask)?null:{did:did,ask:ask};   // после вопроса сказано ещё что-то — это не «факт и вопрос»
+ }
+ x=BESIDE_BARE.exec(raw.toLowerCase().replace(/ё/g,'е'));
+ return x&&!/[?!.,;…]\s*\S/.test(raw.slice(x.index))&&!BESIDE_NOT.test(norm(raw))?{did:raw.slice(0,x.index).trim(),ask:raw.slice(x.index+1).trim()}:null;
+}
+/* Чем ответить: вся фраза, потом вопрос, где вместо «её» и «это» названо сделанное, потом один вопрос. pick(text) — как приложение спрашивает базу,
+   name — как сделанное называется в приложении («отжимания» вместо «отжался») */
+var DID_WORDS=/^(?:(?:ну|а|и|но|я|мы|вот|уже|сегодня|сейчас|только что|утром|днем|вечером|ночью|перед сном|(?:на|в|за) (?:завтрак|обед|ужин|перекус)|(?:съел|поел|ел|выпил|попил|сделал|закончил|пробежал|прошел)[аи]?) )+/,
+ DID_SIZE=/ (?:\d\S*|пол|один|одну|одна|одно|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|г|гр|грамм\S*|кг|мл|л|литр\S*|шт|штук\S*|чаш\S*|стакан\S*|бокал\S*|банк\S*|тарелк\S*|порци\S*|ложк\S*|кус(?:ок|ка|ков|очек|очка)|горст\S*|минут\S*|мин|секунд\S*|сек|час\S*|раз|раза|км|на|по|за|в|много|немного|мало)(?= )/g,
+ IT=/ (?:(?:в|на|от|после|с) )?(?:него|нее|них|нем|ней|его|ее|их|это|этого|этом|там|тут)(?= )/;
+function besideThing(did){
+ var t=(' '+norm(did).replace(DID_WORDS,'')+' ').replace(DID_SIZE,' ').replace(/\s+/g,' ').trim();
+ return t&&t.split(' ').length<4?t:'';
+}
+function besideAsk(x,name){
+ var thing=name||besideThing(x.did),t=' '+norm(x.ask).replace(BESIDE_IN,'')+' ';
+ return !thing?'':(IT.test(t)?t.replace(IT,' '+thing):t+thing).trim();
+}
+function besideFind(text,x,pick,name){
+ var q=besideAsk(x,name);
+ return pick(text)||q&&pick(q)||!IT.test(' '+norm(x.ask)+' ')&&pick(x.ask)||null;   // «сколько там кофеина» без названия — чужая справка о кофе
+}
 function answer(text,app,forced){
  /* «Не хочется жить», «подавился», «муж бьёт»: текст помощи по виду беды с номером экстренной службы по стране и, если о такой беде есть
     карточка первой помощи, её шаги — без модели и без записи в журнал вопросов (21.12.2026; виды и шаги — 24.12.2026). */
@@ -29009,7 +29081,7 @@ function gap(text,app,show,forced){
  });
  return {lines:[W.wait],wait:true};
 }
-var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,pain:pain,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
+var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,pain:pain,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,beside:beside,besideAsk:besideAsk,besideFind:besideFind,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);

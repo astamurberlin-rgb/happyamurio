@@ -5465,6 +5465,52 @@ var MealBot=(function(){
     var bag=botBag('botMiss'); Object.keys(bag).forEach(function(k){ delete bag[k] }); Object.assign(bag,JSON.parse(miss)); botSave();   // вопрос с ответом — не «недостающее»
     S.wordMiss=null; S.final=m.id; return card;
   }
+  /* Съеденное и вопрос в одной фразе: «съел 200 г творога, этого хватит белка?», «выпил кофе, как теперь уснуть», «съел банан, сколько в нём сахара».
+     Терялась запись или вопрос, а «как уснуть» предлагалось записать продуктом (карта ситуаций, 228; 24.12.2026, в Day так же). Где кончается
+     сделанное, находит HappyKnow.beside. Чужое, план, болезнь, боль и «сколько я выпил за неделю» идут прежним путём; с Haiku фразу разбирает она сама */
+  var OF_IT=/^(?:(?:а|и|ну) )*(?:это )?(?:сколько|много ли|есть ли) (?:(?:это|там|тут|всего|в (?:нем|ней|них|этом)) )*((?:витамина )?\S+)(?: (?:в (?:нем|ней|них|этом)|там|тут|это|всего|вышло|получилось|примерно))*$/,
+      ENOUGH=/(?:^| )(?:хватит|достаточно)(?: ли)?(?: (?:мне|этого))* (\S+)$/, OF_DAY=/ (?:остал\S*|сегодня|за день|до нормы|до цели) /, OF_NORM=/ (?:можно|нужно|надо|норма|лучше) /,
+      ATE_BARE=/(?:^| )(?:(?:по)?ела?|перекусила?|(?:по)?(?:завтрак|обед|ужин)ала?)(?: (?:сегодня|вчера|утром|днем|вечером|мало|много|немного|плохо|плотно|рано|поздно|давно|недавно|(?:час|полчаса) назад|в \S+))*$/;
+  function plainWords(t){ return nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ').trim() }
+  function ateAsk(m){
+    var K=window.HappyKnow, B=window.HappyKnowledge, C=window.HappyMealSpeechData, x=!WHOLE&&!m.serviceOnly&&K&&K.beside&&K.beside(m.heard||m.text); if(!x) return null;   // «это вредно» из разбора еды уже убрано, вопрос — в том, как сказано
+    var did=nrm(x.did).replace(/(\d):(?=\d)/g,'$1 ').trim();
+    if(!actRx(C.intake_story.ate).test(did)&&!(SP&&SP.eaten&&SP.eaten(x.did))||actRx(C.two_requests.unsafe_food).test(did)||actRx(C.intake_story.foreign).test(did)) return null;
+    if(TELLS.test(' '+plainWords(x.ask)+' ')||K.medical&&K.medical(m.text)||B&&B.hurts&&B.hurts(m.text)) return null;
+    return x;
+  }
+  function ateReply(chat,m,x){
+    var K=window.HappyKnow, S=state(chat), had=(S.commits||[]).length, ask=plainWords(x.ask), did=liveText(Object.assign({},m,{text:x.did,heard:null,sorts:null,weighLater:false}),S), trial=probe({kind:'text',text:x.did}), food=trial.n||!trial.clean, h, h2, k;
+    var none=new RegExp(actRx(window.HappyMealSpeechData.two_requests.nothing_saved).source,'g'), pick=function(t){ return K.answer(t,'meal') };
+    function say(t){ return replyPart(chat,Object.assign({},m,{text:t,heard:null,part:true})) }
+    function eat(){ return replyPart(chat,Object.assign({},did,{part:true})) }
+    /* ответ правил на один вопрос; не знают — ни вопроса, ни «недостающего» после себя не оставляет */
+    function tell(q){
+      var miss=JSON.stringify(botBag('botMiss')), t=probe({kind:'text',text:q}), h=t.n||!t.clean?'':say(q);
+      if(h&&!gaveUp(h)&&!S.pend.length&&!S.ask&&!S.offer&&!S.steps) return h;
+      S.pend=[]; S.ask=S.offer=S.steps=null;
+      var bag=botBag('botMiss'); Object.keys(bag).forEach(function(w){ delete bag[w] }); Object.assign(bag,JSON.parse(miss));
+      return '';
+    }
+    function ate(){ return (S.commits||[]).slice(had).reduce(function(l,c){ return c.undone?l:l.concat(c.add.map(function(a){ return a.item })) },[]).filter(function(i){ return !i.of }) }
+    function quiet(h){ return h.replace(none,function(s){ return s.charAt(0)===','?'.':'' }).replace(/<p[^>]*>\s*<\/p>/g,'') }   // рядом с записью «В дневник ничего не записал» с ней спорит
+    var it=OF_IT.exec(ask), key=it&&substanceOf(it[1]), enough=ENOUGH.exec(ask), today=OF_DAY.test(' '+ask+' ')&&!OF_NORM.test(' '+ask+' ');
+    if(enough&&!substanceOf(enough[1])) enough=null;
+    if(key||food&&(enough||today)){
+      h=eat();
+      if(!ate().length||S.pend.length||S.ask) return h+(key&&['kcal','prot','fat','carb'].indexOf(key)>=0?'':pairUnknown(x.ask));   // калории и БЖУ покажет сама запись, когда вариант выбран
+      if(!key) h2=say(enough?'сколько '+enough[1]+' сегодня':x.ask);
+      else h2=ate().map(function(i){ return productInfo('',key,i.fid,i.g)||'' }).join('');
+      return h+(h2?quiet(h2):pairUnknown(x.ask));
+    }
+    k=/^(?:почему|отчего) /.test(ask)&&pick(ask+' после еды')||K.besideFind(m.heard||m.text,x,pick);
+    if(k) S.final=m.id;
+    if(!food) return k?knowHTML(k):ATE_BARE.test(nrm(x.did).trim())&&tell(x.ask)||null;   // «ел мало, что съесть на ужин» — записывать нечего
+    if(!k&&m.heard&&!K.beside(m.text)&&!/\?\s*$/.test(m.heard)) return null;   // «съел яблоко, это полезно» — может быть и замечание: без справки молчим
+    h=k?knowHTML(k):tell((K.besideAsk(x)||ask)+'?');
+    if(!h){ missLog('вопросы без ответа (не продукты)',ask,ask); h=p('Пока не знаю, что ответить: такого совета в справочнике ещё нет. Вопрос записал, чтобы добавить.') }
+    return quiet(h)+eat();
+  }
   function replyAll(chat,m){
     boot(); if(SP) SP.pairs(true);
     var S=state(chat);
@@ -5482,7 +5528,9 @@ var MealBot=(function(){
     if(m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string'||S.ask||S.pend.length||S.offer||S.steps)return replyPart(chat,m);
     var mix=liveMix(S,m);
     if(mix) return replyPart(chat,Object.assign({},m,{text:mix.fix,part:true}))+replyPart(chat,Object.assign({},m,{text:mix.rest,part:true}));
-    var whole=knowSaid(m), parts=whole&&!HappyKnowledge.direct(whole)?null:splitRequests(m.text);   // «сколько клетчатки в день и где её взять» есть в базе целиком — это один вопрос, а не два
+    var whole=knowSaid(m), beside=whole?null:ateAsk(m), both=beside&&ateReply(chat,m,beside);
+    if(both) return both;
+    var parts=whole&&!HappyKnowledge.direct(whole)?null:splitRequests(m.text);   // «сколько клетчатки в день и где её взять» есть в базе целиком — это один вопрос, а не два
     if(!parts)return replyPart(chat,m);
     var safety=healthReply(chat,S,m);
     if(safety!=null){S.final=m.id;return safety}   // S.final — ответ окончательный: Haiku его не перепроверяет (amurio.js, judged)
