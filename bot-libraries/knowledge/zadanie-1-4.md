@@ -118,20 +118,20 @@ node scripts/check-shared.mjs
 | Команда | Должно быть |
 | --- | --- |
 | `node scripts/check-knowledge.mjs` (больше минуты) | `Passed: база знаний`, чужая карточка 0 |
-| `node scripts/check-know.mjs` | 435 из 435 |
+| `node scripts/check-know.mjs` | 441 из 441 |
 | `node scripts/check-journal.mjs` | 16 проверок |
 | `node bot-libraries/knowledge/haiku/check-server.mjs` | 20 из 20 |
 | `node bot-libraries/skills/bystraya-zapis/check-server.mjs` | 11 из 11 |
 | `node meal-34/checks/check-bot-more.mjs` | 591 из 591 |
-| `node meal-34/checks/check-bot-live.mjs` | 716 из 716 |
-| `node --test day-62/tests/*.test.cjs` | 181 без ошибок |
+| `node meal-34/checks/check-bot-live.mjs` | 733 из 733 |
+| `node --test day-62/tests/*.test.cjs` | 183 без ошибок |
 | `node day-62/tests/day-bot/replay.mjs --offtopic`, `--live` | 46 из 46, 267 из 267 |
 | `node sport-46/sport/scripts/check-sport-bot.mjs`, `check-sport-commands.mjs`, `check-sport-dialogs.mjs` | ошибок 0; команд 1 507, бесед 370 |
 | `node scripts/check-shared.mjs` | 0 ошибок, 4 известных расхождения |
 | `bash scripts/browser/run.sh day_chat day_links day_guide day_sections day_keyboard sport_chat` | везде PASS |
 | `TZ=Europe/Moscow python3 scripts/browser/meal_bot.py` | как в общем задании, новых ошибок нет |
 
-Полный набор сценариев Meal без браузера, 6 013 штук, четверть часа: `bash /mnt/project-files/baza-znaniy/progon-node/zapusk.sh КОПИЯ`. 24.12.2026 он пройден на этой ветке целиком. Что не сошлось, перегнать по одному: продукт, записанный раньше в том же прогоне, находится первым. Двенадцать не сходятся и по одному, и на общей сборке без базы, поэтому базу из-за них не править. Семь названы в общем задании: `Кс-рассказ-хинкали`, `Кс-две-замена-день`, `Кс-две-анекдот-день`, `Кс-мое-бад-вопрос`, `Кс1-223-мое-рядом`, `Гт076`, `Ис69`. Пять ждут справочника готовки 1.9.10: `Кз04`, `Кз86`, `Чк-горячая-вода-разморозка`, `Чк-булгур-как-гречку`, `Чк-сел-встал`.
+Полный набор сценариев Meal без браузера, 6 013 штук, четверть часа: `bash /mnt/project-files/baza-znaniy/progon-node/zapusk.sh КОПИЯ`. 24.12.2026 он пройден целиком на базе `ee16ba09`; после неё добавлены только первая помощь и вопросы о привычках, шесть затронутых сценариев пройдены отдельно. Что не сошлось, перегнать по одному: продукт, записанный раньше в том же прогоне, находится первым. Двенадцать не сходятся и по одному, и на общей сборке без базы, поэтому базу из-за них не править. Семь названы в общем задании: `Кс-рассказ-хинкали`, `Кс-две-замена-день`, `Кс-две-анекдот-день`, `Кс-мое-бад-вопрос`, `Кс1-223-мое-рядом`, `Гт076`, `Ис69`. Пять ждут справочника готовки 1.9.10: `Кз04`, `Кз86`, `Чк-горячая-вода-разморозка`, `Чк-булгур-как-гречку`, `Чк-сел-встал`.
 
 ## Показать Астамуру
 
