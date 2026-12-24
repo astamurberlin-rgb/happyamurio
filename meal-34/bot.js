@@ -1764,7 +1764,7 @@ var MealBot=(function(){
     }
     cp.bread=bread; cps.push(cp);
     var inS=/\s(?:в|под)\s/.test(' '+txt+' ')&&!/\s(?:с|со)\s/.test(' '+ps[0]+' ');
-    return ps.map(function(x,i){ return part(x,i===0?{dishId:pastaDish?pinFid(pasta.part):null,fac:c.fac,vague:c.vague,approx:c.approx||(bread?true:undefined),cookDish:inS||undefined}:null) });
+    return ps.map(function(x,i){ return part(x,i===0?{each:c.each||undefined,dishId:pastaDish?pinFid(pasta.part):null,fac:c.fac,vague:c.vague,approx:c.approx||(bread?true:undefined),cookDish:inS||undefined}:null) });
   }
 
   /* ── запись в дневник: то же, что «Сохранить» в шторке «Подобрано» ── */
