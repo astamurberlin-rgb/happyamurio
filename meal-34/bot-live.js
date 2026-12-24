@@ -99,6 +99,8 @@ var MealBotLive=(function(){
     /* «запомни…», «найди рецепт…», «чай на ночь: на 100 г 20 ккал» — здесь название, его не трогаем */
     if(D.keep&&rx(D.keep).test(t)) return s;
     if(T.own_per100&&(rx(T.own_per100).test(said)||rx(T.own_piece).test(said))) return s.replace(rx(D.pause_lead,'i'),'');
+    /* «съел яблоко, это полезно» — без замечания это уже не вопрос */
+    var bare=commas(rules(D.clean.filter(function(r){ return r.first }),' '+t+' ')); if(bare!==commas(t)&&/[а-я]{3,}/.test(bare)){ s=bare; t=nrm(bare) }
     if(D.ask&&rx(D.ask).test(t)){ var a=commas(rules(D.clean.filter(function(r){ return r.ask }),' '+t+' ')); return a===commas(t)?s:a }
     var c=commas(rules(D.clean,' '+carve(t)+' ',hour));
     /* правила про вес: числа словами и цифрами — одно и то же */
@@ -202,6 +204,8 @@ var MealBotLive=(function(){
     }
     if(!hit) return null;
     out.text=keep.join('').replace(/\s+/g,' ').replace(/\s+([,.;!?])/g,'$1').replace(/^[\s,.;!?]+|[\s,.;]+$/g,'').replace(/^(?:и|а|но|потом|затем)\s+/,'').replace(/\s+(?:и|а|но|потом|затем)$/,'').trim();
+    /* «голова болит, можно ли кофе» — рядом вопрос: на него отвечают прежние правила и база всей фразой, а не «это не про еду» */
+    if(!food(out.text,true)&&keep.some(function(c){ return rx(D.aside.ask).test(nrm(c.replace(/^[\s,.;!?]+/,''))+' ') })) return null;
     if(!food(out.text,true)){ var bare=out.text.replace(rx(D.aside.after_it,'g'),' ').trim(); out.text=bare!==out.text&&food(bare,true)?bare:rx(D.aside.eaten).test(out.text)?out.text:'' }
     return out;
   }
@@ -537,6 +541,8 @@ var MealBotLive=(function(){
     if(is('panic')) return {text:T.panic_text};
     if(is('anxiety')) return {text:T.anxiety_text};
     if(A.steps) return null;
+    /* «что на ужин» — «а из курицы», «только без рыбы», «до 200 калорий»: новое условие к той же подборке, а не еда (ситуация 226) */
+    if(!A.pending&&A.refine&&is('ideas')){ var nx=A.refine(T.ideas_words.reduce(function(s,r){ return s.replace(rx(r[0]),r[1]) },flat)); if(nx) return {html:nx} }
     /* «запиши 350 калорий» — без продукта и веса записывать нечего */
     if(is('kcal',t)&&!A.pending){
       var left=(' '+t+' ').replace(rx(T.kcal,'g'),' ').replace(rx(T.kcal_macro,'g'),' ').replace(/[,;:—–-]+/g,' ').replace(/\s+/g,' ');
@@ -577,7 +583,7 @@ var MealBotLive=(function(){
       var fixed=A.fix(pd,px,parseFloat((m[4]||m[5]).replace(',','.')),/\d ?(?:г|гр|грамм[а-я]*)(?=[\s,]|$)/.test(t)); return fixed?{html:fixed}:say(Y.past_grams);
     }
     if((m=is('why_past'))&&!A.pending) return whyDay(A.date(m[1]==='вчера'?-1:-2));
-    if(is('vegan')||(m=is('not_eat'))&&!/\d/.test(m[1])&&(A.food(m[1])||rx('^(?:мясо|рыбу|молочное|молочку|сладкое|сладости|глютен|сахар|лактозу|мучное|жареное|острое|алкоголь|орехи|яйца|фастфуд)$').test(m[1]))) return A.model?null:say(Y.not_eat,Y.not_eat_hint);
+    if(is('vegan')||(m=is('not_eat'))&&!/\d/.test(m[1])&&(A.food(m[1])||is('diet_word',m[1]))){ if(A.avoid) A.avoid(raw); return A.model?null:say(Y.not_eat,Y.not_eat_hint) }
     if(m=is('what_meal')) return {text:'что я ел '+(m[1]||m[3]?(m[1]||m[3])+' ':'')+'на '+T.meal_word[m[2]]};
     if((m=is('when_meal'))) return {text:'когда я '+(m[2]||m[4]?(m[2]||m[4])+' ':'')+T.meal_verb[m[1]||m[3]]};
     if(is('water_need')||(q||/(?:^|\s)ли(?=\s|$)/.test(flat))&&is('water_much')&&!A.eaten('вода',-6,0).length) return {text:T.water_need_text};
@@ -712,6 +718,8 @@ var MealBotLive=(function(){
     }
     if((m=is('inverse'))&&A.nutrient(m[3])&&A.food(m[2])) return {text:(/ли$/.test(m[1])?m[1]:m[1]+' ли')+' '+m[3]+' в '+m[2]};
     if(((m=is('remark'))||(m=is('remark2')))&&A.nutrient(m[2])&&A.food(m[1])) return {text:'сколько '+m[2]+' в '+m[1]};
+    /* «вторая» сразу после «Взял самое близкое» — то же, что «нет, вторая»: выбор из показанных кнопок */
+    if(!q&&(m=is('ordinal_only'))&&(m=A.choice(m[1]))) return m;
     if(A.pending){
       if((m=is('plain'))&&A.asks('pick')) return {text:m[1]};
       /* «салат 200» — какой? — «овощной»: среди вариантов такого нет, ищем «овощной салат 200» */
@@ -821,7 +829,7 @@ var MealBotLive=(function(){
       if(is('habit')&&(!num||is('often'))) return fact();
       if(num) return null;
       if((x=is('wish'))&&!is('wish_not',x[1])&&A.food(x[1])){ if(A.later) A.later(x[1]); return kept(D.future.text,'') }
-      if((x=is('banned'))&&!rx(T.may_ask).test(flat)&&A.food(x[1])) return kept(Y.not_eat,Y.not_eat_hint);
+      if((x=is('banned'))&&!rx(T.may_ask).test(flat)&&(A.food(x[1])||is('diet_word',x[1]))){ if(A.avoid) A.avoid(raw); return kept(Y.not_eat,Y.not_eat_hint) }
       if(!q&&!(D.ask&&rx(D.ask).test(t0))&&((x=is('love'))&&A.food(x[1])||is('state')&&A.food(flat))) return kept();   // «как понять, что овощи испортились» — вопрос
       return null;
     }
@@ -1112,8 +1120,9 @@ var MealBotLive=(function(){
     var W=(data()||{}).without, out={rules:[],words:[],text:'',plain:false}; if(!W||!/(?:^|\s)без\s/.test(t)) return null;
     out.text=(' '+t+' ').replace(/(\s)без ((?:[а-я-]+(?:ого|его|ой|ей|ых|их) )?)([а-я]{3,})(?=\s)/g,function(x,a,adj,w){
       var r=W.rules.filter(function(r){ return rx(r.said).test(w) })[0]; if(!r) return x;
+      if(r.only&&!rx(r.only).test(' '+t)){ out.plain=true; return a }   // «гречка без глютена»: в гречке его и не бывает
       out.rules.push(r); out.words.push(adj+w); if(!r.plain) return x; out.plain=true; return a }).replace(/\s+/g,' ').trim();
-    if(!out.rules.length) return null;
+    if(!out.rules.length){ if(!out.plain) return null; out.bare=out.text; return out }
     if(rx(W.drink).test(' '+t)) out.plain=false;
     out.bare=out.text.replace(/(?:^|\s)без (?:[а-я-]+(?:ого|его|ой|ей|ых|их) )?[а-я]{3,}/g,' ').replace(/\s+/g,' ').trim();
     return out;
