@@ -662,6 +662,37 @@ var MealBot=(function(){
 
   /* фраза → строки. У каждой строки: ready (можно записать) или ask (о чём спросить) */
   /* «390 г плова, из них 160 г мяса»: блюдо пишется целиком, часть — внутри его веса, не сверху */
+  /* «каша с мёдом 200 г, мёда там 15», «картошка с грибами 300 г, грибов 90»: на всё вместе нашлись сами грибы, ничего или только вопрос.
+     Сначала — обычное деление «А с Б» с названным весом части, не делится — блюдо без неё, вес за её вычетом (карта ситуаций, 204) */
+  function apartOf(text,d,c){
+    var real=function(w){ return w&&!/^(с|со)$/.test(w)&&!GENERIC.test(w)&&!NEUTRAL.test(w) }, cw=String(c.spoken||c.name||'').split(' ').filter(real); if(!cw.length) cw=String(c.spoken||c.name||'').split(' ').filter(Boolean);
+    var st=cw.map(function(w){ return norm(w).slice(0,3) }).filter(function(x){ return x.length>=3 }), dw=String(d.name||'').split(' ').filter(function(w){ return w&&!/^(с|со)$/.test(w) });
+    var bare=dw.filter(function(w){ return !st.some(function(x){ return norm(w).indexOf(x)===0 }) }), f=d.fid||(d.alts||[])[0], total=d.q, left=Math.round((total-c.g)*10)/10;
+    var inside=nrm(text).split(/[^а-яa-z]+/).some(function(w){ return st.some(function(x){ return norm(w).indexOf(x)===0 }) });   // «хлеб с маслом»: масло из названия строки уже убрано, но в самой фразе оно есть
+    if(!st.length||!bare.length||!inside||!d.explicit||!/^(г|мл)$/.test(d.u)||!(left>0)) return null;
+    if(d.fid&&d.st==='ok'&&headOk(f,bare)) return null;
+    var two=core(text).lines, weigh=function(l,g){ if(l.comp) l.comp.totDone=true; l.q=g; l.u='г'; l.g=l.fid?gramsFor(l.fid,g,'г'):g; l.explicit=true; return l }, able=function(l){ return l.fid||l.ask==='pick'&&(l.alts||[]).length };   // вес назван: по обычным порциям блюдо уже не делится
+    var said=function(l){ return String(l.spoken||l.name||'').split(' ').some(function(w){ return st.some(function(x){ return norm(w).indexOf(x)===0 }) }) };
+    var part=function(l){ return !l.fid&&!inDish(Object.assign({},c,{fid:c.fid||c.alts[0]}),l)?c:weigh(l,c.g) };   // «творог с ягодами 250 г, ягод 50»: «ягод» нашлись сразу — не переспрашивать
+    /* без второго упоминания («суп с курицей 300 г») блюдо находится целиком — оно и пишется, часть внутри его веса */
+    if(two.length===1&&two[0].fid&&!two[0].ask&&dishLed(two[0].fid,bare.join(' '),cw)){
+      if(two[0].fid!==d.fid){ d.fid=two[0].fid; d.alts=two[0].alts||[d.fid]; d.st='ok'; d.ask=null; d.g=gramsFor(d.fid,d.q,d.u) }
+      return null }
+    if(two.length===1&&two[0].ask==='pick'&&!actRx(LIVE.data().plate.said).test(nrm(text))&&two[0].alts[0]&&covers(two[0].alts[0],bare.concat(cw))) return null;   // «суп с курицей» — самое близкое блюдо, как и без второго упоминания; «каша с маслом» — вопрос
+    /* в прошлый раз записано по частям — у строк уже имена продуктов («шампиньоны»): какая часть названа, видно по месту слова до «с» и после */
+    if(two.length===2&&two[0].comp&&two[0].comp===two[1].comp&&able(two[0])&&able(two[1])){ var tail=nrm(text).split(/\s(?:с|со)\s/).slice(1).join(' ').split(' ').some(function(w){ return st.some(function(x){ return norm(w).indexOf(x)===0 }) });
+      return tail?[weigh(two[0],left),part(two[1])]:[part(two[0]),weigh(two[1],left)] }
+    if(two.length===2&&able(two[0])&&(said(two[1])||[two[1].fid].concat(two[1].alts||[]).some(function(x){ return x&&(x===c.fid||related(x,cw)) }))) return [weigh(two[0],left),weigh(two[1],c.g)];
+    if(two.length===2&&able(two[1])&&said(two[0])) return [weigh(two[0],c.g),weigh(two[1],left)];   // «говядина с овощами 300 г, говядины 150»
+    var one=core(bare.join(' ')+' '+left+' '+d.u).lines[0]; if(!one) return null;
+    if(!nrm(text).split(' ').some(function(w){ return RAWW.test(w) })) one.cookDish=c.cookDish=true;   // картошка и грибы внутри блюда — готовые
+    return [one,c];
+  }
+  /* название ведёт само блюдо: «Макароны с сыром» для «макароны, из них сыра 30»; «Гренки (хлеб, обжаренный в масле)» для «хлеб, из них масла 10» — нет */
+  function dishLed(id,dish,part){
+    var ws=norm(String((FOODS[id]||{}).n||'').split(/[,(—]/)[0]).split(/[^а-яa-z]+/).filter(Boolean), at=function(list){ for(var i=0;i<ws.length;i++) if(list.some(function(q){ return sim(norm(q),ws[i])>=1.8 })) return i; return -1 };
+    var d=at(foodNouns(dish.split(' ').filter(Boolean))), k=at(part); return d>=0&&(k<0||d<k);
+  }
   function understand(text){
     var mm=String(text).match(/^(.*?)[\s,]+(?:из них|из которых|из него|из нее|из неё|в том числе|в т\\.?\\s?ч\\.?|включая|внутри)\s+(.*)$/);
     if(!mm) return core(text);
@@ -670,6 +701,8 @@ var MealBot=(function(){
     var head; NOSPLIT=true; try{ head=core(mm[1]) } finally { NOSPLIT=false }   // «гречка с курицей 350 г, из них 120 г курицы» — делит названная часть, а не правило «А с Б»
     var comp=core(tail), more=rest?core(rest):{lines:[]};
     var d=head.lines[head.lines.length-1], c=SP?comp.lines[0]:comp.lines[comp.lines.length-1], extra=SP?comp.lines.slice(1):[];   // Meal 33.12
+    var ap=SP&&d&&c&&(c.fid||c.alts.length)?apartOf(mm[1],d,c):null;
+    if(ap){ head.lines.pop(); extra=ap.concat(extra); d=null }
     if(d&&c&&(c.fid||c.alts.length)){
       var cf=c.fid||c.alts[0];
       var cn=String(c.spoken||c.name||'').split(' ').filter(function(w){ return w&&!NEUTRAL.test(w)&&!GENERIC.test(w) }).join(' ')||String(FOODS[cf].n).split(/[,(—]/)[0].toLowerCase();
@@ -678,9 +711,9 @@ var MealBot=(function(){
         d.inc={fid:cf,g:c.g,n:cn};
         /* «плов» + «баранина» → «Плов с бараниной», если такой есть */
         var cw=String(c.spoken||c.name||'').split(' ').filter(function(w){ return !NEUTRAL.test(w)&&!GENERIC.test(w) }), dn=String(d.spoken||d.name||'');
-        if(cw.length&&dn){ var r2=core(dn+' '+cw.join(' ')).lines[0], f2=r2&&(r2.fid||r2.alts[0]);
+        if(cw.length&&dn){ var r2=core(dn+' '+cw.join(' ')).lines[0], f2=r2&&(r2.fid||(d.ask==='pick'?null:r2.alts[0]));
           /* «жаркое, из них картошки 180» — не «Картофель для жарки»: название начинается с части, а не с блюда (карта ситуаций, 204) */
-          if(f2&&f2!==d.fid&&related(f2,dn.split(' '))&&related(f2,cw)&&!(headOk(f2,cw)&&!headOk(f2,dn.split(' ')))){ d.fid=f2; d.alts=[f2].concat(d.alts.filter(function(x){ return x!==f2 })); d.st='ok'; d.g=gramsFor(f2,d.q,d.u); if(d.ask==='pick') d.ask=null } }
+          if(f2&&f2!==d.fid&&related(f2,dn.split(' '))&&related(f2,cw)&&(LIVE?dishLed(f2,dn,cw):!(headOk(f2,cw)&&!headOk(f2,dn.split(' '))))){ d.fid=f2; d.alts=[f2].concat(d.alts.filter(function(x){ return x!==f2 })); d.st='ok'; d.g=gramsFor(f2,d.q,d.u); if(d.ask==='pick') d.ask=null } }
       }
     }
     /* часть внутри блюда («из них», «в том числе»): если в базе есть то же блюдо без этой части —
@@ -701,6 +734,7 @@ var MealBot=(function(){
         if(cstem&&n.indexOf(cstem)>=0) return false;                        // в названии та же часть — не то
         if(isMeat&&words(x).some(function(w){ return MEAT.test(w) })) return false;
         if(/\s(с|со)\s/.test(out)) return false;                           // «омлет с ветчиной» — другое блюдо
+        if(!isMeat&&/без мяса/.test(out)&&MEAT.test(dw2.join(' '))) return false;   // «курица с рисом» — курица, а не растительная замена
         /* в названии только само блюдо и способ приготовления: «Салат греческий», «Пицца „Четыре сыра“» — уже с чем-то внутри */
         var ws=out.split(/[^a-zа-я0-9%]+/).filter(Boolean), skip=false;
         return ws.every(function(w){
@@ -963,6 +997,7 @@ var MealBot=(function(){
           }
         }
         if(c.lacks) lacksFix(l,c.lacks);
+        if(SP&&LIVE) plateFix(l,c.text);
         if(c.cookDish) l.cookDish=true;
         if(SP){ var e0=EATEN; if(c.cookDish||inDish(l,c)) EATEN=true; rawNow(l,fw,c.comp); methodFix(l,fw); EATEN=e0 }   // блюдо в соусе — готовое, а не сырое
         if(SP) speechLine(l,c);
@@ -1561,11 +1596,21 @@ var MealBot=(function(){
     if(asked&&good.length>1){ l.alts=good.slice(0,3); return }
     l.fid=good[0]; l.alts=good.slice(0,4); l.st='ok'; l.picked=good.length>1; l.g=gramsFor(l.fid,l.q,l.u);
   }
+  /* «каша с ягодами 200 г» — тарелка каши, а не 200 г сухих хлопьев из пачки: 226 ккал, а не 706 */
+  function plateFix(l,t){
+    var R=LIVE.data().plate; t=nrm(t);
+    if(!R||l.fav||l.asBefore||l.tapFirst||l.ofp||!actRx(R.said).test(t)||actRx(R.skip).test(t)) return;
+    var ok=function(id){ var f=availableFood(id); return !!f&&!actRx(R.not).test(nrm(f.n)) }, all=[l.fid].concat(l.alts||[]).filter(function(x,i,a){ return x&&a.indexOf(x)===i });
+    if(!all.length||(l.fid?ok(l.fid):all.every(ok))) return;
+    var good=all.filter(ok); if(!good.length) good=lacksNamed({bare:t,rules:[],any:true},ok); if(!good.length){ var r=parseText(R.general).lines[0]; good=r?[r.fid].concat(r.alts||[]).filter(function(x){ return x&&ok(x) }):[]; l.fid=null }
+    l.alts=good.slice(0,3); l.bls=0; if(!good.length){ l.fid=null; l.st='none'; return }
+    if(l.fid||good.length===1){ l.fid=good[0]; l.st='ok'; l.picked=good.length>1; l.g=gramsFor(l.fid,l.q,l.u) } else l.st='pick';
+  }
   /* готовые продукты базы с названными словами («хлеб», «плов»), которые подходят: сначала названные ровно так, потом короче */
   function lacksNamed(k,ok){
     var ws=tokensOf(k.bare.replace(FILL,' ')).filter(function(w){ return kindOf(w)==='F' }), out=[], seen={}; if(!ws.length) return out;
     function add(n,id){ var nw=norm(n).split(/[^a-zа-я0-9%]+/).filter(Boolean);
-      if(!nw.length||seen[n]||/(?:^|[^а-я])(?:сух(?:ой|ая|ое|ие)|сыр(?:ой|ая|ое|ые)|замороженн|неприготовл|полуфабрикат|смесь)/.test(norm(n).replace(/сухие, без глютена, приготовл/,''))||!LIVE.fits(k.rules,n)||!ws.some(function(w){ return sim(w,nw[0])>=1.8 })||!ws.every(function(w){ return nw.some(function(x){ return sim(w,x)>=1.8 }) })) return;
+      if(!nw.length||seen[n]||/(?:^|[^а-я])(?:сух(?:ой|ая|ое|ие)|сыр(?:ой|ая|ое|ые)|замороженн|неприготовл|полуфабрикат|смесь)/.test(norm(n).replace(/сухие, без глютена, приготовл/,''))||!LIVE.fits(k.rules,n)||!ws.some(function(w){ return nw.slice(0,k.any?3:1).some(function(x){ return sim(w,x)>=1.8 }) })||!ws.every(function(w){ return nw.some(function(x){ return sim(w,x)>=1.8 }) })) return;
       seen[n]=1; out.push({id:id,exact:tokensOf(n.split(/[,(—]/)[0].replace(/ без .*$/,'')).length===ws.length?0:1,len:n.length}) }
     Object.keys(FOODS).forEach(function(id){ var f=FOODS[id]; if(f&&f.n&&MealSources.available(DB,f)) add(f.n,id) });
     if(typeof BLS!=='undefined'&&BLS&&BLS.f) BLS.f.forEach(function(r){ if(MealSources.codeEnabled(DB,r[0])) add(r[1],'bls:'+r[0]) });
@@ -5928,6 +5973,8 @@ var MealBot=(function(){
     if(many!=null)return many;
     if(S.ask||S.pend.length||S.offer||S.steps||S.whenAsk||S.bodyAsk)return null;
     if(prev&&prev.food){
+      var ate=LIVE&&LIVE.data()&&LIVE.data().ate_amount&&actRx(LIVE.data().ate_amount).exec(t);   // «сварил картошку» — «Скажи, сколько съел ты.» — «съел 200 г», «съел тарелку»
+      if(ate) return withSwap(chat,S,Object.assign({},m,{text:prev.food+' '+(/^\d+(?:[.,]\d+)?$/.test(ate[1])?+ate[1].replace(',','.')>=20?ate[1]+' г':ate[1]+' шт':ate[1])+(ate[2]?', '+ate[2].replace(/^[\s,;]*(?:(?:и|а|потом|еще|плюс) )*/,''):'')}));
       var weight=actRx(C.positive_weight).exec(t);
       if(weight&&Number(weight[1].replace(',','.'))>0){
         return withSwap(chat,S,Object.assign({},m,{text:actT(C.weight_with_food,{food:prev.food,grams:weight[1]})}));
@@ -6395,7 +6442,8 @@ var MealBot=(function(){
       var cpB=nrm(raw).trim(), cpC=cpB.replace(/^(нет|не|неа)[,.!\s]+/,'');
       var cpFix=/^(?:с|со|без)\s+\S/.test(cpC)||/не было|не надо|не нужно|не клал|не клала|без /.test(cpB)||/^(нет|неа|не надо|не нужно|не записывай|отмена|отмени)([,.!\s]|$)/.test(cpB)&&!/\d/.test(cpC);
       /* названы все части со своими граммами — новая запись вместо этой; названа одна часть («нет, изюма 30 г») — обычная поправка этой части */
-      if(!cpFix&&/\d/.test(cpC)&&!(LIVE&&LIVE.data()?actRx(LIVE.data().again):/(^|\s)(ещ[её]|и ещ[её]|потом|плюс|добав)/).test(cpB)){   /* «…и ещё 90 г помидоров» — уточнение с добавкой, а «ещё макароны с сыром» — новая порция */  try{ var cpU=core(SP?SP.prepare(cpC):cpC).lines.filter(function(l){ return l.fid });
+      var cpLate=LIVE&&cpC===cpB&&cpl.commit.at&&(m.at?+new Date(m.at):Date.now())-cpl.commit.at>LIVE.soon;   // то же блюдо через час — ещё одна порция, а не замена (слова Астамура 23.12.2026)
+      if(!cpFix&&!cpLate&&/\d/.test(cpC)&&!(LIVE&&LIVE.data()?actRx(LIVE.data().again):/(^|\s)(ещ[её]|и ещ[её]|потом|плюс|добав)/).test(cpB)){   /* «…и ещё 90 г помидоров» — уточнение с добавкой, а «ещё макароны с сыром» — новая порция */  try{ var cpU=core(SP?SP.prepare(cpC):cpC).lines.filter(function(l){ return l.fid });
         var cpHit=cpl.offer.parts.filter(function(x){ return cpU.some(function(l){ return l.fid===x.fid }) }).length;
         cpFix=Math.max(cpU.length,cpC.split(/\s+и\s+|,/).filter(function(x){ return /\S/.test(x) }).length)>=cpl.offer.parts.length&&(cpHit===cpl.offer.parts.length||cpHit>0&&cpC!==cpB) }catch(e){} }   // «нет, три котлеты и соуса 100 г» — «соуса» само по себе ищется иначе
       if(cpFix&&/^(нет|неа|не надо|не нужно|не записывай|отмена|отмени)$/.test(cpB.replace(/[?!.,…\s]+$/,''))){ if(undo(S,cpl.commit)) return p('Хорошо, убрал эту запись.') }
