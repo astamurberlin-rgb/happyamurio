@@ -46,7 +46,8 @@ await test('запрос к модели: оглавление в кэшируе
   says({ card: 11 }); const m = (await post(know())).model;
   assert.deepEqual(m.system[0].cache_control, { type: 'ephemeral' }); assert.ok(m.system[0].text.endsWith(N + '. ' + TITLES[N - 1]));
   assert.equal(m.messages[0].content, `Вопрос: портит ли кофе зубы\nПохожие целиком:\n10. ${TITLES[9]} До 400 мг.\n2. ${TITLES[1]} Да.`);
-  assert.deepEqual(m.thinking, { type: 'disabled' }); assert.equal(m.output_config.format.schema.required.length, 5);
+  assert.deepEqual(m.thinking, { type: 'adaptive' }); assert.ok(m.max_tokens >= 4000);   // размышление входит в предел ответа: с прежними 400 ответ оборвался бы
+  assert.equal(m.output_config.format.schema.required.length, 5);
 });
 await test('ответ правил и прошлый вопрос попадают в запрос', async () => {
   says({ do: 'own' }); const r = await post(know({ rule: 'NHS советует … стаканов', previous: { text: 'можно кофе вечером', answer: 'За сколько часов до сна не пить кофе?', card: true } }));

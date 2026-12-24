@@ -21,6 +21,10 @@ AFTER = "а что делать?"
 DANGER = "пульс 180 и сейчас упаду"   # беду увидел уже первый разбор (24.12.2026): одного запроса хватает
 DANGER_FOOD = "водка 700 мл, красное вино 750 мл и пиво 2 литра"   # напитки правила записали сами, беду заметила проверка записи
 SLICES = "закусывал тем, что к пиву подали"   # мера каталога — «slice (4" dia…», вслух должно звучать «3 ломтика»
+TWICE = "ел у бабушки что-то вкусное, две одинаковые штуки"   # Haiku отвечает двумя одинаковыми командами: «две груши, каждая по 150 грамм»
+FOREIGN = "ел у бабушки что-то вкусное с рыбой"   # из предложенного бот берёт «Хлеб, картофель», а его мера в каталоге — «slice»
+
+AT_NINE = "это я ещё до работы успела, часов в девять наверное"   # вес штуки назвал человек, Haiku меняет только время
 
 
 def check(title, ok, detail=""):
@@ -58,6 +62,12 @@ def fn(route, request):
         res = {"meaning": "другое", "kind": "help", "commands": [{"op": "none"}], "reply": "Если есть риск для жизни, звони 112", "plain_question": ""}
     if body.get("text") == SLICES:
         res = {"kind": "food", "commands": [{"op": "add", "product": "колбаса пивная свиная", "amount": 3, "unit": "ломтик"}]}
+    if body.get("text") == TWICE:
+        res = {"kind": "food_log", "commands": [{"op": "add", "product": "груша", "amount": 150, "unit": "г"}] * 2}
+    if body.get("text") == FOREIGN:
+        res = {"kind": "food_log", "commands": [{"op": "add", "product": "картошка с селёдкой"}]}
+    if body.get("text") == AT_NINE:
+        res = {"kind": "correction", "commands": [{"op": "change", "target": body["records"][-1]["id"], "time": "09:00"}]}
     if body.get("text") == NOFOOD:
         res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
     checked = {"checked": True} if body.get("text") == DANGER_FOOD and body.get("wrote") else {}
@@ -141,6 +151,25 @@ with sync_playwright() as p:
     told = [c["text"] for c in calls if c["mode"] == "outcome"][-1:]
     check("вслух «3 ломтика», а не ключ меры каталога", told and "свиная, 3 ломтика" in told[0] and "slice" not in told[0], told)
 
+    # две одинаковые команды одного ответа — две порции, а не повтор первой
+    fresh(page)
+    say(page, TWICE)
+    pears = [i["g"] for i in page.evaluate(ITEMS) if "груша" in i["n"].lower()]
+    check("две одинаковые порции в одном ответе Haiku: обе в дневнике", sum(pears) == 300 and "второй раз не добавил" not in page.evaluate(LAST), [pears, page.evaluate(LAST)[:300]])
+
+    # вес штуки назвал человек: другое время его не меняет
+    fresh(page)
+    say(page, "два банана по 90 г")
+    say(page, AT_NINE)
+    bananas = page.evaluate("()=>Object.values(DB.days).flatMap(d=>d.items||[]).filter(x=>/банан/i.test((FOODS[x.fid]||{}).n||'')).map(x=>[x.g,x.t])")
+    check("два банана по 90 г, потом «в девять»: время другое, вес прежний", bananas == [[180, "09:00"]], [bananas, page.evaluate(LAST)[:300]])
+
+    # мера зарубежного каталога («slice») в словах правилам не знакома: пишем граммы, а не спрашиваем о продукте-заместителе
+    fresh(page)
+    n2 = len(page.evaluate(ITEMS))
+    say(page, FOREIGN)
+    check("мера зарубежного каталога: записано граммами, без вопроса о спарже", len(page.evaluate(ITEMS)) == n2 + 1 and "паржа" not in page.evaluate(LAST), page.evaluate(LAST)[:300])
+
     # вопрос к базе знаний: правила ответили не о том, решает Haiku, карточку показывает телефон
     def know():
         return [c["know"] for c in calls if c["mode"] == "know"]
@@ -182,6 +211,14 @@ with sync_playwright() as p:
     say(page, "почему вес вырос за день")   # у правил на это только «Замеров пока нет»
     last = page.evaluate(LAST)
     check("нет связи: вместо «замеров нет» карточка базы", "Источник" in last and "Замеров пока нет" not in last, last[:200])
+    fresh(page)
+    say(page, "сколько алкоголя можно при гепатите")
+    last = page.evaluate(LAST)
+    check("нет связи: вопрос при болезни — «к врачу», а не «не знаю»", "к врачу" in last and "не знаю" not in last, last[:200])
+    fresh(page)
+    say(page, "ванна перед сном помогает уснуть?")   # правила нашли для Haiku соседнюю карточку о позднем ужине
+    last = page.evaluate(LAST)
+    check("нет связи: своя карточка, а не соседняя", "засыпать" in last and "Гарвард" not in last, last[:200])
     state["know"] = True
     fresh(page)
     say(page, ALARM)

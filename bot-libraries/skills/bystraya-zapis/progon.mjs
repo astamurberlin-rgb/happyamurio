@@ -1,7 +1,7 @@
 // Разговоры скилла «быстрая запись» от начала до конца: настоящая страница Meal в Chromium, правила бота, код функции meal-bot-model и ответы Haiku.
 // Аккаунт, дневник и сервер придуманные, наружу запросы не уходят. Ответы Haiku записаны в otvety.json, поэтому повтор бесплатный и без ключей.
 //
-//   node bot-libraries/skills/bystraya-zapis/progon.mjs                         все наборы из razgovory/, около 8 минут на четырёх ядрах
+//   node bot-libraries/skills/bystraya-zapis/progon.mjs                         все наборы из razgovory/, около 7 минут на четырёх ядрах
 //   node bot-libraries/skills/bystraya-zapis/progon.mjs kontrolnye svezhie      только эти наборы
 //   node bot-libraries/skills/bystraya-zapis/progon.mjs kontrolnye --id=F5,C8   только эти разговоры, с ответами бота
 //   TRIAL_KEY=… node bot-libraries/skills/bystraya-zapis/progon.mjs svezhie --server   отвечает настоящая функция на сервере: ещё скорость и цена
