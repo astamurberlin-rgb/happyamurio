@@ -629,7 +629,10 @@ var MealBot=(function(){
   }
   function habitFill(l){
     if(!SP||!l.fid||l.count||!FOODS[l.fid]||Object.keys(FOODS[l.fid].own||{}).length) return false;   // своя мера человека — первой
-    var hb=habit(l.fid)||(l.took||l.cooked)&&(l.alts||[])[1]&&kindKey(l.alts[1])===kindKey(l.fid)&&habit(l.alts[1]); if(!hb) return false;   // «рыба»: готовой её бот пишет впервые, а порция человека известна по прежним записям (24.12.2026)
+    var hb=habit(l.fid);
+    /* «рыба»: готовой её бот пишет впервые, а порция человека известна по прежним записям, 150 г. Штуки не переносятся: «съел яйцо» — одно (24.12.2026) */
+    if(!hb&&(l.took||l.cooked)&&(l.alts||[])[1]&&kindKey(l.alts[1])===kindKey(l.fid)){ hb=habit(l.alts[1]); if(hb&&hb.u!=='г') hb=null }
+    if(!hb) return false;
     var q=Math.round(hb.q*(l.vague||1)*100)/100, g=gramsFor(l.fid,q,hb.u); if(!(g>0)) return false;
     l.q=q; l.u=hb.u; l.g=g; l.explicit=true; l.approx=true; l.usual=true; l.habit=true; return true;
   }

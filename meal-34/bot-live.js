@@ -1020,12 +1020,13 @@ var MealBotLive=(function(){
       var last=out[out.length-1];
       if(x.h&&last&&last.h&&!words(buf)){
         var punct=buf.some(function(b){ return b.sep }), and=buf.some(function(b){ return b.w==='и'||/^[.;!?]$/.test(b.w||'')||b.w==='а'||b.w==='потом' });
-        if(canMerge(last.h,x.h)&&!and&&!(punct&&last.tail)){ last.h=mergeHead(last.h,x.h); buf=[]; return }
+        if(canMerge(last.h,x.h)&&!and&&!(punct&&(last.tail||last.row))){ last.h=mergeHead(last.h,x.h); buf=[]; return }
       }
       if(x.h){
         var prev=[]; for(var i=buf.length-1;i>=0&&!buf[i].hard;i--) prev.unshift(buf[i]);
         buf.forEach(function(b){ out.push(b) }); buf=[];
-        out.push({h:x.h,src:x.src,tail:words(prev)}); return;
+        /* «кофе в 8 и в 11, в обед борщ»: 11 — тоже про кофе, и «в обед» к нему не относится */
+        out.push({h:x.h,src:x.src,tail:words(prev),row:!!last&&!!last.h&&!words(prev)&&(last.tail||last.row)}); return;
       }
       buf.push(x);
     });
@@ -1079,8 +1080,9 @@ var MealBotLive=(function(){
         if(words(mine)){
           /* «вчера кофе в 8 и в 11», «вечером чай в 8 и в 9»: день и часть дня, названные до еды, — у каждого часа */
           var over=cur&&!words(cur.items)&&!words(buf.slice(0,mine!==after?lastSep+1:buf.length))?cur.h:null;
+          var whole=mine!==after&&/^[:—–-]$/.test(buf[buf.length-1].w||'');                                       // «600 мл воды: утром и вечером» — это на всё
           if(mine!==after){ buf=buf.slice(0,lastSep+1); flush(); cur=null } else { flush(); i=j-1; cur=null }
-          var part=share(textOf(mine===after?mine:mine.concat(add)),list.length);
+          var part=share(textOf(mine===after?mine:mine.concat(add)),list.length,whole);
           if(part) list.forEach(function(y,q){ var h=over&&canMerge(over,y.h)?mergeHead(over,y.h):y.h; if(q&&h!==y.h) h.date=y.h.date; segs.push({h:h,text:part,tail:true,each:true}) });
           if(!part) return [];
           if(mine!==after) i=add.length?j-1:end;
@@ -1109,17 +1111,21 @@ var MealBotLive=(function(){
     return segs.filter(function(q){ q.text=(q.text!=null?q.text:textOf(q.items)).replace(/^([а-я].*[а-я])\s+пил[аи]?$/,'$1'); return /[а-яa-z]{2,}/.test(q.text) });      // «воду пил в 9 и в 12» — вода
   }
   /* «три стакана воды: утром, в обед и вечером» — по одному; «кофе утром и вечером» — по чашке; «съел два яблока: в 9 и в 12» — по яблоку;
-     «кофе два раза: в 8 и в 11» — по чашке; «два йогурта по 150 г» — по одному в 150 г. Поровну не делится или разов не столько — null */
+     «кофе два раза: в 8 и в 11» — по чашке; «два йогурта по 150 г» — по одному в 150 г; «200 г творога в 8 и в 11» — вес одной порции,
+     каждый раз по 200 г, как и «творог 200 г в 8 и в 11». Поровну не делится или разов не столько — null */
   var LEADV='(?:(?:[⊙≈]|(?:вы|по)?пил[аи]?|(?:съ|по)?ел[аи]?|был[аои]?|сегодня|вчера|я|еще)\\s+)*';
-  function share(text,n){
+  function share(text,n,whole){
     var t=text.replace(/^по\s+/,''), m;
     if(t!==text) return t;
     t=t.replace(/^(?:я )?(?:вы|по)?пил[аи]? (?=[а-я\d])/,'');                                       // «пил кофе» — кофе
     if(m=/^(.+?)\s+(?:(\d+)\s+раза?|(дважды)|трижды)$/.exec(t)) return (+m[2]||(m[3]?2:3))===n?m[1]:null;
-    if(m=new RegExp('^'+LEADV+'(\\d+)\\s+раза?\\s+(?=[а-я⊙])').exec(t)) return +m[1]===n?share(t.slice(m[0].length),n):null;
+    if(m=new RegExp('^'+LEADV+'(\\d+)\\s+раза?\\s+(?=[а-я⊙])').exec(t)) return +m[1]===n?share(t.slice(m[0].length),n,whole):null;
+    /* «литр воды: утром и вечером» — литр на весь день: по 500 мл */
+    if(whole&&(m=new RegExp('^('+LEADV+')(?:(\\d+(?:[.,]\\d+)?|полтора) )?(л|литр[а-я]*|кг|кило(?:грамм[а-я]*)?) (?=[а-я])').exec(t)))
+      return m[1]+Math.round((m[2]==='полтора'?1.5:m[2]?+m[2].replace(',','.'):1)*1000/n)+(/^л/.test(m[3])?' мл ':' г ')+t.slice(m[0].length);
     if(/[,]|\sи\s/.test(t)) return t;
     m=new RegExp('^('+LEADV+')(\\d+)(\\s+(?=[а-я]).*)$').exec(t)||/^([а-я][а-я ]*\s)(\d+)( шт(?:\s.*)?)$/.exec(t);
-    if(!m||+m[2]===1) return t;
+    if(!m||+m[2]===1||!whole&&/^ (?:г|гр|грамм[а-я]*|мл|миллилитр[а-я]*) /.test(m[3])) return t;
     return +m[2]%n===0?m[1]+(+m[2]/n)+m[3]:null;
   }
   /* «съел три яйца: два в 8 и одно в 11» — три на всё, а не ещё три; не сошлось — берём сказанное первым */
