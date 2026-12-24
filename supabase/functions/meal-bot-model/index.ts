@@ -25,7 +25,8 @@ import { KNOW_SCHEMA, knowInput, knowPath, knowResult, knowWhy, scrub } from "./
 
 const WEB_MODEL = MODELS.haiku; // поиск по нашему списку сайтов — только у Claude
 const KNOW_MODEL = MODELS.haiku; // инструкция know.ts проверена только на Haiku
-// Вопрос к базе — выбор из сотен карточек. На low Haiku отвечала сходу и ошибалась в 15 % случаев, с размышлением в 4 % (прогоны 24.12.2026)
+// Вопрос к базе — выбор из сотен карточек. На low Haiku часто решала сразу и ошиблась в 15 % (сервер, 24.12.2026, прежняя форма ответа).
+// Нужен ли medium новой форме, покажет прогон на сервере: у помощников low и medium дали поровну (25.12.2026)
 type Effort = "low" | "medium" | "high";
 const KNOW_EFFORT: Effort = "medium";
 const MAX_TOKENS = 4000; // вместе с размышлением: с прежними 1200 ответ мог бы оборваться
