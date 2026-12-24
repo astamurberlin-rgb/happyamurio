@@ -688,17 +688,26 @@
       DayChatText.diary(todayISO(), text, {ask, bubble, button});
     }}, {name:'Нет', run:() => bubble('Фраза осталась в чате.')}]);
   }
+  const PART = /\s*[,;.]\s+/u, MORE_SAID = /^(?:а|и|но|да|ещё|еще)(?:\s+(?:ещё|еще))?\s+/iu;
+  // «Да, и выпил кофе», «нет, выпил кофе» на вопрос с кнопками: сначала ответ на него, потом названное дальше. Раньше «да» терялось.
+  function yesAnd(prior, answer) {
+    const names = prior.map(o => o.name), [head, ...tail] = answer.split(PART), rest = tail.join(', ').replace(MORE_SAID, '');
+    // Вопрос, где ждут название или выбор, — только если на нём есть кнопка «Да».
+    if (!rest || !/^(?:да|ага|угу|верно|точно|нет|не надо)$/iu.test(head) || ((prior.reply || prior.flow) && !names.includes('Да'))) return false;
+    const n = DayLive.yesNo(answer, names, prior.prompt) === null && readable(rest) ? DayLive.yesNo(head, names, prior.prompt) : null;
+    // «Создать новую отметку» спросит название — остальное попало бы туда.
+    if (!Number.isInteger(n) || !/^(?:да(?:$|[\s,])|нет|не |отметить$|записать$|пропустить$|создать «)/iu.test(names[n])) return false;
+    accept(prior, () => { prior[n].run(); }); submit(rest, null, false, SHOWN); return true;
+  }
   // Ответ на вопрос о шкале. «Не знаю» — кнопка «Пропустить».
   function levelSaid(prior, answer) {
     const said = levelOf(prior.level.metric, answer);
     if (!said) {
       // «Бодро, тревога слегка», «четыре, выпил кофе»: первая часть — ответ, остальное — своя фраза. Раньше терялось и то и другое.
-      const parts = answer.split(/\s*[,;.]\s+/u), restOf = i => parts.slice(i).join(', ').replace(/^(?:а|и|но|да|ещё|еще)(?:\s+(?:ещё|еще))?\s+/iu, '');
+      const parts = answer.split(PART), restOf = i => parts.slice(i).join(', ').replace(MORE_SAID, '');
       // «Нет, тревога слегка» на вопрос об энергии — не поправка, а другая отметка.
       if (parts.length > 1 && /^(?:нет|не то|не это|не надо)$/iu.test(parts[0]) && readable(restOf(1))) { submit(restOf(1), null, false, SHOWN); return true; }
-      // «Да, и выпил кофе»: сначала само «да».
-      const yes = parts.length > 1 && /^(?:да|ага|угу|верно|точно)$/iu.test(parts[0]) && readable(restOf(1)) ? DayLive.yesNo(parts[0], prior.map(o => o.name), prior.prompt) : null;
-      if (Number.isInteger(yes)) { accept(prior, () => { prior[yes].run(); }); submit(restOf(1), null, false, SHOWN); return true; }
+      if (yesAnd(prior, answer)) return true;
       for (let i = 1; i < parts.length; i++) {
         const text = parts.slice(0, i).join(', '), head = levelOf(prior.level.metric, text), rest = restOf(i);
         if (!head || head === 'skip') continue;
@@ -5329,8 +5338,16 @@
     offTopic(kind) { const box = bubble(DayScaleWords.offTopic.say[kind]); if (kind === 'about') button(box, 'Примеры фраз', () => go('day-chat-rules')); },
     exportData:linksExport, toApp, neighbor:mealSport, isNeighbor:text => !!neighborRule(text),
     justSaved() { const own = lastOwn(); return own ? turn - own.dcOwn <= 2 : !!lastSaved && lastSaved.kind !== 'text' && turn - savedTurn <= 2 && fresh(lastSaved); }, removeLast,
-    saved:() => !!fresh(lastSaved), forget() { lastSaved = null; }, own:MORE_API.own,
+    saved:() => !!fresh(lastSaved), savedDay:() => fresh(lastSaved) && lastSaved.date || todayISO(), forget() { lastSaved = null; }, own:MORE_API.own,
     said:() => Array.from(thread.children).filter(n => String(n.className || '').includes('dc-mine')).at(-2)?.dcText || '',   // прошлая фраза человека
+    // «Записал?» о сне, практике и дневнике: их нет в списке отметок дня, повторяем сам ответ о записи («Сохранено · 30 ноября», «Сон 8 ч · …»).
+    savedSay() {
+      const all = Array.from(thread.children), mine = all.flatMap((n, i) => String(n.className || '').includes('dc-mine') ? [i] : []);
+      const box = all.slice((mine.at(-4) ?? -1) + 1, mine.at(-1)).filter(undoUnder).at(-1);
+      if (!box || box.dcSaved && box.dcSaved.kind !== 'text') return null;
+      const lines = Array.from(box.querySelectorAll('strong')).map(x => x.textContent), text = box.textContent, rows = lines.join('');
+      return [text.endsWith(rows) ? text.slice(0, text.length - rows.length) : text, ...lines].filter(Boolean).join('\n');
+    },
     // «Отмени» — та же кнопка «Отменить» под последней записью этого разговора. next — что сделать, когда запись снята.
     undoLast(prior, next = () => {}) {
       // Под записью может стоять ещё вопрос («Какой подъём?», «Что ещё отметим?»): ищем во всём последнем ответе бота.
@@ -5700,6 +5717,9 @@
     }
     let day = null;
     if (trouble) { linksCtx = null; sayHelp(answer); return; }
+    if (fromPerson && Array.isArray(prior) && !prior.links && !prior.level) {
+      try { if (yesAnd(prior, answer)) return; } catch (e) { bubble(e.message); return; }
+    }
     // Идёт диалог создания отметки: сначала ответ на его вопрос.
     if (!chosen && prior?.flow) {
       try { if (use(() => prior.reply(answer) || false)) return; } catch (e) { bubble(e.message); return; }
@@ -5722,7 +5742,7 @@
       try { if (levelFix(answer) || countFix(answer) || thingFix(answer)) return; } catch (e) { bubble(e.message); return; }
     }
     // «Да» и «нет» словами на вопрос с кнопками (карта ситуаций 194 и 196, 23.12.2026).
-    if (fromPerson && Array.isArray(prior) && !prior.links && !prior.reply && !prior.flow) {
+    if (fromPerson && Array.isArray(prior) && !prior.links && (!prior.reply && !prior.flow || prior.some(o => o.name === 'Да'))) {
       const n = DayLive.yesNo(answer, prior.map(o => o.name), prior.prompt);
       if (n === 'again') { LIVE_API.again(prior); return; }
       if (n !== null) { try { use(() => { prior[n].run(); }); } catch (e) { bubble(e.message); } return; }
