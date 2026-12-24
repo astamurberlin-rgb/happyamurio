@@ -25,6 +25,8 @@ TWICE = "ел у бабушки что-то вкусное, две одинак�
 FOREIGN = "ел у бабушки что-то вкусное с рыбой"   # из предложенного бот берёт «Хлеб, картофель», а его мера в каталоге — «slice»
 
 AT_NINE = "это я ещё до работы успела, часов в девять наверное"   # вес штуки назвал человек, Haiku меняет только время
+HONEY = "нет, с мёдом"   # после чая с сахаром: одного такого продукта в базе нет, запись меняется на чай и мёд
+NOWHERE = "нет, это была кракозябра"   # такого продукта нет совсем: прежняя запись остаётся
 
 
 def check(title, ok, detail=""):
@@ -68,6 +70,8 @@ def fn(route, request):
         res = {"kind": "food_log", "commands": [{"op": "add", "product": "картошка с селёдкой"}]}
     if body.get("text") == AT_NINE:
         res = {"kind": "correction", "commands": [{"op": "change", "target": body["records"][-1]["id"], "time": "09:00"}]}
+    if body.get("text") in (HONEY, NOWHERE):
+        res = {"meaning": "поправка", "kind": "food_log", "commands": [{"op": "change", "target": body["records"][-1]["id"], "product": "чай чёрный с мёдом" if body["text"] == HONEY else "кракозябра с мёдом"}]}
     if body.get("text") == NOFOOD:
         res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
     checked = {"checked": True} if body.get("text") == DANGER_FOOD and body.get("wrote") else {}
@@ -163,6 +167,20 @@ with sync_playwright() as p:
     say(page, AT_NINE)
     bananas = page.evaluate("()=>Object.values(DB.days).flatMap(d=>d.items||[]).filter(x=>/банан/i.test((FOODS[x.fid]||{}).n||'')).map(x=>[x.g,x.t])")
     check("два банана по 90 г, потом «в девять»: время другое, вес прежний", bananas == [[180, "09:00"]], [bananas, page.evaluate(LAST)[:300]])
+
+    # «чай с сахаром», потом «нет, с мёдом»: чай и ложка мёда вместо прежней записи, а не чашка мёда; отмена и неудача прежнюю запись не теряют
+    TEA = "()=>Object.values(DB.days).flatMap(d=>d.items||[]).map(x=>[(FOODS[x.fid]||{}).n||'',x.g]).filter(x=>/чай|мёд/i.test(x[0]))"
+    fresh(page)
+    say(page, "чай с сахаром")
+    tea = page.evaluate(TEA)
+    say(page, HONEY)
+    honey = page.evaluate(TEA)
+    check("чай с сахаром, потом «нет, с мёдом»: чай и ложка мёда", len(tea) == 1 and "сахар" in tea[0][0] and [x[1] for x in honey] == [200, 7] and "сахар" not in honey[0][0], [tea, honey, page.evaluate(LAST)[:300]])
+    page.evaluate("()=>{const b=[...document.querySelectorAll('button[data-bot^=\"undo:\"]')].filter(x=>x.textContent.trim()==='Отменить');b[b.length-1].click()}")
+    page.wait_for_timeout(500)
+    check("отмена замены: снова чай с сахаром", page.evaluate(TEA) == tea, page.evaluate(TEA))
+    say(page, NOWHERE)
+    check("замена на то, чего в базе нет: прежняя запись на месте", page.evaluate(TEA) == tea, [page.evaluate(TEA), page.evaluate(LAST)[:300]])
 
     # мера зарубежного каталога («slice») в словах правилам не знакома: пишем граммы, а не спрашиваем о продукте-заместителе
     fresh(page)
