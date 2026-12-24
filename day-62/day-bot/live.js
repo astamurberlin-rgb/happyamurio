@@ -1134,6 +1134,7 @@
       if (!saveNow()) throw Error('Не удалось сохранить.');
       renderDay();
     }}], 'Отменено · ' + ruDate(date) + ' · сон');
+    api.own(box, 'сон ' + date);
     return true;
   }
   const ownSleep = () => [...DB.metrics, ...(DB.counters || []), ...DayChatMarks.counters()].some(x => /(?:^|[^а-яё])с(?:он|на)(?![а-яё])/iu.test(x.t || ''));

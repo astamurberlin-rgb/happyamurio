@@ -306,10 +306,10 @@
     const drop = () => { const d = HappyCare.dayData(DB, date); d.practices = d.practices.filter(x => x.id !== p.id); };
     try { persist(); } catch (e) { drop(); throw e; }
     paint();
-    saved(api, 'Практика записана · ' + dateRu(date), p.time + ' · ' + p.name + ' · ' + num(p.minutes) + ' мин', () => {
+    api.own(saved(api, 'Практика записана · ' + dateRu(date), p.time + ' · ' + p.name + ' · ' + num(p.minutes) + ' мин', () => {
       if (!HappyCare.readDay(DB, date).practices.some(x => x.id === p.id)) throw Error('Практика уже удалена.');
       drop(); persist(); paint();
-    }, 'Отменено · ' + p.name);
+    }, 'Отменено · ' + p.name));
   }
   const partOf = t => { const h = +String(t).slice(0, 2); return h < 12 ? 'morning' : h < 18 ? 'day' : 'evening'; };
 
@@ -419,10 +419,10 @@
         for (let i = 0; i < a.count; i++) tapAdd(c.k);
         const after = total(), added = after - before;
         if (added <= 0) { api.bubble('Порция не добавилась. Проверь связь с Happy Meal в настройках.'); return; }
-        saved(api, 'Сохранено · ' + dateRu(date), c.t + ' +' + added + (c.mealPortion ? ' · порция ' + c.mealPortion : '') + ' · стало ' + after + ' · Happy Meal', () => {
+        api.own(saved(api, 'Сохранено · ' + dateRu(date), c.t + ' +' + added + (c.mealPortion ? ' · порция ' + c.mealPortion : '') + ' · стало ' + after + ' · Happy Meal', () => {
           if ((typeof curDate !== 'undefined' && curDate !== date) || total() !== after) throw Error('Счётчик уже изменился. Порция снимается кнопкой «−» на главной.');
           for (let i = 0; i < added; i++) tapUndo(c.k);
-        }, 'Отменено · ' + dateRu(date) + ' · ' + c.t);
+        }, 'Отменено · ' + dateRu(date) + ' · ' + c.t));
       });
     },
     d1_diary_find(a, api) {
@@ -503,10 +503,10 @@
       try { persist(); } catch (e) { drop(); throw e; }
       paint();
       const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], when = a.repeat === 'weekly' ? [1, 2, 3, 4, 5, 6, 0].filter(d => a.days.includes(d)).map(d => WD[d]).join(', ') : dateRu(date);
-      saved(api, 'Практика в расписании', plan.time + ' · ' + plan.name + ' · ' + minutes + ' мин · ' + when + (a.minutes == null ? ' · длительность по умолчанию' : ''), () => {
+      api.own(saved(api, 'Практика в расписании', plan.time + ' · ' + plan.name + ' · ' + minutes + ' мин · ' + when + (a.minutes == null ? ' · длительность по умолчанию' : ''), () => {
         if (!care().schedule.some(x => x.id === plan.id)) throw Error('Практика уже убрана из расписания.');
         drop(); persist(); paint();
-      }, 'Отменено · «' + plan.name + '» убрана из расписания');
+      }, 'Отменено · «' + plan.name + '» убрана из расписания'));
     },
     d1_mind_minutes(a, api) {
       const date = dayDate(a.day), mins = HappyCare.mindMinutes(DB, date), goal = HappyCare.mindGoal(care(), date);

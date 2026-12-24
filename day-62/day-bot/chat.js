@@ -987,7 +987,32 @@
     if (item.kind === 'time') return cntVal(entry, item.counter.k) === item.total;
     return item.kind === 'text';
   }
-  function removeLast() {
+  /* Сон, практику, порцию Meal помнит только «Отменить» под ответом (dcOwn — ход, на котором записал), в lastSaved их нет.
+     «Выпил кофе», «запиши практику…», «удали последнюю запись» снимало кофе, а после сна бот отвечал «Сегодня записей нет» (24.12.2026). */
+  const undoUnder = box => !box?.dcOptions || box.dcOptions.hidden ? null : Array.from(box.dcOptions.querySelectorAll('button')).find(b => b.className === 'dc-undo' && !b.disabled) || null;
+  const lineOf = box => Array.from(box?.querySelectorAll('strong') || []).map(x => x.textContent.replace(/ · (?:стало|всего) .*$/u, '')).join(', ');
+  const lastOwn = () => { const box = Array.from(thread.children).reverse().find(b => b.dcOwn ? undoUnder(b) : fresh(b.dcSaved)); return box?.dcOwn ? box : null; };
+  // Нажать «Отменить» за человека. say — что сказать, когда запись снята; next — что сделать потом.
+  function pressUndo(undo, box, say, next = () => {}) {
+    const told = () => { const ok = /^Отменено/u.test(box?.textContent || ''); if (ok) bubble(say); if (ok) next(); return ok; };
+    undo.click();
+    // Нажатие счётчика отменяется не сразу. Не вышло — кнопка сама скажет почему.
+    if (box && !told() && typeof MutationObserver !== 'undefined') {
+      const watch = new MutationObserver(() => { if (told()) watch.disconnect(); });
+      watch.observe(box, {childList:true, characterData:true, subtree:true});
+      setTimeout(() => watch.disconnect(), 5000);
+    }
+    return true;
+  }
+  // Снять такую запись целиком. «Встал в восемь» и «встал в девять» — одна ночь (dcKey): «удали» убирает её, а не возвращает прежние часы.
+  function dropOwn(own, say, next = () => {}) {
+    const same = Array.from(thread.children).filter(b => b === own || own.dcKey && b.dcKey === own.dcKey && undoUnder(b)), last = same.pop();
+    return pressUndo(undoUnder(last), last, say + ': ' + lineOf(last) + '.', () => { for (const b of same.reverse()) undoUnder(b)?.click(); next(); });
+  }
+  // quoted — запись из цитаты: снимаем именно её, что бы ни записали после.
+  function removeLast(quoted) {
+    const own = quoted ? null : lastOwn();
+    if (own) { dropOwn(own, DayLive.SAY.undone.replace(/\.$/u, '')); return; }
     const item = fresh(lastSaved) ? lastSaved : null;
     eraseItem(item);
     if (!item || item.kind === 'text') return;
@@ -1260,23 +1285,30 @@
     return amountFix(now);
   }
   /* «Выпил кофе» — «ой, это был чай»: кофе снимаем, а о чае спрашиваем или пишем обычным путём. Только сразу после записи (23.12.2026). */
-  function thingFix(answer) {
-    const {kind, counter, count, rows, said:minutes} = lastSaved || {}, name = counter?.t || (rows?.length === 1 ? rows[0].tag : ''), X = DayLive.wrongThing(saidWhole || answer);   // «ой» уже отрезано от начала фразы
+  /* Что эти слова значат для записи item: someone — чужое, снять; phrase — что записать вместо снятого, пусто — только снять. null — не поправка.
+     before — фраза, из которой запись вышла. */
+  function otherThing(item, answer, before) {
+    const {kind, counter, count, rows, said:minutes} = item || {}, name = counter?.t || (rows?.length === 1 ? rows[0].tag : ''), X = DayLive.wrongThing(saidWhole || answer);   // «ой» уже отрезано от начала фразы
     // «Ой, это не я, это жена»: чужое снимаем, что бы это ни было (карта ситуаций 220, 24.12.2026).
-    if (X?.other) return !!fresh(lastSaved) && lastSaved.kind !== 'text' && turn - savedTurn <= 1 && LIVE_API.undoLast(null, () => bubble(DayLive.SAY.someone));
-    if (!X || !name || !['tap', 'time', 'tags'].includes(kind) || !fresh(lastSaved) || turn - savedTurn > 1) return false;
+    if (X?.other) return kind === 'text' ? null : {someone:true};
+    if (!X || !name || !['tap', 'time', 'tags'].includes(kind)) return null;
     // «Нет, не кофе», «нет, не гулял» — снимаем и ничего не спрашиваем.
     if (X.was && !X.now) {
       const same = nameScore(X.was, name) || kind === 'tags' && (DayTagSpeech.parse(X.was, DB.sections, DayChatMarks.current())?.groups || []).some(g => (g.choices || []).some(r => r.tag === name));
-      return same ? LIVE_API.undoLast(null) : false;
+      return same ? {phrase:''} : null;
     }
-    if (kind === 'tags' && X.was) return false;   // «не прогулка, а тренировка» у тегов — своя замена (tagMove)
+    if (kind === 'tags' && X.was) return null;   // «не прогулка, а тренировка» у тегов — своя замена (tagMove)
     const mine = ownMark(X.now) || ownMark(X.now + ' 2 часа'), sure = X.sure || DayLive.drink(X.now) && DayLive.drink(DaySpeech.clean(name).replace(/^(?:шот|чашка|стакан|кружка) /u, ''));
-    if (X.was ? !nameScore(X.was, name) : !sure && !mine) return false;
+    if (X.was ? !nameScore(X.was, name) : !sure && !mine) return null;
     // Слово из прошлой фразы остаётся: «выпил кофе» — «выпил чай».
-    const verb = DaySpeech.clean(LIVE_API.said()).split(' ').find(w => /^(?:вы|по|до|с)?(?:пил|пила|ел|ела|курил|курила)$/u.test(w)) || '';
-    const phrase = kind === 'tags' ? 'отметь ' + X.now : kind === 'time' && minutes ? X.now + ' ' + durRu(minutes) : [verb, X.now, mine && count > 1 ? count : ''].filter(Boolean).join(' ');
-    return LIVE_API.undoLast(null, () => submit(phrase, null, true));
+    const verb = DaySpeech.clean(before).split(' ').find(w => /^(?:вы|по|до|с)?(?:пил|пила|ел|ела|курил|курила)$/u.test(w)) || '';
+    // Запись была за другой день — новая встаёт туда же: «вчера выпил кофе», «ой, это был чай» — тоже вчера.
+    const day = item.date === MORE_API.day() ? '' : item.date === todayISO() ? 'сегодня ' : ruDate(item.date) + ' ';
+    return {phrase:day + (kind === 'tags' ? 'отметь ' + X.now : kind === 'time' && minutes ? X.now + ' ' + durRu(minutes) : [verb, X.now, mine && count > 1 ? count : ''].filter(Boolean).join(' '))};
+  }
+  function thingFix(answer) {
+    const own = lastOwn(), fix = own ? turn - own.dcOwn <= 1 && otherThing({kind:'own'}, answer, '') : fresh(lastSaved) && turn - savedTurn <= 1 && otherThing(lastSaved, answer, LIVE_API.said());
+    return fix ? LIVE_API.undoLast(null, () => { if (fix.someone) bubble(DayLive.SAY.someone); else if (fix.phrase) submit(fix.phrase, null, true); }) : false;
   }
   const HOUR_SAID = /(?<![а-яё])(?:во?|к|до|после|с|перед)\s+(?:\d|один|два|две|три|четыр|пят|шест|сем|вос[еь]м|девят|десят|одиннадцат|двенадцат|полдень|полночь|пол)|\d\s*(?:утра|вечера|ночи|дня)(?![а-яё])|(?<![а-яё])раза?\s+(?:больше|меньше)/iu;
   function numberFix(answer) {
@@ -5157,7 +5189,7 @@
   }
 
   /* MORE_API — функции чата для модулей day-bot/more-*.js (19.12.2026). Модули дописывают сюда строки вида MORE_API.имя = выражение; */
-  const MORE_API = {bubble, ask, button, undoButton, submit: raw => submit(raw, null, true),
+  const MORE_API = {bubble, ask, button, undoButton, submit: raw => submit(raw, null, true), own(box, key) { box.dcOwn = turn; box.dcKey = key; return box; },
     // День, в который пишет чат: страница, с которой он открыт, а «сегодня» словом — сегодня.
     day:(said = '') => DaySpeech.dateHints(said, DayScaleWords).includes('today') ? todayISO() : home?.date || todayISO(),
     // дорога (guide.js) идёт дальше без слов человека: прежний вопрос закрыт, его пилюли гаснут
@@ -5200,8 +5232,8 @@
     lastFact:() => lastFact && turn - lastFact.turn <= 2 ? lastFact.text : null, lastSources:() => lastFact && turn - lastFact.turn <= 2 ? lastFact.sources : null, turn:() => turn, phrase:() => phraseNo,
     offTopic(kind) { const box = bubble(DayScaleWords.offTopic.say[kind]); if (kind === 'about') button(box, 'Примеры фраз', () => go('day-chat-rules')); },
     exportData:linksExport, toApp, neighbor:mealSport, isNeighbor:text => !!neighborRule(text),
-    justSaved:() => !!lastSaved && lastSaved.kind !== 'text' && turn - savedTurn <= 2 && fresh(lastSaved), removeLast,
-    saved:() => !!fresh(lastSaved), forget() { lastSaved = null; },
+    justSaved() { const own = lastOwn(); return own ? turn - own.dcOwn <= 2 : !!lastSaved && lastSaved.kind !== 'text' && turn - savedTurn <= 2 && fresh(lastSaved); }, removeLast,
+    saved:() => !!fresh(lastSaved), forget() { lastSaved = null; }, own:MORE_API.own,
     said:() => Array.from(thread.children).filter(n => String(n.className || '').includes('dc-mine')).at(-2)?.dcText || '',   // прошлая фраза человека
     // «Отмени» — та же кнопка «Отменить» под последней записью этого разговора. next — что сделать, когда запись снята.
     undoLast(prior, next = () => {}) {
@@ -5212,18 +5244,10 @@
       const find = back => all.slice((mine.at(-1 - back) ?? -1) + 1, mine.at(-1)).filter(undoOf).at(-1);
       const near = find(1), group = near || (prior ? null : find(3)), undo = group && undoOf(group), box = group && (String(group.className).includes('dc-options') ? all[all.indexOf(group) - 1] : group);
       if (!undo) return false;
-      const what = Array.from(box?.querySelectorAll('strong') || []).map(x => x.textContent.replace(/ · (?:стало|всего) .*$/u, '')).join(', ');
+      const what = lineOf(box);
       // «Верни» после «убери»: отменяем само удаление, поэтому называем, что вернулось.
       const gone = /^(?:Удалено|Снято)/u.test(box?.textContent || '');
-      const told = () => { const ok = /^Отменено/u.test(box?.textContent || ''); if (ok) bubble(gone && what ? DayLive.SAY.back.replace('%s', what.replace(/ −\d+$/u, '')) : near || !what ? DayLive.SAY.undone : DayLive.SAY.undone.replace(/\.$/u, ': ' + what + '.')); if (ok) next(); return ok; };
-      undo.click();
-      // Нажатие счётчика отменяется не сразу. Не вышло — кнопка сама скажет почему.
-      if (box && !told() && typeof MutationObserver !== 'undefined') {
-        const watch = new MutationObserver(() => { if (told()) watch.disconnect(); });
-        watch.observe(box, {childList:true, characterData:true, subtree:true});
-        setTimeout(() => watch.disconnect(), 5000);
-      }
-      return true;
+      return pressUndo(undo, box, gone && what ? DayLive.SAY.back.replace('%s', what.replace(/ −\d+$/u, '')) : near || !what ? DayLive.SAY.undone : DayLive.SAY.undone.replace(/\.$/u, ': ' + what + '.'), next);
     },
     rest(text, whole) { const before = saidWhole; saidWhole = before || whole; try { submit(text, null, true); } finally { saidWhole = before; } },
     past:(answer, iso, run) => pastConfirm(answer, iso, run), pastDay:pastDayAsk, period:text => periodAsk(text, 'read'), compare:text => periodAsk(text, 'compare'), span:text => periodAsk(text),
@@ -5423,15 +5447,23 @@
     const place = erasing ? null : newPlace(item, answer);
     const amount = !erasing && !place && counted ? liveOn() && amountSaid(item, answer) || newAmount(item, answer) : null;
     const option = !erasing && !place && item.kind === 'marks' ? newOption(item, answer) : null;
-    if (!erasing && !place && !amount && !option) {
+    const phrases = Array.from(thread.children).filter(n => n.dcItems?.some(i => current(i) === item)).map(n => n.dcText);   // из каких слов эта запись
+    const thing = !erasing && !place && !amount && !option && liveOn() ? otherThing(item, answer, phrases.join(' ')) : null;
+    if (!erasing && !place && !amount && !option && !thing) {
       if (item.kind === 'tap' && state === 'ok') lastCounter = {key:item.counter.k, name:item.counter.t, date:item.date, owner:DayData.account.current()?.uid};   // «ещё один» — к счётчику из цитаты
       return false;
     }
     if (state !== 'ok') { bubble(state === 'gone' ? W.gone : W.changed); return true; }
-    if (erasing) { lastSaved = noted = item; removeLast(); return true; }
+    if (erasing) { lastSaved = noted = item; removeLast(item); return true; }
     if (place && item.kind === 'text') { openDiary(bubble('Запись дневника переносится в самом дневнике.')); return true; }
     if (place) { lastSaved = noted = item; moveItem(item, place).catch(e => bubble(e.message + ' Ничего не изменил.')); return true; }
     if (amount) { lastSaved = noted = item; return amountFix(amount); }
+    if (thing) {
+      lastSaved = noted = item; removeLast(item);
+      if (thing.someone) bubble(DayLive.SAY.someone);
+      else if (thing.phrase) { submit(thing.phrase, null, true); if (lastSaved !== item) item.next = lastSaved; }
+      return true;
+    }
     const {mark, option:to} = option;
     if (!to) { bubble('У шкалы «' + mark.metric.t + '» такого деления нет: ' + option.all.map(o => o.label).join(', ') + '. Ничего не изменил.'); return true; }
     if (to.value === mark.value) { bubble('Уже так и отмечено · ' + linesOf(item).join(', ')); return true; }
@@ -5454,7 +5486,17 @@
       return true;
     }
     if (box.dcAsk && box.dcAsk.some(o => DaySpeech.clean(o.name) === spoken) || box.dcAsk && number) { bubble(W.closed); return true; }
-    if (number || bare || newPlace({date:todayISO()}, answer)) { bubble(W.none); return true; }
+    const moved = !bare && newPlace({date:todayISO()}, answer);
+    // Сон, практика, порция Meal: такую запись снимает её «Отменить», поправить ответом нельзя — так и говорим.
+    const isMine = n => String(n.className || '').includes('dc-mine'), all = Array.from(thread.children), at = all.indexOf(box), next = all.findIndex((n, i) => i > at && isMine(n));
+    const own = liveOn() && (isMine(box) ? all.slice(at + 1, next < 0 ? all.length : next) : [box]).find(b => b.dcOwn && undoUnder(b));
+    if (own) {
+      const someone = otherThing({kind:'own'}, answer, '')?.someone;
+      if (bare && /(?:^| )отмени(?:ть)?(?: |$)/u.test(spoken)) return pressUndo(undoUnder(own), own, 'Отменил: ' + lineOf(own) + '.');
+      if (someone || bare && !DayScaleWords.erase.move.some(v => DaySpeech.has(spoken, v))) return dropOwn(own, 'Отменил', () => { if (someone) bubble(DayLive.SAY.someone); });
+      if (number || moved) { bubble(W.whole); return true; }
+    }
+    if (number || bare || moved) { bubble(W.none); return true; }
     return false;
   }
   function submit(text, chosen = null, again = false, from = null) {
