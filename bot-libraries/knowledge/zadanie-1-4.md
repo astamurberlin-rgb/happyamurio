@@ -6,8 +6,8 @@
 
 Ветка `claude/project-thread-a0silh`. В ней уже лежат:
 
-- общая сборка Meal (`claude/project-thread-ibgi2a`, `91d97f4b`);
-- исправления ботов Day, Meal и Sport (`claude/project-thread-938m3h`, `31ff25f8`, запрос 94): что в них меняется, описано там под номерами Д1–Д12 и С1–С13;
+- общая сборка Meal (`claude/project-thread-ibgi2a`, `7dc9a5e6`);
+- исправления ботов Day, Meal и Sport (`claude/project-thread-938m3h`, `1d2f8c71`, запрос 94): что в них меняется, описано там под номерами Д1–Д12 и С1–С13;
 - база 1.4 и все правки её поиска;
 - правило «сначала база» для Day и Sport.
 
@@ -88,7 +88,7 @@ node scripts/check-shared.mjs
 | --- | --- |
 | `bot-libraries/knowledge/knowledge-ru.json`, `shared/happy-knowledge-ru.js` | сами ответы, источники и слова, по которым их находят; пометка `aid` — первая помощь |
 | `bot-libraries/knowledge/search-ru.json` | 2 099 живых вопросов и карточка, которую должен найти телефон |
-| `shared/happy-knowledge.js`, `shared/happy-know.js` | вопросы от себя находят справку; «за полчаса до сна» — то же, что «перед сном»; запись в той же фразе важнее вопроса; сколько принимать лекарств и добавок, решает врач; вопрос о больном или ребёнке не открывает норму здорового взрослого; `HappyKnow.first` — вопрос, записанный в базе слово в слово, со знаком «?» и без него |
+| `shared/happy-knowledge.js`, `shared/happy-know.js` | вопросы от себя находят справку; «за полчаса до сна» — то же, что «перед сном»; запись в той же фразе важнее вопроса; сколько принимать лекарств и добавок, решает врач; вопрос о больном или ребёнке не открывает норму здорового взрослого; `HappyKnow.first` — вопрос, записанный в базе слово в слово, со знаком «?» и без него, а для Sport и рассказ |
 | `day-62/day-bot/chat.js` | сначала ответ базы, потом правила Day (`baseFirst`); «Связи» говорят только о паре, которая есть в записях |
 | `sport-46/sport/src/bot-chat.js`, `sport-46/sport/bot/commands-s15.js` | сначала ответ базы, потом команды Sport: и на вопрос, и на рассказ («болит голень после бега»); своё остаётся за Sport (`ownShow`, `ownStory`) |
 | `sport-46/sport/bot/commands-s12.js` | о тренировке при высоком давлении и беременности — справка из базы вместо «справки у меня нет» |
@@ -125,15 +125,15 @@ node scripts/check-shared.mjs
 | `node bot-libraries/knowledge/haiku/check-server.mjs` | 20 из 20 |
 | `node bot-libraries/skills/bystraya-zapis/check-server.mjs` | 11 из 11 |
 | `node meal-34/checks/check-bot-more.mjs` | 591 из 591 |
-| `node meal-34/checks/check-bot-live.mjs` | 637 из 637 |
+| `node meal-34/checks/check-bot-live.mjs` | 716 из 716 |
 | `node --test day-62/tests/*.test.cjs` | 178 без ошибок |
-| `node day-62/tests/day-bot/replay.mjs --offtopic` | 46 из 46 |
+| `node day-62/tests/day-bot/replay.mjs --offtopic`, `--live` | 46 из 46, 251 из 251 |
 | `node sport-46/sport/scripts/check-sport-bot.mjs`, `check-sport-commands.mjs`, `check-sport-dialogs.mjs` | ошибок 0; команд 1 507, бесед 370 |
 | `node scripts/check-shared.mjs` | 0 ошибок, 4 известных расхождения |
 | `bash scripts/browser/run.sh day_chat day_links day_guide day_sections day_keyboard sport_chat` | везде PASS |
 | `TZ=Europe/Moscow python3 scripts/browser/meal_bot.py` | как в общем задании, новых ошибок нет |
 
-Полный набор сценариев Meal без браузера, 5 848 штук, четверть часа: `bash /mnt/project-files/baza-znaniy/progon-node/zapusk.sh КОПИЯ`. Что не сошлось, перегнать по одному: продукт, записанный раньше в том же прогоне, находится первым. Десять не сходятся и на общей сборке без базы: `Кс-рассказ-хинкали`, `Кс-две-замена-день`, `Кс-две-анекдот-день`, `Кс-мое-бад-вопрос`, `Кс1-223-мое-рядом`, `Кз04`, `Кз86`, `Чк-горячая-вода-разморозка`, `Чк-булгур-как-гречку`, `Чк-сел-встал`.
+Полный набор сценариев Meal без браузера, 6 013 штук, четверть часа: `bash /mnt/project-files/baza-znaniy/progon-node/zapusk.sh КОПИЯ`. 24.12.2026 он пройден на этой ветке целиком. Что не сошлось, перегнать по одному: продукт, записанный раньше в том же прогоне, находится первым. Двенадцать не сходятся и по одному, и на общей сборке без базы, поэтому базу из-за них не править. Семь названы в общем задании: `Кс-рассказ-хинкали`, `Кс-две-замена-день`, `Кс-две-анекдот-день`, `Кс-мое-бад-вопрос`, `Кс1-223-мое-рядом`, `Гт076`, `Ис69`. Пять ждут справочника готовки 1.9.10: `Кз04`, `Кз86`, `Чк-горячая-вода-разморозка`, `Чк-булгур-как-гречку`, `Чк-сел-встал`.
 
 ## Показать Астамуру
 
