@@ -14,6 +14,9 @@ const world=x=>({now:1170,last:x.last??null,meal:k=>({am:500,pm:810})[k]??null,d
 for(const x of D.clean) check('оговорки',x.said,plain(x.said),x.expect);
 /* «съел банан после того как проснулся в 10» — слова о сне и дороге уходят, их час остаётся у еды */
 for(const x of D.moment) check('когда ел',x.said,L.moment(x.said,numbers,t=>foods.test(t)),x.expect);
+/* «в двадцать один десять кофе», «без двадцати восемь», «около девяти» — время, а не количество (24.12.2026); ʰ — ближайший прошедший час */
+const prepare=vm.runInContext('MealSpeech.prepare',c);
+for(const x of D.clock) check('время словами',x.said,prepare(L.clean(L.moment(x.said,numbers,t=>foods.test(t)),numbers,19)).replace(/\s+/g,' ').trim(),x.expect);
 /* прогулка, сон и бег — не еда; их день, час и часть дня остаются у еды, названной следом */
 for(const x of D.days){ const r=L.aside(x.said,t=>foods.test(t),numbers); check('день и час',x.said,r&&{day:r.day,text:r.text},x.expect) }
 /* сорт: что разбирается вместо сказанного и каких сортов в базе нет */
