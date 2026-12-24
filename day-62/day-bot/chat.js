@@ -1655,6 +1655,9 @@
     // вопрос вне знаний: при модели страницы — к ней; без модели — прежний «Не понял вопрос» с примерами
     if (knowGap(original, true)) return true;
     if (adviceNone(original)) return true;
+    // Болезнь или лекарство названы, а справки нет («сколько ходить после инфаркта») — к врачу, как в Meal и Sport, а не «Не понял вопрос» (24.12.2026).
+    const K = window.HappyKnow;
+    if (ownRu && K && globalThis.HappyKnowledge?.health?.(original) && K.isQuestion(original, true) && !K.personal(original)) { linksCtx = null; globalThis.HappyKnowledge.miss(original, 'day'); ownLanguage(bubble(K.SAY.ru.doctor), original); return true; }
     const S = DayScaleWords.salvage, text = DaySpeech.clean(original);
     if (!/\?\s*$/u.test(original.trim()) && !S.question.test(text)) return false;
     const metric = DB.metrics[0], time = (DB.counters || [])[0], tag = [...DB.sections].flatMap(s => s.tags || [])[0];
