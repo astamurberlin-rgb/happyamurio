@@ -736,7 +736,10 @@
     if (list.length < 2 || list.length > 8 || /\?/.test(raw)) return null;
     const fix = list.filter(x => FIX.test(bare(x))), near = list.filter(x => NEIGHBOR.test(bare(x)));
     if (fix.length === 1 && list.length === 2) return {kind:'parts', fix:fix[0], other:list.find(x => x !== fix[0])};
-    if (near.length && near.length < list.length) return {kind:'parts', near, own:list.filter(x => !near.includes(x)).join(', ')};
+    const own = list.filter(x => !near.includes(x)).join(', '), kb = globalThis.HappyKnowledge;
+    // «Съел вечером суши и утром плюс полтора кило, как такое может быть» — один вопрос с готовой справкой, а не еда и запись (24.12.2026).
+    if (kb?.exact?.(raw) && !kb.find(own)) return null;
+    if (near.length && near.length < list.length) return {kind:'parts', near, own};
     return null;
   }
   /* «гулял сорок минут»: тег «Прогулка» есть, а минуты он не хранит. what — фраза без времени */

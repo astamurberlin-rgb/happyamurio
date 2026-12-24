@@ -1651,6 +1651,8 @@
     const J = window.HappyJournal, today = todayISO();
     if (!J || typeof J.again !== 'function' || DayChatText.isCommand(original) || WRITES.test(original)) return false;
     const near = lastJournal && turn - lastJournal.turn <= 2 && !(liveMemo.own?.turn > lastJournal.turn) ? J.again(lastJournal.text, original, 'day', today) : null;
+    // «Какие добавки нельзя пить вместе», «какие тренировки снимают стресс» — вопрос, на который есть справка, а не о записях (24.12.2026).
+    if (!near && window.HappyKnow && !window.HappyKnow.personal(original) && globalThis.HappyKnowledge?.find?.(original)) return false;
     const text = near || original, q = J.topicOf(text, 'day', today);
     if (!q || q.topic === 'all' || early && !near && (q.topic !== 'sport' || [...(DB.counters || []), ...DayChatMarks.counters()].some(c => TRAINING.test(DaySpeech.clean(c.t))))) return false;
     // «Какая сегодня тренировка» — и план из Sport, это умеет d1; день недели и дату он не узнаёт.
