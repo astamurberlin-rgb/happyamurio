@@ -6770,7 +6770,7 @@ var MealBot=(function(){
        (Д153-01, «банан съел…» — запись), 23.12.2026. В ORIG знака вопроса уже нет, поэтому «недосып мешает похудению?» узнаём по asked. Вопрос без знака,
        как его слышит диктовка («панические атаки что делать», «норма сна для взрослого»), — когда еды во фразе нет: записывать нечего */
     var kr=m.kind!=='photo'&&!m.inbox&&!m.comp?!m.haiku&&!m.part&&m.heard&&knowRule(m.heard)||knowRule(ORIG.trim()+(asked?'?':''),m.haiku):'';   // «как недосып влияет на аппетит» — знания правил с источниками (shared/happy-know.js, 21.12.2026)
-    if(kr&&!m.haiku&&!asked&&!HappyKnow.isQuestion(ORIG.trim(),true)&&(EATEN||namesFood(ORIG)&&!asksIn(ORIG))) kr=knowDrop();
+    if(kr&&!m.haiku&&!asked&&!HappyKnow.isQuestion(ORIG.trim(),true)&&!HappyKnowledge.topicAsk(ORIG.trim(),true)&&(EATEN||namesFood(ORIG)&&!asksIn(ORIG))) kr=knowDrop();   // «кофе после обеда мешает спать» — не чашка кофе в дневник (24.12.2026)
     /* «что ты умеешь», «куда записать вес» — справка о приложении. Есть и карточка базы — справка отвечает только на «как, где, куда сделать»:
        «что можно пить в окне голодания?» — не о настройке фастинга */
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped&&(!kr||HOWTO.test(ORIG))){ var hp1=appHelp(m.text); if(hp1){ var kf=m.haiku?'':fastKnow(ORIG.trim()); if(kf){ S.final=m.id; return kf } if(kr) knowDrop(); return hp1+(S.pend.length?askHTML(S):'') } }

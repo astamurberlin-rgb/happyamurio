@@ -16,6 +16,26 @@
   // «Когда идти к психологу», «когда давать ребёнку арахис»: неопределённая форма сразу после «когда» в начале фразы. «Когда спать ложусь», «когда есть хочется» — рассказ.
   // Так же «что»: «что положить в аптечку», «что надеть на пробежку».
   const WHEN = /^ (?:а |и |ну )?(?:когда|что) (?:лучше |можно |нужно |надо |пора )?(?!(?:опять|пять|шесть|девять|десять|есть|пить|спать|мать|дочь|ночь|часть) )[а-я]{2,}(?:ть|ти|чь|ться|тись) (?!(?:не|хо[чт]|лож|сад|ид|пош|нач|ста[лн]|над[оа]|буд)[а-я]*)/u;
+  // «Первая помощь при ожоге», «польза гречки», «причины изжоги», «кофе: польза и вред» — вопрос без вопросительного слова (24.12.2026).
+  // «Польза от прогулки заметна», «средство от кашля принял» — рассказ. Заголовок перед списком еды — запись: «продукты для завтрака: яйца, хлеб»,
+  // «средство от изжоги стакан молока», поэтому за словом-заголовком идёт только само название: «боли в спине», «роста мышц», «волос и ногтей».
+  const AID = / перв(?:ая|ую|ой) помощь (?:$|(?:при|если|когда|после|от|для|утоп\S*|пострада\S*) )/u;
+  const PAIR = /^ (?:\S+ ){1,3}(?:польза (?:и|или) вред|вред (?:и|или) польза) $|^ \S+ (?:польза|вред) $/u;
+  const LIST = /[:;,\n]|\s[—–-]\s/u;
+  const ADJ = '(?:[а-я]+(?:ого|его|ой|ом|ем|ых|их) |хорошей |лучшей )?';
+  const NAME = ADJ + '\\S+ (?:(?:в|во|на|при|после|у|по|перед|от|до|из|изо) ' + ADJ + '\\S+ )?(?:\\d (?:типа|степени|стадии) )?', PAIRED = '\\S+ и \\S+ ';
+  const NOUN_ASK = new RegExp('^ (?:а |и |ну )?(?:какие |какая |какой |какое )?(?:(?:польза|вред) (?:\\S+ ){1,5}$'
+    + '|(?:причины|последствия|способы|советы|лечение|профилактика|упражнения при) (?:' + PAIRED + '|(?:\\S+ )?' + NAME + ')$'
+    + '|(?:диета|питание|рацион|еда|продукты|средств[оа]) (?:при|для|от) (?:(?:роста|набора|снижения|повышения|укрепления|здоровья|улучшения|работы) )?(?:' + PAIRED + '|' + NAME + ')$'
+    + '|влияние (?:\\S+ ){1,4}на (?:\\S+ ){1,3}$)', 'u');
+  const TOLD = /(?:^| )(?:есть|вижу|чувству\S*|замет\S*|понятн\S*|помогл\S*|[а-я]+(?:аю|яю|ую|ею))(?= )/u;
+  // «Кофе после обеда мешает спать», «зелёный чай ускоряет обмен веществ»: для Meal это не запись еды — спрашивают, правда ли это (claims).
+  const CLAIM = /^ (?:\S+ ){1,5}(?:мешает|мешают|помогает|помогают|вызывает|вызывают|ускоряет|замедляет|сжигает|задерживает|портит|портят|вредит|вредят) (?=\S)/u;
+  const topicAsk = (raw, claims) => {
+    const t = norm(raw);
+    return AID.test(t) || (PAIR.test(t) || !LIST.test(String(raw).trim()) && (NOUN_ASK.test(t) || claims && CLAIM.test(t)))
+      && !FACT.test(t) && !RATED.test(t) && !PAST.test(t) && !TOLD.test(t) && !OWN.test(t) && !SCOPE.test(t);
+  };
   // Вопрос о своих записях («сколько я спал за неделю?») — это дело приложения, не базы знаний.
   const OWN = / (?:я|мне|меня|мной|мой|моя|мое|мое|мои|моих|моим|моему|моем|моей|моего|мою|у меня) /u;
   const OWN_DATA = / (?:сегодня|вчера|позавчера|за неделю|за месяц|за день|за вчера|на этой неделе|на прошлой неделе|сделал|сделала|отметил|отметила|записал|записала|было ли|были ли|был ли|сколько раз я|сколько я|что я|когда я|покажи|сравни)/u;
@@ -274,7 +294,7 @@
   const isQuestion = raw => {
     if (/\?\s*$/u.test(String(raw || '').trim())) return true;
     const all = norm(raw), t = all.replace(LIKE, '').replace(TO_ME, ''), said = FACT.test(t) || RATED.test(t) ? t.replace(SOFT, '') : t;
-    return ASK.test(said) || WHEN.test(said) || / (?:можно|стоит) мне /u.test(said) || MAY_I.test(said) && !/ (?:сказал|говор|разреш|счита|слышал|чита|пишут|дума|зна|оказ)/u.test(said) || (WEAK.test(said) && !PAST.test(all));
+    return ASK.test(said) || WHEN.test(said) || topicAsk(raw) || / (?:можно|стоит) мне /u.test(said) || MAY_I.test(said) && !/ (?:сказал|говор|разреш|счита|слышал|чита|пишут|дума|зна|оказ)/u.test(said) || (WEAK.test(said) && !PAST.test(all));
   };
   // Вопрос о записях за срок («сколько кофе за неделю», «как часто была тренировка в этом месяце») и команды боту.
   const SCOPE = / (?:как прош(?:ел|ла|ло|ли)|сегодня|сегодняшн\S*|вчера|позавчера|за неделю|за месяц|за год|за день|за выходные|в этом месяце|в прошлом месяце|на этой неделе|на прошлой неделе|за последн\S*|за \d+|за (?:два|две|три|четыре|пять|шесть|несколько|пару|полгода|полтора)|с первого|с начала|изменил\S*|разница (?:в|с|между)|на сч[её]тчике|с \d|по \d+ (?:янв|фев|мар|апр|ма[йя]|июн|июл|авг|сен|окт|ноя|дек)\S*|в (?:январе|феврале|марте|апреле|мае|июне|июле|августе|сентябре|октябре|ноябре|декабре)|в понедельник|во вторник|в среду|в четверг|в пятницу|в субботу|в воскресенье|был|была|было|были|отмечал\S*|записан\S*) /u;
@@ -323,14 +343,30 @@
     if (e && mine(text) && (RATED.test(text) || FACT.test(text) && !e.med && !/ (?:лишн\S*|много|больше|слишком) (?!\S+ \d)/u.test(text))) return null;
     return aside(e, text) ? null : e;
   }
+  // «Как сахар влияет на зубы»: справка о сахаре и настроении — не ответ, и «как погода влияет на кожу» — не вопрос о еде для кожи. Карточка отвечает, если знает
+  // и то, что влияет, и то, на что: слово есть в её воротах или тексте, или там слово из той же группы базы («вес» и «похудеть»).
+  // «На организм», «на здоровье», «на самочувствие» — вопрос обо всём сразу. Названа болезнь — отвечает «к врачу», как и раньше (24.12.2026).
+  const EFFECT = /^ ((?:\S+ )*?)(?:влия\S*|действу\S*|сказыва\S*|отража\S*) ((?:\S+ )*?)на ((?:\S+ ){1,3})$/u;
+  const TURNED = /^ (?:а |и |ну )?как на ((?:\S+ ){1,3}?)(?:влия\S*|действу\S*|сказыва\S*|отража\S*) ((?:\S+ ){1,3})$/u, WHOLE = /^(?:организм|здоров|самочувств|человек|тел[оа]$|жизн|состояни|нас$|меня$)/u;
+  const ASKING = /^(?:как|что|чем|правда|верно|может|могут|ли|насколько|сильно|плохо|хорошо|вообще|скажи|расскажи|объясни|интересно|почему|зачем|какие|какой|какая|какое)$/u;
+  const effect = text => { const m = text.match(EFFECT), t = text.match(TURNED); return !m && !t ? [] : (t ? [t[2], t[1]] : [m[1] + m[2], m[3]]).map(x => tokens(x).filter(w => w.length > 2 && !ASKING.test(w))).filter(x => x.length && !x.some(w => WHOLE.test(w))); };
+  let ABOUT = null;
+  function about(e, words) {
+    if (!ABOUT || ABOUT.E !== D().E) ABOUT = {E: D().E, of: new Map()};
+    if (!ABOUT.of.has(e)) ABOUT.of.set(e, norm([e.q, ...(e.x || []), e.a || ''].join(' ')));
+    const text = ABOUT.of.get(e), list = tokens(text), G = D().G, near = Object.keys(G).filter(g => !/^(?:ILL|DRUGS|MEDS|APP|KID|PREG|NURSING)/.test(g));
+    const root = w => w.length > 3 ? list.some(x => x.startsWith(w.slice(0, Math.min(5, w.length - 1)))) : list.includes(w);
+    return words.some(w => e.need.some(g => group(g, ' ' + w + ' ', [w])) || root(w) || near.some(g => G[g].some(t => term(t, ' ' + w + ' ', [w])) && G[g].some(t => term(t, text, list))));
+  }
   function search(raw, text = norm(raw), list = tokens(text), whole = '') {
-    const own = stems(raw), I = index(), said = tokens(whole), barred = new Set(whole ? D().E.filter(e => e.not && group(e.not, whole, said)) : []);
+    const own = stems(raw), I = index(), said = tokens(whole), sides = health(raw) ? [] : effect(text), barred = new Set(whole ? D().E.filter(e => e.not && group(e.not, whole, said)) : []);
     let best = null, top = -1;
     for (const e of D().E) {
       if (!e.need.length) continue;
       if (barred.has(e) || e.not && group(e.not, text, list)) continue; // тревога и боль в сердце: про дыхание тут не отвечаем
       // Только при всех воротах (24.12.2026): по части ворот «сколько калорий сжигает скакалка» попадало в расход во сне, а «отмени последний подход?» — в тошноту.
       if (!e.need.every(g => group(g, text, list))) continue;
+      if (!sides.every(words => about(e, words))) continue;
       let sim = 0; for (const s of own) if (I.docs.get(e.id).has(s)) sim += I.idf(s);
       if (sim < MIN_ANY) continue;   // мало общих слов с вопросом и примерами — лучше честное «не знаю», чем соседний ответ
       const also = (e.also || []).filter(g => group(g, text, list)).length;
@@ -495,5 +531,5 @@
   // Вопрос о знаниях, похожий на запись («как недосып влияет на подходы?»): записывать нельзя, это вопрос.
   const knowledgeAsk = raw => isQuestion(raw) && !ownData(norm(raw)) && (/\?\s*$/u.test(String(raw).trim()) || STRONG.test(norm(raw)) || / (?:как|почему|зачем|сколько нужно|что лучше) /u.test(norm(raw)));
 
-  root.HappyKnowledge = {answer, card, top, near, titles, adultOnly, forCase, advice, health, sure, whence, forget, find, exact, crisis, acute, selfHarm, direct, miss, misses, useStore, LEGACY_MISS_KEY: MISS_KEY, isQuestion, knowledgeAsk, emergency, version: () => D().v};
+  root.HappyKnowledge = {answer, card, top, near, titles, adultOnly, forCase, advice, health, sure, whence, forget, find, exact, crisis, acute, selfHarm, direct, miss, misses, useStore, LEGACY_MISS_KEY: MISS_KEY, isQuestion, topicAsk, knowledgeAsk, emergency, version: () => D().v};
 })(typeof window !== 'undefined' ? window : globalThis);
