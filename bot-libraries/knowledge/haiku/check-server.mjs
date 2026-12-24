@@ -27,7 +27,7 @@ const post = async (body, headers = { authorization: 'Bearer t' }) => {
   return { s: r.status, j: await r.json(), rpc: (n) => calls.filter((c) => c.url.endsWith('/rpc/' + n)).map((c) => c.body.p ?? c.body), model: calls.find((c) => c.url.includes('anthropic'))?.body };
 };
 // Ответ модели на вопрос к базе и на поиск.
-const says = (o, db = {}) => { base = db; answer = { model: 'claude-haiku-5-5', stop_reason: 'end_turn', content: [{ type: 'text', text: typeof o === 'string' ? o : JSON.stringify({ do: 'card', card: 0, text: '', ask: '', near: 0, ...o }) }], usage: { input_tokens: 900, cache_read_input_tokens: 6000, output_tokens: 40 } }; };
+const says = (o, db = {}) => { base = db; answer = { model: 'claude-haiku-5-5', stop_reason: 'end_turn', content: [{ type: 'text', text: typeof o === 'string' ? o : JSON.stringify({ danger: false, ask: '', rule: 'нет', card: 0, fits: false, do: 'card', text: '', ...o }) }], usage: { input_tokens: 900, cache_read_input_tokens: 6000, output_tokens: 40 } }; };
 const finds = (db) => { base = { meal_web_searches_today: 0, ...db }; answer = { model: 'claude-haiku-5-5', stop_reason: 'end_turn', usage: { input_tokens: 3000, output_tokens: 80, server_tool_use: { web_search_requests: 1 } },
   content: [{ type: 'server_tool_use', name: 'web_search', input: { query: 'coffee teeth' } }, { type: 'text', text: 'Кофе окрашивает эмаль.', citations: [{ url: 'https://www.nhs.uk/x', title: 'NHS' }] }] }; };
 const know = (o = {}) => ({ mode: 'know', text: 'портит ли кофе зубы', now: '2026-12-23T10:00:00', via: 'chat', v: '1.2 · 22.12.2026', titles: TITLES, cards: [{ n: 10, a: 'До 400 мг.' }, { n: 2, a: 'Да.' }], ...o });
@@ -37,25 +37,41 @@ let ok = 0, bad = 0;
 const test = async (name, f) => { user = OWNER; try { await f(); ok++; } catch (e) { bad++; console.log('НЕТ  ' + name + '\n     ' + e.message); } };
 
 await test('карточка: решение уходит телефону, в журнал пробелов ничего', async () => {
-  says({ card: 11 }, { meal_haiku_log: 77 }); const r = await post(know());
+  says({ card: 11, fits: true }, { meal_haiku_log: 77 }); const r = await post(know());
   assert.equal(r.s, 200); assert.deepEqual(r.j.result, { do: 'card', card: 11, text: '', ask: '', near: 0 }); assert.equal(r.j.turn_id, 77); assert.equal(r.j.gap_id, null);
   assert.equal(r.rpc('amurio_gap_add').length, 0);
   const log = r.rpc('meal_haiku_log')[0]; assert.equal(log.kind, 'know'); assert.equal(log.reply, TITLES[10]); assert.ok(log.cost_usd > 0);
 });
 await test('запрос к модели: оглавление в кэшируемой инструкции, похожие карточки в сообщении', async () => {
-  says({ card: 11 }); const m = (await post(know())).model;
+  says({ card: 11, fits: true }); const m = (await post(know())).model;
   assert.deepEqual(m.system[0].cache_control, { type: 'ephemeral' }); assert.ok(m.system[0].text.endsWith(N + '. ' + TITLES[N - 1]));
   assert.equal(m.messages[0].content, `Вопрос: портит ли кофе зубы\nПохожие целиком:\n10. ${TITLES[9]} До 400 мг.\n2. ${TITLES[1]} Да.`);
   assert.deepEqual(m.thinking, { type: 'adaptive' }); assert.ok(m.max_tokens >= 4000);   // размышление входит в предел ответа: с прежними 400 ответ оборвался бы
-  assert.equal(m.output_config.format.schema.required.length, 5);
+  const s = m.output_config.format.schema; assert.deepEqual(s.required, Object.keys(s.properties));
+  // Модель пишет поля по порядку: решение стоит после того, что она увидела, иначе на малом размышлении она решает сходу.
+  assert.ok(s.required.indexOf('do') > Math.max(...['danger', 'rule', 'card', 'fits'].map((k) => s.required.indexOf(k))));
+});
+await test('«Поиск нашёл»: номер карточки уходит в запрос последней строкой, чужой номер отброшен', async () => {
+  says({ card: 11, fits: true }); assert.ok((await post(know({ found: 10 }))).model.messages[0].content.endsWith(' Да.\nПоиск нашёл: 10'));
+  for (const found of [0, -1, N + 1, 1.5, '10', null]) assert.ok(!(await post(know({ found }))).model.messages[0].content.includes('Поиск нашёл'), String(found));
+});
+await test('порядок пути держит сервер: опасность, ответ правил, карточка, остальное', async () => {
+  const way = async (o, b = {}) => { says({ ask: 'сколько спать', ...o }); return (await post(know(b))).j.result; }, rule = { rule: 'NHS советует … часов' };
+  const help = await way({ danger: true, card: 11, fits: true }); assert.deepEqual([help.do, help.card, help.ask], ['help', 0, '']);
+  assert.deepEqual(await way({ rule: 'об этом', card: 11, fits: true }, rule), { do: 'own', card: 0, text: '', ask: '', near: 0 });
+  assert.equal((await way({ rule: 'об этом', card: 11, fits: true })).card, 11);                     // правила молчали: «об этом» не о чем
+  assert.equal((await way({ rule: 'о другом', card: 11, fits: true, do: 'own' }, rule)).card, 11);
+  for (const no of ['doctor', 'fact', 'search', 'off']) assert.deepEqual(await way({ card: 11, fits: true, do: no }), { do: 'card', card: 11, text: '', ask: '', near: 0 }, no);
+  assert.deepEqual(await way({ card: 11, do: 'search' }), { do: 'search', card: 0, text: '', ask: 'сколько спать', near: 11 });
+  assert.deepEqual(await way({ rule: 'о другом', do: 'own' }, rule), { do: 'own', card: 0, text: '', ask: 'сколько спать', near: 0 });
 });
 await test('ответ правил и прошлый вопрос попадают в запрос', async () => {
-  says({ do: 'own' }); const r = await post(know({ rule: 'NHS советует … стаканов', previous: { text: 'можно кофе вечером', answer: 'За сколько часов до сна не пить кофе?', card: true } }));
+  says({ do: 'own', rule: 'об этом' }); const r = await post(know({ rule: 'NHS советует … стаканов', previous: { text: 'можно кофе вечером', answer: 'За сколько часов до сна не пить кофе?', card: true } }));
   assert.ok(r.model.messages[0].content.startsWith('До этого: «можно кофе вечером» → карточка «За сколько часов до сна не пить кофе?»\nВопрос: портит ли кофе зубы\nПравила ответили бы: NHS советует … стаканов\nПохожие целиком:'));
   assert.equal(r.j.gap_id, null);
 });
 await test('справка: текст показан и записан в журнал пробелов без аккаунта', async () => {
-  says({ do: 'fact', text: 'Это крупа из пшеницы.', ask: 'что такое булгур', near: 3 }, { amurio_gap_add: 5 }); const r = await post(know()), g = r.rpc('amurio_gap_add')[0];
+  says({ do: 'fact', text: 'Это крупа из пшеницы.', ask: 'что такое булгур', card: 3 }, { amurio_gap_add: 5 }); const r = await post(know()), g = r.rpc('amurio_gap_add')[0];
   assert.equal(r.j.result.text, 'Это крупа из пшеницы.'); assert.equal(r.j.gap_id, 5); assert.deepEqual(Object.keys(g).sort(), ['app', 'base', 'found', 'question', 'way', 'why']);
   assert.equal(g.way, 'fact'); assert.equal(g.why, `рядом карточка «${TITLES[2]}», но она о другом`); assert.ok(!JSON.stringify(g).includes(OWNER));
 });
@@ -74,7 +90,7 @@ await test('тревожная фраза: телефон покажет ном�
   assert.ok(!/легче|не хочет жить/.test(JSON.stringify(log)), JSON.stringify(log)); assert.ok(log.cost_usd > 0);
 });
 await test('негодный ответ: нет такой карточки, не JSON, чужое решение', async () => {
-  for (const a of [{ card: N + 1 }, { card: 0 }, { do: 'удали' }, 'не знаю']) {
+  for (const a of [{ card: N + 1, fits: true }, { card: 0 }, { do: 'удали' }, 'не знаю', 'null']) {
     says(a); const r = await post(know()); assert.equal(r.s, 200); assert.equal(r.j.ok, false); assert.equal(r.j.result, null); assert.equal(r.rpc('meal_haiku_log').length, 1); assert.equal(r.rpc('amurio_gap_add').length, 0);
   }
 });
@@ -87,7 +103,7 @@ await test('кривой запрос до модели не доходит', as
 });
 await test('база выросла до тысячи карточек: вопрос проходит', async () => {
   const titles = Array(1000).fill('Сколько спать перед утренней тренировкой в зале?');
-  says({ do: 'card', card: 1000 }); const r = await post(know({ titles, cards: [] })); assert.equal(r.s, 200); assert.equal(r.j.result.card, 1000);
+  says({ card: 1000, fits: true }); const r = await post(know({ titles, cards: [] })); assert.equal(r.s, 200); assert.equal(r.j.result.card, 1000);
 });
 await test('лишние карточки отброшены: больше пяти и чужие номера', async () => {
   says({ do: 'off', ask: 'x' }); const m = (await post(know({ cards: [...Array(9).keys()].map((i) => ({ n: i || 999, a: 'текст' + i })) }))).model.messages[0].content;
@@ -100,7 +116,7 @@ await test('модель недоступна или ответила ошибк
 await test('журнал сломался, а ответ всё равно есть', async () => {
   says({ do: 'search', ask: 'x' }, { meal_haiku_log: 'сбой', amurio_gap_add: 'сбой' }); const r = await post(know()); assert.equal(r.j.ok, true); assert.equal(r.j.turn_id, null); assert.equal(r.j.gap_id, null);
 });
-await test('чужой аккаунт не проходит', async () => { user = '00000000-0000-0000-0000-000000000000'; says({ card: 1 }); assert.equal((await post(know())).s, 401); });
+await test('чужой аккаунт не проходит', async () => { user = '00000000-0000-0000-0000-000000000000'; says({ card: 1, fits: true }); assert.equal((await post(know())).s, 401); });
 await test('поиск после вопроса к базе: найденное дописано в пробел, в журнале поисков только счёт', async () => {
   finds({ amurio_gap_found: true }); const r = await post(web('портит ли кофе зубы', { gap: { id: 5, v: '1.2', ask: 'портит ли кофе зубы' } })), log = r.rpc('meal_web_log')[0];
   assert.equal(r.j.answer, 'Кофе окрашивает эмаль.'); assert.equal(r.j.logged, true); assert.equal(r.rpc('amurio_gap_add').length, 0);

@@ -21,7 +21,7 @@
 // Claude со слов Астамура · 05.12.2026
 import { SCHEMA, SYSTEM } from "./prompt.ts";
 import { askModel, costUsd, MODELS, pickModel } from "./models.ts";
-import { KNOW_SCHEMA, knowInput, knowResult, knowWhy, scrub } from "./know.ts";
+import { KNOW_SCHEMA, knowInput, knowPath, knowResult, knowWhy, scrub } from "./know.ts";
 
 const WEB_MODEL = MODELS.haiku; // поиск по нашему списку сайтов — только у Claude
 const KNOW_MODEL = MODELS.haiku; // инструкция know.ts проверена только на Haiku
@@ -241,7 +241,7 @@ async function knowAnswer(b: any, reply: (d: unknown, s?: number) => Response) {
   if (!a.ok) return reply({ error: a.error, status: a.status, detail: a.detail ?? null, ms: a.ms }, 502);
   const cost = Number(costUsd(KNOW_MODEL, a.usage).toFixed(7));
   let result: ReturnType<typeof knowResult> = null;
-  try { result = knowResult(JSON.parse(a.text), q.titles.length); } catch { /* не JSON — телефон ответит как без Haiku */ }
+  try { result = knowResult(knowPath(JSON.parse(a.text), !!b.rule), q.titles.length); } catch { /* не JSON — телефон ответит как без Haiku */ }
   let turn_id: number | null = null;
   const alarm = result?.do === "help";   // тревожная фраза: в журнал идёт только счёт, слова человека — нет (решение 21.12.2026)
   if (callerId) {   // общий журнал разборов: отсюда считаются дневной предел и расход

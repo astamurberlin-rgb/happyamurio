@@ -567,6 +567,7 @@ async function knowTurn(chat,m,ctx,text,slot,rule){
   body={mode:'know',text:q,now:t,via:m.voice?'voice':'chat',v:B.version(),titles:all.map(function(e){return e.q}),
    cards:B.top(back?back.text+' '+q:q).map(function(x){var i=all.findIndex(function(e){return e.id===x.id});return {n:i+1,a:all[i].a||'Срочно: звонить в скорую.'}})};
  if(back)body.previous={text:back.text,answer:back.title||hushed(back.answer),card:!!back.title};
+ var hit=B.find(q,true);if(hit)body.found=all.findIndex(function(e){return e.id===hit.id})+1;   // карточка, у которой в вопросе нашлись все главные слова
  var away=!!rule&&ASIDE.test(plain(rule));
  if(rule&&!away)body.rule=ruleSays(rule);
  var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},KWAIT);
