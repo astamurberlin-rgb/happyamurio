@@ -19,7 +19,7 @@
 // Записи в запросе пронумерованы 1, 2, 3…, номера дневника подставляет сервер. До этого модель видела номер, обрезанный до 12 знаков,
 // и замок не находил запись ни для одной правки: исправить или удалить через Haiku было нельзя.
 // Claude со слов Астамура · 05.12.2026
-import { SCHEMA, SYSTEM } from "./prompt.ts";
+import { helpKind, SCHEMA, SYSTEM } from "./prompt.ts";
 import { askModel, costUsd, MODELS, pickModel } from "./models.ts";
 import { KNOW_SCHEMA, knowInput, knowResult, knowWhy, scrub } from "./know.ts";
 
@@ -243,12 +243,12 @@ async function knowAnswer(b: any, reply: (d: unknown, s?: number) => Response) {
   let result: ReturnType<typeof knowResult> = null;
   try { result = knowResult(JSON.parse(a.text), q.titles.length); } catch { /* не JSON — телефон ответит как без Haiku */ }
   let turn_id: number | null = null;
-  const alarm = result?.do === "help";   // тревожная фраза: в журнал идёт только счёт, слова человека — нет (решение 21.12.2026)
+  const alarm = result?.do === "help";   // тревожная фраза: в журнал идёт только счёт, ни слов человека, ни вида беды (решение 21.12.2026)
   if (callerId) {   // общий журнал разборов: отсюда считаются дневной предел и расход
     try {
       turn_id = Number(await rpc("meal_haiku_log", { p: {
         uid: callerId, via: b.via === "voice" ? "voice" : "chat", phrase: alarm ? "(тревожная фраза)" : clean(b.text, MAX_TEXT), local_time: clean(b.now, 40), pending: null,
-        kind: "know", commands: result ? [result] : [], reply: alarm ? "" : result?.do === "card" ? q.titles[result.card - 1] : result?.text || a.text.slice(0, 500),
+        kind: "know", commands: alarm ? [{ do: "help" }] : result ? [result] : [], reply: alarm ? "" : result?.do === "card" ? q.titles[result.card - 1] : result?.text || a.text.slice(0, 500),
         guarded: 0, cost_usd: cost, ms: a.ms, sent: alarm ? "" : q.message.slice(0, 6000),
       } })) || null;
     } catch { turn_id = null; }
@@ -496,12 +496,14 @@ Deno.serve(async (req) => {
   const cost = costUsd(spec, a.usage);
   let result = null;
   try { result = JSON.parse(text); } catch { /* ответ не по схеме — отдаём как есть для разбора */ }
+  const help = helpKind(result?.kind);
+  if (help) { result.kind = "help"; result.help = help; }   // какой из четырёх текстов помощи покажет телефон
   if (result) targets(result, b);
   if (result && !Array.isArray(b.talk)) plainSort(result);
   const model_commands = result && who === "trial" ? JSON.parse(JSON.stringify(result.commands ?? [])) : undefined;
   const guarded = result ? guard(result, b) : 0;
   let turn_id: number | null = null;
-  const alarm = result?.kind === "help";   // тревожная фраза: в журнал идёт только счёт, слова человека — нет, как в knowAnswer
+  const alarm = result?.kind === "help";   // тревожная фраза: в журнал идёт только счёт, ни слов человека, ни вида беды, как в knowAnswer
   if (callerId) {   // журнал разговоров (30 дней): фраза, разбор, ответ; итог присылает копия отдельно
     try {
       turn_id = Number(await rpc("meal_haiku_log", { p: {

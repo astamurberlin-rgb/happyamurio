@@ -4589,7 +4589,13 @@ var MealBot=(function(){
     return /(фастинг|голодани|голодать|голодаю)/.test(o)&&!/(включ|выключ|отключ|настро|постав|измен|помен|убр|убер|раздел|экран|приложен|напомин|уведомл|запис|запиш|отмет|останов|прерв|законч|(^|\s)(где|куда|мой|моё|мое|моего|у меня)(\s|$))/.test(o)?knowRule(t.replace(/[?\s]+$/,'')+'?'):'';
   }
   function knowDrop(){ if(window.HappyKnowledge&&HappyKnowledge.forget) HappyKnowledge.forget(); return '' }   // карточку не показали — «откуда это?» спрашивают не о ней
-  function knowCard(id){ return knowHTML(window.HappyKnow&&HappyKnow.card(id,'meal')) }   // карточка, которую выбрал Haiku
+  /* карточка, которую выбрал Haiku. Помощь ('crisis') выглядит так же, как от правил: help — вид беды, raw — слова человека, по ним под текстом
+     встают первые шаги (Астамур, «Да, номер и шаги», 24.12.2026). Она видна на любом языке экрана: перевода нет — по-русски */
+  function knowCard(id,help,raw){
+    var K=window.HappyKnow, o={help:help,raw:raw||''}; if(!K) return '';
+    if(id!=='crisis') return knowHTML(K.card(id,'meal'));
+    var k=K.card(id,'meal','',o)||K.card(id,'meal','ru',o); return k?helpHTML(k):'';
+  }
   function knowHTML(k){
     if(!k) return '';
     var K=window.HappyKnow, B=window.HappyKnowledge, id=String(k.topic||'').replace(/^kb:/,'');
