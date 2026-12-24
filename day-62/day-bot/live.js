@@ -1560,7 +1560,7 @@
         if (api.asking()) api.bubble(fill(SAY.later, {s:cap(a.ask)})); else api.say(q);
       });
     },
-    parts(a, api) {
+    parts(a, api, raw) {
       // Сначала поправка: новая отметка чаще кончается вопросом («Под «на 2» ты имеешь в виду «слегка»?»).
       if (a.fix) {
         api.submit(a.fix);
@@ -1570,7 +1570,7 @@
       const near = a.near.filter(x => api.isNeighbor(x));
       if (near.length !== a.near.length) return false;
       for (const x of near) api.neighbor(x, quote(cap(x)) + ': ');
-      api.submit(a.own);
+      if (!api.storyAsk(raw, a.own)) api.submit(a.own);   // «съел рыбу, как часто её можно есть» — вопрос о съеденном
     },
     timed(a, api, raw, ctx) {
       const date = todayISO(), sections = DayChatMarks.sections(date);
