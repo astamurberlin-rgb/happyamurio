@@ -1,0 +1,10 @@
+{
+ "cooking": {
+  "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/8b5c3bab693c718aa1a9be4bd6565952a8266b80/data/cooking-1.9.10.json",
+  "encoding": "json",
+  "bytes": 413143,
+  "sha256": "9dd56249dab650ed5c0b7531b1004caf51019b3ed8989a84e3a20d73514d68d7",
+  "version": "1.9.10",
+  "cardCount": 298
+ }
+}
