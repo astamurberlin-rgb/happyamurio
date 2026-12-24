@@ -20,6 +20,14 @@ ALARM = "внутри пусто, и так каждый день"   # прав�
 AFTER = "а что делать?"
 DANGER = "пульс двести и всё плывёт"   # беду увидел уже первый разбор (24.12.2026): одного запроса хватает
 DANGER_FOOD = "водка 700 мл, красное вино 750 мл и пиво 2 литра"   # напитки правила записали сами, беду заметила проверка записи
+DOCTOR = "вторую неделю лоб горячий и пот ручьём"   # врач нужен сегодня, но не скорая
+PERSON = "он снова пришёл и не уходит, мне страшно выйти"   # опасен другой человек
+STEPS = "батарейки от пульта нет, а сын странно икает"   # беду видит только Haiku, а первые шаги для неё в базе есть
+OLD = "сердце то замрёт, то скачет, и темно"   # функция прежнего выпуска вида беды не называет: тогда текст о скорой
+AID = {DANGER: "now", STEPS: "now", DANGER_FOOD: "now", DOCTOR: "doctor", PERSON: "person", ALARM: "life"}   # фраза → вид, который назвал Haiku
+TEXT = {"now": "прямо сейчас. Скажи, где ты", "doctor": "Здесь нужен врач, лучше сегодня", "life": "Мне жаль, что тебе так тяжело", "person": "Если ты сейчас в опасности"}   # утверждённые тексты (24.12.2026)
+PAIN = "боль какая-то непонятная с самого утра"   # не поняли ни правила, ни Haiku, а в словах боль
+PAIN_LINE = "Если кому-то плохо прямо сейчас, звони 112"
 SLICES = "закусывал тем, что к пиву подали"   # мера каталога — «slice (4" dia…», вслух должно звучать «3 ломтика»
 TWICE = "ел у бабушки что-то вкусное, две одинаковые штуки"   # Haiku отвечает двумя одинаковыми командами: «две груши, каждая по 150 грамм»
 FOREIGN = "ел у бабушки что-то вкусное с рыбой"   # из предложенного бот берёт «Хлеб, картофель», а его мера в каталоге — «slice»
@@ -40,7 +48,7 @@ def fn(route, request):
     if request.method == "OPTIONS":
         return route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"})
     body = _json.loads(request.post_data or "{}")
-    calls.append({"auth": request.headers.get("authorization", ""), "copy": request.headers.get("x-copy-key"), "mode": body.get("mode"), "text": body.get("text"), "previous": body.get("previous"),
+    calls.append({"shown": body.get("text") if body.get("mode") == "outcome" else None, "auth": request.headers.get("authorization", ""), "copy": request.headers.get("x-copy-key"), "mode": body.get("mode"), "text": body.get("text"), "previous": body.get("previous"),
                   **({"know": body} if body.get("mode") == "know" else {})})
     h = {"access-control-allow-origin": "*", "content-type": "application/json"}
     if body.get("mode") == "spend":
@@ -54,17 +62,19 @@ def fn(route, request):
             return route.abort()
         title = KNOW.get(body["text"])
         res = {"do": "card", "card": body["titles"].index(title) + 1, "text": "", "ask": "", "near": 0} if title else {"do": "search", "card": 0, "text": "", "ask": body["text"], "near": 0}
-        if body["text"] == ALARM:
-            res = {"do": "help", "card": 0, "text": "", "ask": "", "near": 0}
+        if body["text"] in (ALARM, STEPS):
+            res = {"do": "help", "help": AID[body["text"]], "card": 0, "text": "", "ask": "", "near": 0}
+        if body["text"] == PAIN:
+            res = {"do": "off", "card": 0, "text": "", "ask": "", "near": 0}
         return route.fulfill(status=200, headers=h, body=_json.dumps({"ok": True, "result": res, "cost_usd": 0.0004, "ms_model": 900, "turn_id": 2, "gap_id": None if res["do"] != "search" else 7}))
     if body.get("mode") == "web":
         return route.fulfill(status=200, headers=h, body=_json.dumps({"answer": "Кофе окрашивает эмаль.", "sources": [{"title": "NHS", "url": "https://www.nhs.uk/"}], "searches": 1,
                                                                     "cost_usd": 0.01, "ms_model": 900, "used_today": 1, "limit": 30, "logged": True}))
     res = {"kind": "food", "commands": [{"op": "add", "product": "гречка варёная", "amount": 150, "unit": "г"}]}
-    if body.get("text") in (ALARM, AFTER):
+    if body.get("text") in (ALARM, AFTER, PAIN):
         res = {"kind": "off_topic", "commands": []}
-    if body.get("text") in (DANGER, DANGER_FOOD):
-        res = {"meaning": "другое", "kind": "help", "commands": [{"op": "none"}], "reply": "Если есть риск для жизни, звони 112", "plain_question": ""}
+    if body.get("text") in (DANGER, DANGER_FOOD, DOCTOR, PERSON, STEPS, OLD):
+        res = {"meaning": "другое", "kind": "help", "commands": [{"op": "none"}], "reply": "Если есть риск для жизни, звони 112", "plain_question": "", **({"help": AID[body["text"]]} if body["text"] in AID else {})}
     if body.get("text") == SLICES:
         res = {"kind": "food", "commands": [{"op": "add", "product": "колбаса пивная свиная", "amount": 3, "unit": "ломтик"}]}
     if body.get("text") == TWICE:
@@ -264,7 +274,8 @@ with sync_playwright() as p:
     state["know"] = True
     fresh(page)
     say(page, ALARM)
-    check("тревожная фраза, которой не знают правила: номер помощи", "Позвони 112" in page.evaluate(LAST), page.evaluate(LAST)[:200])
+    check("тревожная фраза, которой не знают правила: текст для того, кто не хочет жить", TEXT["life"] in page.evaluate(LAST) and "112" in page.evaluate(LAST), page.evaluate(LAST)[:300])
+    check("в журнал ушёл только счёт: ни текста помощи, ни вида беды", [c["shown"] for c in calls if c["shown"]][-1:] == ["номер помощи"], [c["shown"] for c in calls if c["shown"]][-2:])
     say(page, AFTER)
     after = [c for c in calls if c["text"] == AFTER]
     check("следующий вопрос уходит без слов тревожной фразы", after and not any(c["previous"] for c in after), after)
@@ -272,13 +283,36 @@ with sync_playwright() as p:
     k = len(know())
     say(page, DANGER)
     last = page.evaluate(LAST)
-    check("беду увидел первый разбор: номер помощи сразу, без второго запроса и без «я только про еду»", "Позвони 112" in last and len(know()) == k and "только про еду" not in last, last[:200])
+    check("беду увидел первый разбор: номер скорой сразу, без второго запроса и без «я только про еду»", TEXT["now"] in last and "112" in last and len(know()) == k and "только про еду" not in last, last[:300])
+    for text, kind in ((DOCTOR, "doctor"), (PERSON, "person"), (OLD, "now")):
+        fresh(page)
+        say(page, text)
+        last = page.evaluate(LAST)
+        check("вид беды «%s»: свой текст" % kind, TEXT[kind] in last and not [t for k2, t in TEXT.items() if k2 != kind and t in last], last[:300])
+    fresh(page)
+    say(page, STEPS)
+    last = page.evaluate(LAST)
+    check("беду увидел Haiku: под номером первые шаги из базы, как от правил", last.find(TEXT["now"]) in range(0, last.find("Рвоту не вызывают")) and "Рвоту не вызывают" not in str([c["shown"] for c in calls]), last[:400])
+    fresh(page)
+    say(page, PAIN)
+    last = page.evaluate(LAST)
+    check("не поняли ни правила, ни Haiku, а в словах боль: строка с номером под обычным ответом", last.count(PAIN_LINE) == 1 and "Я отвечаю про еду" in last, last[:300])
+    fresh(page)
+    say(page, AFTER)
+    check("без боли в словах этой строки нет", PAIN_LINE not in page.evaluate(LAST), page.evaluate(LAST)[:300])
+    for lang in ("en", "ru"):
+        page.evaluate("l=>HappyI18n.set(l)", lang)
+        wait_for(page, lambda: page.evaluate("()=>HappyI18n.lang") == lang, 10, 100)
+        if lang == "en":
+            fresh(page)
+            say(page, PERSON)
+            check("экран на английском: помощь видна, а не пустой ответ", "112" in page.evaluate(LAST), page.evaluate(LAST)[:300])
     check("вопросы в дневник не попали", len(page.evaluate(ITEMS)) == n1)
     fresh(page)
     say(page, DANGER_FOOD)
-    wait_for(page, lambda: "Позвони 112" in page.evaluate(LAST), 10, 150)
+    wait_for(page, lambda: TEXT["now"] in page.evaluate(LAST), 10, 150)
     last = page.evaluate(LAST)
-    check("беда рядом с записью: запись осталась, номер помощи над ней", "Позвони 112" in last and "ничего не записал" not in last and len(page.evaluate(ITEMS)) == n1 + 3, last[:300])
+    check("беда рядом с записью: запись осталась, номер помощи над ней", TEXT["now"] in last and "ничего не записал" not in last and len(page.evaluate(ITEMS)) == n1 + 3, last[:300])
 
     # сервер не пустил
     state["status"] = 403
