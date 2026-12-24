@@ -3,7 +3,7 @@
 // Пусто или незнакомое имя — haiku. Ключ каждой фирмы — только в своём секрете функции (keyEnv), в код и чаты не класть.
 // Инструкция (prompt.ts) и схема ответа одни на все модели; меняется только запрос к фирме и подсчёт цены.
 // Поиск в интернете (mode "web") остаётся на Claude: только у него поиск по нашему списку сайтов проверен.
-// Проверено в деле только haiku. Остальные описаны по документации фирм на 21.12.2026 и до выбора модели
+// Проверены в деле haiku и luna (24.12.2026). Остальные описаны по документации фирм на 21.12.2026 и до выбора модели
 // проходят тот же прогон: 150 диктовок «Еда» и 20 диалогов (см. README).
 // Claude со слов Астамура · 21.12.2026
 
@@ -103,14 +103,15 @@ function build(spec: ModelSpec, key: string, a: AskInput): { url: string; header
   const json = { "content-type": "application/json" };
   switch (spec.provider) {
     case "anthropic":
-      // так же, как было до переходника (05.12.2026): без размышлений, усилие low, строгая схема, кэш инструкции
+      // минимальное размышление (24.12.2026, «Давай, выпускай» Астамура): модель сама решает, думать ли; усилие low, строгая схема,
+      // кэш инструкции. На 150 диктовках ошибок в дневнике 7 вместо 14 без размышления
       return {
         url: "https://api.anthropic.com/v1/messages",
         headers: { ...json, "x-api-key": key, "anthropic-version": "2023-06-01" },
         body: {
           model: spec.model,
           max_tokens: a.maxTokens,
-          thinking: { type: "disabled" },
+          thinking: { type: "adaptive" },
           output_config: { effort: "low", format: { type: "json_schema", schema: a.schema } },
           ...(typeof a.temperature === "number" ? { temperature: a.temperature } : {}),
           system: [{ type: "text", text: a.system, cache_control: { type: "ephemeral" } }],
