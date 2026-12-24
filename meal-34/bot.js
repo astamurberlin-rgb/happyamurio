@@ -6723,7 +6723,7 @@ var MealBot=(function(){
       var target=S.ask.q, replacement=answer(S,rw2[1],true);
       return replacement==null?p('Выбери замену в строке продукта.'):replacement+(m.id?listReply(S,target.phraseId,m.id,target.line.fid?[target.line]:null,'Записал'):'');
     }
-    if(rw2) rw=[bare,rw2[1]];
+    if(rw2) rw=[bare,rw2[1]+sameWeight(S,rw2[1])];
     if(rw&&tokensOf(rw[1].replace(FILL,' ')).length){
       var lc=S.commits.filter(function(c){ return !c.undone&&c.add.some(function(a){ return day(a.date).items.indexOf(a.item)>=0 }) }).pop();
       S.rewrite=lc||null;
@@ -6806,6 +6806,7 @@ var MealBot=(function(){
       if(lo!=null) return lo }
     /* «нет, …» — поправка последней записи; раньше ответа на вопрос, кроме вопроса «да / нет» */
     var no=bare.match(/^(?:(?:ой|ах|ай|блин|стоп|так)[\s,.!]+)*(?:нет|не так|неправильно|ошибся|ошиблась|исправь|поправь)(?:[\s,.!]+(.*))?$/);
+    if(!no&&!S.ask&&!S.pend.length&&!m.inbox&&!m.dry){ var hw=hisWeight(S,bare); if(hw) no=[bare,hw] }
     /* «ой, рис» после «гречка 200 г» — поправка последней записи, как «нет, рис»: продукт меняется, мера та же; «ой, не гречка, рис» — так же
        (решение Астамура 26.11.2026). Только одно название без числа; «ой, ещё рис», «ой, и рис», «ой, забыл…», «ой, рис 150» — добавление, как раньше */
     if(!no&&!S.ask&&!m.inbox&&!m.dry&&lastAdd(S)){ var oj=bare.match(/^(?:ой|ах|ай|блин)[\s,.!]+(.+)$/);
@@ -8704,6 +8705,15 @@ var MealBot=(function(){
     later.forEach(function(c){ out+=handle(chat,S,{kind:'text',text:c}) });
     return out;
   }
+  /* «борщ 250 г», следом «замени на лосося» — лосося тоже 250 г, как после «нет, лосось» (24.12.2026). Штуки и порции у другого продукта свои */
+  function sameWeight(S,t){
+    var ad=lastAdd(S), ws=tokensOf(t), it=ad&&ad.item;
+    return it&&/^(?:г|мл)$/.test(it.u)&&ws.length&&!/[,+]|(?:^|\s)(?:и|с|со|или)\s/.test(t)&&!t.split(' ').some(function(w){ var k=kindOf(w); return k==='N'||k==='U' })&&ws.some(function(w){ return !onlyAdj(w)&&!DESCR.test(w) })?' '+String(it.q).replace('.',',')+' '+it.u:'' }
+  /* «три блина», следом «по 90 г»; «рис 250 г», следом «там было 150 г» — вес только что записанного, как «нет, 150 г» (24.12.2026) */
+  function hisWeight(S,t){
+    var c=S.commits[S.commits.length-1], ad=c&&!c.undone&&(c.turn||0)>=(S.turn||0)-1&&c.add.length===1?lastAdd(S):null, it=ad&&ad.item;
+    var m=it&&/^((?:(?:они|он|она|оно|там|все|каждый|каждая|каждое|было|были|был|была|оказалось|взвесила?|перевесила?|на самом деле|по факту)[\s,]+)*)(по\s+)?(\d+(?:,\d+)?\s*(?:г|гр|грам+[а-я]*|мл))$/.exec(t);
+    return m&&(m[2]?it.u==='шт'&&it.q>1:m[1])?(m[2]||'')+m[3]:null }
   function lastAdd(S){ var c=S.commits.filter(function(x){ return !x.undone&&x.add.some(function(a){ return day(a.date).items.indexOf(a.item)>=0 }) }).pop(); if(!c) return null; var al=c.add.filter(function(a){ return day(a.date).items.indexOf(a.item)>=0 }), fo=al.filter(function(a){ return !a.item.of }); return (fo.length?fo:al)[(fo.length?fo:al).length-1] }
   var ORD={'первый':0,'первая':0,'первое':0,'первую':0,'второй':1,'вторая':1,'второе':1,'вторую':1,'третий':2,'третья':2,'третье':2,'третью':2};
   /* Meal 34.13 · остаток и отход следующим сообщением (разбор отчёта GPT, тема Т2, решение Астамура 25.11.2026).
