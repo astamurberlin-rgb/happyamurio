@@ -4660,6 +4660,12 @@
    "doi": "10.1136/bmj-2024-082007",
    "url": "https://pubmed.ncbi.nlm.nih.gov/40533200/"
   },
+  "jurgens_tea": {
+   "cite": "Jurgens et al., Cochrane Database Syst Rev, 2012",
+   "pmid": "23235664",
+   "doi": "10.1002/14651858.CD008650.pub2",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23235664/"
+  },
   "qin_fried": {
    "cite": "Qin et al., Heart, 2021",
    "pmid": "33468573",
@@ -7055,6 +7061,7 @@
    "a": "Можно, но лучше всего получается у новичков, у людей с лишним жиром и после перерыва в тренировках: при силовых нагрузках, большом белке и небольшом дефиците. У опытных это идёт медленно. Вес на весах при этом может стоять, а замеры меняться. Когда жира становится меньше, а мышц больше, это называют рекомпозицией.",
    "s": [
     "barakat",
+    "longland",
     "jager"
    ],
    "need": [
@@ -7071,11 +7078,11 @@
    ],
    "p": [
     {
-     "org": "DAK (страховая)",
-     "country": "Германия",
-     "title": "Wie funktioniert Muskelaufbau und Fettabbau?",
-     "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/sport-fakten-wissen/wie-funktioniert-muskelaufbau-und-fettabbau-_20350",
-     "supports": "partly"
+     "org": "Cleveland Clinic",
+     "country": "США",
+     "title": "Body Recomposition",
+     "url": "https://health.clevelandclinic.org/body-recomposition",
+     "supports": "yes"
     }
    ],
    "checked": "2026-12-23",
@@ -23438,6 +23445,13 @@
      "title": "Sugar: the facts",
      "url": "https://www.nhs.uk/live-well/eat-well/food-types/how-does-sugar-in-our-diet-affect-our-health/",
      "supports": "yes"
+    },
+    {
+     "org": "ВОЗ",
+     "country": "международная",
+     "title": "Healthy diet",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+     "supports": "yes"
     }
    ],
    "checked": "2026-12-23",
@@ -23688,7 +23702,9 @@
     "зелёный чай ускоряет метаболизм?"
    ],
    "a": "Едой и напитками заметно ускорить обмен не получается: зелёный чай, кофеин и острый перец от лишнего веса не избавят, пишет MedlinePlus. Частые перекусы его тоже не разгоняют. Мышцы тратят больше энергии, чем жир, но прибавка в пару килограммов меняет мало. Во время движения тело тратит больше, а потом обмен возвращается к обычному. Поэтому обычно помогает не «разгон», а сама привычка двигаться чаще.",
-   "s": [],
+   "s": [
+    "jurgens_tea"
+   ],
    "need": [
     "обмен веществ|обмена веществ|метаболизм",
     "ускор|разогна|разгон|разгоня|повысить|подстегн|быстрее"
@@ -23706,10 +23722,10 @@
      "supports": "yes"
     },
     {
-     "org": "Harvard Health Publishing",
+     "org": "Mayo Clinic",
      "country": "США",
-     "title": "Can you increase your metabolism?",
-     "url": "https://www.health.harvard.edu/nutrition/can-you-increase-your-metabolism",
+     "title": "Metabolism and weight loss: How you burn calories",
+     "url": "https://www.mayoclinic.org/healthy-lifestyle/weight-loss/in-depth/metabolism/art-20046508",
      "supports": "yes"
     }
    ],

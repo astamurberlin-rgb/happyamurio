@@ -649,9 +649,10 @@
 Что предложить отметить: «творог 200 г» в Amurio Meal.
 
 Справочники для населения:
-- DAK (страховая), Германия: [Wie funktioniert Muskelaufbau und Fettabbau?](https://www.dak.de/dak/gesundheit/bewegung-und-sport/sport-fakten-wissen/wie-funktioniert-muskelaufbau-und-fettabbau-_20350) — подтверждает частично
+- Cleveland Clinic, США: [Body Recomposition](https://health.clevelandclinic.org/body-recomposition)
 Научные источники:
 - Barakat C et al. Body Recomposition: Can Trained Individuals Build Muscle and Lose Fat at the Same Time? Strength and Conditioning Journal, 2020. [Ссылка](https://doi.org/10.1519/SSC.0000000000000584)
+- Longland et al., Am J Clin Nutr, 2016. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/26817506/)
 - Jäger R et al. International Society of Sports Nutrition Position Stand: protein and exercise. Journal of the International Society of Sports Nutrition, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28642676/)
 
 ## Сколько углеводов нужно для бега и выносливости?
@@ -5067,6 +5068,7 @@ NHS предлагает назначить тревожным мыслям вр
 
 Справочники для населения:
 - NHS, Великобритания: [Sugar: the facts](https://www.nhs.uk/live-well/eat-well/food-types/how-does-sugar-in-our-diet-affect-our-health/)
+- ВОЗ, международная: [Healthy diet](https://www.who.int/news-room/fact-sheets/detail/healthy-diet)
 Научные источники:
 - World Health Organization. Guideline: Sugars intake for adults and children. 2015. [Ссылка](https://www.who.int/publications/i/item/9789241549028)
 
@@ -5133,7 +5135,9 @@ NHS предлагает назначить тревожным мыслям вр
 
 Справочники для населения:
 - MedlinePlus (National Library of Medicine), США: [Can you boost your metabolism?](https://medlineplus.gov/ency/patientinstructions/000893.htm)
-- Harvard Health Publishing, США: [Can you increase your metabolism?](https://www.health.harvard.edu/nutrition/can-you-increase-your-metabolism)
+- Mayo Clinic, США: [Metabolism and weight loss: How you burn calories](https://www.mayoclinic.org/healthy-lifestyle/weight-loss/in-depth/metabolism/art-20046508)
+Научные источники:
+- Jurgens et al., Cochrane Database Syst Rev, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/23235664/)
 
 ## Что такое дефицит и профицит калорий?
 
