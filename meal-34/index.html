@@ -2936,7 +2936,7 @@ var NUM={'один':1,'одна':1,'одну':1,'одно':1,'два':2,'две'
   'пол':0.5,'половина':0.5,'половину':0.5,'полтора':1.5,'полторы':1.5};
 var STOP={};
 ('так взвешиваю сверху еще и а ну вот потом с со на в во по из для это примерно около где то съел съела выпил выпила '+
- 'теперь дальше плюс ой короче ладно все готово раз также сейчас нет').split(' ').forEach(function(w){ STOP[w]=1 });
+ 'теперь дальше плюс ой короче ладно все готово раз также сейчас нет нем ней упаковке этикетке').split(' ').forEach(function(w){ STOP[w]=1 });
 function norm(s){ return String(s).toLowerCase().replace(/ё/g,'е') }
 function cap(s){ s=String(s||''); return s?s.charAt(0).toUpperCase()+s.slice(1):s }
 function fmt(n){ return String(Math.round(n*10)/10).replace('.',',') }
@@ -2982,6 +2982,8 @@ function sim(a,b){ var r=wRel(a,b); return r>=3?2:r>=2.7?1.8:r>=1.6?1:0 }
 function unitOf(t){
   if(/^(г|гр|грам+(а|ов|ы|ами|ах)?)$/.test(t)) return 'г';   // Meal 33.12.1: «грам» с одной «м» — тоже граммы (находка Астамура 19.11.2026)
   if(/^(кг|кило|килограм+\S*)$/.test(t)) return 'кг';
+  if(/^(ккал|килокалори\S*|калори\S*)$/.test(t)) return 'ккал';   // «батончик 200 ккал» — калории, а не граммы (24.12.2026)
+  if(/^(мг|миллиграм+\S*)$/.test(t)) return 'мг';
   if(/^(мл|мил+илитр\S*)$/.test(t)) return 'мл';
   if(/^(л|литр\S*)$/.test(t)) return 'л';
   if(/^(шт|штук\S*)$/.test(t)) return 'шт';
@@ -3085,7 +3087,10 @@ function defUnit(f){ if(!f||!f.por) return 'г'; var o=Object.keys(f.own||{}); i
   return ks[0]||'г' }
 function gramsFor(fid,q,u){
   /* вес меры: своя мера человека и мера продукта (f.por) → мера группы продуктов из словаря («бокал вина» — 150) → общий вес меры */
-  var f=fid?FOODS[fid]:null, per=(f&&f.por&&f.por[u])||(f&&typeof MealSpeech!=='undefined'&&MealSpeech.group(f,u))||DEF[u]||1;
+  var f=fid?FOODS[fid]:null;
+  if(u==='ккал') return f&&f.k>0?Math.round(q/f.k*1000)/10:0;
+  if(u==='мг') return q/1000;
+  var per=(f&&f.por&&f.por[u])||(f&&typeof MealSpeech!=='undefined'&&MealSpeech.group(f,u))||DEF[u]||1;
   return Math.round(q*per*10)/10;
 }
 /* состояние продукта: сырое, варёное, жареное, копчёное… «Без способа — сырое» (Астамур, 24 октября) */
@@ -3217,13 +3222,18 @@ function parseText(text){
     if(!toks.length) return;
     if(toks.length===1&&toks[0]==='нет'){ corrNext=true; return }
     var corr=corrNext||toks[0]==='нет'; corrNext=false;
+    /* «батончик 50 г 200 ккал» — вес назван, калории к нему не прибавлять */
+    var kc=-1; toks.forEach(function(t,i){ if(i&&unitOf(t)==='ккал'&&numOf(toks[i-1])!==null) kc=i });
+    if(kc>0){ var noK=toks.filter(function(t,i){ return i!==kc&&i!==kc-1 }), ns=noK.filter(function(t){ return numOf(t)!==null }), un0=noK.some(function(t){ return unitOf(t) });
+      if(toks[kc-2]==='по'&&ns.length===1&&!un0) toks=noK.filter(function(t){ return t!=='по'&&t!==ns[0] }).concat([String(Math.round(numOf(ns[0])*numOf(toks[kc-1]))),'ккал']);   // «два батончика по 200 ккал»
+      else if(ns.length||un0) toks=noK }
     var q=null, u=null, food=[], qDec=false, afterPrep=false, drop={};
     toks.forEach(function(tk,ti){
       var half=tk.match(/^пол(стакан|чашк|ложк|кружк)/);
       if(half){ q=(q||0)+0.5; u=u||unitOf(half[1]); return }
       var n=numOf(tk); if(n!==null&&/^(сыра|сезона|сезонов)$/.test(toks[ti+1]||'')) n=null;   // пицца «Четыре сыра» — название, а не 4 штуки
       if(n!==null){ q=(q||0)+n; if(tk.indexOf('#')>0) qDec=true; return }
-      var un=unitOf(tk); if(un){ u=u||un; return }
+      var un=unitOf(tk); if(un==='ккал'&&q===null) un=null; if(un){ u=u||un; return }
       var sw=Object.keys(SW).filter(function(w){ return isSecWord(tk,w) })[0];
       if(sw){ meal=SW[sw]; return }
       if(STOP[tk]){ if(/^(в|во|на|с|со|по|под)$/.test(tk)) afterPrep=true; else if(/^(из|для)$/.test(tk)) afterPrep=false; return }

@@ -100,7 +100,7 @@ var MealBotLive=(function(){
     var Q=N.what, two=function(x,a){ return rx(N.lead).test(a)?null:a.replace(/[\s,]+$/,'')+' ' };
     s=s.replace(rx('^(.*?)(?:^|[\\s,])не (?:'+Q+') ([а-я]{3,})[\\s,]+(?:а|но) ('+Q+')(?=[\\s,.;!]|$)'),function(x,a,noun,good){ var b=two(x,a); return b==null||rx('^(?:'+Q+')$').test(noun)?x:b+good+' '+noun })
        .replace(rx('^(.*?)(?:^|[\\s,])не (?:'+Q+'|(?:со?|на|из) [а-я]{3,}(?: [а-я]{3,})?)[\\s,]+(?:а|но) (?=(?:'+Q+')(?=[\\s,.;!]|$)|(?:со?|на|из|без) [а-я]{3})'),function(x,a){ var b=two(x,a); return b==null?x:b })
-       .replace(rx('(\\d(?: ?(?:г|гр|грам+[а-я]*|мл|шт[а-я]*|стакан[а-я]*|куск[а-я]*|тарелк[а-я]*))?|[а-я]{3,})[\\s,]+а не (?:(?:со?|на|из) )?[а-я]{3,}(?=(?:[\\s,]*\\d+ ?(?:г|гр|грам+[а-я]*|мл|шт[а-я]*)?)?[\\s,.!]*$)'),function(x,a,at){ return rx(N.lead).test(s.slice(0,at)+a+' ')?x:a });
+       .replace(rx('(\\d(?: ?(?:г|гр|грам+[а-я]*|мл|шт[а-я]*|стакан[а-я]*|куск[а-я]*|тарелк[а-я]*))?|[а-я]{3,})[\\s,]+а не (?:(?:со?|на|из) )?(?!сегодня|вчера|позавчера|завтра|обед|ужин|перекус|утр|днем|вечер|ноч)[а-я]{3,}(?=(?:[\\s,]*\\d+ ?(?:г|гр|грам+[а-я]*|мл|шт[а-я]*)?)?[\\s,.!]*$)'),function(x,a,at){ return rx(N.lead).test(s.slice(0,at)+a+' ')?x:a });
     return s.replace(/(^|\s)не (?:с|со) ([а-я]+)(?=[\s,.;!]|$)(?![\s,]+(?:а|но) )/g,function(x,a,w){ return N.with[w]?a+'без '+N.with[w]:x })
       .replace(/(^|\s)не на (?:(молоке)|воде)(?=[\s,.;!]|$)(?![\s,]+(?:а|но) )/g,function(x,a,milk){ return a+(milk?'на воде':'на молоке') })
       .replace(rx(N.apart,'g'),'$1не $2').replace(rx(N.join,'g'),'$1не$2')
@@ -561,7 +561,7 @@ var MealBotLive=(function(){
     /* «что на ужин» — «а из курицы», «только без рыбы», «до 200 калорий»: новое условие к той же подборке, а не еда (ситуация 226) */
     if(!A.pending&&A.refine&&is('ideas')){ var nx=A.refine(T.ideas_words.reduce(function(s,r){ return s.replace(rx(r[0]),r[1]) },flat)); if(nx) return {html:nx} }
     /* «запиши 350 калорий» — без продукта и веса записывать нечего */
-    if(is('kcal',t)&&!A.pending){
+    if((is('kcal',t)||(t.match(rx(T.kcal_macro,'g'))||[]).length>1)&&!A.pending){
       var left=(' '+t+' ').replace(rx(T.kcal,'g'),' ').replace(rx(T.kcal_macro,'g'),' ').replace(/[,;:—–-]+/g,' ').replace(/\s+/g,' ');
       for(var i=0;i<12&&rx(T.kcal_words).test(left);i++) left=left.replace(rx(T.kcal_words),' ').replace(/\s+/g,' ');
       if(!/[а-яa-z0-9]/.test(left)) return say(Y.kcal_only,Y.kcal_only_hint,A.inbox?null:[['st:own:@start',Y.own_start]]);
@@ -746,6 +746,11 @@ var MealBotLive=(function(){
       var was=A.told(), rt=was&&(!tl[1]||(' '+nrm(was)).indexOf(' '+tl[1].slice(0,4))>=0)?retail(was,tl[3]?tl[2]:'',tl[3]||tl[2],A.food):null;
       if(rt&&A.parts()) return {text:'нет, '+(tl[3]||tl[2])};
       if(rt) return rt.add?{text:rt.add}:A.retell(rt.text,tl[3]||tl[2]);
+    }
+    /* «чай с сахаром» и «вместо сахара мёд» — другой стала добавка: чай с мёдом, а не чашка мёда */
+    if(!q&&!A.steps&&!A.pending&&N&&la&&A.wrote()&&A.retell&&!A.parts()&&(m=/^(?:(?:нет|ой|а|но|только) )*вместо ([а-я]{3,}) (?:был[аио]? |(?:по|на)ложил[аи]? |добавил[аи]? |взял[аи]? )?([а-я]{3,})$/.exec(flat))){
+      var told=' '+nrm(A.told()||'')+' ', w1=Object.keys(N.with).filter(function(k){ return N.with[k]===m[1]&&told.indexOf(' '+k+' ')>0 })[0], w2=w1&&byWord(m[2]), swap=w2&&retail(told,'с '+w1,'с '+w2,A.food);
+      if(swap&&swap.text) return A.retell(swap.text,'с '+w2);
     }
     /* «не белый, а чёрный», «не жареная картошка, а варёная» — поправка: верное второе */
     if(!q&&D.not_so&&(m=rx('^(?:(?:нет|ой|это|точнее|вернее|упс|он[аои]?|был[аио]?|а|но|ну|да) )*не (?:'+D.not_so.what+')(?: ([а-я]{3,}))? (?:а|но) ('+D.not_so.what+')((?: \\d+(?:,\\d+)?(?: ?(?:г|гр|грам+[а-я]*|мл|шт[а-я]*))?)?)$').exec(flat))){ var good=m[2]+(m[1]?' '+m[1]:'')+m[3]; return A.pending?turn(good,A)||{text:good}:{text:(m[1]&&!(la&&A.fresh())?'':'нет, ')+good} }
@@ -1183,6 +1188,11 @@ var MealBotLive=(function(){
     if(!hit) return {add:what};
     if(old){ var o=old.replace(/^со? /,''), at=hit[0].indexOf(' '+o); return at<0?{add:what}:{text:(s.slice(0,hit.index)+hit[0].slice(0,at)+' '+w+hit[0].slice(at+1+o.length)+s.slice(hit.index+hit[0].length)).trim()} }
     return {text:(s.slice(0,hit.index)+' '+what+s.slice(hit.index+hit[0].length)).trim()};
+  }
+  /* «мёд», «сметану», «сливки» → «мёдом», «сметаной», «сливками»; слова нет в словаре — пусто */
+  function byWord(w){
+    var W=data().not_so.with, st=w.replace(/[аяоеиыую]$/,'');
+    return Object.keys(W).filter(function(k){ return W[k]===w||k===w||k.slice(0,st.length)===st&&/^(?:ом|ем|ой|ей|ью|ами|ями)$/.test(k.slice(st.length)) })[0]||'';
   }
   /* «не белый», «не сладкий был» и ничего больше: {adj, not — образец для названия, sweet, salty}; иначе null */
   function notKind(raw){
