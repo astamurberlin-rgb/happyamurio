@@ -439,5 +439,10 @@ for(const [said,want] of [
  ['жим лёжа 60 на 10, это рекорд?',null],['жим лёжа 60 на 10',null],['сколько я жал в прошлый раз',null]]){
  const got=bot.factAsk(said,none);if(JSON.stringify(got)!==JSON.stringify(want)){bad++;console.log('ОШИБКА: '+said+'\n  ждали: '+JSON.stringify(want)+'\n  вышло: '+JSON.stringify(got));}
 }
+// Вопрос из базы знаний, где показ Sport полезнее справки: техника, замена, упражнения на мышцу; посреди тренировки — «остановись и отдохни»
+for(const [said,want,during] of [['как правильно приседать',true],['чем заменить присед',true],['чем качать широчайшие',true],['кружится голова, что делать',false],['кружится голова, что делать',true,true],
+ ['как делать становую, чтобы не болела спина',false],['какие упражнения при боли в спине',false],['упражнения для спины при боли',false],['как найти друзей',false],['как делать массаж сердца',false],['не могу подтянуться ни разу, с чего начать',false],['сколько отдыхать между подходами',false,true]]){
+ const got=bot.ownShow(bot.parse(said,none),said,during?{}:null);if(got!==want){bad++;console.log('ОШИБКА: '+said+' → отвечает '+(got?'Sport':'база'));}
+}
 console.log(`беседы: верно ${CASES.length-bad} · ошибка ${bad} · всего ${CASES.length}`);
 if(bad)process.exit(1);

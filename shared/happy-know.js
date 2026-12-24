@@ -155,11 +155,11 @@ function lang(forced){var I=root.HappyI18n,l=forced||I&&I.lang;return /^(ru|en|d
    самочувствии. Свои темы этого файла (на четырёх языках) — первыми; не нашлось, а язык русский — ответ из базы:
    первое предложение — заголовок, дальше текст и строка «что и где отметить», источники — справочники и научные. */
 var OWN_SCALE=/ (сон|сна|сну|сном|спать|сплю|сонлив\S*|энерги\S*|тревог\S*|тревож\S*|настроен\S*|фокус\S*|концентрац\S*|мотивац\S*|бодр\S*|вес|веса) /;
-function fromBase(text,app,L,chat){
+function fromBase(text,app,L,chat,links){
  var B=root.HappyKnowledge;if(!B||L!=='ru')return null;
  /* Day: «как X влияет на Y» — «Связи» по записям человека, не база. Вопрос, который в базе записан и не о своих шкалах, отвечает база:
     «что помогает от кашля», «от чего болит голова», «влияет ли погода на самочувствие» — раньше Day говорил «Не понял вопрос» (24.12.2026) */
- if(app==='day'&&/влия|связ|завис|от чего|помога\S* .*от /i.test(String(text))&&!(B.exact&&B.exact(text)&&!has(OWN_SCALE,norm(text))))return null;
+ if(app==='day'&&links!==false&&/влия|связ|завис|от чего|помога\S* .*от /i.test(String(text))&&!(B.exact&&B.exact(text)&&!has(OWN_SCALE,norm(text))))return null;
  var r=B.answer(text,{app:app||'',chat:!!chat});if(!r)return null;var out=shape(r,L);
  log({app:app||null,q:String(text||'').slice(0,500),topic:out.topic,by:'rules',a:out.title});
  return out;
@@ -177,6 +177,16 @@ function shape(r,L){
 function sure(text,app,forced){
  if(crisisOf(text))return answer(text,app,forced);
  var B=root.HappyKnowledge;return B&&B.sure&&B.sure(text)?fromBase(text,app,lang(forced),true):null;
+}
+/* Для приложения, которое сначала слушает свои правила: вопрос записан в базе слово в слово — её ответ раньше них («чем лечить кашель»,
+   «сколько раз в день чистить зубы»), а о первой помощи — и без вопроса («ребёнка ударило током»). null — дальше правила приложения: это беда,
+   «сколько спать» со своей справкой выше или такого вопроса в базе нет. personal() не спрашиваем: «сколько раз в день чистить зубы» похоже
+   на вопрос о записях, но записано в базе. links:false — у Day нет записей о такой паре, и «влияет ли погода на настроение» тоже
+   отвечает база (24.12.2026). */
+function first(text,app,forced,links){
+ var B=root.HappyKnowledge,e=B&&B.same&&B.same(text),k=e&&topicOf(text);
+ if(!e||crisisOf(text)||k&&k.k==='sleep_hours'&&e.id==='sleep-hours'||!B.isQuestion(text)&&!e.aid)return null;
+ return fromBase(text,app,lang(forced),true,links);
 }
 function card(id,app,forced){var L=lang(forced),B=root.HappyKnowledge,r=L==='ru'&&B&&B.card?B.card(id,{app:app||''}):null;return r?shape(r,L):null}
 function crisisOf(text){var B=root.HappyKnowledge;return !!(B&&B.crisis&&B.crisis(text))}
@@ -294,7 +304,7 @@ function gap(text,app,show,forced){
  });
  return {lines:[W.wait],wait:true};
 }
-var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,card:card,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
+var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);

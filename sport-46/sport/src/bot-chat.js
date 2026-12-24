@@ -286,6 +286,8 @@
   // беда (вред себе, насилие, признаки инсульта, кровь не останавливается) — раньше любых подходов и вопросов: общий текст помощи с номером
   // задыхается после орехов, отравление, упавший сахар, лишние таблетки, перекошенное лицо — тоже он, а не «остановись и отдохни» (карта ситуаций 219)
   if(action.kind!=='health'||window.HappyKnowledge?.acute?.(text)||new RegExp(window.HappySportSpeechData.intents.notStrain).test(text.toLowerCase())){const help=helpText(text);if(help){bubble(help);return;}}
+  // вопрос записан в базе слово в слово — её ответ раньше своих команд: «что делать при обмороке», «съел неизвестный гриб, что делать» (24.12.2026)
+  const known=!ctx.pending&&!BOT.ownShow(action,text,state.active)&&window.HappyKnow?.first?.(text,'sport');if(known){asked=null;fact(known);return;}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
   if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague||ctx.pending.field==='either'))ctx.pending=pending=null;
   asked=BOT.LOOKS.has(action.kind)?{text,action}:['refuse','offer','ask'].includes(action.kind)&&asked&&!asked.late?{...asked,late:true}:null;   // «а в пятницу?», «а присед?» — только сразу после вопроса (bot/commands-s15.js)
@@ -313,11 +315,12 @@
  /* Астамур 21.12.2026: «Как недосып влияет на качество тренировки — это наша тема»; где знаний нет — «хайку отправить» и собирать
     вопросы. Знание — ответ с источниками; нет знания, а фраза — вопрос: записи нет, ответ модели (если страница её дала) или
     «пока не знаю». Ответ модели кладётся текстом на место «Ищу ответ…». */
+ function fact(k){const box=bubble([k.title].concat(k.lines).join('\n'));if(k.sources.length)hint(box,k.sourcesWord+': '+k.sources.map(s=>s.t).join('; '));return true;}
  function know(text,gapOk,asked){
   const K=window.HappyKnow;if(!K)return false;
   const about=K.medical?.(text);if(about){bubble(about.title);return true;}   // симптом, анализ, доза: к врачу, а не соседняя справка
   const k=K.answer(text,'sport');
-  if(k){const box=bubble([k.title].concat(k.lines).join('\n'));if(k.sources.length)hint(box,k.sourcesWord+': '+k.sources.map(s=>s.t).join('; '));return true;}
+  if(k)return fact(k);
   if(!gapOk||!(asked||K.isQuestion(text,true)))return false;
   let box=null;
   const first=K.gap(text,'sport',r=>{if(!box)return;box.textContent=r.lines.join('\n');if(r.sources&&r.sources.length)hint(box,r.sourcesWord+': '+r.sources.map(s=>s.t).join('; '));if(r.note)hint(box,r.note);box.classList.remove('sc-live');thread.scrollTop=thread.scrollHeight;});

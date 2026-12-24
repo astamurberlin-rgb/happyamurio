@@ -9223,6 +9223,7 @@
    "also": [],
    "med": false,
    "urgent": true,
+   "aid": true,
    "rec": null,
    "p": [],
    "checked": "2026-12-21",
@@ -14018,7 +14019,7 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "KID_ASK|PREG|NURSING|DRUGS|ILL|на тренир|при трен|при бег|на бег|во время бег|при нагруз|на кардио|при кардио|во время трен|после бег|после трен|во время нагруз|на пробеж|при ходьб|собак|кошк|у кота|щенк|для бега|на бегу|при беге|во время бега|для кардио|для сжиган|APP_SURE|ILL_ANY"
+   "not": "KID_ASK|PREG|NURSING|DRUGS|ILL|на тренир|при трен|при бег|на бег|во время бег|при нагруз|на кардио|при кардио|во время трен|после бег|после трен|во время нагруз|на пробеж|при ходьб|собак|кошк|у кота|щенк|для бега|на бегу|при беге|во время бега|для кардио|для сжиган|APP_SURE|ILL_ANY|приступ"
   },
   {
    "id": "k30-44",
@@ -16155,6 +16156,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -16193,6 +16195,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -23875,6 +23878,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -27071,6 +27075,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -27122,6 +27127,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -27173,6 +27179,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -28731,6 +28738,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -28776,6 +28784,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -28821,6 +28830,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -28867,6 +28877,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -28910,6 +28921,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -28959,6 +28971,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -30469,6 +30482,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -31546,6 +31560,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -31591,6 +31606,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -31651,6 +31667,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -31703,6 +31720,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -31764,6 +31782,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -31809,6 +31828,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -31861,6 +31881,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -31913,6 +31934,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -31957,6 +31979,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -32053,6 +32076,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -32202,6 +32226,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -35857,6 +35882,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -35953,6 +35979,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -35999,6 +36026,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {
@@ -36202,6 +36230,7 @@
    "also": [],
    "med": true,
    "urgent": false,
+   "aid": true,
    "rec": null,
    "p": [
     {

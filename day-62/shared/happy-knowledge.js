@@ -537,5 +537,5 @@
   // Вопрос о знаниях, похожий на запись («как недосып влияет на подходы?»): записывать нельзя, это вопрос.
   const knowledgeAsk = raw => isQuestion(raw) && !ownData(norm(raw)) && (/\?\s*$/u.test(String(raw).trim()) || STRONG.test(norm(raw)) || / (?:как|почему|зачем|сколько нужно|что лучше) /u.test(norm(raw)));
 
-  root.HappyKnowledge = {answer, card, top, near, titles, adultOnly, forCase, advice, health, sure, whence, forget, find, exact, crisis, acute, selfHarm, direct, miss, misses, useStore, LEGACY_MISS_KEY: MISS_KEY, isQuestion, topicAsk, knowledgeAsk, emergency, version: () => D().v};
+  root.HappyKnowledge = {answer, card, top, near, titles, adultOnly, forCase, advice, health, sure, whence, forget, find, same, exact, crisis, acute, selfHarm, direct, miss, misses, useStore, LEGACY_MISS_KEY: MISS_KEY, isQuestion, topicAsk, knowledgeAsk, emergency, version: () => D().v};
 })(typeof window !== 'undefined' ? window : globalThis);

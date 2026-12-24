@@ -1479,8 +1479,27 @@
     if (!/\?/u.test(original) && DayScaleWords.know.plan.test(DaySpeech.clean(original))) return false;
     const k = K.answer(original, 'day', knowLang());
     if (!k) return false;
+    return sayFact(k);
+  }
+  function sayFact(k) {
     lastFact = {turn, text:factText(k), sources:factSources(k).trim()};
     bubble([k.title].concat(k.lines).join('\n') + factSources(k));
+    return true;
+  }
+  /* Вопрос записан в базе знаний слово в слово — её ответ раньше своих правил: «чем лечить кашель» получало «к врачу», «сколько раз в день
+     чистить зубы» — «Записей пока нет», «ребёнка ударило током» — «Записать это в дневник?» (24.12.2026). Что с чем связано, показывают
+     записи: человек отмечает и то и другое — отвечают «Связи», нет — справка. Вид ответа прежний: о кофе и сне — со «Сравнить», на просьбу
+     о совете — с «Решать тебе». */
+  function baseFirst(original) {
+    const K = window.HappyKnow;
+    if (!K?.first || !ownRu || DayChatText.isCommand(original) || DayScaleWords.inDistress(original)) return false;
+    const ownPair = () => { const q = linksRead(original)?.q; return !!q && !!marked(q).length && !!(q.mk || q.scales?.length); };
+    const k = K.first(original, 'day', 'ru') || !ownPair() && K.first(original, 'day', 'ru', false);
+    if (!k) return false;
+    if (relate(original, k.topic)) return true;
+    const spoken = DaySpeech.clean(DaySpeech.repairDictation(original, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
+    linksCtx = null;
+    if (DayScaleWords.advise.form.test(spoken) || DayLive.first(original)?.kind === 'fact') sayAdvice(k, original, spoken); else sayFact(k);
     return true;
   }
   /* Личный вопрос о здоровье («почему у меня третий день болит голова», «холестерин 6,2 это плохо?», «сколько мелатонина
@@ -1568,7 +1587,7 @@
   /* «Мне кажется, кофе вызывает тревожность, стоит ли мне бросить?» (Астамур, «Да» 22.12.2026): общая справка, а как это
      у человека — смотрит он сам. Отмечает и то и другое — «Сравнить» и «Начать наблюдение»; чего-то не отмечает — завести.
      Без кнопки ничего не создаётся. Слова и пары — words.js, relate. На «влияет ли» о своих отметках отвечают «Связи». */
-  function relate(original) {
+  function relate(original, card = null) {   // card — справка, записанная ровно на этот вопрос: о другом («кофе без кофеина мешает спать?») — отвечает она одна
     const K = window.HappyKnow, R = DayScaleWords.relate, L = DayScaleWords.links;
     if (!K || !ownRu || DayScaleWords.inDistress(original)) return false;
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(original, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
@@ -1580,6 +1599,7 @@
     const rest = (' ' + spoken + ' ').replace(thing.m[1], ' ').replace(R.skip, ' ');
     const effect = R.effects.map(e => ({e, at:rest.search(e.re)})).filter(x => x.at >= 0).sort((a, b) => a.at - b.at)[0]?.e;
     if (!effect) return false;
+    if (card && 'kb:' + globalThis.HappyKnowledge?.find(R.facts[thing.t.k]?.[effect.k] || '')?.id !== card) return false;
     const t = thing.t, own = linksRead(original);
     if (own?.q.period) return false;   // «как кофе влиял на сон за месяц» — вопрос о записях
     // Что из этого человек отмечает, решает разбор «Связей»: его названия, формы слов, несколько похожих отметок.
@@ -5282,7 +5302,7 @@
     // «Как добавить раздел», «где сменить язык» — вопрос о месте в приложении: дорогу показывает more-where.js, живая речь его не перехватывает (23.12.2026).
     const place = (globalThis.DayBotMore || []).some(m => m.early === 'app' && m.match(answer));
     if (fromPerson && !prior?.textReply && !place) {
-      try { if (!prior?.reply && !medicalAsk(answer) && sickAsk(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (!prior?.reply && (!medicalAsk(answer) && sickAsk(answer) || baseFirst(answer))) return; } catch (e) { bubble(e.message); return; }
       try { if (neighbourAsk(answer, true) || liveSay(DayLive.first(answer), answer, prior) || neighbourAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
       const about = pastDayAsk(answer);

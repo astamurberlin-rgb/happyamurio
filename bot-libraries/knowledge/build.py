@@ -18,7 +18,7 @@ def short(c):  # «Craven J et al. Название. Sports Medicine, 2022» →
 data = {
     'v': K['v'], 'G': K['G'], 'words': K['words'], 'emergency': K['emergency'],
     'S': {k: {'t': short(v), 'u': v.get('url') or ''} for k, v in K['S'].items()},
-    'E': [{k: e[k] for k in ('id', 'q', 'x', 'a', 's', 'need', 'also', 'med', 'urgent', 'rec')} | {'p': [{'org': p['org'], 'country': p.get('country', ''), 'u': p.get('url', '')} for p in e.get('p', [])]} | ({'not': e['not']} if e.get('not') else {}) for e in K['E']],
+    'E': [{k: e[k] for k in ('id', 'q', 'x', 'a', 's', 'need', 'also', 'med', 'urgent', 'rec')} | {'p': [{'org': p['org'], 'country': p.get('country', ''), 'u': p.get('url', '')} for p in e.get('p', [])]} | ({'aid': True} if e.get('aid') else {}) | ({'not': e['not']} if e.get('not') else {}) for e in K['E']],
 }
 js = ('/* Amurio · данные общей базы знаний ботов · ' + K['v'] + '. Собрано из bot-libraries/knowledge/knowledge-ru.json '
       '(python3 bot-libraries/knowledge/build.py), руками не править. */\n'
