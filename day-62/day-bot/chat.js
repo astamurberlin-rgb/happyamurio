@@ -1223,10 +1223,17 @@
   /* «Выпил кофе» — «ой, это был чай»: кофе снимаем, а о чае спрашиваем или пишем обычным путём. Только сразу после записи (23.12.2026). */
   function thingFix(answer) {
     const {kind, counter, count, rows, said:minutes} = lastSaved || {}, name = counter?.t || (rows?.length === 1 ? rows[0].tag : ''), X = DayLive.wrongThing(saidWhole || answer);   // «ой» уже отрезано от начала фразы
+    // «Ой, это не я, это жена»: чужое снимаем, что бы это ни было (карта ситуаций 220, 24.12.2026).
+    if (X?.other) return !!fresh(lastSaved) && lastSaved.kind !== 'text' && turn - savedTurn <= 1 && LIVE_API.undoLast(null, () => bubble(DayLive.SAY.someone));
     if (!X || !name || !['tap', 'time', 'tags'].includes(kind) || !fresh(lastSaved) || turn - savedTurn > 1) return false;
+    // «Нет, не кофе», «нет, не гулял» — снимаем и ничего не спрашиваем.
+    if (X.was && !X.now) {
+      const same = nameScore(X.was, name) || kind === 'tags' && (DayTagSpeech.parse(X.was, DB.sections, DayChatMarks.current())?.groups || []).some(g => (g.choices || []).some(r => r.tag === name));
+      return same ? LIVE_API.undoLast(null) : false;
+    }
     if (kind === 'tags' && X.was) return false;   // «не прогулка, а тренировка» у тегов — своя замена (tagMove)
-    const mine = ownMark(X.now) || ownMark(X.now + ' 2 часа');
-    if (X.was ? !nameScore(X.was, name) : !X.sure && !mine) return false;
+    const mine = ownMark(X.now) || ownMark(X.now + ' 2 часа'), sure = X.sure || DayLive.drink(X.now) && DayLive.drink(DaySpeech.clean(name).replace(/^(?:шот|чашка|стакан|кружка) /u, ''));
+    if (X.was ? !nameScore(X.was, name) : !sure && !mine) return false;
     // Слово из прошлой фразы остаётся: «выпил кофе» — «выпил чай».
     const verb = DaySpeech.clean(LIVE_API.said()).split(' ').find(w => /^(?:вы|по|до|с)?(?:пил|пила|ел|ела|курил|курила)$/u.test(w)) || '';
     const phrase = kind === 'tags' ? 'отметь ' + X.now : kind === 'time' && minutes ? X.now + ' ' + durRu(minutes) : [verb, X.now, mine && count > 1 ? count : ''].filter(Boolean).join(' ');
@@ -1704,6 +1711,20 @@
     // «минут пятнадцать» — «пятнадцать минут».
     return kept.join(' ').replace(/(?:^| )(минут|минуток|час|часа|часов) (\d+|[а-я]+)(?= |$)/u, (all, unit, n) => S.cardinal.includes(n) || /^\d+$/u.test(n) ? ' ' + n + ' ' + unit : all).trim();
   }
+  // «Опять тревога 4», «ребёнок болеет, тревога 4», «тревога 4 из-за работы»: шкала узнана, а число рядом с её названием терялось (24.12.2026).
+  function numberOf(original, intent, sections, hints) {
+    const metric = intent.missingKey ? DB.metrics.find(m => m.k === intent.missingKey) : intent.needsValue && !intent.candidate ? intent.options?.[0]?.metric : null;
+    if (!metric || /\?/u.test(original)) return null;
+    for (const part of original.split(/[,;.!]+|\s(?:но|а|и)\s/u)) {
+      const said = DayLive.numbered(part, [metric.t, ...(DayScaleWords.metrics[metric.k] || [])]);
+      if (!said) continue;
+      const place = DaySpeech.target(DaySpeech.clean(part), sections, DayScaleWords).targets[0];
+      // Раздел назван в этой же части, а шкалы в нём нет: где отметить, спросит обычный путь.
+      if (place && intent.missingKey) return null;
+      return [hints[0] ? DayScaleWords.dates[hints[0]][0] : '', place ? place.w || place.t : '', said].filter(Boolean).join(' ');
+    }
+    return null;
+  }
   function salvage(original) {
     const reduced = shorter(original);
     if (!reduced) return false;
@@ -1838,7 +1859,7 @@
     const nights = plan.filter(p => p.kind === 'night' && p.action.kind === 'sleep'), one = nights.length === 2 ? DayLive.first(nights.map(p => p.text).join(', ')) : null;
     if (one?.kind === 'sleep' && one.bed && one.rise && !one.rest) { Object.assign(nights[0], {text:nights.map(p => p.text).join(', '), action:one}); plan.splice(plan.indexOf(nights[1]), 1); }
     // «Планирую работать 8 часов, тревога слегка»: план не отметка, а тревогу отмечаем.
-    return plan.length > 1 && (plan.some(isCount) || plan.some(p => p.away) && plan.some(p => p.kind !== 'text')) ? plan : null;
+    return plan.length > 1 && (plan.some(isCount) || plan.some(p => p.away) && plan.some(p => p.kind !== 'text' && p.kind !== 'not')) ? plan : null;
   }
   const isCount = p => p.kind === 'tap' || p.kind === 'time';
   const isNot = said => DayScaleWords.text.notDone.test(DaySpeech.clean(said)) || DayScaleWords.text.notDoneTail.test(DaySpeech.clean(said));
@@ -1864,7 +1885,7 @@
     const spoken = DaySpeech.clean(answer);
     if (/^не (?:записывай|запиши|отмечай|ставь)(?: |$)/u.test(spoken)) { bubble('Хорошо, ничего не записываю.'); done(); return; }
     // «Она ушла от меня месяц назад» — это о самом человеке (карта ситуаций 169, 23.12.2026).
-    if (/^(?:у (?:друга|подруги|него|нее)|он|она) /u.test(spoken) && !/ (?:я|меня|мной|мною|мы|нас)(?: |$)/u.test(spoken)) { bubble(DayLive.SAY.someone); done(); return; }
+    if (/^(?:у (?:друга|подруги|него|нее)|он|она) /u.test(spoken) && !/ (?:я|меня|мной|мною|мы|нас)(?: |$)/u.test(spoken)) { liveMemo.away = {text:original, kind:'other', turn}; bubble(DayLive.SAY.someone); done(); return; }
     if (/^завтра (?:я )?(?:хочу|собираюсь|планирую) |^(?:я )?(?:хочу|собираюсь|планирую) .+ завтра$/u.test(spoken)) { bubble('Понял, это план на завтра.'); done(); return; }
     const namedTags = [...DB.sections,DayChatMarks.current()].flatMap(s => (s.tags || []).map(tag => ({tag})));
     const counters = DayChatMarks.counters();
@@ -1917,6 +1938,11 @@
     const owner = DayData.account.current()?.uid;
     // Про завтра отметки не ставим, даже если во фразе есть шкала, тег или счётчик (отчёт проверки, 09.12.2026).
     if (!original.trim().endsWith('?') && DayScaleWords.text.tomorrow.some(w => DaySpeech.has(spoken, w))) {
+      // «Завтра экзамен, тревога 5»: про завтра только одна часть, а оценка — о сейчас (24.12.2026).
+      const parts = answer.split(/\s*[,;.]+\s*/u).filter(Boolean), now = parts.filter(p => !DayScaleWords.text.tomorrow.some(w => DaySpeech.has(DaySpeech.clean(p), w)));
+      if (liveOn() && !piece && now.length && now.length < parts.length && now.every(p => !notToday(p) && (DaySpeech.parse(p, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday}).intents || DayLive.did(p) && ownMark(p)))) {
+        processPhrase(now.join(', '), clock, retry, done, scalesOnly, piece); return;
+      }
       const F = DayScaleWords.text.futureAsk, own = forDiary;
       ask(F.tomorrow, [
         {name:F.yes,run:() => {
@@ -1984,6 +2010,7 @@
       ]);
     };
     const away = !scalesOnly && !onlyAsks ? notToday(original) : null;
+    if (away && !piece) liveMemo.away = {text:original, kind:away, turn};   // «уже отработал», «и у меня» — о том же деле
     if (away && !piece && (ownMark(answer) || shorter(original) || away === 'other' && DayTagSpeech.parse(answer,sections,DayChatMarks.current())?.unknown)) {
       if (away === 'other') { bubble(DayLive.SAY.someone); done(); } else story(away === 'plan');
       return;
@@ -2085,6 +2112,8 @@
         return;
       }
       const parsed = onlyAsks ? {} : DaySpeech.parse(answer, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday, selected, home:homeSection});
+      const said = !selected && !saidSalvage && !onlyAsks && liveOn() && parsed.intents?.length === 1 ? numberOf(original, parsed.intents[0], sections, hints) : null;
+      if (said) { saidSalvage = true; try { submit(said, null, true); } finally { saidSalvage = false; } return; }
       if (!selected && quantity) {
         routeQuantity(date,quantity,tag,sections,hints.length > 0,piece ? done : undefined);
         return;
@@ -5096,6 +5125,18 @@
       if (start !== answer) {
         if (!shown) bubble(answer, true);
         saidWhole = answer; try { submit(start, null, false, true); } finally { saidWhole = null; }
+        return;
+      }
+      // «Как всегда гулял час», «успел погулять», «уже отработал» после «планирую работать 8 часов»: своё дело названо, в дневник идёт вся фраза (24.12.2026).
+      const was = liveMemo.away?.turn === turn ? DayLive.afterAway(answer, liveMemo.away) : null;
+      // «Гулял час»: тег есть, а минут он не хранит — такую фразу понимает live.js.
+      const mine = text => { const timed = DayLive.first(text); text = timed?.kind === 'timed' ? timed.what : text; return ownMark(text) || ownMark(text.replace(/(?<=^| )по(?=[а-я]{4,}л(?:а|и|ся|ась|ись)?(?= |$))/u, '')); };   // «поработал» — «работал»
+      // «В целом тревога слегка»: шкала узнана и так, а оценка — только без этих слов. «Мне кажется, кофе вызывает тревожность» — мысль о связи, не отметка.
+      const reads = text => { const p = DaySpeech.parse(text, DB.sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {}); return p.intents ? p.intents.every(i => !i.needsValue || i.candidate) : ownMark(text); };
+      const near = was || DayLive.nowIs(answer) || DayScaleWords.relate.verb.test(DaySpeech.clean(answer)) ? null : DayLive.around(answer), plainer = was || DayLive.nowIs(answer) || (near && (!reads(answer) || DayLive.asks(answer)) ? near : null);
+      if (plainer && mine(plainer)) {
+        if (!shown) bubble(answer, true);
+        liveMemo.away = null; saidWhole = answer; try { submit(plainer, null, false, true); } finally { saidWhole = null; }
         return;
       }
     }
