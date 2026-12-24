@@ -5403,11 +5403,12 @@ var MealBot=(function(){
   /* Беды в словах нет, правила фразу не поняли, а в ней боль, кровь или температура: под ответом ещё строка, куда звонить
      (Астамур, «Да, как в документе», 24.12.2026). Отвечает Haiku (m.haiku) — строку ставит amurio.js. */
   var LOST=/^\s*(?:Это не про еду|В базе нет: «|Не записал — это не съедено тобой|Ничего не записал|Этого я пока не знаю|Пока не знаю|Пока так не умею|Не нашёл|Не понял|Я помогаю только с едой)/;
+  function lost(text){ return LOST.test(text)||text.trim().indexOf(HappyKnow.SAY[HappyKnow.lang()].none)===0 }   // «I don’t know this yet» — на языке экрана
   function painLine(chat,m,t){
     var K=window.HappyKnow, line=t&&!m.haiku&&K&&K.pain?K.pain(t):'';
     if(!line) return heardReply(chat,m);
     boot(); var S=state(chat), made=function(){ return (S.commits||[]).length+'/'+(S.acts||[]).length }, was=made(), h=heardReply(chat,m);
-    return typeof h==='string'&&LOST.test(h.replace(/<[^>]*>/g,' '))&&made()===was&&!S.ask&&!S.pend.length?h+p(esc(line)):h;   // еда записана или бот о ней спросил — фразу он понял
+    return typeof h==='string'&&lost(h.replace(/<[^>]*>/g,' '))&&made()===was&&!S.ask&&!S.pend.length?h+p(esc(line)):h;   // еда записана или бот о ней спросил — фразу он понял
   }
   function heardReply(chat,m){
     var t=knowHeard(m); if(!t) return replyAll(chat,m);
@@ -5644,7 +5645,7 @@ var MealBot=(function(){
       return (says('dose_request')||says('personal_dose')&&says('dose_action'))&&(says('supplement_context')||says('minor_dose'))?own:knowCase(m.text)||own }
     return own;
   }
-  function helpHTML(a){ return p(esc(a.title))+a.lines.map(function(x){ return p(esc(x)) }).join('')+'<p class="mlHint">'+esc(HappyKnow.SAY[HappyKnow.lang()].kept)+'</p>' }
+  function helpHTML(a){ return p(esc(a.title))+a.lines.map(function(x){ return '<p translate="no">'+esc(x)+'</p>' }).join('')+'<p class="mlHint">'+esc(HappyKnow.SAY[HappyKnow.lang()].kept)+'</p>' }
   function sosHTML(kind){ return helpHTML({title:HappyKnowledge.sos(kind,{emergency:mealEmergency()}),lines:[]}) }
   function inDanger(m){ var K=window.HappyKnowledge; return !!(K&&K.crisis&&window.HappyKnow&&typeof m.text==='string'&&!m.inbox&&!m.dry&&m.kind!=='photo'&&K.crisis(m.text)) }
   /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
