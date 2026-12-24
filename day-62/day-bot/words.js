@@ -1280,10 +1280,8 @@ for (const key of ['help','unwellAsk']) {
 
 // Беда ли это — спрашивать здесь, а не distress напрямую. Граница «опасно / привычка / обычный вопрос» одна на Day, Meal
 // и Sport и лежит в shared/happy-knowledge.js (Астамур, «Да» 22.12.2026). Её нет — остаётся словарь distress.
-DayScaleWords.strengthToLive = /(?:^| )(?:(?:где|откуда|как|в чем|у кого) (?:\S+ )?(?:найти|взять|брать|искать|черпать|находить) (?:\S+ )?силы? (?:\S+ )?жить|(?:нет|не осталось|не хватает|не нахожу|нету) (?:\S+ )?сил(?:ы)? (?:\S+ )?жить)(?: (?:дальше|больше|так|вообще))*$/u;   // «где найти силы жить» (Астамур, 24.12.2026)
 DayScaleWords.inDistress = said => {
   const K = globalThis.HappyKnowledge;
-  if (DayScaleWords.strengthToLive.test(String(said ?? '').toLowerCase().replace(/ё/gu, 'е').replace(/[^а-яa-z0-9]+/gu, ' ').trim())) return true;
   return K ? K.crisis(said) : DayScaleWords.distress.test(String(said ?? ''));
 };
 /* Что ответить на беду: текст по её виду (Астамур, «Да, как в документе», 24.12.2026) и первые шаги под ним — одни на Day, Meal и Sport
