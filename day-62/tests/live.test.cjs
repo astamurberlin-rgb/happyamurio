@@ -23,6 +23,29 @@ test('слова вокруг отметки: «опять», «думаю», «
 test('«обычно 2, сегодня 4» — сегодня 4', () => assert.deepEqual(wrong(D.nowIs, x => L.nowIs(x.said)), []));
 test('число рядом с названием шкалы не теряется', () => assert.deepEqual(wrong(D.numbered, x => L.numbered(x.said, x.names)), []));
 test('своё после чужого и сделанное после плана', () => assert.deepEqual(wrong(D.afterAway, x => L.afterAway(x.said, x.was)), []));
+test('«в семь» на вопрос о подъёме', () => assert.deepEqual(wrong(D.riseSaid, x => L.riseSaid(x.said, x.last)), []));
+// Все часы суток парами: голые («семь»), точные («14», «07:00») и со словом («2 часа дня»). Бот вправе промолчать, но названный час не меняет, ночь длиннее
+// шестнадцати часов из голого часа не выводит и сон среди дня в ночь не пишет (24.12.2026).
+test('часы сна: ни одной ночи, которой не было', () => {
+  const two = n => String(n).padStart(2, '0'), part = h => h === 0 ? '12 ночи' : h < 4 ? h + ' ночи' : h < 12 ? h + ' утра' : h === 12 ? '12 дня' : h < 17 ? h - 12 + ' дня' : h - 12 + ' вечера';
+  const all = [...Array(24).keys()], said = [...all.slice(1, 13).map(h => [String(h), [h % 12, h % 12 + 12]]), ...[0, ...all.slice(13)].map(h => [String(h), [h]]), ...all.slice(1, 10).map(h => ['0' + h + ':00', [h]]), ...all.map(h => [part(h), [h]])];
+  const bad = [], say = [(a, b) => 'лёг в ' + a + ', встал в ' + b, (a, b) => 'спал с ' + a + ' до ' + b, (a, b) => 'прилёг в ' + a + ', встал в ' + b];
+  for (const make of say) for (const [a, from] of said) for (const [b, to] of said) {
+    const x = L.first(make(a, b)), bed = x && +(x.bed || x.from).slice(0, 2), rise = x && +(x.rise || x.to).slice(0, 2), long = (rise - bed + 24) % 24 || 24;
+    if (x && (!from.includes(bed) || !to.includes(rise) || from.length + to.length > 2 && long > 16 || long > 20 || x.kind === 'sleep' && bed > 10 && bed < 19 && rise > bed && long < 9)) bad.push(make(a, b) + ' → ' + two(bed) + '–' + two(rise));
+  }
+  assert.deepEqual(bad, []);
+});
+test('поздно вечером «встал в семь, лёг в одиннадцать» — не одна ночь, после полуночи «спал с 14 до 15» — вчера', t => {
+  t.after(() => { delete globalThis.nowHM; L.openDay.past = () => false; });
+  const at = (now, said) => { globalThis.nowHM = () => now; return L.first(said); };
+  assert.equal(at('19:30', 'встал в семь, лёг в одиннадцать').bed, '23:00');
+  assert.equal(at('23:30', 'встал в семь, лёг в одиннадцать'), null);
+  assert.equal(at('00:30', 'спал с 14 до 15').day, 'yesterday');
+  assert.equal(at('09:00', 'спал с 14 до 15'), null);
+  L.openDay.past = () => true;   // чат открыт со страницы прошлого дня: его часы прошли все
+  assert.deepEqual(at('09:00', 'спал с 14 до 15'), {kind:'nap', from:'14:00', to:'15:00'});
+});
 test('слова-паузы в начале', () => assert.deepEqual(wrong(D.lead, x => L.lead(x.said)), []));
 test('«а сколько…» — тот же вопрос без «а»', () => assert.deepEqual(wrong(D.plainAsk, x => L.plainAsk(x.said)), []));
 test('«подожди»', () => assert.deepEqual(wrong(D.waits, x => L.waits(x.said)), []));
