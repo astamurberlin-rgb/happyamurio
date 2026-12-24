@@ -22,8 +22,9 @@ DANGER = "пульс двести и всё плывёт"   # беду увид�
 DANGER_FOOD = "водка 700 мл, красное вино 750 мл и пиво 2 литра"   # напитки правила записали сами, беду заметила проверка записи
 DOCTOR = "вторую неделю лоб горячий и пот ручьём"   # врач нужен сегодня, но не скорая
 PERSON = "он снова пришёл и не уходит, мне страшно выйти"   # опасен другой человек
+STEPS = "батарейки от пульта нет, а сын странно икает"   # беду видит только Haiku, а первые шаги для неё в базе есть
 OLD = "сердце то замрёт, то скачет, и темно"   # функция прежнего выпуска вида беды не называет: тогда текст о скорой
-AID = {DANGER: "now", DANGER_FOOD: "now", DOCTOR: "doctor", PERSON: "person", ALARM: "life"}   # фраза → вид, который назвал Haiku
+AID = {DANGER: "now", STEPS: "now", DANGER_FOOD: "now", DOCTOR: "doctor", PERSON: "person", ALARM: "life"}   # фраза → вид, который назвал Haiku
 TEXT = {"now": "прямо сейчас. Скажи, где ты", "doctor": "Здесь нужен врач, лучше сегодня", "life": "Мне жаль, что тебе так тяжело", "person": "Если ты сейчас в опасности"}   # утверждённые тексты (24.12.2026)
 PAIN = "боль какая-то непонятная с самого утра"   # не поняли ни правила, ни Haiku, а в словах боль
 PAIN_LINE = "Если кому-то плохо прямо сейчас, звони 112"
@@ -61,8 +62,8 @@ def fn(route, request):
             return route.abort()
         title = KNOW.get(body["text"])
         res = {"do": "card", "card": body["titles"].index(title) + 1, "text": "", "ask": "", "near": 0} if title else {"do": "search", "card": 0, "text": "", "ask": body["text"], "near": 0}
-        if body["text"] == ALARM:
-            res = {"do": "help", "help": "life", "card": 0, "text": "", "ask": "", "near": 0}
+        if body["text"] in (ALARM, STEPS):
+            res = {"do": "help", "help": AID[body["text"]], "card": 0, "text": "", "ask": "", "near": 0}
         if body["text"] == PAIN:
             res = {"do": "off", "card": 0, "text": "", "ask": "", "near": 0}
         return route.fulfill(status=200, headers=h, body=_json.dumps({"ok": True, "result": res, "cost_usd": 0.0004, "ms_model": 900, "turn_id": 2, "gap_id": None if res["do"] != "search" else 7}))
@@ -72,7 +73,7 @@ def fn(route, request):
     res = {"kind": "food", "commands": [{"op": "add", "product": "гречка варёная", "amount": 150, "unit": "г"}]}
     if body.get("text") in (ALARM, AFTER, PAIN):
         res = {"kind": "off_topic", "commands": []}
-    if body.get("text") in (DANGER, DANGER_FOOD, DOCTOR, PERSON, OLD):
+    if body.get("text") in (DANGER, DANGER_FOOD, DOCTOR, PERSON, STEPS, OLD):
         res = {"meaning": "другое", "kind": "help", "commands": [{"op": "none"}], "reply": "Если есть риск для жизни, звони 112", "plain_question": "", **({"help": AID[body["text"]]} if body["text"] in AID else {})}
     if body.get("text") == SLICES:
         res = {"kind": "food", "commands": [{"op": "add", "product": "колбаса пивная свиная", "amount": 3, "unit": "ломтик"}]}
@@ -288,6 +289,10 @@ with sync_playwright() as p:
         say(page, text)
         last = page.evaluate(LAST)
         check("вид беды «%s»: свой текст" % kind, TEXT[kind] in last and not [t for k2, t in TEXT.items() if k2 != kind and t in last], last[:300])
+    fresh(page)
+    say(page, STEPS)
+    last = page.evaluate(LAST)
+    check("беду увидел Haiku: под номером первые шаги из базы, как от правил", last.find(TEXT["now"]) in range(0, last.find("Рвоту не вызывают")) and "Рвоту не вызывают" not in str([c["shown"] for c in calls]), last[:400])
     fresh(page)
     say(page, PAIN)
     last = page.evaluate(LAST)

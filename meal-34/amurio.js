@@ -553,8 +553,8 @@ function ruled(ctx,m,text,alone){
 /* «муж отключился», «пульс 180 и сейчас упаду»: правила этих слов не знают, беду увидел Haiku и назвал её вид (help): нужна скорая, нужен врач, человек не хочет
    жить или опасен другой человек. Текст на каждый вид один на три приложения (shared/happy-knowledge.js). Приложение показывает его сразу,
    в дневник фраза не идёт, следующей фразе она уже не «прошлый вопрос» */
-function aid(res){return MealBot.knowCard('crisis',res.help)}
-function sos(chat,slot,j,ctx){prev=lastQA=pending=null;slot.help=true;show(chat,slot,aid(j.result)+meta(j),ctx);TALKS.length=0}
+function aid(res,text){return MealBot.knowCard('crisis',res.help,text)}   // text — слова человека: по ним под текстом встают первые шаги
+function sos(chat,slot,j,ctx,text){prev=lastQA=pending=null;slot.help=true;show(chat,slot,aid(j.result,text)+meta(j),ctx);TALKS.length=0}
 /* Не поняли ни правила, ни Haiku, а в словах боль, кровь или температура: под обычным ответом строка «Если кому-то плохо прямо сейчас, звони 112» (Астамур, 24.12.2026).
    Правила уже поставили её сами — второй раз не пишем */
 function ifPain(h,t){var s=HappyKnowledge.pain?HappyKnowledge.pain(t):'';return s&&plain(h).indexOf(s)<0?h.replace(/<p class="mlHint">|$/,function(x){return '<p>'+esc(s)+'</p>'+x}):h}
@@ -592,7 +592,7 @@ async function knowTurn(chat,m,ctx,text,slot,rule){
  }
  spent+=j.cost_usd||0;count++;prev={ms:nowMs,text:q};setTimeout(spendShow,800);
  if(j.turn_id)slot.turn={id:j.turn_id,at:at};
- if(d.do==='help'){sos(chat,slot,j,ctx);return}
+ if(d.do==='help'){sos(chat,slot,j,ctx,m.text);return}
  /* выбрана норма здорового взрослого, а спрашивают при болезни, о лекарстве, о беременной или ребёнке: к врачу */
  if(d.do==='card'&&all[d.card-1]&&B.adultOnly(all[d.card-1].id,(back?back.text+' ':'')+q))d={do:'doctor'};
  if(d.do==='card'&&all[d.card-1]){html=MealBot.knowCard(all[d.card-1].id);if(html){title=all[d.card-1].q;say(html);return}}
@@ -1043,7 +1043,7 @@ async function turn(chat,text,ctx,m,open){
  setTimeout(spendShow,800);
  NOTE=[];if(j.turn_id)slot.turn={id:j.turn_id,at:at};
  var res=j.result,h='',ask=null,wrote=false;
- if(res.kind==='help'){sos(chat,slot,j,ctx);return}
+ if(res.kind==='help'){sos(chat,slot,j,ctx,text);return}
  var acts=(res.commands||[]).filter(function(c){return c.op!=='none'});
  /* «чувствую себя одиноко»: разбор видит, что фраза не о еде и не о приложении, записывать нечего — чем ответить, решает knowTurn.
     «в виноградном соке тоже есть танины» разбор не понял, «не успеваю завтракать» отнёс к еде, хотя записывать нечего: это замечание или жалоба, а не запись.
@@ -1233,8 +1233,8 @@ async function second(chat,m,ctx,adds,html,id){
    say=(line?line.replace(/[.\s]+$/,'')+'. ':'')+notes();remember(chat,line);
   }
   /* «выпил литр водки, вино и пиво» — правила записали напитки, а Haiku увидел беду: номер помощи над записью, сама запись остаётся,
-     поэтому из карточки берём только первую строку, без «ничего не записал» */
-  var sosHTML=j.result.kind==='help'?aid(j.result).split('</p>')[0]+'</p>':'';
+     поэтому из карточки берём текст и первые шаги, без «ничего не записал» */
+  var sosHTML=j.result.kind==='help'?aid(j.result,m.text).split('<p class="mlHint">')[0]:'';
   if(sosHTML){html2=sosHTML+html2;say=spoken(sosHTML);prev=lastQA=null;TALKS.length=0}
   chat.msgs[i]=Object.assign({},chat.msgs[i],{html:html2});if((h||backs.length||none||sosHTML)&&chat===D)ctx.render();
   if(j.turn_id)outcome({id:j.turn_id,at:at},'Проверка записи: '+(sosHTML?'номер помощи':line||h?NOTE.concat(line||[]).join(' · '):fail?'правка не вышла, оставил как было':'верно'));
