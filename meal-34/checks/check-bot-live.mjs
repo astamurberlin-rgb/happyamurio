@@ -31,7 +31,7 @@ for(const x of D.body){ const r=L.aside(x.said,t=>foods.test(t)||/печень|�
 /* вопрос, просьба или реплика: {say} — ответ словами из словаря, {text} — какая фраза разбирается вместо сказанной, {after} — обычный разбор и кнопка под ним, null — обычный разбор */
 const say=vm.runInContext('MealBotLive.data().say',c), esc=s=>s;
 const stub=x=>({p:s=>s,esc,chips:()=>'',numbers,inbox:false,model:!!x.model,steps:false,pending:false,night:false,medical:'врач',food:t=>foods.test(t),nutrition:()=>null,own:()=>'',weight:()=>'',
-  nutrient:w=>/^(?:белк|белок|железа|кальция)/.test(w),knows:()=>false,last:()=>null,fresh:()=>false,previous:()=>null,again:()=>'',waiting:()=>'',more:()=>null,press:()=>null,deleted:()=>false,wrote:()=>false,same:()=>false,asks:()=>false,asked:()=>null,inside:()=>false,date:n=>String(n),items:()=>[],meal:k=>k,when:d=>d,
+  nutrient:w=>/^(?:белк|белок|железа|кальция)/.test(w),knows:()=>false,choice:w=>!x.shown?null:/^перв/.test(w)?{html:'так и записано'}:{text:'нет, '+w},last:()=>null,fresh:()=>false,previous:()=>null,again:()=>'',waiting:()=>'',more:()=>null,press:()=>null,deleted:()=>false,wrote:()=>false,same:()=>false,asks:()=>false,asked:()=>null,inside:()=>false,date:n=>String(n),items:()=>[],meal:k=>k,when:d=>d,
   rows:()=>'',amount:()=>'',noMeal:()=>'',find:()=>null,name:()=>'',kcal:()=>0,per100:()=>null,fmt:String,
   topic:()=>'',sources:()=>'',lastText:()=>'',day:()=>'',total:()=>'',sum:()=>'',eaten:()=>[],drink:()=>false,much:()=>null,shared:()=>'',taken:()=>'',water:()=>'',mealTime:()=>'',nutrients:()=>'',card:t=>' ⟨справка: '+t+'⟩'});
 for(const x of D.turn){ const r=L.turn(x.said,stub(x));

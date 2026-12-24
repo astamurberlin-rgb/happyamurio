@@ -282,6 +282,10 @@
   {"said":"сердце куриное 120 грамм","expect":null}
  ],
  "turn":[
+  {"said":"вторая","shown":true,"expect":{"text":"нет, вторая"}},
+  {"said":"давай второе","shown":true,"expect":{"text":"нет, второе"}},
+  {"said":"третий вариант","shown":true,"expect":{"text":"нет, третий"}},
+  {"said":"вторая","expect":null},
   {"said":"запиши 350 калорий","expect":{"say":"kcal_only"}},
   {"said":"сварила суп: рис 100, морковь 80, лук 50, масло 20, съела тарелку 300","expect":{"say":"cooked"}},
   {"said":"составь меню на неделю","expect":{"say":"menu"}},
