@@ -5979,13 +5979,14 @@ NHS предлагает перекусы без добавленного сах
 
 ## Обморок: что делать? · вопрос о здоровье · нужна проверка специалистом
 
-Проверяют, отвечает ли человек и дышит ли. Дышит — кладут на спину и приподнимают ноги, беременную кладут на бок. Обычно приходят в себя за полминуты. 112 звонят, если человек не очнулся за минуту, не дышит, болит в груди, были судороги, сильный удар или это случилось во время нагрузки. Если темнеет в глазах, ложатся или садятся, опустив голову к коленям. После обморока показываются врачу.
+Проверяют, отвечает ли человек и дышит ли. Дышит — кладут на спину и приподнимают ноги, беременную кладут на бок. Обычно приходят в себя за полминуты. Не очнулся за минуту — поворачивают на бок и звонят 112. Сразу звонят 112, если человек не дышит, болит в груди, были судороги, сильный удар или это случилось во время нагрузки. Если темнеет в глазах, ложатся или садятся, опустив голову к коленям. После обморока показываются врачу.
 
 Проверено: 24.12.2026.
 
 Справочники для населения:
 - NHS, Великобритания: [Fainting](https://www.nhs.uk/symptoms/fainting/)
 - Mayo Clinic, США: [Fainting: First aid](https://www.mayoclinic.org/first-aid/fainting/basics/art-20056606)
+- St John Ambulance, Великобритания: [Fainting First Aid](https://www.sja.org.uk/first-aid-advice/fainting/)
 
 ## Кровь из носа: что делать? · вопрос о здоровье · нужна проверка специалистом
 
@@ -7760,3 +7761,27 @@ NHS предлагает перекусы без добавленного сах
 - NHS, Великобритания: [Shortness of breath](https://www.nhs.uk/symptoms/shortness-of-breath/)
 - British Heart Foundation (BHF), Великобритания: [Shortness of breath: why it happens and tips to manage it](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/medical/shortness-of-breath)
 - NHS, Великобритания: [Panic disorder](https://www.nhs.uk/mental-health/conditions/panic-disorder/) — подтверждает частично
+
+## Человек без сознания: что делать? · вопрос о здоровье · нужна проверка специалистом
+
+Человека без сознания громко зовут и похлопывают по плечам. Не отвечает — звонят 112 по громкой связи, запрокидывают ему голову и до 10 секунд смотрят и слушают, дышит ли он. Не дышит, дышит редко или судорожно ловит воздух — начинают массаж сердца. Дышит ровно — поворачивают на бок: дальнюю руку кладут под щёку, дальнюю ногу сгибают и тянут за колено к себе, голову чуть запрокидывают. Так он не захлебнётся, если вырвет. До приезда скорой не отходят, следят за дыханием, есть и пить не дают. После аварии или падения с высоты без нужды не двигают.
+
+Проверено: 24.12.2026.
+
+Справочники для населения:
+- Британский Красный Крест, Великобритания: [Unresponsive and breathing](https://www.redcross.org.uk/first-aid/learn-first-aid/unresponsive-and-breathing)
+- St John Ambulance, Великобритания: [The Recovery Position](https://www.sja.org.uk/first-aid-advice/recovery-position/)
+- Resuscitation Council UK, Великобритания: [Adult basic life support Guidelines](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines)
+- Resuscitation Council UK, Великобритания: [First Aid Guidelines](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines)
+- MedlinePlus (National Library of Medicine), США: [Unconsciousness - first aid](https://medlineplus.gov/ency/article/000022.htm)
+
+## Отравление алкоголем: что делать? · вопрос о здоровье · нужна проверка специалистом
+
+При отравлении алкоголем человека не оставляют отсыпаться одного: если вырвет, он может захлебнуться. Пока он в сознании, его сажают и укрывают, а если не рвёт, дают воду маленькими глотками. Еду и кофе не дают, рвоту не вызывают, в холодный душ не ведут. 112 звонят, если он не просыпается, путается, не может стоять или говорить, дышит медленно или с перерывами, кожа бледная или синеватая, были судороги. Того, кого не разбудить, кладут на бок и следят за дыханием, пока едет скорая.
+
+Проверено: 24.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Alcohol poisoning](https://www.nhs.uk/conditions/alcohol-poisoning/)
+- NIAAA, США: [Understanding the Dangers of Alcohol Overdose](https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-dangers-of-alcohol-overdose)
+- St John Ambulance, Великобритания: [Alcohol Poisoning Symptoms & First Aid](https://www.sja.org.uk/first-aid-advice/alcohol-poisoning/)
