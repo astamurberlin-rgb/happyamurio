@@ -2,6 +2,7 @@
 //   node scripts/check-day-bot.mjs                  — прогнать все наборы replay.mjs; хоть одна фраза не сошлась — ошибка.
 //   node scripts/check-day-bot.mjs --changed <ref>  — назвать фразы, у которых принятый ответ не такой, как в изменении <ref>.
 // Список наборов берётся из самого replay.mjs, папка выпуска — из shared/apps.json: новый набор и новая папка подхватываются сами.
+// Ответы набора лежат в expected.json, а у набора разговоров --reply — в своём файле reply.json.
 // Второй режим не падает: принятый ответ меняется по слову Астамура (rules/bots.md), а было ли оно, знает только человек.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -22,6 +23,7 @@ const list = (ref, dir) => ref
   ? execFileSync('git', ['ls-tree', '--name-only', ref, dir + '/'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean).map(p => path.posix.basename(p))
   : fs.readdirSync(path.join(root, dir));
 const botDir = read => JSON.parse(read('shared/apps.json')).day.entry.split('/')[0] + '/tests/day-bot';
+const TALKS = 'reply';   // набор разговоров: имя → { talk: [шаги] }, у шага свои ожидания bot, saved, pills
 const annotate = (kind, title, text) => {
   const esc = s => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
   if (onGitHub) console.log(`::${kind} title=${esc(title).replace(/:/g, '%3A').replace(/,/g, '%2C')}::${esc(text)}`);
@@ -33,8 +35,9 @@ async function runSets() {
   const flags = [...new Set([...read(dir + '/replay.mjs').matchAll(/process\.argv\.includes\('(--[a-z0-9]+)'\)/g)].map(m => m[1]))];
   // Набор без флага (или флаг без ответов) молча не проверялся бы: сверяем со списком наборов в expected.json.
   const known = Object.keys(JSON.parse(read(dir + '/expected.json'))).filter(k => k !== 'isolated').map(k => '--' + k);
-  const lost = [...known.filter(k => !flags.includes(k)).map(k => `в expected.json есть набор ${k.slice(2)}, а флага ${k} в replay.mjs нет`),
-    ...flags.filter(f => !known.includes(f)).map(f => `в replay.mjs есть флаг ${f}, а ответов в expected.json нет`)];
+  if (read(`${dir}/${TALKS}.json`)) known.push('--' + TALKS);
+  const lost = [...known.filter(k => !flags.includes(k)).map(k => `ответы набора ${k.slice(2)} есть, а флага ${k} в replay.mjs нет`),
+    ...flags.filter(f => !known.includes(f)).map(f => `в replay.mjs есть флаг ${f}, а принятых ответов к нему нет`)];
   const queue = ['', ...flags], failed = [];
   const env = { ...process.env }; delete env.DAY_BOT_DUMP; delete env.DAY_QA_ROOT;
   await Promise.all(Array.from({ length: Math.min(4, os.availableParallelism()) }, async () => {
@@ -74,6 +77,9 @@ function accepted(ref) {
     if (rows.length !== Object.keys(answers).length) throw new Error(`Набор ${name}${ref ? ' в ' + ref : ''}: фраз ${rows.length}, ответов ${Object.keys(answers).length}`);
     sets[name] = rows;
   }
+  const talks = read(`${dir}/${TALKS}.json`);
+  if (talks) sets[TALKS] = Object.entries(JSON.parse(talks)).flatMap(([name, { who = '', talk }]) =>
+    talk.map(({ say, press, to = '', ...answer }) => ({ context: [name, who, to].join('\n'), phrase: say ?? press, answer })));
   for (const file of list(ref, dir).filter(f => /^phrases-more-.+\.json$/.test(f)))
     sets[file.replace(/\.json$/, '')] = JSON.parse(read(`${dir}/${file}`)).cases.map(c => ({ context: '', phrase: c.phrase, answer: { expect: c.expect ?? null } }));
   return sets;
@@ -99,7 +105,7 @@ function compare(was, now) {
   return { changed, removed };
 }
 
-const FIELDS = { reply: 'ответ', added: 'записано', removed: 'убрано', saved: 'записи', wrote: 'пишет', then: 'после кнопки', first: 'сразу', undo: 'после отмены', undoRestored: 'отмена вернула', more: 'следом', expect: 'понял' };
+const FIELDS = { reply: 'ответ', added: 'записано', removed: 'убрано', saved: 'записи', wrote: 'пишет', then: 'после кнопки', first: 'сразу', undo: 'после отмены', undoRestored: 'отмена вернула', more: 'следом', expect: 'понял', bot: 'ответ', pills: 'кнопки' };
 const show = v => {
   if (v === undefined || v === null || (Array.isArray(v) && !v.length)) return 'ничего';
   if (typeof v === 'boolean') return v ? 'да' : 'нет';
