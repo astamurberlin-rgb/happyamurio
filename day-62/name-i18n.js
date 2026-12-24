@@ -17,7 +17,7 @@
     if (x && x !== ru) { s.ru = ru; s.shown = x; NATIVE.set.call(el, x); }
     else { s.ru = s.shown = null; NATIVE.set.call(el, ru); }
     const w = el.parentElement && el.parentElement.hasAttribute('data-v') ? el.parentElement : null;
-    if (w) w.setAttribute('data-v', NATIVE.get.call(el));   // ширина поля — по тексту на экране
+    if (w) w.setAttribute('data-v', NATIVE.get.call(el) || el.placeholder);   // ширина поля — по тексту на экране; пусто (новый раздел) — по подсказке
   }
   function install(el) {
     if (state.has(el)) return;

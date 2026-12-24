@@ -179,7 +179,8 @@ const DayChatMarks = (() => {
     return DB.taps.filter(c => !c.mealCounterId || !window.DayAppLinks || DayAppLinks.on('meal')).map(c => ({k:c.k,t:c.t,mealCounterId:c.mealCounterId}));
   }
 
-  async function addQuantity(date, counter, count, owner) {
+  // at — своё время нажатия из фразы («кофе в 15:30»), null — без времени («кофе утром»); не передано — сейчас.
+  async function addQuantity(date, counter, count, owner, at) {
     function live() {
       check(date);
       if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
@@ -190,7 +191,7 @@ const DayChatMarks = (() => {
     }
     live();
     if (!Number.isInteger(count) || count < 1 || count > 99) throw Error('За один раз можно прибавить от 1 до 99.');
-    const time = date === todayISO() ? nowHM() : null;
+    const time = at !== undefined ? at : date === todayISO() ? nowHM() : null;
     const key = counter.k;
     let undo;
     if (counter.mealCounterId) {
