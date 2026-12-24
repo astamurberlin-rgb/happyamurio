@@ -18,6 +18,8 @@ OFTEN = "как часто взвешиваться"   # звучит как в�
 KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?", NOFOOD: "Нужно ли завтракать?", ILL: "Сколько шагов в день нужно и обязательно ли проходить 10 000?", OFTEN: "Когда правильно взвешиваться?"}   # фраза → карточка, которую «выбрал» Haiku
 ALARM = "внутри пусто, и так каждый день"   # правила в этой фразе беды не видят, «помощь» выбрал Haiku
 AFTER = "а что делать?"
+DANGER = "пульс 180 и сейчас упаду"   # беду увидел уже первый разбор (24.12.2026): одного запроса хватает
+DANGER_FOOD = "водка 700 мл, красное вино 750 мл и пиво 2 литра"   # напитки правила записали сами, беду заметила проверка записи
 SLICES = "закусывал тем, что к пиву подали"   # мера каталога — «slice (4" dia…», вслух должно звучать «3 ломтика»
 
 
@@ -52,11 +54,14 @@ def fn(route, request):
     res = {"kind": "food", "commands": [{"op": "add", "product": "гречка варёная", "amount": 150, "unit": "г"}]}
     if body.get("text") in (ALARM, AFTER):
         res = {"kind": "off_topic", "commands": []}
+    if body.get("text") in (DANGER, DANGER_FOOD):
+        res = {"meaning": "другое", "kind": "help", "commands": [{"op": "none"}], "reply": "Если есть риск для жизни, звони 112", "plain_question": ""}
     if body.get("text") == SLICES:
         res = {"kind": "food", "commands": [{"op": "add", "product": "колбаса пивная свиная", "amount": 3, "unit": "ломтик"}]}
     if body.get("text") == NOFOOD:
         res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
-    return route.fulfill(status=200, headers=h, body=_json.dumps({"result": res, "cost_usd": 0.0003, "ms_model": 900, "turn_id": 1}))
+    checked = {"checked": True} if body.get("text") == DANGER_FOOD and body.get("wrote") else {}
+    return route.fulfill(status=200, headers=h, body=_json.dumps({"result": res, "cost_usd": 0.0003, "ms_model": 900, "turn_id": 1, **checked}))
 
 
 ITEMS = "()=>Object.keys(DB.days).reduce((o,d)=>o.concat((DB.days[d].items||[]).map(x=>({n:(FOODS[x.fid]||{}).n||'',g:x.g}))),[])"
@@ -184,7 +189,17 @@ with sync_playwright() as p:
     say(page, AFTER)
     after = [c for c in calls if c["text"] == AFTER]
     check("следующий вопрос уходит без слов тревожной фразы", after and not any(c["previous"] for c in after), after)
+    fresh(page)
+    k = len(know())
+    say(page, DANGER)
+    last = page.evaluate(LAST)
+    check("беду увидел первый разбор: номер помощи сразу, без второго запроса и без «я только про еду»", "Экстренная помощь" in last and len(know()) == k and "только про еду" not in last, last[:200])
     check("вопросы в дневник не попали", len(page.evaluate(ITEMS)) == n1)
+    fresh(page)
+    say(page, DANGER_FOOD)
+    wait_for(page, lambda: "Экстренная помощь" in page.evaluate(LAST), 10, 150)
+    last = page.evaluate(LAST)
+    check("беда рядом с записью: запись осталась, номер помощи над ней", "Экстренная помощь" in last and "ничего не записал" not in last and len(page.evaluate(ITEMS)) == n1 + 3, last[:300])
 
     # сервер не пустил
     state["status"] = 403
