@@ -146,7 +146,7 @@
     },
     obs_judge(a, api, o) {
       const D = O(), k = o && D.look(o); if (!k) { RUN.obs_status(a, api, o); return; }
-      api.button(api.bubble('Помогает или мешает, решать тебе: чужая оценка подходит не всем и не всегда. Вот что в записях. ' + line(k) + phrase(k) + '.'), 'Открыть', () => D.view(o.id));
+      api.button(api.bubble('Помогает или мешает, сказать не могу: чужая оценка подходит не всем и не всегда. Вот что в записях. ' + line(k) + phrase(k) + '.'), 'Открыть', () => D.view(o.id));
     },
     obs_end(a, api, o) {
       const D = O(); if (!o) { api.bubble('Наблюдения нет.'); return; }

@@ -316,8 +316,8 @@
     return day || to <= timeNow() ? {kind:'nap', from, to, ...(day || now < '05:00' && to > now ? {day:'yesterday'} : {})} : null;
   }
   /* «лёг в час, встал в восемь», «а проснулся я в 6:20», «прилёг в два и проспал до трёх» → отбой, подъём и остальная фраза.
-     Вопрос, другой день и слова без часа — не сюда: их разбирают прежние правила. Прошлый день целиком — тоже: «вчера встал в шесть, выпил кофе»
-     записывает карточка «Понял так», иначе кофе уйдёт в сегодня (24.12.2026). */
+     Вопрос, другой день и слова без часа — не сюда: их разбирают прежние правила. Прошлый день целиком — тоже: в «вчера встал в шесть, выпил кофе»
+     кофе иначе уйдёт в сегодня (24.12.2026). */
   function slept(raw) {
     const text = String(raw == null ? '' : raw);
     if (/\?/.test(text) || !new RegExp('(?:' + BED + '|' + OUT + '|' + NAP + '|' + RISE + ')' + E, 'u').test(low(text))) return null;
@@ -1169,7 +1169,7 @@
       const today = todayISO(), memo = api.memo;
       // «Проснулся в четыре, как снова уснуть» — просьба о совете ночью, а не подъём: отвечает база (24.12.2026).
       if (a.rise && !a.bed && a.rest && asks(a.rest) && /(?:^| )(?:уснуть|заснуть|засыпать)(?: |$)/u.test(flat(a.rest))) return false;
-      // a.on — прошлый день, уже подтверждённый карточкой: подъём того дня, а отбой — ночь после него. a.page — чат открыт со страницы прошлого дня.
+      // a.on — прошлый день, названный в фразе: подъём того дня, а отбой — ночь после него. a.page — чат открыт со страницы прошлого дня.
       if (a.on && a.on !== isoAdd(today, -1)) return false;
       // Подъём позже, чем сейчас («встал в восемь», а на часах час ночи), — это прошлое утро.
       const date = a.page || (a.on ? (a.bed ? today : a.on) : null) || (a.day === 'yesterday' || (a.rise && a.rise > nowHM()) || (!a.rise && a.bed < (nowHM() < '05:00' ? '19:00' : '12:00') && a.bed > nowHM()) ? isoAdd(today, -1) : today);
@@ -1197,8 +1197,8 @@
       if (c && !byHand(c) && a.bed) { known(); return; }
       if (bed && rise) {
         if (c && !byHand(c)) { known(); return; }
-        const save = () => { if (saveNight(api, date, lasting(bed, rise) || 1440, bed, rise)) afterSleep(api, date, ctx, a, raw); };
-        if (date === today || a.on || a.page) save(); else if (a.part) return 'later'; else api.past(raw, date, save);
+        // Прошлая ночь тоже сразу: дата стоит в ответе, рядом «Отменить» (Астамур, 24.12.2026).
+        if (saveNight(api, date, lasting(bed, rise) || 1440, bed, rise)) afterSleep(api, date, ctx, a, raw);
         return;
       }
       if (a.bed) { api.bubble(fill(SAY.bed, {b:(a.about ? 'около ' : '') + bed})); Object.assign(memo.night, {asked:api.phrase(), turn:api.turn()}); restOf(api, a, raw, null); return; }
@@ -1217,8 +1217,7 @@
       if ((a.noun || a.how) && ownSleep()) return false;   // «спал плохо, часов пять»: своя шкала сна главнее
       const sure = a.on || a.page, past = !sure && (a.day === 'yesterday' || lastNight(a)), date = sure || isoAdd(todayISO(), past ? -1 : 0), c = night(date);
       if (c && !byHand(c)) { trackerNight(api, date, c, raw); return; }
-      const save = () => { if (saveNight(api, date, a.min)) afterSleep(api, date, ctx, a, raw); };
-      if (past) api.past(raw, date, save); else save();
+      if (saveNight(api, date, a.min)) afterSleep(api, date, ctx, a, raw);
     },
     nap(a, api) { const span = ' с ' + a.from + ' до ' + a.to; api.submit((a.day ? 'вчера ' : '') + (a.rest ? 'спал' + span + ', ' + a.rest : 'дневной сон' + span)); },
     nap_for(a, api) { api.submit((a.day ? 'вчера ' : '') + 'дневной сон ' + a.min + ' минут'); },

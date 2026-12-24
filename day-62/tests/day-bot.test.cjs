@@ -7,7 +7,7 @@ const test = require('node:test');
 const replay = path.join(__dirname, 'day-bot', 'replay.mjs');
 const run = (...args) => execFileSync(process.execPath, [replay, ...args], { stdio: 'inherit' });
 
-test('бот Day: 58 основных сценариев и 6 проверок диктовки и разделов', () => run());
+test('бот Day: 57 основных сценариев и 6 проверок диктовки и разделов', () => run());
 test('бот Day: 50 фраз Астамура с накоплением записей', () => run('--user50'));
 test('бот Day: ответ на сообщение — цитата решает, какой вопрос и какая запись (Астамур 24.12.2026)', () => run('--reply'));
 test('бот Day: поправить запись — 10 фраз, утверждённых Астамуром, и проверки', () => run('--edit'));
