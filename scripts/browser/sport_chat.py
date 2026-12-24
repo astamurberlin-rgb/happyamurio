@@ -81,6 +81,7 @@ with sync_playwright() as p:
     drag(300, -150)
     check("свайп влево выбор не закрывает", picking())
     page.click("[data-hcs=done]")
+    page.wait_for_timeout(200)
     check("«Готово» — чат обычный", not picking() and typing() and end())
     hold()
     page.click("[data-hcs=all]")
