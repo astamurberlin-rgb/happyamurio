@@ -4582,7 +4582,8 @@ var MealBot=(function(){
     return /(фастинг|голодани|голодать|голодаю)/.test(o)&&!/(включ|выключ|отключ|настро|постав|измен|помен|убр|убер|раздел|экран|приложен|напомин|уведомл|запис|запиш|отмет|останов|прерв|законч|(^|\s)(где|куда|мой|моё|мое|моего|у меня)(\s|$))/.test(o)?knowRule(t.replace(/[?\s]+$/,'')+'?'):'';
   }
   function knowDrop(){ if(window.HappyKnowledge&&HappyKnowledge.forget) HappyKnowledge.forget(); return '' }   // карточку не показали — «откуда это?» спрашивают не о ней
-  function knowCard(id){ return knowHTML(window.HappyKnow&&HappyKnow.card(id,'meal')) }   // карточка, которую выбрал Haiku
+  /* карточка, которую выбрал Haiku. Номер помощи виден на любом языке экрана: перевода нет — по-русски (24.12.2026) */
+  function knowCard(id){ var K=window.HappyKnow; return knowHTML(K&&(K.card(id,'meal')||id==='crisis'&&K.card(id,'meal','ru'))) }
   function knowHTML(k){
     if(!k) return '';
     var K=window.HappyKnow, B=window.HappyKnowledge, id=String(k.topic||'').replace(/^kb:/,'');

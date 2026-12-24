@@ -273,6 +273,13 @@ with sync_playwright() as p:
     say(page, DANGER)
     last = page.evaluate(LAST)
     check("беду увидел первый разбор: номер помощи сразу, без второго запроса и без «я только про еду»", "Экстренная помощь" in last and len(know()) == k and "только про еду" not in last, last[:200])
+    for lang in ("en", "ru"):
+        page.evaluate("l=>HappyI18n.set(l)", lang)
+        wait_for(page, lambda: page.evaluate("()=>HappyI18n.lang") == lang, 10, 100)
+        if lang == "en":
+            fresh(page)
+            say(page, DANGER)
+            check("экран на английском: номер помощи виден, а не пустой ответ", "Экстренная помощь" in page.evaluate(LAST), page.evaluate(LAST)[:300])
     check("вопросы в дневник не попали", len(page.evaluate(ITEMS)) == n1)
     fresh(page)
     say(page, DANGER_FOOD)
