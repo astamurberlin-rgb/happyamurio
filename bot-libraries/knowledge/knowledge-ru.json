@@ -2829,7 +2829,16 @@
    "прописали таблетк",
    "выписали таблетк",
    "таблетки прописал",
-   "таблетки выписал"
+   "таблетки выписал",
+   "гипогликем",
+   "низкий сахар",
+   "сахар низк",
+   "упал сахар",
+   "сахар упал",
+   "пониженный сахар",
+   "сахар пониж",
+   "низком сахаре",
+   "низкого сахара"
   ],
   "APP_ASK": [
    "как добавить",
@@ -9258,7 +9267,7 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "после трен|после зала|FAST|KID_ASK|PREG|NURSING|DRUGS|ILL|ILL_ANY|APP_SURE|NO_BODY|ALCO|похмел|сырую|сырое мяс|сырой фарш|сырые яйц|сырое яйц|испорчен|просроч|прокис|тухл|недожар|недовар|несвеж|плесен|плесн|не завтракал|не позавтракал|не поел|не поела"
+   "not": "после трен|после зала|FAST|KID_ASK|PREG|NURSING|DRUGS|ILL|ILL_ANY|APP_SURE|NO_BODY|ALCO|похмел|сырую|сырое мяс|сырой фарш|сырые яйц|сырое яйц|испорчен|просроч|прокис|тухл|недожар|недовар|несвеж|плесен|плесн|не завтракал|не позавтракал|не поел|не поела|падает сахар|сахар падает"
   },
   {
    "id": "post-workout-window",
@@ -9424,7 +9433,7 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "KID_ASK|PREG|NURSING|MEDS|DIAB|DRUGS|ILL|ILL_ANY|APP_SURE"
+   "not": "KID_ASK|PREG|NURSING|MEDS|DIAB|DRUGS|ILL|ILL_ANY|APP_SURE|NO_BODY|падает сахар|сахар падает"
   },
   {
    "id": "creatine-how",
@@ -13753,7 +13762,7 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "на ночь|перед сном|вечер|после трен|после зала|кров|глюкоз|COOK|килограмм|на кило|на литр|FAST|вместо|заменить|налет|налёт|хранить|холодильник|KIDS|KID_ASK|PREG|NURSING|DRUGS|ILL|ILL_ANY|после трениров|после силов|после бег|после пробеж|после нагрузк|яблок|фрукт|калори|ккал|сахарозам|сахароза|подсласт|сахар 1|сахар 2|сахар 3|сахар 4|сахар 5|сахар 6|сахар 7|сахар 8|сахар 9|натощак|APP_SURE|побел|нормализ|NO_GO"
+   "not": "на ночь|перед сном|вечер|после трен|после зала|кров|глюкоз|COOK|килограмм|на кило|на литр|FAST|вместо|заменить|налет|налёт|хранить|холодильник|KIDS|KID_ASK|PREG|NURSING|DRUGS|ILL|ILL_ANY|после трениров|после силов|после бег|после пробеж|после нагрузк|яблок|фрукт|калори|ккал|сахарозам|сахароза|подсласт|сахар 1|сахар 2|сахар 3|сахар 4|сахар 5|сахар 6|сахар 7|сахар 8|сахар 9|натощак|APP_SURE|побел|нормализ|NO_GO|падает сахар|сахар падает"
   },
   {
    "id": "k30-14",
@@ -20929,7 +20938,7 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "запиши|рецепт|кетонал|кеторол|низкоуглевод|APP_ASK|не худе|вес стоит|вес встал|KID_ASK|PREG|NURSING|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU"
+   "not": "запиши|рецепт|кетонал|кеторол|низкоуглевод|APP_ASK|не худе|вес стоит|вес встал|KID_ASK|PREG|NURSING|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU|гипогликем|низкий сахар|сахар низк|упал сахар|сахар упал|пониженный сахар|сахар пониж|низком сахаре|низкого сахара"
   },
   {
    "id": "sugar-addiction",
@@ -21864,7 +21873,7 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "костюм|беремен|запиши|был в|была в|сходил|ILL_HEART|APP_ASK|водян|шоколад|миск|растоп|взбива|кастрюл|на бане|соус|крем|KID_ASK|PREG|NURSING|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU|GAS"
+   "not": "костюм|беремен|запиши|был в|была в|сходил|ILL_HEART|APP_ASK|водян|шоколад|миск|растоп|взбива|кастрюл|на бане|соус|крем|KID_ASK|PREG|NURSING|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU|GAS|гипогликем|низкий сахар|сахар низк|упал сахар|сахар упал|пониженный сахар|сахар пониж|низком сахаре|низкого сахара"
   },
   {
    "id": "cold-bath",
