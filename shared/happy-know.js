@@ -161,6 +161,7 @@ function fromBase(text,app,L,chat,links){
     «что помогает от кашля», «от чего болит голова», «влияет ли погода на самочувствие» — раньше Day говорил «Не понял вопрос» (24.12.2026) */
  if(app==='day'&&links!==false&&/влия|связ|завис|от чего|помога\S* .*от /i.test(String(text))&&!(B.exact&&B.exact(text)&&!has(OWN_SCALE,norm(text))))return null;
  var r=B.answer(text,{app:app||'',chat:!!chat});if(!r)return null;var out=shape(r,L);
+ if(r.rec&&r.rec[0]===app)out.here=true;   // последняя строка — «Отметить можно здесь: …»
  log({app:app||null,q:String(text||'').slice(0,500),topic:out.topic,by:'rules',a:out.title});
  return out;
 }
@@ -241,6 +242,8 @@ function besideFind(text,x,pick,name){
  var q=besideAsk(x,name);
  return pick(text)||q&&pick(q)||!IT.test(' '+norm(x.ask)+' ')&&pick(x.ask)||null;   // «сколько там кофеина» без названия — чужая справка о кофе
 }
+/* Карточка рядом с записью: «Отметить можно здесь: …» уже лишнее, только что отмечено */
+function noted(k){return k&&k.here?Object.assign({},k,{lines:k.lines.slice(0,-1)}):k}
 function answer(text,app,forced){
  /* «Не хочется жить», «подавился», «муж бьёт»: текст помощи по виду беды с номером экстренной службы по стране и, если о такой беде есть
     карточка первой помощи, её шаги — без модели и без записи в журнал вопросов (21.12.2026; виды и шаги — 24.12.2026). */
@@ -355,7 +358,7 @@ function gap(text,app,show,forced){
  });
  return {lines:[W.wait],wait:true};
 }
-var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,pain:pain,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,beside:beside,besideAsk:besideAsk,besideFind:besideFind,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
+var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,pain:pain,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,beside:beside,besideAsk:besideAsk,besideFind:besideFind,noted:noted,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);

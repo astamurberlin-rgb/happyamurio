@@ -286,9 +286,9 @@
     но без «Ничего не записал»: подход-то записан */
  function besideCard(text,two,x){const K=window.HappyKnow,pick=q=>K.answer(q,'sport');return K.besideFind(text,x,pick)||K.besideFind(text,x,pick,two.name);}
  function besideKnow(text,two,x){
-  const K=window.HappyKnow,sure=two.know&&K.answer(two.know,'sport');if(sure)return fact(sure);
+  const K=window.HappyKnow,sure=two.know&&K.answer(two.know,'sport');if(sure)return fact(K.noted(sure));
   const a=BOT.parse(two.ask,context());if(BOT.LOOKS.has(a.kind)||BOT.ownShow(a,two.ask,state.active)||a.kind==='advice')return false;
-  const k=besideCard(text,two,x);if(k)return fact(k);
+  const k=besideCard(text,two,x);if(k)return fact(K.noted(k));
   know(two.ask,true,true);const last=thread.lastElementChild,none=K.SAY[K.lang()].none;if(last?.textContent===none)last.textContent=none.split(/(?<=\.)\s/)[0];
   return true;
  }

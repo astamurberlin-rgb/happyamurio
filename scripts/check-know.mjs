@@ -113,4 +113,7 @@ for(const q of ['жим 60 на 10','съел суп 300 г, сколько хл
 for(const [q,name,id,app] of [['выпил стакан молока на ночь, помогает ли оно уснуть','молоко','warm-milk-sleep','meal'],['присед 100 на 5, нужен ли пояс','приседание','belt-lifting','sport'],
  ['съел салат, а соль вредна?','салат','k30-14','meal'],['планка 2 минуты, это полезно?','планка','plank-time','sport'],['отжался 20 раз, этого хватит','отжимание',undefined,'sport']]){
  const x=K.beside(q),pick=s=>K.answer(s,app),k=K.besideFind(q,x,pick)||K.besideFind(q,x,pick,name);ok((k?String(k.topic).replace('kb:',''):undefined)===id,`карточка рядом «${q}»: ${k?.topic}, ждали ${id}`);}
+// рядом с записью строки «Отметить можно здесь: …» нет: только что отмечено; ссылка на соседнее приложение остаётся
+{const here=k=>k.lines.some(l=>/^Отметить можно здесь/.test(l)),q='сколько отдыхать между подходами',own=K.answer(q,'sport'),far=K.answer(q,'day');
+ ok(here(own)&&!here(K.noted(own))&&K.noted(own).lines.length===own.lines.length-1&&K.noted(far)===far,'карточка рядом с записью: без «Отметить можно здесь»');}
 console.log(`Знания и вопросы вне знаний: ${all-bad} из ${all}`);process.exit(bad?1:0);

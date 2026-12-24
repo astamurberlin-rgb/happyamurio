@@ -5507,7 +5507,7 @@ var MealBot=(function(){
     if(k) S.final=m.id;
     if(!food) return k?knowHTML(k):ATE_BARE.test(nrm(x.did).trim())&&tell(x.ask)||null;   // «ел мало, что съесть на ужин» — записывать нечего
     if(!k&&m.heard&&!K.beside(m.text)&&!/\?\s*$/.test(m.heard)) return null;   // «съел яблоко, это полезно» — может быть и замечание: без справки молчим
-    h=k?knowHTML(k):tell((K.besideAsk(x)||ask)+'?');
+    h=k?knowHTML(K.noted(k)):tell((K.besideAsk(x)||ask)+'?');
     if(!h){ missLog('вопросы без ответа (не продукты)',ask,ask); h=p('Пока не знаю, что ответить: такого совета в справочнике ещё нет. Вопрос записал, чтобы добавить.') }
     return quiet(h)+eat();
   }
