@@ -64,6 +64,13 @@ body:has(.sc-sug:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var
 /* Астамур 18.12: в открытом чате виджет перерыва и любой таймер — кружком выше строки ввода (зазор 20: «чуть выше»), идут дальше; переписка не уходит под кружок */
 body.sport-chat-on :is(#rest-pill-root,#free-timer-root){bottom:calc(var(--sc-pill-bottom))!important;--sc-pill-bottom:var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-20)}
 body.sport-chat-on.sc-kb :is(#rest-pill-root,#free-timer-root){--sc-pill-bottom:var(--sc-kb,0px) + var(--happy-space-8) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-20)}
+/* Астамур 24.12.2026: в чате кружок таймера — справа, на стороне твоих сообщений. Последним почти всегда стоит ответ бота
+   с «Отменить» — они слева, а твой вопрос к этому времени уже поднялся выше; слева кружок закрывал ответ. Сторона, которую
+   ты выбрал смахиванием на экране тренировки, не меняется: закрыл чат — кружок там, где был. */
+body.sport-chat-on #rest-pill-root .floating-rest-pill.is-mini,body.sport-chat-on #free-timer-root .floating-rest-pill.is-mini{transform:translateX(calc(100% - var(--happy-size-list-row)))!important}
+body.sport-chat-on #rest-pill-root .td-player-pill.is-mini.tp-enter{animation:tp-in-r .3s ease-out}
+/* Последний ответ бота рядом с кружком кончается левее него: широкое облачко не уходит под кружок (24.12.2026) */
+body.sport-chat-on:has(#rest-pill-root .is-mini,#free-timer-root .is-mini) #sport-chat .sc-thread>.sc-msg:not(.sc-mine):nth-last-child(-n+2){max-width:calc(100% - var(--happy-size-list-row) - var(--happy-space-12))!important}
 body.sport-chat-on:has(#rest-pill-root:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var(--happy-size-list-row) + var(--happy-space-12) * 2)}
 /* Запись голосом — как в Meal: вместо поля полоса 44 (слева 12, справа 8) с волной и «Слушаю…» 16 · 700 белым,
    «Отправить» — белый квадрат «Стоп» и пульсирует кольцом, камера — 50 %. */
