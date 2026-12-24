@@ -4582,7 +4582,7 @@ var MealBot=(function(){
      «какой дефицит делать» — не о витаминах). Вопроса во фразе нет, а разбор записал бы еду («паста на ужин и сон») — остаётся запись */
   function knowExact(S,m){
     var K=window.HappyKnow, B=window.HappyKnowledge, t=knowSaid(m); if(!t||!K) return null;
-    if(!m.haiku&&!B.isQuestion(t)&&namesFood(nrm(t))){ var eats=probe(m).n>0; if(SP) SP.on(true); if(eats) return null }
+    if(!m.haiku&&!B.isQuestion(t)&&!B.direct(t)&&namesFood(nrm(t))){ var eats=probe(m).n>0; if(SP) SP.on(true); if(eats) return null }
     return ownCard(t)||knowNorm(S,t)||knowHTML(K.sure(t,'meal'))||null;
   }
   /* ищем так, как сказано: уборка оговорок меняет слова («на ночь» — «вечером», «что такое» — «что»), а в базе вопрос записан живыми словами */
@@ -5406,7 +5406,7 @@ var MealBot=(function(){
       if(out&&out.html!=null) out.q=shown; return out }catch(e){ return null } });
   }
   /* Вопрос без знака, как его слышит диктовка: вопросительное слово в середине или в конце — «в спальне жарко как спать», «вес стоит почему», «чай на голодании можно» */
-  var ASKS=/\s(?:сколько|почему|зачем|отчего|как(?:ой|ая|ое|ие|ую|ом|их)|(?:как|чем|где|куда)\s\S+(?:ть|ти|чь)(?:ся|сь)?|можно|ли|есть смысл|полез(?:ен|на|но|ны|нее)|вред(?:ен|на|но|ны)|до или после|(?:утром или вечером|вечером или утром)|что\s(?:(?:мне|тогда|теперь)\s)?(?:делать|лучше|помога\S+)|с чего|(?:что|чего) нельзя|(?:прерыва|лома|помеша)(?:ет|ют)|(?:что это|что теперь|хватит|хватает|достаточно|обязательно|это (?:много|мало|поздно|рано|плохо|норма|опасно|вредно))(?=\s$))\s/;
+  var ASKS=/\s(?:сколько|почему|зачем|отчего|как(?:ой|ая|ое|ие|ую|ом|их)|(?:как|чем|где|куда)\s\S+(?:ть|ти|чь)(?:ся|сь)?|чем\s(?:ее|его|их|это)\s\S+(?:ть|ти|чь)|можно|ли|есть смысл|полез(?:ен|на|но|ны|нее)|вред(?:ен|на|но|ны)|до или после|(?:утром или вечером|вечером или утром)|что\s(?:(?:мне|тогда|теперь)\s)?(?:делать|дать|давать|лучше|помога\S+)|с чего|(?:что|чего) нельзя|(?:прерыва|лома|помеша)(?:ет|ют)|(?:что это|что теперь|хватит|хватает|достаточно|обязательно|это (?:много|мало|поздно|рано|плохо|норма|опасно|вредно))(?=\s$))\s/;
   /* «выпил кофе вечером, сколько там кофеина» — рассказ о еде с вопросом вдогонку: остаётся разбору */
   var TELLS=/\s(?:(?:съ|по|до|на)?ел(?:а|и|ся|ась|ись)?|(?:вы|по|до|за)?пил(?:а|и)?|(?:пере|за)кусил(?:а|и)?|(?:по)?(?:завтракал|обедал|ужинал)(?:а|и)?|запиши|записать|добавь|внеси|занеси|отметь)\s|\sне (?:знаю|помню|считал\S*|взвесил\S*) сколько\s|\sсколько (?:не жалко|обычно|всегда|было|осталось)\s/;
   function asksIn(t){ var o=' '+nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ').trim()+' '; return ASKS.test(o)&&!TELLS.test(o) }
@@ -5463,18 +5463,30 @@ var MealBot=(function(){
     boot(); var S=state(chat), made=function(){ return (S.commits||[]).length+'/'+(S.acts||[]).length }, was=made(), h=heardReply(chat,m);
     return typeof h==='string'&&lost(h.replace(/<[^>]*>/g,' '))&&made()===was&&!S.ask&&!S.pend.length?h+p(esc(line)):h;   // еда записана или бот о ней спросил — фразу он понял
   }
+  /* «Плохой аппетит из-за жары, что делать», «жим стоит на месте, что делать» — просят совета, а не продукт. Справки нет — так и сказать,
+     в «недостающее» такая фраза не идёт. «Нет в базе гуараны, что делать» — о самой базе, прежним путём */
+  var ADVISE=/^\s(?:(?:а|и|ну)\s)*(?:что (?:(?:мне|нам|теперь|тогда|с этим|лучше)\s)*делать|как (?:(?:мне|нам|теперь|тогда|с этим)\s)*(?:быть|справиться|перестать))\s|\s(?:что (?:(?:мне|нам|теперь|тогда|с этим|лучше)\s)*делать|как (?:(?:мне|нам|теперь|тогда|с этим)\s)*(?:быть|справиться|перестать)|почему|отчего)\s$/,
+      OF_BASE=/\s(?:нет в (?:базе|списке|каталоге)|не (?:наш\S+|найти|нашел)|нет такого|продукт\S*|приложени\S*|кнопк\S*|запис\S*)\s/;
+  function pleaAsk(m){
+    var t=typeof m.text==='string'?m.text.trim():'', o=' '+nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ').trim()+' ';
+    return !!t&&!m.inbox&&!m.dry&&!m.haiku&&m.kind!=='photo'&&ADVISE.test(o)&&!OF_BASE.test(o);
+  }
   function heardReply(chat,m){
-    var t=knowHeard(m); if(!t) return replyAll(chat,m);
+    var t=knowHeard(m), plea=!t&&pleaAsk(m); if(!t&&!plea) return replyAll(chat,m);
     boot();
     var S=state(chat), had=(S.commits||[]).length, steps=S.steps, open=!!S.ask||S.pend.length>0, miss=JSON.stringify(botBag('botMiss')), h=replyAll(chat,m);
+    var unmiss=function(){ var bag=botBag('botMiss'); Object.keys(bag).forEach(function(k){ delete bag[k] }); Object.assign(bag,JSON.parse(miss)); botSave(); S.wordMiss=null; S.final=m.id };   // вопрос с ответом — не «недостающее»
+    if(plea){
+      if(typeof h!=='string'||h.indexOf('В базе нет: «')<0||(S.commits||[]).length!==had||S.ask||S.pend.length||S.steps) return h;
+      unmiss(); return p(esc(HappyKnow.SAY[HappyKnow.lang()].none));
+    }
     if(WHOLE&&S.steps&&!steps){ S.steps=null; S.final=m.id; return knowCase(t)||toDoctor() }   // «кормлю грудью, сколько калорий нужно в день» — не мастер целей
     if(WHOLE&&S.pend.length&&!open&&(S.commits||[]).length===had&&asksIn(t)&&!/\d/.test(t)){ S.pend=[]; S.ask=null; S.final=m.id; return knowCase(t)||toDoctor() }   // «у меня гипертония как распознать инсульт» без запятой — вопрос, а не продукт из списка
     if(typeof h!=='string'||!gaveUp(h)||EATEN&&!HABIT.test(' '+nrm(t)+' ')||(S.commits||[]).length!==had||S.ask||S.pend.length||S.offer||S.steps) return h;
     var card=inBase(t)?knowHTML(HappyKnow.answer(t,'meal')):'';
     if(!card&&doctorAsk(t)&&!/Замеров пока нет|пока ничего не записано|в дневнике не нашёл/.test(h)) card=knowCase(t)||toDoctor();
     if(!card) return h;
-    var bag=botBag('botMiss'); Object.keys(bag).forEach(function(k){ delete bag[k] }); Object.assign(bag,JSON.parse(miss)); botSave();   // вопрос с ответом — не «недостающее»
-    S.wordMiss=null; S.final=m.id; return card;
+    unmiss(); return card;
   }
   /* Съеденное и вопрос в одной фразе: «съел 200 г творога, этого хватит белка?», «выпил кофе, как теперь уснуть», «съел банан, сколько в нём сахара».
      Терялась запись или вопрос, а «как уснуть» предлагалось записать продуктом (карта ситуаций, 228; 24.12.2026, в Day так же). Где кончается
