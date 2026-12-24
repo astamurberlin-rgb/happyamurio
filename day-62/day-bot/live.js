@@ -28,7 +28,25 @@
 
   // Слова-паузы в начале диктовки: «ой, кофе», «так, погулял», «короче, кофе два» (карта ситуаций 192).
   const FALSE_START = /^(?:(?:(?:ой|ай|э+м*(?:-э+м*)*|х?м+(?:-м+)*)(?=[\s,.…])[\s,.…]*|(?:так|ну|вот|блин|короче|короче говоря|слушай|смотри|значит|итак|в общем|типа)\s*(?:[,.…:]|\s[—–-]\s)[\s,.…—–-]*|что\s+(?:(?:там|тут|у меня|же)\s+)?ещ[её]\s*[,.…](?![^?]*\?)(?!\s*(?:кроме|помимо|если|чтобы|интересно))[\s,.…]*(?:(?:ага|угу|точно|а|да|вспомнил[аи]?)\s*[,.…]\s*)?))+(?=\S)/iu;
-  const lead = raw => String(raw == null ? '' : raw).replace(FALSE_START, '');
+  // «Проснулся, в 7 утра», «лёг, в 23:30», «тренировка, час»: диктовка ставит запятую перед временем. Часть, где только время или длительность, — о том, что сказано перед ней (24.12.2026).
+  const NUM_SAID = 'один|одну|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|одиннадцать|двенадцать', HOURS_SAID = '(?:час(?:а|ов|ик)?|минут(?:а|ы|у|ок)?|мин)';
+  const TIME_TAIL = new RegExp('(?<=[\\p{L}\\p{N}])\\s*,\\s*(?=(?:(?:(?:примерно|где-то|около|ровно|ближе)\\s+)?(?:в|во|к|около)\\s+(?:\\d{1,2}(?:[:.]\\d{2})?|' + NUM_SAID + '|час|полдень|полночь|пол\\s?[а-яё]{4,}|половин[уе]\\s+[а-яё]+|часа|двух|тр[её]х|четыр[её]х|пяти|шести|семи|восьми|девяти|десяти|одиннадцати|двенадцати)(?:\\s+(?:час(?:а|ов)?|утра|дня|вечера|ночи))*' +
+    '|(?:(?:примерно|где-то|около|почти)\\s+)?(?:(?:(?:\\d+(?:[.,]\\d+)?|' + NUM_SAID + '|полтора|пару|пара|несколько)\\s+)?' + HOURS_SAID + '|полчаса|полчасика)(?:\\s+(?:с половиной|\\d+\\s+мин[а-яё]*))?|(?:(?:примерно|где-то|около|почти|всего)\\s+)*(?:часов|часа|минут)\\s+(?:\\d{1,2}|' + NUM_SAID + '|пятнадцать|двадцать|тридцать|сорок|полтора)(?:\\s+с половиной)?)\\s*(?:[,.;!]|$))', 'giu');
+  const HAS_TIME = new RegExp('\\d|(?<![а-яё])(?:' + NUM_SAID + '|полтора|полчаса|' + HOURS_SAID + ')(?![а-яё])', 'iu'), ONLY_DATE = /^(?:\s|вчера|сегодня|позавчера|утром|днём|днем|вечером|ночью|потом|затем|ну|так|а|и|да|нет)*$/iu;
+  const SLEEP_SAID = /(?<![а-яё])(?:просну|вста(?:л|ю)|подня(?:л|ли)|подъ[её]м|л[её]г|улёг|улег|усну|засну|отбой|спать)/iu;   // время на часах — только о подъёме и отбое: «энергия бодро, в 10 утра» и так понятно
+  const timeTail = t => t.replace(TIME_TAIL, (m, at) => {
+    const before = t.slice(0, at).split(/[,.;!?]/u).at(-1), clock = /^\s*,\s*(?:(?:примерно|где-то|около|ровно|ближе)\s+)?(?:в|во|к|около)\s/iu.test(t.slice(at));
+    return HAS_TIME.test(before) || ONLY_DATE.test(before) || (clock && !SLEEP_SAID.test(before)) ? m : ' ';
+  });
+  // Диктовка ставит точку там, где была пауза: «Лёг в час. Встал в восемь.» — то же, что через запятую. Текст, который просят записать дословно, и отдельную просьбу («…Исправь.») не трогаем.
+  const VERBATIM = /^[^\p{L}]*(?:(?:амурио|а|ну|и|так|пожалуйста)[\s,]+)*(?:запиш|записать|добав|внес|допиш|сделай запись|замет|дневник)|[.…]\s+(?:(?:а|и|ну|пожалуйста)\s+)*(?:исправ|поправ|измени|поменяй|отмени|удали|убери|замени|верни|запиши|отметь|добавь|создай|покажи|открой)/iu;
+  const SHORTENED = '(?:ч|мин|сек|г|гр|кг|мг|мл|л|шт|км|м|см|т|д|п|е|к|н|э|др|пр|руб|тыс|ст|ул)';
+  const PAUSED = new RegExp('(?<=[\\p{L}\\d%)»])(?<!(?:^|[\\s\\d.])' + SHORTENED + ')[.…]+\\s+(?=[\\p{L}\\d«])(\\p{Lu}(?!\\p{Lu}))?', 'gu');
+  function pauses(raw) {
+    const out = VERBATIM.test(raw) ? raw : raw.replace(PAUSED, (all, first) => ', ' + (first || '').toLowerCase());
+    return out === raw ? raw : out.replace(/(?<=[\p{L}\d%)»])\.\s*$/u, '');
+  }
+  const lead = raw => timeTail(spokenClock(String(raw == null ? '' : raw).replace(FALSE_START, '')));
 
   const PAUSE = '(?:ой|а|ну|так|блин|э+|не|нет|погоди(?:те)?|подожди(?:те)?|постой(?:те)?|секунд(?:очк)?у|минут(?:очк)?у|момент|пока|но|да|слушай)(?:-ка)?';
   const PAUSES = new RegExp('^(?:' + PAUSE + '[\\s,.!…—–-]+)+', 'u');
@@ -131,6 +149,29 @@
   const words = o => Object.keys(o).sort((a, b) => b.length - a.length).join('|');
   const CLOCK = '(?:(\\d{1,2})[:.](\\d{2})|пол(?:овин[уае])?\\s*(' + ORDER.join('|') + ')(?:ого|ьего|его)|(\\d{1,2}|' + words(HOURS) + ')(?:\\s+час(?:а|ов)?)?(?:\\s+(\\d{2}|' + words(PAST_HOUR) + ')(?:\\s+минут)?)?|(полночь|полночи))(?:\\s+(утра|дня|вечера|ночи))?';
   const two = n => String(n).padStart(2, '0');
+  /* Время, как его говорят, → цифрами: «без двадцати восемь» — 7:40, «в двадцать минут восьмого» — 7:20, «в четверть первого» — 12:15, «часов в восемь» — «примерно в восемь».
+     Дальше его понимают те же правила, что и «в 7:40»; в дневник идут слова человека (24.12.2026). */
+  const CLOCK_PREP = '(?:в|во|к|ко|около|до|с|со|после)', HOUR_SAID = 'час|два|три|четыре|пять|шесть|семь|восемь|девять|десять|одиннадцать|двенадцать', NTH_HOUR = '(' + ORDER.join('|') + ')(?:ого|ьего|его)(?![а-яё])(?!\\s+(?:числа|январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр))';
+  const LESS = {одной:1, двух:2, трех:3, четырех:4, пяти:5, шести:6, семи:7, восьми:8, девяти:9, десяти:10, четверти:15, пятнадцати:15, двадцати:20, 'двадцати пяти':25};
+  const PAST_SAID = {...PAST_HOUR, одна:1, две:2, три:3, четыре:4, шесть:6, семь:7, восемь:8, девять:9, четверть:15}, ZERO = {один:1, одна:1, два:2, две:2, три:3, четыре:4, пять:5, шесть:6, семь:7, восемь:8, девять:9, ноль:0};
+  const LESS_THAN = new RegExp('(?<![а-яё])(' + CLOCK_PREP + '\\s+)?без\\s+(' + words(LESS) + '|\\d{1,2})(?:\\s+минут[ыу]?)?\\s+(' + HOUR_SAID + '|\\d{1,2})(?![\\dа-яё]|[.,:]\\d|\\s*(?:%|кг|г|км|мл|л|раз|минут|руб)(?![а-яё]))', 'giu');
+  const MINUTES_OF = new RegExp('(?<![а-яё\\d])(' + CLOCK_PREP + '\\s+)?(?:(' + words(PAST_SAID) + '|\\d{1,2})\\s+минут[ыу]?|(четверть))\\s+' + NTH_HOUR, 'giu');
+  const HALF_SPAN = new RegExp('(?<=(?<![а-яё])(?:с|со|до)\\s+)пол(?:овин[ыуе])?[\\s-]*' + NTH_HOUR, 'giu'), HALF_DASH = new RegExp('(?<![а-яё])пол-(?=' + NTH_HOUR + ')', 'giu');
+  const DASHED = new RegExp('(?<=(?<![а-яё])' + CLOCK_PREP + '\\s+)([01]?\\d|2[0-3])-([0-5]\\d)(?![\\d-]|\\s*(?:%|мин|сек|раз|кг|км|м|шаг|час|дн|чел|л|г)(?![а-яё]{4}))', 'giu');
+  const ZEROS = new RegExp('(?<=(?<![а-яё])' + CLOCK_PREP + '\\s+)(' + HOUR_SAID + '|\\d{1,2})\\s+(?:ноль|нуль)\\s+(' + words(ZERO) + '|\\d)(?![\\dа-яё])', 'giu');
+  const HOURS_AT = new RegExp('(?<!(?:\\d|(?:' + HOUR_SAID + '|пар[уа]|несколько|много|мало|сколько|полтора|несколько))\\s+)(?<![а-яё])час(?:ов|а|иков|ика)\\s+(?=(?:в|к|около)\\s+(?:\\d{1,2}(?!\\d)|' + words(HOURS) + ')(?![а-яё]))', 'giu');
+  const said = w => String(w).toLocaleLowerCase('ru').replace(/ё/gu, 'е').replace(/\s+/gu, ' '), at12 = h => h || 12;
+  function spokenClock(raw) {
+    const hourOf = w => HOURS[said(w)] ?? +w, at = (prep, h, min) => (prep || 'в ') + h + ':' + two(min);
+    return raw.replace(LESS_THAN, (all, prep, less, hour) => {
+        const n = LESS[said(less)] ?? +less, h = hourOf(hour);
+        return n > 0 && n < 31 && h > 0 && h < 25 ? at(prep, at12(h - 1), 60 - n) : all;
+      })
+      .replace(MINUTES_OF, (all, prep, min, quarter, nth) => { const n = quarter ? 15 : PAST_SAID[said(min)] ?? +min; return n < 60 ? at(prep, at12(ORDER.indexOf(said(nth))), n) : all; })
+      .replace(HALF_SPAN, (all, nth) => at12(ORDER.indexOf(said(nth))) + ':30').replace(HALF_DASH, 'пол')
+      .replace(ZEROS, (all, hour, min) => hourOf(hour) < 25 ? hourOf(hour) + ':' + two(ZERO[said(min)] ?? +min) : all)
+      .replace(DASHED, '$1:$2').replace(HOURS_AT, 'примерно ').replace(/(?<=(?<![а-яё])с\s+)полуночи(?![а-яё])/giu, 'полночи');
+  }
   /* Совпавшие части CLOCK → «ЧЧ:ММ». when: bed — отбой («в одиннадцать» — 23:00, «в час» — 01:00), rise — подъём, day — днём */
   function clock(m, when) {
     const [hm, mm, half, hour, past, midnight, part] = m;
@@ -198,18 +239,20 @@
   const lasting = (a, b) => (mins(b) - mins(a) + 1440) % 1440;
 
   /* ═════ Сон и подъём ═════ */
-  const BED = '(?:лег(?:ла)?|заснул[аи]?|уснул[аи]?|отрубил(?:ся|ась)|отбой(?: был)?)', NAP = '(?:прилег(?:ла)?|задремал[аи]?|вздремнул[аи]?|прикорнул[аи]?)';
-  const RISE = '(?:встал[аи]?|проснул(?:ся|ась)|поднял(?:ся|ась)|подъем(?: был)?|проспал[аи]?|спал[аи]?)';
-  const FILL = '(?:(?:а|и|ну|вот|но|я|сегодня|вчера|вечером|утром|ночью|днем|опять|снова|только|уже|спать|поздно|рано|наконец|потом|в итоге|кажется|вроде)\\s+)*';
+  const BED = '(?:лег(?:ла)?|заснул[аи]?|уснул[аи]?|отрубил(?:ся|ась)|отбой(?: был)?|(?:пошел|пошла|ушел|ушла|отправил(?:ся|ась)|завалил(?:ся|ась)|упал[аи]?|рухнул[аи]?)\\s+спать)', NAP = '(?:прилег(?:ла)?|задремал[аи]?|вздремнул[аи]?|прикорнул[аи]?)';
+  const RISE = '(?:встал[аи]?|проснул(?:ся|ась)|поднял(?:ся|ась)|подъем(?: был)?|разбудили|проспал[аи]?|спал[аи]?)';
+  // «Вырубился в десять» — отбой, только когда больше ничего не названо: «телефон вырубился в десять» — не о сне.
+  const OUT = '(?:вырубил(?:ся|ась)|отключил(?:ся|ась))';
+  const FILL_WORDS = 'а|и|ну|вот|но|я|сегодня|вчера|вечером|утром|ночью|днем|опять|снова|только|уже|спать|поздно|рано|наконец|потом|в итоге|кажется|вроде|сам|сама|меня|от будильника|по будильнику|без будильника|с кровати|из кровати|в кровать|в постель|быстро|сразу|под утро|наверное|наверно', FILL = '(?:(?:' + FILL_WORDS + ')\\s+)*';
   const ABOUT = '((?:(?:где-то|примерно|около|ближе|уже|только|аж|ровно)\\s+)*(?:(?:в|во|к|до|около|после)\\s+))';
-  const SAID = new RegExp('^' + FILL + '(' + BED + '|' + NAP + '|' + RISE + ')\\s+' + FILL + ABOUT + CLOCK + '(?:\\s+(?:я|утром|ночью|ровно))?$', 'u');
+  const SAID = new RegExp('^' + FILL + '(' + BED + '|' + OUT + '|' + NAP + '|' + RISE + ')\\s+' + FILL + ABOUT + CLOCK + '(?:\\s+(?:я|утром|ночью|ровно))?$', 'u');
   const FROM_TO = new RegExp('^' + FILL + '(' + NAP + '|(?:по|про)?спал[аи]?)\\s+' + FILL + 'с\\s+' + CLOCK + '\\s+до\\s+' + CLOCK + '(?:\\s+(утром|днем))?$', 'u');
   const VERBS = new RegExp('(?<=[а-я0-9])\\s+(?=(?:' + BED + '|' + NAP + '|встал[аи]?|проснул(?:ся|ась)|поднял(?:ся|ась))' + E + ')', 'gu');
   /* «лёг в час, встал в восемь», «а проснулся я в 6:20», «прилёг в два и проспал до трёх» → отбой, подъём и остальная фраза.
      Вопрос, другой день и слова без часа — не сюда: их разбирают прежние правила. */
   function slept(raw) {
     const text = String(raw == null ? '' : raw);
-    if (/\?/.test(text) || !new RegExp('(?:' + BED + '|' + NAP + '|' + RISE + ')' + E, 'u').test(low(text))) return null;
+    if (/\?/.test(text) || !new RegExp('(?:' + BED + '|' + OUT + '|' + NAP + '|' + RISE + ')' + E, 'u').test(low(text))) return null;
     const out = {kind:'sleep', bed:null, about:null, rise:null, rest:''}, rest = [];
     let nap = /(?:^|\s)днем(?=\s|$)/.test(bare(text)), seen = 0;
     // «Вчера встал в восемь» — прошлая ночь; «вчера лёг в час» — ночь на сегодня.
@@ -238,25 +281,32 @@
     if (!seen) return null;
     if (nap) return out.bed && out.rise && !rest.length ? {kind:'nap', from:out.bed, to:out.rise} : null;
     // Длинный рассказ о дне бот целиком предлагает в дневник: одну строку из него не выдёргиваем.
-    const more = rest.filter(x => !/^(?:(?:а|и|но|ну|я|нет|ой|не так|точнее|вернее|вчера|сегодня|ночью|утром|вечером)\s*)+$/iu.test(x));
+    const more = rest.filter(x => !/^(?:(?:а|и|но|ну|я|нет|ой|не так|точнее|вернее|вчера|сегодня|ночью|утром|вечером|спать)\s*)+$/iu.test(x));
     if (more.length > 2) return null;
     out.rise = later(out.bed, out.rise);
     out.rest = more.join(', ');
     return out;
   }
   /* «Спал шесть часов», «поспал днём полчаса». nap — дневной сон */
-  const SLEPT = new RegExp('^' + FILL + '((?:про|по)?спал[аи]?|вздремнул[аи]?|подремал[аи]?|дремал[аи]?)\\s+' + FILL + '(?:(?:где-то|примерно|около|всего|почти|часов|часа)\\s+)*(.+)$', 'u');
-  function sleptFor(q) {
+  const HOW_SLEPT = '(?:плохо|хорошо|отлично|нормально|ужасно|крепко|чутко|беспокойно|тревожно|урывками|прерывисто|с перерывами|мало|немного)';
+  const SLEPT = new RegExp('^' + FILL + '(?:(?:не )?выспал(?:ся|ась) )?((?:про|по)?спал[аи]?|отоспал(?:ся|ась)|вздремнул[аи]?|подремал[аи]?|дремал[аи]?)\\s+(?:(?:' + HOW_SLEPT + '|' + FILL_WORDS + ')\\s+)*(?:(?:где-то|примерно|около|всего|почти|часов|часа)\\s+)*(.+)$', 'u');
+  // «Спал 7:30», «спал 7,5 часов», «сон семь с половиной»: у сна это длительность.
+  const hoursLong = raw => String(raw).replace(/(?<=(?:^|\s)(?:(?:про|по)?спал[аи]?|сон)\s+)(\d|1[0-4]):([0-5]\d)(?=\s*(?:[.,;!]|$))/iu, '$1 часов $2 минут')
+    .replace(/(\d{1,2})[,.](\d)\s*ч(?:ас(?:а|ов)?)?(?![а-яё])/giu, (all, h, tenth) => h + ' часов ' + tenth * 6 + ' минут');
+  const asClock = said => { const m = new RegExp('^(\\d{1,2}|' + words(NUMS) + ') с половиной$', 'u').exec(said); return m ? minutesOf(m[1] + ' с половиной часов') : 0; };
+  function sleptFor(raw) {
+    // «Часов шесть поспал», «семь часов спал» — как «поспал часов шесть».
+    const q = raw.replace(/ (?:не )?выспал(?:ся|ась)$/u, '').replace(new RegExp('^(' + FILL + ')((?:(?:где-то|примерно|около|всего|почти) )*(?:(?:часов|часа) )?\\S+(?: с половиной)?(?: (?:час(?:а|ов)?))?(?: \\S+ минут)?) ((?:про|по)?спал[аи]?)$', 'u'), (all, head, much, verb) => minutesOf(much.replace(/^(?:(?:где-то|примерно|около|всего|почти) )*(?:(?:часов|часа) )?/u, '').replace(/^(\S+)$/u, '$1 часов')) && /час/.test(much) ? head + verb + ' ' + much : all);
     const m = SLEPT.exec(q);
     if (!m || /(?:^| )(?:назад|через|до|после|с(?! половиной)|из|раз|раза|как|плохо|хорошо)(?: |$)/.test(m[2])) return null;
-    const min = minutesOf(m[2]) || (/^(?:.*\s)?часов\s/.test(q.slice(0, q.length - m[2].length)) ? minutesOf(m[2] + ' часов') : 0);
+    const min = minutesOf(m[2]) || asClock(m[2]) || (/^(?:.*\s)?час(?:ов|а)\s/.test(q.slice(0, q.length - m[2].length)) ? minutesOf(m[2] + ' часов') : 0);
     if (!min || min > 1200) return null;
     const nap = /(?:^| )днем(?= |$)/.test(q) || /дрем/.test(m[1]) || (m[1].startsWith('по') && min <= 150);
-    return {kind:nap ? 'nap_for' : 'slept_for', min, lasts:m[2], day:/(?:^| )вчера(?= |$)/.test(q) ? 'yesterday' : null};
+    return {kind:nap ? 'nap_for' : 'slept_for', min, lasts:m[2], how:new RegExp('(?:^| )' + HOW_SLEPT + '(?= |$)', 'u').test(q), day:/(?:^| )вчера(?= |$)/.test(q) ? 'yesterday' : null};
   }
   // «Сон 7 часов»: своя шкала или счётчик «Сон» главнее — это проверяет запись.
   function sleepNoun(q) {
-    const m = /^(?:(?:сегодня|ночью|мой|ночной|вчера) )*(?:сон|сна)(?: был[ао]?)?(?: (?:где-то|примерно|около|всего|почти))* (.+)$/u.exec(q), min = m ? minutesOf(m[1]) : 0;
+    const m = /^(?:(?:сегодня|ночью|мой|ночной|вчера) )*(?:сон|сна)(?: был[ао]?)?(?: (?:где-то|примерно|около|всего|почти))* (.+)$/u.exec(q), min = m ? minutesOf(m[1]) || asClock(m[1]) : 0;
     return min && min <= 1200 ? {kind:'slept_for', min, lasts:m[1], day:/(?:^| )вчера(?= |$)/.test(q) ? 'yesterday' : null, noun:true} : null;
   }
   const NUMS = {пол:.5, полтора:1.5, один:1, одну:1, два:2, две:2, три:3, четыре:4, пять:5, шесть:6, семь:7, восемь:8, девять:9, десять:10, одиннадцать:11, двенадцать:12,
@@ -264,7 +314,7 @@
   function minutesOf(text) {
     const t = low(text).replace(/(\d),(\d)/g, '$1.$2'), n = x => x == null ? 1 : NUMS[x] ?? +x, N = '(\\d+(?:\\.\\d+)?|' + words(NUMS) + ')';
     if (/^полчас(?:а|ика)$/.test(t)) return 30;
-    let m = new RegExp('^(?:' + N + '\\s+)?(?:с половиной\\s+)?час(?:а|ов|ик|ика)?(?:\\s+(?:и\\s+)?(?:' + N + '(?:\\s*мин(?:ут[ыу]?)?)?|(с половиной)))?$', 'u').exec(t);   // «час двадцать»
+    let m = new RegExp('^(?:' + N + '\\s+)?(?:с половиной\\s+)?час(?:а|ов|ок|ик|ика|иков)?(?:\\s+(?:и\\s+)?(?:' + N + '(?:\\s*мин(?:ут[ыу]?)?)?|(с половиной)))?$', 'u').exec(t);   // «час двадцать»
     if (m) return Math.round((n(m[1]) + (/с половиной/.test(t) ? .5 : 0)) * 60 + (m[2] ? n(m[2]) : 0));
     m = new RegExp('^' + N + '\\s*мин(?:ут[ыу]?)?$', 'u').exec(t);
     return m ? Math.round(n(m[1])) : 0;
@@ -769,8 +819,10 @@
     if (m) return {kind:'idea', name:IDEA_NAME[low(m[1])], text:m[2].trim()};
     const s = slept(raw);
     if (s) return s;
-    const ask = sleepAsk(q) || sleepNoun(q) || sleepSpan(q);
+    const ask = sleepAsk(q) || sleepNoun(flat(hoursLong(raw))) || sleepSpan(q);
     if (ask) return ask;
+    const sleptHow = !/\?/.test(String(raw)) && sleptFor(flat(hoursLong(raw)));   // «Спал плохо, часов пять», «спал 7:30»: длительность названа, шкала сна не нужна
+    if (sleptHow && (sleptHow.how || hoursLong(raw) !== String(raw))) return sleptHow;
     m = !/\?/.test(String(raw)) && JOT.exec(String(raw).trim());
     const book = m && /^в (?:мой )?дневник[е]?(?:\s*[:—–-]\s*|,?\s+)(\S.*)$/iu.exec(m[2]);
     if (book) return {kind:'as', text:'запиши в дневник: ' + book[1]};
@@ -985,6 +1037,7 @@
   }
   // Остальное в той же фразе: «встал в шесть, в семь кофе» — кофе в 07:00. В дневник, если до него дойдёт, пойдут все слова человека.
   function restOf(api, a, raw, after) {
+    if (a.bed && a.rise && a.rest) a = {...a, rest:a.rest.split(', ').filter(x => !sleptFor(flat(x))).join(', ')};   // «Лёг в час, встал в восемь, спал семь часов»: ночь уже записана
     if (!a.rest) return;
     // «Лёг в два ночи, как вернуть режим»: справка узнаёт вопрос по всей фразе, а не по одному остатку (24.12.2026).
     if (asks(a.rest) && api.fact(raw, raw)) return;
@@ -1029,7 +1082,7 @@
       setTimeout(() => { if (api.asking()) api.bubble(fill(SAY.rise, {r:rise, s:m.t})); else ask(); }, 0);
     },
     slept_for(a, api, raw, ctx) {
-      if (a.noun && ownSleep()) return false;
+      if ((a.noun || a.how) && ownSleep()) return false;   // «спал плохо, часов пять»: своя шкала сна главнее
       const date = isoAdd(todayISO(), a.day === 'yesterday' ? -1 : 0), c = night(date);
       if (c && !byHand(c)) { trackerNight(api, date, c, raw); return; }
       const save = () => { if (saveNight(api, date, a.min)) afterSleep(api, date, ctx, a, raw); };
@@ -1408,6 +1461,6 @@
     return !!f && (done === 'later' ? done : done !== false);
   }
 
-  root.DayLive = {unname, lead, waits, yesNo, level, amount, tapTime, inOrder, amend, aside, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, run, SAY};
+  root.DayLive = {unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, aside, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, run, SAY};
   if (typeof module !== 'undefined') module.exports = root.DayLive;
 })(globalThis);

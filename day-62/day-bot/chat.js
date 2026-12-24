@@ -1730,10 +1730,13 @@
   }
   // «Ребёнок болеет, тревога слегка»: в одной из частей шкала названа вместе с подписью. Ответ — эта часть или null.
   function labelSaid(original, intent, sections, hints) {
-    const metric = intent.needsValue && !intent.candidate ? intent.options?.[0]?.metric : null, parts = original.split(/[,;.!]+/u).map(p => p.trim()).filter(Boolean);
+    const metric = intent.missingKey ? DB.metrics.find(m => m.k === intent.missingKey) : intent.needsValue && !intent.candidate ? intent.options?.[0]?.metric : null, parts = original.split(/[,;.!]+/u).map(p => p.trim()).filter(Boolean);
     if (!metric || /\?/u.test(original) || parts.length < 2 || notToday(original)) return null;
+    // «Настроение плохое, поругался с женой»: шкала стоит не в «Сейчас». «Было плохое, потом наладилось» — оценок две, спросим; «…, как поднять» — вопрос.
+    if (intent.missingKey && (parts.some(p => /^(?:(?:и|а|но|ну) )?(?:как|почему|зачем|отчего|от чего|из-за чего|что|сколько|когда|можно|стоит)(?![а-яё-])/iu.test(p)) || /(?:^|[^а-яё])(?:потом|затем|наладил\S*|отпустил\S*|прошл[ои]|стал[ои]?|улучшил\S*|ухудшил\S*|изменил\S*)(?![а-яё])/iu.test(original))) return null;
+    const now = DayChatMarks.current(), here = {...now, scales:[...new Set([...(now?.scales || []), metric.k])]};
     for (const part of parts) {
-      const own = DaySpeech.parse(part, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday:hints[0] === 'yesterday'}).intents || [];
+      const own = DaySpeech.parse(part, sections, here, DB.metrics, DayScaleWords, {yesterday:hints[0] === 'yesterday'}).intents || [];
       if (own.length === 1 && !own[0].missing && !own[0].needsValue && own[0].options?.length && own[0].options.every(o => o.metric.k === metric.k)) return (hints[0] && !DaySpeech.dateHints(part, DayScaleWords).length ? DayScaleWords.dates[hints[0]][0] + ' ' : '') + part;
     }
     return null;
@@ -1811,7 +1814,7 @@
      23.12.2026). Раньше часть терялась молча. Каждая часть идёт своим обычным путём; то, что не читается, — вопросом в конце. */
   function countPlan(answer, date, sections, hints) {
     const w = DayScaleWords, M = w.mixed, clean = DaySpeech.clean, whole = clean(answer);
-    if (!liveOn() || answer.includes('?') || w.blocked.test(whole) || w.correction.test(answer) || countPart(answer, date, sections)) return null;
+    if (!liveOn() || answer.includes('?') || w.blocked.test(whole) || w.correction.test(answer) || countPart(answer, date, sections) || ['slept_for', 'nap_for'].includes(DayLive.last(answer)?.kind)) return null;   // «спал семь часов и двадцать минут»
     if (DayQuantity.mixedDrinks(answer, DayChatMarks.counters(), sections)) return null;
     const day = hints[0] ? w.dates[hints[0]][0] + ' ' : '', yesterday = hints[0] === 'yesterday', current = DayChatMarks.current();
     const plan = [];
@@ -1871,8 +1874,8 @@
     // «Лёг в час, встал в восемь, кофе в девять…»: отбой и подъём — одна ночь.
     const nights = plan.filter(p => p.kind === 'night' && p.action.kind === 'sleep'), one = nights.length === 2 ? DayLive.first(nights.map(p => p.text).join(', ')) : null;
     if (one?.kind === 'sleep' && one.bed && one.rise && !one.rest) { Object.assign(nights[0], {text:nights.map(p => p.text).join(', '), action:one}); plan.splice(plan.indexOf(nights[1]), 1); }
-    // «Планирую работать 8 часов, тревога слегка»: план не отметка, а тревогу отмечаем.
-    return plan.length > 1 && (plan.some(isCount) || plan.some(p => p.away) && plan.some(p => p.kind !== 'text' && p.kind !== 'not')) ? plan : null;
+    // «Планирую работать 8 часов, тревога слегка»: план не отметка, а тревогу отмечаем. «Спал семь часов, энергия бодро» — и сон, и энергия.
+    return plan.length > 1 && (plan.some(isCount) || plan.some(p => p.kind === 'night' && p.action.kind === 'slept_for') || plan.some(p => p.away) && plan.some(p => p.kind !== 'text' && p.kind !== 'not')) ? plan : null;
   }
   const isCount = p => p.kind === 'tap' || p.kind === 'time';
   const isNot = said => DayScaleWords.text.notDone.test(DaySpeech.clean(said)) || DayScaleWords.text.notDoneTail.test(DaySpeech.clean(said));
@@ -1983,8 +1986,9 @@
           }
           let left = rest;
           for (const p of plan) if (p.kind === 'not' && !notDone(p.text)) left = true;
-          for (const p of nights) liveSay(p.action, p.text);
-          if (!left || late.length || nights.length) { done(); return; }
+          const slept = nights.length && nights.every(p => p.action.kind === 'slept_for');   // «Спал 5 часов, весь день хотелось есть»: сон записан, остальное — вопросом
+          for (const p of nights) liveSay(slept && left ? {...p.action, part:true} : p.action, p.text);
+          if (!left || late.length || nights.length && !slept) { done(); return; }
           const own = forDiary;
           ask(DayScaleWords.mixed.rest, [
             {name:'Да',run:() => {
@@ -5136,7 +5140,7 @@
       }
       if (plain !== answer) { bubble(answer, true); shown = true; answer = text = plain; }
       // «Ой, кофе»: разбору пауза мешает, а в дневник идёт вся фраза.
-      const start = DayLive.lead(answer);
+      const start = DayLive.lead(neighborRule(answer) ? answer : DayLive.pauses(answer));   // «Съел борщ. Компот.» — целиком в Meal
       if (start !== answer) {
         if (!shown) bubble(answer, true);
         saidWhole = answer; try { submit(start, null, false, true); } finally { saidWhole = null; }

@@ -23,6 +23,14 @@ const DayQuantity = (() => {
     return parts.length === 2 && digit > 0 && digit < 10 ? (ten + 2) * 10 + digit : null;
   }
 
+  // «Выпил полтора литра воды», «вода 2 литра», «за день 1,5 л воды»: сказан только объём воды. Лишнее слово («пить 2 литра воды в день») — не сюда.
+  const LITRES = new RegExp('(?<![а-я\\d.,])(?:(?:\\d+(?:[.,]\\d+)?|полтора|пар[уа]|' + words.numbers.flat().filter(w => /^[а-я]+$/u.test(w)).join('|') + ')(?:\\s+с\\s+половиной)?\\s*)?(?:(?:' +
+    [...words.volume].sort((a,b) => b.length - a.length).join('|') + ')(?:\\s+с\\s+половиной)?|пол(?:-|\\s)?литра?)(?![а-я])', 'gu');
+  function onlyWater(raw) {
+    const said = raw.toLocaleLowerCase('ru').replace(/ё/gu,'е'), left = said.replace(LITRES,' ');
+    return left !== said && !without(clean(left),[...words.water.names,...words.water.actions,...words.lead,'за день','за сегодня','за вчера','почти','около','примерно','где-то','где то','где','то','ровно',
+      ...Object.values(DayScaleWords.dates).flat()]);
+  }
   // Имя целиком, включая числа в нём, имеет приоритет над склонением.
   function removeName(text, name, inflect) {
     const tokens = text.split(' '), label = clean(name).split(' ');
@@ -253,15 +261,7 @@ const DayQuantity = (() => {
     const water = !total && !named && waterPhrase(raw);
     if (water) return {water, counters:counters.filter(c => waterUnit(c) !== null)};
     if (!total && !named && !add && words.water.names.some(name=>has(phrase,name))) {
-      const volume = words.volume.find(unit=>has(phrase,unit));
-      const action = words.water.actions.some(word=>has(phrase,word));
-      if (volume && action) {
-        const rest = without(phrase,[volume,...words.water.names,...words.water.actions,
-          ...words.lead,...Object.values(DayScaleWords.dates).flat()]);
-        if (!rest || number(rest) > 0) {
-          return {waterVolume:true,counters:counters.filter(c=>waterUnit(c)!==null)};
-        }
-      }
+      if (onlyWater(raw)) return {waterVolume:true,counters:counters.filter(c=>waterUnit(c)!==null)};
     }
     if (!counters.length) return null;
     const ignore = [...words.add,...words.again,...words.lead,...words.actions,...words.total,
