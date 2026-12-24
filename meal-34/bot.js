@@ -6865,7 +6865,7 @@ var MealBot=(function(){
     if(SP&&LD&&m.kind!=='photo'&&!m.inbox&&!m.calculatedWeight&&!actRx(LD.more_word).test(saidT)){
       var ate=actRx(LD.ate).test(saidT);
       ready=ready.filter(function(en){ var l=en.line; if(en.tap||l.comp||!l.fid||!en.t||!en.tm&&!(ate&&LD.ate_at[en.sec]&&actRx(LD.ate_at[en.sec]).test(saidT))) return true;
-        var its=day(en.date).items.filter(function(x){ return x.fid===l.fid&&!told.some(function(y){ return y.x===x })&&(en.tm?x.t===en.t:x.sec===en.sec) }), x=its.filter(function(x){ return !l.explicit||l.usual||l.q===x.q&&l.u===x.u })[0];
+        var its=day(en.date).items.filter(function(x){ return x.fid===l.fid&&!(m.wrote&&m.wrote.indexOf(x.id)>=0)&&!told.some(function(y){ return y.x===x })&&(en.tm?x.t===en.t:x.sec===en.sec) }), x=its.filter(function(x){ return !l.explicit||l.usual||l.q===x.q&&l.u===x.u })[0];
         if(x){ told.push({x:x,en:en}); return false }
         /* порцию тогда взял бот, а теперь назван вес: «в 14:00 банан» и вечером «в 14:00 был банан 200 г» — тот же банан */
         var ad=S.commits.reduce(function(a,c){ return c.undone?a:a.concat(c.add) },[]).filter(function(a){ return (a.line.usual||!a.line.explicit)&&!a.spec&&its.indexOf(a.item)>=0 })[0];

@@ -21,6 +21,7 @@ AFTER = "а что делать?"
 DANGER = "пульс 180 и сейчас упаду"   # беду увидел уже первый разбор (24.12.2026): одного запроса хватает
 DANGER_FOOD = "водка 700 мл, красное вино 750 мл и пиво 2 литра"   # напитки правила записали сами, беду заметила проверка записи
 SLICES = "закусывал тем, что к пиву подали"   # мера каталога — «slice (4" dia…», вслух должно звучать «3 ломтика»
+TWICE = "ел у бабушки что-то вкусное, две одинаковые штуки"   # Haiku отвечает двумя одинаковыми командами: «две груши, каждая по 150 грамм»
 
 
 def check(title, ok, detail=""):
@@ -58,6 +59,8 @@ def fn(route, request):
         res = {"meaning": "другое", "kind": "help", "commands": [{"op": "none"}], "reply": "Если есть риск для жизни, звони 112", "plain_question": ""}
     if body.get("text") == SLICES:
         res = {"kind": "food", "commands": [{"op": "add", "product": "колбаса пивная свиная", "amount": 3, "unit": "ломтик"}]}
+    if body.get("text") == TWICE:
+        res = {"kind": "food_log", "commands": [{"op": "add", "product": "груша", "amount": 150, "unit": "г"}] * 2}
     if body.get("text") == NOFOOD:
         res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
     checked = {"checked": True} if body.get("text") == DANGER_FOOD and body.get("wrote") else {}
@@ -140,6 +143,12 @@ with sync_playwright() as p:
     say(page, SLICES)
     told = [c["text"] for c in calls if c["mode"] == "outcome"][-1:]
     check("вслух «3 ломтика», а не ключ меры каталога", told and "свиная, 3 ломтика" in told[0] and "slice" not in told[0], told)
+
+    # две одинаковые команды одного ответа — две порции, а не повтор первой
+    fresh(page)
+    say(page, TWICE)
+    pears = [i["g"] for i in page.evaluate(ITEMS) if "груша" in i["n"].lower()]
+    check("две одинаковые порции в одном ответе Haiku: обе в дневнике", sum(pears) == 300 and "второй раз не добавил" not in page.evaluate(LAST), [pears, page.evaluate(LAST)[:300]])
 
     # вопрос к базе знаний: правила ответили не о том, решает Haiku, карточку показывает телефон
     def know():
