@@ -6944,7 +6944,7 @@ var MealBot=(function(){
         else if(!l.ask&&en.early){ l.ask='early'; asks.push(en) }
         else if(!l.ask) ready.push(en);
         else if(l.ask==='name'&&!/[а-яё]/i.test(String(l.name||''))){ latin.push(en) }   // Meal 33.12: латиница без единого русского слова — не еда, в список недостающего не идёт
-        else if(l.ask==='name'&&!l.explicit&&!selected&&NOT_DID.test(nrm(l.name))) return;   // «всю ночь не спал, утром йогурт» — не еда: молча, а не «в базе нет: ночь не спал»
+        else if(l.ask==='name'&&!l.explicit&&NOT_DID.test(nrm(l.name))) return;   // «всю ночь не спал, утром йогурт» — не еда: молча, а не «в базе нет: ночь не спал»
         else if(l.ask==='name'&&(!l.explicit||l.km)&&!selected&&!(SP&&SP.similarKind&&SP.similarKind(String(l.name||'')))) miss.push(l);
         /* Meal 34.12: напитка нет в базе («компот из фейхоа») — не просто «в базе нет», а вопрос с похожими того же вида (решение Астамура 24.11.2026) */   // «пельмени 200 г» — с весом тоже «в базе нет», а не «что это?» (хвосты разборов, 22.11.2026)
         else asks.push(en);
