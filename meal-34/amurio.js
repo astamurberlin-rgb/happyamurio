@@ -531,9 +531,9 @@ function whenceTurn(chat,m,ctx){
  NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
  show(chat,slot,lastQA.from,ctx);return true;
 }
-/* правила бота на вопрос: еду не разбирают, в дневник не пишут; ответа нет — пустая строка */
-function ruled(ctx,m,text){
- var h='';try{h=ctx.respond(Object.assign({},m,{text:text,serviceOnly:true,haiku:canKnow()}))||''}catch(e){h=''}
+/* правила бота на вопрос: еду не разбирают, в дневник не пишут; ответа нет — пустая строка. alone — Haiku не ответил: правила говорят то же, что без него */
+function ruled(ctx,m,text,alone){
+ var h='';try{h=ctx.respond(Object.assign({},m,{text:text,serviceOnly:true,haiku:!alone&&canKnow()}))||''}catch(e){h=''}
  var t=plain(h);return !t||NOANS.test(t)||SVCNO.test(t)?'':h;
 }
 /* «муж отключился», «пульс 180 и сейчас упаду»: правила этих слов не знают, беду увидел Haiku. Номер помощи приложение показывает сразу и своими словами,
@@ -563,11 +563,13 @@ async function knowTurn(chat,m,ctx,text,slot,rule){
  var line=function(a,b){return '<p>'+esc(a)+'</p><p class="mlHint">'+esc((b?b+' ':'')+KSAY.kept)+'</p>'};
  var again=slot.vague?'<p>'+esc(slot.vague)+'</p>':'';
  if(!d&&again){show(chat,slot,again,ctx);return}
- if(!d){   /* нет входа, доступа, связи или ответа — как без Haiku: ответ правил, карточка по словам или честное «не знаю» */
-  var e=B.find(q);
-  if(rule&&!(e&&MealBot.gaveUp(rule))){say(rule+'<p class="mlHint">Правила бота · без Haiku · $0</p>');return}   // «замеров пока нет» на «почему вес вырос за день» — не ответ, карточка лучше
+ if(!d){   /* нет входа, доступа, связи или ответа — как без Haiku: ответ одних правил, карточка по словам, «к врачу» или честное «не знаю».
+              rule — ответ для Haiku, соседний по теме; одни правила находят свою карточку («ванна перед сном помогает уснуть?») */
+  var e=B.find(q),solo=ruled(ctx,m,q,true),sick=!solo&&!e&&MealBot.doctorAsk(q);
+  if(solo){rule=solo;if(MealBot.state(chat).final===m.id)title=e?e.q:q}
+  if(!sick&&rule&&!(e&&MealBot.gaveUp(rule))){say(rule+'<p class="mlHint">Правила бота · без Haiku · $0</p>');return}   // «замеров пока нет» на «почему вес вырос за день» — не ответ, карточка лучше
   if(e){html=MealBot.knowCard(e.id);title=e.q}
-  say((html||line(KSAY.none))+'<p class="mlHint">Amurio не ответил ('+esc(j.error||'нет связи')+').</p>');return;
+  say((html||line(sick?KSAY.doctor:KSAY.none))+'<p class="mlHint">Amurio не ответил ('+esc(j.error||'нет связи')+').</p>');return;
  }
  spent+=j.cost_usd||0;count++;prev={ms:nowMs,text:q};setTimeout(spendShow,800);
  if(j.turn_id)slot.turn={id:j.turn_id,at:at};

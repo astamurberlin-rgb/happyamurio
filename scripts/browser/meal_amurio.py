@@ -182,6 +182,14 @@ with sync_playwright() as p:
     say(page, "почему вес вырос за день")   # у правил на это только «Замеров пока нет»
     last = page.evaluate(LAST)
     check("нет связи: вместо «замеров нет» карточка базы", "Источник" in last and "Замеров пока нет" not in last, last[:200])
+    fresh(page)
+    say(page, "сколько алкоголя можно при гепатите")
+    last = page.evaluate(LAST)
+    check("нет связи: вопрос при болезни — «к врачу», а не «не знаю»", "к врачу" in last and "не знаю" not in last, last[:200])
+    fresh(page)
+    say(page, "ванна перед сном помогает уснуть?")   # правила нашли для Haiku соседнюю карточку о позднем ужине
+    last = page.evaluate(LAST)
+    check("нет связи: своя карточка, а не соседняя", "засыпать" in last and "Гарвард" not in last, last[:200])
     state["know"] = True
     fresh(page)
     say(page, ALARM)
