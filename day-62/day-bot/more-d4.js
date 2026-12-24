@@ -118,7 +118,9 @@
     return list.sort((a, b) => a.textContent.length - b.textContent.length)[0] || null;
   }
   const toSettings = re => () => { go('settings'); const el = re && find(re, screen('settings')); if (el) el.click(); };
-  const hand = (api, text, re, label) => say(api, text, can() ? label || 'Открыть настройки' : null, can() ? toSettings(re) : null);
+  // place — место из карты guide.js: настройки открываются под чатом, и оно обведено
+  const guided = (place, fn) => () => { if (!(place && globalThis.DayGuide && DayGuide.show(place))) fn(); };
+  const hand = (api, text, re, label, place) => say(api, text, can() ? label || 'Открыть настройки' : null, can() ? guided(place, toSettings(re)) : null);
   const blockedWrite = api => { if (typeof writeGuard === 'function' && writeGuard()) { api.bubble('Сейчас изменить нельзя: войди в аккаунт или открой последнюю версию приложения.'); return true; } return false; };
   const repaint = () => { for (const f of ['renderSections', 'refreshRing', 'renderNow']) try { if (typeof globalThis[f] === 'function') globalThis[f](); } catch (e) { /* экран не открыт */ } };
   // Выключатель «Показывать …» в настройках «Сейчас».
@@ -156,7 +158,7 @@
     d4_goal_marks: a => ['Личная цель отметок в день пока ставится только руками: Настройки → Самочувствие, поле «Личная цель отметок в день»' + (a.n ? ' — впиши ' + a.n : '') + ', потом «Сохранить».', /^самочувствие/],
     d4_goal_diary: a => ['Цель записей дневника пока ставится только руками: Настройки → Дневник, поле «Сколько записей в день ты хочешь делать?»' + (a.n ? ' — впиши ' + a.n : '') + '. Там же галочка «Учитывать сохранённые дополнения».', /^дневник/],
     d4_arc: () => ['Дуга самочувствия пока настраивается только руками: Настройки → Самочувствие — списки «Показывать» и «Какие отметки учитывать», направление шкал, границы комфорта, галочки разделов.', /^самочувствие/],
-    d4_widget_order: () => ['Порядок кнопок на главной меняется только руками: в «Настройки „Сейчас“» зажми «≡» у кнопки и перетащи.', null],
+    d4_widget_order: () => ['Порядок кнопок на главной меняется только руками: в «Настройки „Сейчас“» зажми «≡» у кнопки и перетащи.', null, '', 'nowOrder'],
     d4_energy_setup: () => ['Виджет энергии пока настраивается только руками: Настройки → Активность — список «Начальный режим», поле «Масштаб кольца, ккал», потом «Сохранить».', /^активность/],
     d4_profile: () => ['Профиль пока настраивается только руками: строка «Настроить профиль» в карточке аккаунта.', /настроить профиль/, 'Открыть профиль']
   };
@@ -164,7 +166,7 @@
   const RUN = {
     d4_goal_period(a, api) {
       say(api, 'Цель периода пока выбирается только руками: барабан «Цель периода», своя — пунктом «＋ Добавить свою цель».' + (a.text ? ' «' + a.text + '» никуда не записываю.' : ''),
-        can() ? 'Открыть разделы главного экрана' : null, () => go('marks'));
+        can() ? 'Открыть разделы главного экрана' : null, guided('sections', () => go('marks')));
     },
     // Состав «Сейчас»: шкала добавляется той же scAddTo, что кнопка «взять готовую» в окне шкалы.
     d4_now(a, api) {
@@ -195,7 +197,7 @@
       const name = W[a.widget][0], get = () => showSwitch(W[a.widget][1]);
       try { if (typeof SelfCare !== 'undefined' && SelfCare.renderSettings) SelfCare.renderSettings(); } catch (e) { /* настройки не собраны */ }
       const sw = get();
-      if (!sw) { hand(api, 'Не нашёл выключатель «Показывать» для кнопки «' + name + '». Он в Настройках, блок «Настройки „Сейчас“».'); return; }
+      if (!sw) { hand(api, 'Не нашёл выключатель «Показывать» для кнопки «' + name + '». Он в Настройках, блок «Настройки „Сейчас“».', null, '', 'now'); return; }
       if (sw.checked === a.show) { api.bubble('Кнопка «' + name + '» уже ' + (a.show ? 'показана на главной.' : 'скрыта с главной.')); return; }
       if (blockedWrite(api)) return;
       flip(api, get, a.show, 'Кнопка «' + name + '» ' + (a.show ? 'показана на главной.' : 'скрыта с главной.'), 'Отменено · кнопка «' + name + '» как была', 'Не получилось переключить отсюда. Выключатель — в Настройках, блок «Настройки „Сейчас“».');
@@ -242,7 +244,7 @@
     // То же окно «Скачать данные», что в журнале и профиле.
     d4_export(a, api) {
       if (typeof jrDlgOpen !== 'function' || typeof todayISO !== 'function') { api.bubble(OFF); return; }
-      if (a.per === 'other') { say(api, 'Свой период выбирается руками: в Журнале календарик в полоске периода, потом «Скачать данные».', can() ? 'Открыть Журнал' : null, () => go('trends')); return; }
+      if (a.per === 'other') { say(api, 'Свой период выбирается руками: в Журнале календарик в полоске периода, потом «Скачать данные».', can() ? 'Открыть Журнал' : null, guided('period', () => go('trends'))); return; }
       if (a.per === 'all' && typeof dayExportAll === 'function') dayExportAll();
       else if (a.per !== 'all' && typeof jrSet === 'function') { jrSet(a.per === 'today' ? {per:'today', a: todayISO()} : {per: a.per}); jrDlgOpen('csv'); }
       else { api.bubble(OFF); return; }
@@ -303,7 +305,7 @@
 
   function run(action, api, answer) {
     const kind = action && action.kind;
-    if (HAND[kind]) { const h = HAND[kind](action); hand(api, h[0], h[1], h[2]); return true; }
+    if (HAND[kind]) { const h = HAND[kind](action); hand(api, ...h); return true; }
     if (!RUN[kind]) return false;
     RUN[kind](action, api, String(answer || ''));
     return true;

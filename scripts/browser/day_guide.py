@@ -1,7 +1,9 @@
 """Чат показывает дорогу (Астамур, 23.12.2026): «где…» — бот открывает страницу, чат стоит внизу «облачками», место обведено.
 
 Весь путь нового раздела пальцем: вопрос, четыре шага, готово. Потом сворачивают и разворачивают чат за чёрточку, уходят
-с дороги и возвращаются, просят «Настрой сам» и отменяют. Вопросы «где…» ничего не записывают. Записи придуманные."""
+с дороги и возвращаются, просят «Настрой сам» и отменяют. Вопросы «где…» ничего не записывают. Записи придуманные.
+Кольцо горит, только пока бот объясняет «вот тут», и не только на «где…» (Астамур, 24.12.2026): раздел готов — кольца нет,
+«открой замок» — место показано."""
 from common import *
 from keyboard_host import *
 
@@ -95,6 +97,10 @@ with sync_playwright() as p:
     say("с 10 до 18")
     s = until(lambda s: "готов" in s["last"])
     check("время словами — раздел готов, дорога кончилась", "Раздел «Учёба» готов: 10:00–18:00" in s["last"] and "Учёба 10 18" in own() and s["step"] == "")
+    page.wait_for_timeout(600)
+    check("раздел готов — кольца нет", not state()["ring"])
+    say("не вижу")
+    check("«не вижу» — место обведено снова", until(lambda s: s["ring"])["ring"])
     say("готово")
     page.wait_for_timeout(900)
     check("«готово» — чат закрылся, страница осталась", page.evaluate("()=>!DayChatLow.on()&&document.querySelector('.screen.on').dataset.screen==='marks'"))
@@ -128,6 +134,20 @@ with sync_playwright() as p:
     page.wait_for_timeout(400)
     check("«Отменить» — разделы как были", own() == was)
     check("вопросы «где…» отметок не записали", page.evaluate("()=>JSON.stringify(DB.days)") == days)
+
+    say("где настройки")
+    s = until(lambda s: s["ring"])
+    check("вкладка внизу обведена сразу, чат во весь экран", s["ring"] and not s["low"] and "вкладка внизу" in s["last"])
+    s = until(lambda s: not s["ring"], 7000)
+    check("просто показал — кольцо погасло само", not s["ring"])
+    page.evaluate("()=>{day(curDate).locked=true;paintLock()}")
+    say("энергия бодро")
+    pill("Покажи")
+    s = until(lambda s: s["ring"] and s["low"])
+    check("«открой замок» — «Покажи» под ответом, замок обведён", s["ring"] and s["page"] == "day" and "замок" in s["last"])
+    page.locator("#lockBtn").tap()
+    page.wait_for_timeout(400)
+    check("нажал замок — кольцо погасло", not state()["ring"] and not page.evaluate("()=>isLocked()"))
     ctx.close()
     b.close()
 
