@@ -1486,6 +1486,7 @@
   /* Личный вопрос о здоровье («почему у меня третий день болит голова», «холестерин 6,2 это плохо?», «сколько мелатонина
      мне пить»): диагнозов и доз бот не называет, отвечает общий текст shared/happy-know.js — «к врачу» (карта ситуаций 135–137,
      23.12.2026). Запись («запиши: болит голова»), своё название во фразе и вопрос о своих записях идут прежним путём. */
+  const medicalAsk = text => !!window.HappyKnow?.medical?.(text);
   function medicalRule(original) {
     const K = window.HappyKnow, said = K?.medical ? K.medical(original) : null;
     if (!said || !ownRu || DayChatText.isCommand(original) || DayScaleWords.inDistress(original)) return false;
@@ -1493,6 +1494,34 @@
     if (read && read.q.ask === 'med') return false;   // «стоит ли мне бросить таблетки» — прежний ответ о записях и враче
     linksCtx = null;
     ownLanguage(bubble([said.title].concat(said.lines).join('\n')), original);
+    return true;
+  }
+  /* Вопрос с названной болезнью, беременностью или лечением: «у меня больное сердце, сколько спать», «я беременна, можно ли кофе», «во сколько ложиться
+     при гипертонии». Совет для здоровых здесь не подходит (карта ситуаций 218, 24.12.2026): отвечает справка именно об этом или «к врачу».
+     Рассказ («у меня диабет, сахар 7»), вопрос о своих записях и о приложении идут прежним путём. Сделанное в той же фразе
+     («у меня мигрень, спал 5 часов, что делать») записывается, как сказанное отдельно. */
+  const SICK_ASK = /^(?:(?:а|и|то|так|скажи|подскажи) )*(?:сколько(?! раз(?: |$)| (?:дней|недель|месяцев) (?:я|уже|подряд))|(?:во|до|со?) скольк[ио]|можно|нельзя|что (?:мне )?(?:делать|можно|нельзя|лучше|есть|пить|помогает|поможет)|как(?!(?: будто| бы| только| и| раз| же)?$| (?:будто|бы|только|и|раз|же|всегда|обычно) | (?:хорошо|здорово|классно|круто|приятно|тяжело|трудно|страшно|обидно|жаль|плохо|рада?|я устал[аи]?)(?: |$))|как(?:ой|ая|ое|ие|ую|им|ими) (?!же )|чем (?:лечить|снять|помочь|заменить|можно)|когда (?:можно|лучше|нужно|надо|стоит|начинать|ложиться|вставать|мне можно|мне лучше)|(?:стоит|надо|нужно|можно|следует|полезн[аоы]|вредн[аоы]|опасн[аоы]|безопасн[аоы]|помогает|помогут|поможет) ли)(?: |$)/u;
+  const SICK_TAIL = /(?:^| )(?:при|если|после|во время|на фоне|с|со|когда) (?=[а-я])/u;
+  const SICK_DID = /(?:^| )(?<!(?:^| )(?:не|если|когда|чтобы|бы) )(?:(?:(?:по|про)?спал|уснул|заснул|встал|пил|выпил|съел|поел|(?:по|вы)?гулял|ходил|прош(?:ел|ла)|(?:по|про)?бегал|пробежал|работал|читал|(?:вы)?курил|медитировал|плавал)[аи]?|лег|легла|легли|проснул(?:ся|ась|ись)|(?:по)?занимал(?:ся|ась)|(?:по)?тренировал(?:ся|ась))(?= |$)|^[а-я]+(?: [а-я]+)? \d{1,2}(?: из \d+)?$/u, SICK_IF = /^(?:если|когда|чтобы|при|после|перед|вдруг) /u;
+  function sickAsk(original) {
+    const K = window.HappyKnow, B = globalThis.HappyKnowledge;
+    if (!K || !ownRu || !B?.health?.(original) || DayScaleWords.inDistress(original) || DayChatText.isCommand(original)) return false;
+    const spoken = DaySpeech.clean(original), words = spoken.split(' ');
+    if (DayScaleWords.links.adviseApp.test(spoken)) return false;
+    let ask = null;
+    if (SICK_ASK.test(spoken)) { const at = spoken.search(SICK_TAIL); if (at > 0 && B.health(spoken.slice(at)) && !K.personal(original)) ask = spoken; }
+    else for (let i = 1; i < words.length && i < 9 && !ask; i++) {
+      const rest = words.slice(i).join(' ');
+      if (SICK_ASK.test(rest) && B.health(words.slice(0, i).join(' ')) && !K.personal(rest)) ask = rest;
+    }
+    if (!ask) return false;
+    const did = original.split(/[;!?\n]+|[.,](?!\d)/).map(x => x.trim()).filter(x => { const c = DaySpeech.clean(x); return c && !B.health(x) && !SICK_ASK.test(c) && !SICK_IF.test(c) && SICK_DID.test(c); }).join(', ');
+    if (!did && SICK_DID.test(spoken) && /\d/.test(spoken)) return false;   // «у меня мигрень спал 5 часов что делать» одной фразой: сделанное отделить нельзя, разберёт прежний путь
+    const k = K.answer(original, 'day', 'ru');
+    linksCtx = null;
+    if (k) { lastFact = {turn, text:factText(k), sources:factSources(k).trim()}; bubble([k.title].concat(k.lines).join('\n') + factSources(k)); }
+    else { B.miss(original, 'day'); bubble(K.SAY.ru.doctor); }
+    if (did) submit(did, null, false, true);
     return true;
   }
   /* Просьба о совете («стоит ли мне бросить кофе», «что делать с тревогой») — общая справка из базы знаний, а не отказ
@@ -1515,7 +1544,7 @@
     if (!W.form.test(spoken) || (W.asked.test(spoken) && !/\?\s*$/u.test(original)) || S.adviseApp.test(spoken) || S.unwell.test(spoken)) return false;
     // О лекарстве и лечении справки нет: отвечает прежний отказ со словами про врача.
     if (S.med.test(spoken)) { const read = linksRead(original); return !!read && read.q.ask === 'med' && linksAsk(original); }
-    const same = !W.symptom.test(spoken) && W.same.find(r => r[0].test(spoken));
+    const same = !W.symptom.test(spoken) && !globalThis.HappyKnowledge?.health?.(original) && W.same.find(r => r[0].test(spoken));   // «можно ли спать днём при диабете»: без болезни в вопросе ответ был бы для здоровых
     const topic = (same ? same[1] : spoken.replace(W.worth[0], W.worth[1]).replace(W.strip, ' ').replace(/\s+/g, ' ').trim()) + '?';
     if (W.alarm.test(spoken) || (W.symptom.test(spoken) && !globalThis.HappyKnowledge?.exact(topic))) { noAdvice(spoken); return true; }
     const k = K.answer(topic, 'day', 'ru');
@@ -5253,6 +5282,7 @@
     // «Как добавить раздел», «где сменить язык» — вопрос о месте в приложении: дорогу показывает more-where.js, живая речь его не перехватывает (23.12.2026).
     const place = (globalThis.DayBotMore || []).some(m => m.early === 'app' && m.match(answer));
     if (fromPerson && !prior?.textReply && !place) {
+      try { if (!prior?.reply && !medicalAsk(answer) && sickAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (neighbourAsk(answer, true) || liveSay(DayLive.first(answer), answer, prior) || neighbourAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
       const about = pastDayAsk(answer);
