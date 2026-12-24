@@ -4349,7 +4349,9 @@ var MealBot=(function(){
   var ADV_WATER=/(^|\s)(вод[аыуе]|водой|водичк\S*|жидкост\S*|литр\S*|стакан\S*)(?=[\s?!.,]|$)/;
   /* «вздутие от молока» — о животе, а не о вздутой банке консервов */
   ADV_OFF['tip-botulizm']=/вздути|вздува|пучит|живот/;
-  var ADV_BUT={'adv-voda':ADV_WATER,'tip-botulizm':/банк|консерв|крышк|упаков|пачк|бутыл/};
+  /* «завтракаю в кофейне, что там взять» — о месте, а не о чашках кофе в день */
+  ADV_OFF['adv-kofe']=/(^|\s)кофейн/;
+  var ADV_BUT={'adv-voda':ADV_WATER,'adv-kofe':/(^|\s)кофе(ин\S*)?(?=[\s?!.,]|$)/,'tip-botulizm':/банк|консерв|крышк|упаков|пачк|бутыл/};
   function advOff(c,raw){ var o=nrm(raw); return !!ADV_OFF[c.id]&&ADV_OFF[c.id].test(o)&&!(ADV_BUT[c.id]||ADV_EAT).test(o) }
   /* «Сколько соли можно, если пью литий»: разбор делит фразу по запятой, и слово о болезни или лекарстве оставалось во второй половине,
      а на первую отвечала норма для здорового взрослого. WHOLE — вся фраза, если она вопрос о болезни (reply); ill — смотрит и на часть, и на неё (24.12.2026) */
@@ -5418,6 +5420,7 @@ var MealBot=(function(){
   /* Meal собрался ответить «не знаю», «в базе нет», «помогаю только с едой» или «записей нет», а карточка на этот вопрос в базе есть — показываем её. «В спальне жарко, как спать?»
      разбор принимал за готовку, «за сколько до сна последний кофе» — за продукт. Ищем по словам, как сказано. С Haiku карточку выбирает она (23.12.2026) */
   var HABIT=/\s(?:ем|едим|кушаю|кушаем|пью|пь[её]м)\s/,   // «ем ночью от стресса, что делать» — о привычке, а не о съеденном сейчас
+      REMARKED=/В дневник ничего не записал\.\s+Съешь — скажи/,   // ответ на замечание «вчера был перебор»; на вопрос — не ответ
       GAVE_UP=/Этого я пока не знаю|это не съедено тобой|По описанию не узнаю, что это за ягода|Не знаю, что такое «|Пока так не умею|Пока не знаю|В базе нет: «|Не понял, какой продукт|Я помогаю только с едой|Это не про еду|Запоминать, чего ты не ешь, пока не умею|Замеров пока нет|пока ничего не записано|в дневнике не нашёл/,
       OF_MINE=/\s(?:я|мы|мне|меня|мной|мо[йяеи]\S*|нас|нам|бы(?:л|ла|ло|ли)|(?!(?:зал|стол|стул|футбол|волейбол|баскетбол)\S*\s)\S+[аеиояуы]л(?:а|и|ся|ась|ись)?)\s/;   // «сколько раз я бегал», «когда была тренировка» — о своих записях
   /* «я ем на ночь, как перестать», «пью мало воды, как приучить себя» — вопрос о привычке: в нём частота, желание отвыкнуть или не названа еда.
@@ -5427,7 +5430,8 @@ var MealBot=(function(){
   function habitAsk(t){ var o=' '+nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ').trim()+' ';
     return HABIT.test(o)&&!TELLS.test(o)&&!/\d/.test(o)&&(ASKS.test(o)||/\s(?:как|чем) \S+ \S+(?:ть|ти|чь)(?:ся|сь)?\s|\sэто (?:нормально|хорошо|правильно|полезно)\s$/.test(o))
       &&(OFTEN.test(o)||QUIT.test(o)||!namesFood(o.replace(/ ([а-я]{3})у(?= )/g,' $1а'))) }   // «кашу» — это «каша»
-  function gaveUp(h){ return GAVE_UP.test(String(h).replace(/<[^>]*>/g,' ')) }
+  function remarked(h){ return REMARKED.test(String(h).replace(/<[^>]*>/g,' ')) }
+  function gaveUp(h){ return GAVE_UP.test(String(h).replace(/<[^>]*>/g,' '))||remarked(h) }
   /* вопрос не о своих записях, и карточка на него в базе есть */
   function inBase(t){
     var K=window.HappyKnow, B=window.HappyKnowledge;
@@ -5463,13 +5467,15 @@ var MealBot=(function(){
     boot(); var S=state(chat), made=function(){ return (S.commits||[]).length+'/'+(S.acts||[]).length }, was=made(), h=heardReply(chat,m);
     return typeof h==='string'&&lost(h.replace(/<[^>]*>/g,' '))&&made()===was&&!S.ask&&!S.pend.length?h+p(esc(line)):h;   // еда записана или бот о ней спросил — фразу он понял
   }
-  /* «Плохой аппетит из-за жары, что делать», «жим стоит на месте, что делать» — просят совета, а не продукт. Справки нет — так и сказать,
-     в «недостающее» такая фраза не идёт. «Нет в базе гуараны, что делать» — о самой базе, прежним путём */
-  var ADVISE=/^\s(?:(?:а|и|ну)\s)*(?:что (?:(?:мне|нам|теперь|тогда|с этим|лучше)\s)*делать|как (?:(?:мне|нам|теперь|тогда|с этим)\s)*(?:быть|справиться|перестать))\s|\s(?:что (?:(?:мне|нам|теперь|тогда|с этим|лучше)\s)*делать|как (?:(?:мне|нам|теперь|тогда|с этим)\s)*(?:быть|справиться|перестать)|почему|отчего)\s$/,
+  /* «Плохой аппетит из-за жары, что делать», «каждый день пропускаю обед, чем это грозит» — просят совета, а не продукт. Справки нет — так и сказать,
+     в «недостающее» такая фраза не идёт. «Нет в базе гуараны, что делать» — о самой базе, прежним путём. На «обычно не ужинаю, это вредно»
+     бот отвечал «съешь — скажи», как на замечание: вопросу — «пока не знаю» */
+  var ADVISE=/^\s(?:(?:а|и|ну)\s)*(?:что (?:(?:мне|нам|теперь|тогда|с этим|лучше)\s)*делать|как (?:(?:мне|нам|теперь|тогда|с этим)\s)*(?:быть|справиться|перестать))\s|\s(?:что (?:(?:мне|нам|теперь|тогда|с этим|лучше)\s)*делать|как (?:(?:мне|нам|теперь|тогда|с этим)\s)*(?:быть|справиться|перестать)|почему|отчего|чем (?:это )?(?:грозит|опасно|вредно|чревато))\s$/,
       OF_BASE=/\s(?:нет в (?:базе|списке|каталоге)|не (?:наш\S+|найти|нашел)|нет такого|продукт\S*|приложени\S*|кнопк\S*|запис\S*)\s/;
   function pleaAsk(m){
     var t=typeof m.text==='string'?m.text.trim():'', o=' '+nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ').trim()+' ';
-    return !!t&&!m.inbox&&!m.dry&&!m.haiku&&m.kind!=='photo'&&ADVISE.test(o)&&!OF_BASE.test(o);
+    if(!t||m.inbox||m.dry||m.haiku||m.kind==='photo') return '';
+    return ADVISE.test(o)&&!OF_BASE.test(o)?'advise':asksIn(t)?'ask':'';
   }
   /* «Не поел, сахар низкий, можно ли в зал», «гипогликемия, что съесть»: Meal считал, давно ли была еда, и подбирал ужин. О низком сахаре — раньше остального */
   function lowSugar(m){
@@ -5482,8 +5488,8 @@ var MealBot=(function(){
     var S=state(chat), had=(S.commits||[]).length, steps=S.steps, open=!!S.ask||S.pend.length>0, miss=JSON.stringify(botBag('botMiss')), h=replyAll(chat,m);
     var unmiss=function(){ var bag=botBag('botMiss'); Object.keys(bag).forEach(function(k){ delete bag[k] }); Object.assign(bag,JSON.parse(miss)); botSave(); S.wordMiss=null; S.final=m.id };   // вопрос с ответом — не «недостающее»
     if(plea){
-      if(typeof h!=='string'||h.indexOf('В базе нет: «')<0||(S.commits||[]).length!==had||S.ask||S.pend.length||S.steps) return h;
-      unmiss(); return p(esc(HappyKnow.SAY[HappyKnow.lang()].none));
+      if(typeof h!=='string'||!(remarked(h)||plea==='advise'&&h.indexOf('В базе нет: «')>=0)||(S.commits||[]).length!==had||S.ask||S.pend.length||S.steps) return h;
+      unmiss(); return knowGap(chat,m.text.trim(),m,true)||p(esc(HappyKnow.SAY[HappyKnow.lang()].none));   // вопрос — в журнал вопросов без ответа
     }
     if(low&&!open&&(S.commits||[]).length===had){ S.pend=[]; S.ask=S.steps=null; unmiss(); return knowCard('low-sugar-med') }
     if(WHOLE&&S.steps&&!steps){ S.steps=null; S.final=m.id; return knowCase(t)||toDoctor() }   // «кормлю грудью, сколько калорий нужно в день» — не мастер целей
@@ -5499,13 +5505,15 @@ var MealBot=(function(){
      сделанное, находит HappyKnow.beside. Чужое, план, болезнь, боль и «сколько я выпил за неделю» идут прежним путём; с Haiku фразу разбирает она сама */
   var OF_IT=/^(?:(?:а|и|ну) )*(?:это )?(?:сколько|много ли|есть ли) (?:(?:это|там|тут|всего|в (?:нем|ней|них|этом)) )*((?:витамина )?\S+)(?: (?:в (?:нем|ней|них|этом)|там|тут|это|всего|вышло|получилось|примерно))*$/,
       ENOUGH=/(?:^| )(?:хватит|достаточно)(?: ли)?(?: (?:мне|этого))* (\S+)$/, OF_DAY=/ (?:остал\S*|сегодня|за день|до нормы|до цели) /, OF_NORM=/ (?:можно|нужно|надо|норма|лучше) /,
+      NO_DATA=/в базе нет данных для этого продукта/, EATS=/ (?:ем|едим|кушаю|кушаем|пью|пьем|(?:съеда|выпива|завтрака|обеда|ужина|перекусыва)(?:ю|ем)) /,
       ATE_BARE=/(?:^| )(?:(?:по)?ела?|перекусила?|(?:по)?(?:завтрак|обед|ужин)ала?)(?: (?:сегодня|вчера|утром|днем|вечером|мало|много|немного|плохо|плотно|рано|поздно|давно|недавно|(?:час|полчаса) назад|в \S+))*$/;
   function plainWords(t){ return nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ').trim() }
   function ateAsk(m){
-    var K=window.HappyKnow, B=window.HappyKnowledge, C=window.HappyMealSpeechData, x=!WHOLE&&!m.serviceOnly&&K&&K.beside&&K.beside(m.heard||m.text); if(!x) return null;   // «это вредно» из разбора еды уже убрано, вопрос — в том, как сказано
+    var K=window.HappyKnow, B=window.HappyKnowledge, C=window.HappyMealSpeechData, x=!m.serviceOnly&&K&&K.beside&&K.beside(m.heard||m.text), it=x&&OF_IT.exec(plainWords(x.ask));   // «это вредно» из разбора еды уже убрано, вопрос — в том, как сказано
+    if(!x||WHOLE&&(!it||!substanceOf(it[1])||B.health(x.did))) return null;   // «каждый день ем сало, сколько в нём холестерина» — вопрос о составе, а не о болезни
     var did=nrm(x.did).replace(/(\d):(?=\d)/g,'$1 ').trim();
-    var eats=/ (?:ем|едим|кушаю|кушаем|пью|пьем|(?:съеда|выпива|завтрака|обеда|ужина|перекусыва)(?:ю|ем)) /.test(' '+did+' '), now=/\d/.test(did)&&(eats||/ на (?:завтрак|обед|ужин|перекус) /.test(' '+did+' '))&&!actRx(C.intake_story.guard).test(did);   // «ужинаю рыбой 150 г» — ест сейчас: сказано сколько
-    if(!(x.habit?eats:now)&&!actRx(C.intake_story.ate).test(did)&&!(SP&&SP.eaten&&SP.eaten(x.did))||actRx(C.two_requests.unsafe_food).test(did)||actRx(C.intake_story.foreign).test(did)||/ и т(?:о|от|у|е) же(?: |$)/.test(did)) return null;   // «ем одно и то же» — не о продукте
+    var eats=EATS.test(' '+did+' '), now=/\d/.test(did)&&(eats||/ на (?:завтрак|обед|ужин|перекус) /.test(' '+did+' '))&&!actRx(C.intake_story.guard).test(did);   // «ужинаю рыбой 150 г» — ест сейчас: сказано сколько
+    if(!(x.habit?eats:now)&&!actRx(C.intake_story.ate).test(did)&&!(SP&&SP.eaten&&SP.eaten(x.did))||actRx(C.two_requests.unsafe_food).test(did)||actRx(C.intake_story.foreign).test(did)||!x.habit&&/ и т(?:о|от|у|е) же(?: |$)/.test(did)) return null;   // «ем одно и то же» — не о продукте
     if(TELLS.test(' '+plainWords(x.ask)+' ')||K.medical&&K.medical(m.text)||B&&B.hurts&&B.hurts(m.text)) return null;
     return x;
   }
@@ -5530,15 +5538,24 @@ var MealBot=(function(){
       h=eat();
       if(!ate().length||S.pend.length||S.ask) return h+(key&&['kcal','prot','fat','carb'].indexOf(key)>=0?'':pairUnknown(x.ask));   // калории и БЖУ покажет сама запись, когда вариант выбран
       if(!key) h2=say(enough?'сколько '+enough[1]+' сегодня':x.ask);
-      else h2=ate().map(function(i){ return productInfo('',key,i.fid,i.g)||'' }).join('');
+      else{
+        var sum={}; ate().forEach(function(i){ sum[i.fid]=(sum[i.fid]||0)+i.g });   // «два яйца» — две записи, а ответ один
+        h2=Object.keys(sum).map(function(f){ return productInfo('',key,f,sum[f])||'' }).join('');
+        if(NO_DATA.test(h2)&&(k=K.besideFind(m.heard||m.text,x,pick))) h2=knowHTML(K.noted(k));   // «выпил кофе, сколько в нём кофеина»: у продукта числа нет, в базе знаний есть
+      }
       return h+(h2?quiet(h2):pairUnknown(x.ask));
+    }
+    /* «обычно ем гречку 200 г, сколько в ней белка» — состав названного, без записи; «каждое утро ем творог, хватит ли белка» — сколько его в дневнике */
+    if(x.habit&&food&&(key||enough)){
+      h=tell(key?'сколько '+it[1]+' в'+(' '+nrm(x.did)+' ').replace(EATS,' ').replace(/ (?:я|мы|по|на (?:завтрак|обед|ужин|перекус))(?= )/g,'').trimEnd()+'?':'достаточно ли '+enough[1]+'?');
+      if(h&&!NO_DATA.test(h)) return h;
     }
     k=/^(?:почему|отчего) /.test(ask)&&pick(ask+' после еды')||K.besideFind(m.heard||m.text,x,pick);
     if(k) S.final=m.id;
-    if(!food) return k?knowHTML(k):ATE_BARE.test(nrm(x.did).trim())&&tell(x.ask)||null;   // «ел мало, что съесть на ужин» — записывать нечего
+    if(!food&&!x.habit) return k?knowHTML(k):ATE_BARE.test(nrm(x.did).trim())&&tell(x.ask)||null;   // «ел мало, что съесть на ужин» — записывать нечего
     if(!k&&m.heard&&!K.beside(m.text)&&!/\?\s*$/.test(m.heard)) return null;   // «съел яблоко, это полезно» — может быть и замечание: без справки молчим
-    h=k?knowHTML(x.habit?k:K.noted(k)):tell((K.besideAsk(x)||ask)+'?')||x.habit&&substanceOf((ENOUGH.exec(ask)||[])[1]||'')&&tell(ask+'?');   // «каждое утро ем творог, хватит ли белка» — сколько его за день
-    if(!h){ missLog('вопросы без ответа (не продукты)',ask,ask); h=p('Пока не знаю, что ответить: такого совета в справочнике ещё нет. Вопрос записал, чтобы добавить.') }
+    h=k?knowHTML(x.habit?k:K.noted(k)):tell(food?(K.besideAsk(x)||ask)+'?':m.text);   // «часто ем в кафе, как выбирать» — еда не названа: спрашиваем всей фразой
+    if(!h){ var gap=x.habit?plainWords(m.heard||m.text):K.besideAsk(x)||ask; missLog('вопросы без ответа (не продукты)',gap,gap); h=p('Пока не знаю, что ответить: такого совета в справочнике ещё нет. Вопрос записал, чтобы добавить.') }   // одно «как выбирать» в журнале ни о чём не скажет
     return x.habit?h:quiet(h)+eat();   // «на завтрак ем яйца, можно их каждый день», «ем по два яйца в день, это нормально» — привычка: ответ без записи
   }
   function replyAll(chat,m){
