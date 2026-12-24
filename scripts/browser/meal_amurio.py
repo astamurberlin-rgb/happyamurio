@@ -24,6 +24,8 @@ SLICES = "закусывал тем, что к пиву подали"   # мер
 TWICE = "ел у бабушки что-то вкусное, две одинаковые штуки"   # Haiku отвечает двумя одинаковыми командами: «две груши, каждая по 150 грамм»
 FOREIGN = "ел у бабушки что-то вкусное с рыбой"   # из предложенного бот берёт «Хлеб, картофель», а его мера в каталоге — «slice»
 
+AT_NINE = "это я ещё до работы успела, часов в девять наверное"   # вес штуки назвал человек, Haiku меняет только время
+
 
 def check(title, ok, detail=""):
     checks.append((title + ((" — " + str(detail)) if detail and not ok else ""), bool(ok)))
@@ -64,6 +66,8 @@ def fn(route, request):
         res = {"kind": "food_log", "commands": [{"op": "add", "product": "груша", "amount": 150, "unit": "г"}] * 2}
     if body.get("text") == FOREIGN:
         res = {"kind": "food_log", "commands": [{"op": "add", "product": "картошка с селёдкой"}]}
+    if body.get("text") == AT_NINE:
+        res = {"kind": "correction", "commands": [{"op": "change", "target": body["records"][-1]["id"], "time": "09:00"}]}
     if body.get("text") == NOFOOD:
         res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
     checked = {"checked": True} if body.get("text") == DANGER_FOOD and body.get("wrote") else {}
@@ -152,6 +156,13 @@ with sync_playwright() as p:
     say(page, TWICE)
     pears = [i["g"] for i in page.evaluate(ITEMS) if "груша" in i["n"].lower()]
     check("две одинаковые порции в одном ответе Haiku: обе в дневнике", sum(pears) == 300 and "второй раз не добавил" not in page.evaluate(LAST), [pears, page.evaluate(LAST)[:300]])
+
+    # вес штуки назвал человек: другое время его не меняет
+    fresh(page)
+    say(page, "два банана по 90 г")
+    say(page, AT_NINE)
+    bananas = page.evaluate("()=>Object.values(DB.days).flatMap(d=>d.items||[]).filter(x=>/банан/i.test((FOODS[x.fid]||{}).n||'')).map(x=>[x.g,x.t])")
+    check("два банана по 90 г, потом «в девять»: время другое, вес прежний", bananas == [[180, "09:00"]], [bananas, page.evaluate(LAST)[:300]])
 
     # мера зарубежного каталога («slice») в словах правилам не знакома: пишем граммы, а не спрашиваем о продукте-заместителе
     fresh(page)
