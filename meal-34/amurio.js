@@ -158,10 +158,15 @@ function bare(name){return String(name).replace(/\([^)]*\)/g,' ').replace(/[«»
 function standIn(c){return /^(?:мл|л|стакан|чаш|круж|бокал)/.test(c.unit||'')?'айран':c.amount==null||/порци|тарел|миск|пиал/.test(c.unit||'')?'борщ':'спаржа'}
 /* productRevision — снимок состава прежнего продукта: с ним калории считались бы по нему */
 function refood(x,fid){if(/^bls:/.test(fid)&&FOODS[fid].tmp)blsUse(fid);x.fid=fid;delete x.note;delete x.productRevision;delete x.productSnapshot}
+/* вес штуки назвал человек: «две груши по 150 г» — 2 штуки, 300 г. Другое время, число или вид продукта его не меняют. 0 — вес обычный, из каталога */
+function ownWeight(was,x){
+ if(was.u!==x.u||x.u==='г'||x.u==='мл'||!(was.q>0&&was.g>0)||Math.abs(was.g-gramsFor(was.fid,was.q,was.u))<.5)return 0;
+ return Math.round(was.g/was.q*x.q*10)/10;
+}
 function setFood(a,fid){
- var x=a.item;refood(x,fid);
+ var x=a.item,was={fid:x.fid,q:x.q,u:x.u,g:x.g};refood(x,fid);
  if(x.u!=='г'&&x.u!=='мл'&&!(FOODS[fid].por||{})[x.u]&&!window.DEF[x.u]){x.u='г';x.q=x.g}
- x.g=gramsFor(fid,x.q,x.u);
+ x.g=ownWeight(was,x)||gramsFor(fid,x.q,x.u);
  if(a.line)Object.assign(a.line,{fid:fid,q:x.q,u:x.u,g:x.g,name:FOODS[fid].n,took:'',cooked:false,picked:false,usual:false,asBefore:false,habit:false,sameAs:false});
 }
 /* что бот приложения только что записал: строки без приправ и отметок счётчика */
@@ -305,7 +310,7 @@ function mend(chat,c,t,guess){
   if(!amt&&x.u!=='г'&&x.u!=='мл'&&!(FOODS[x.fid].por||{})[x.u]&&!window.DEF[x.u]){x.u='г';x.q=x.g}
  }
  if(amt){x.q=grams?c.amount:got.item.q;x.u=grams?(x.u==='мл'?'мл':'г'):got.item.u;delete x.approx}
- x.g=gramsFor(x.fid,x.q,x.u);
+ x.g=ownWeight(was.item,x)||gramsFor(x.fid,x.q,x.u);
  if(move){['t','sec','tm'].forEach(function(k){if(got.item[k]!=null)x[k]=got.item[k];else delete x[k]});
   if(got.date!==f.date){takeOff(f.date,x.id);DB.days[got.date].items.push(x)}}
  if(x.fid===was.item.fid&&x.g===was.item.g&&x.q===was.item.q&&x.t===was.item.t&&!move)return {same:true,item:x,none:none};
