@@ -1134,7 +1134,7 @@ const keep=(r,ctx)=>{const e=current(ctx),s=last(e);if(r.kind==='nextWeight'&&s?
 bot.parse=function(text,ctx={}){
  if(ctx.noCommands||ctx.spoken)return inner(text,ctx);
  let t=low(text);
- if(!t||new RegExp(W().intents.health.replaceAll('\\b',B),'u').test(bot.clean(t)))return inner(text,ctx);   // острая жалоба — раньше всего
+ if(!t||['back','health'].some(k=>new RegExp(W().intents[k].replaceAll('\\b',B),'u').test(bot.clean(t))))return inner(text,ctx);   // острая жалоба и боль в спине — раньше всего
  const us=t.replace(/(?<![а-я])(по)?жали(?![а-я])/g,'$1жал').replace(/(?<![а-я])(подход|повтор|заход)ах(?![а-я])/g,'$1ов')
   .replace(/(?<![а-я])заход(а|ов)(?![а-я])/g,(m,x)=>/\d\s*(?:км|километр|м|метр)/.test(t)?m:'подход'+x);if(us!==t)text=t=us;   // «с братом жали 100 на 5», «60 на 10 в пяти подходах», «в пять заходов»
  const left=skipped;skipped=null;const got=taken(t,ctx,left);if(got)return keep(got,ctx);

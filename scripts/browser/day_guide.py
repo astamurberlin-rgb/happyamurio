@@ -19,6 +19,9 @@ STATE = """()=>{const r=document.querySelector('.dcg-ring'),q=r.getBoundingClien
     ring:r.classList.contains('on')?[q.x+q.width/2,q.y+q.height/2,q.bottom]:null,top:c.top,step:document.querySelector('.dcl-step').textContent,
     last:[...document.querySelectorAll('#day-chat .dc-msg')].at(-1)?.innerText||''}}"""
 
+# записи дней без времени в приложении: оно идёт само, пока открыт экран
+MARKS = "()=>JSON.stringify(DB.days,(k,v)=>k==='mind'?undefined:v)"
+
 with sync_playwright() as p:
     b = launch(p)
     ctx = touch_phone(b)
@@ -31,7 +34,7 @@ with sync_playwright() as p:
     page.evaluate("()=>go('day-chat')")
     page.wait_for_timeout(400)
     cdp = ctx.new_cdp_session(page)
-    days = page.evaluate("()=>JSON.stringify(DB.days)")
+    days = page.evaluate(MARKS)
 
     state = lambda: page.evaluate(STATE)
     own = lambda: page.evaluate("()=>DayPeriods.rows().filter(r=>!r.lock).map(r=>[r.s.t,r.a/60,r.b/60].join(' '))")
@@ -133,7 +136,7 @@ with sync_playwright() as p:
     pill("Отменить")
     page.wait_for_timeout(400)
     check("«Отменить» — разделы как были", own() == was)
-    check("вопросы «где…» отметок не записали", page.evaluate("()=>JSON.stringify(DB.days)") == days)
+    check("вопросы «где…» отметок не записали", page.evaluate(MARKS) == days)
 
     say("где настройки")
     s = until(lambda s: s["ring"])
