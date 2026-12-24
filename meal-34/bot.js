@@ -5400,6 +5400,8 @@ var MealBot=(function(){
     return t&&!m.inbox&&!m.dry&&!m.haiku&&m.kind!=='photo'&&(inBase(t)||doctorAsk(t))?t:'';
   }
   function reply(chat,m){
+    /* «алергия» с одной «л» оставалась незамеченной: на «алергия на орехи, что поесть» шли блюда из орехов */
+    if(typeof m.text==='string'&&/алерг|аллегри/i.test(m.text)) m=Object.assign({},m,{text:m.text.replace(/(^|[^а-яё])ал(?:ерги|л?егри)/gi,'$1аллерги')});
     var t=typeof m.text==='string'&&!m.inbox&&!m.dry&&m.kind!=='photo'?m.text.trim():'';
     WHOLE=t&&doctorAsk(t)?t:'';
     try{ return heardReply(chat,m) } finally { WHOLE='' }
