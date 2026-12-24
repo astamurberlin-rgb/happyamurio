@@ -1029,7 +1029,8 @@ bot.parse=function(text,ctx={}){
  for(const [step,over] of STEPS){const x=step(t,ctx,text);if(!x)continue;if(over===true)return keep(x,ctx);r=r||inner(text,ctx);if(WEAK.includes(r.kind)||(typeof over==='function'?over(t):over).includes(r.kind))return keep(x,ctx);}
  r=r||inner(text,ctx);
  if(calm(r,t))r=r.kind==='record'&&r.exerciseId?{kind:'history',exerciseId:r.exerciseId,ask:'last'}:question();   // «сколько раз я жал 80» — прошлые подходы, а не новый
- if(/^(?:record|rest|notFound)$/.test(r.kind)||r.kind==='ask'&&r.pending)if(wonder(t,ctx,r))r=question(/(?<![а-я])пере (?=трен)/.test(t)?t.replace(/(?<![а-я])пере (?=трен)/g,'пере'):/^(?:а\s+)?отдых\s+(?:\S+\s+)?(?:минут|секунд)/.test(t)?'сколько отдыхать между подходами':'');
+ const torn=/(?<![а-я])пере (?=трен)/.test(t);
+ if(/^(?:record|rest|notFound)$/.test(r.kind)||r.kind==='ask'&&r.pending||torn&&r.kind==='refuse'&&!r.question)if(wonder(t,ctx,r))r=question(torn?t.replace(/(?<![а-я])пере (?=трен)/g,'пере'):/^(?:а\s+)?отдых\s+(?:\S+\s+)?(?:минут|секунд)/.test(t)?'сколько отдыхать между подходами':'');
  if(r.kind==='schedule'&&r.move&&!r.templateId&&!r.query&&ctx.asked?.action.kind==='s4_schedule'&&ctx.asked.action.range==='day'){   // «что у меня в пятницу», потом «перенеси на субботу» — то, что показали
   const a=ctx.asked.action;r={kind:'s4_move',relative:a.relative||null,weekday:a.weekday||null,day:a.day||null,toRelative:r.relative||null,toWeekday:r.weekday||null,toDay:r.day||null,time:r.time||null,templateId:null,program:null};
  }
