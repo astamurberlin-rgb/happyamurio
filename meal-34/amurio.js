@@ -268,8 +268,8 @@ function pickFirst(chat,name){
  /* из подходящих — тот, где больше названных слов: «фарш говяжий 20% жира» — это «Фарш говяжий», а не «Свинина, фарш, 16% жира» */
  var said=letters(name).filter(function(w){return w.length>2&&!PLAIN.test(w)&&!/^жир/.test(w)}),hits=function(a){var n=letters(FOODS[a].n);return said.filter(function(w){return n.some(function(o){return kin(w,o)})}).length},
   fit=alts.filter(function(a){return want&&rawOf(FOODS[a].n)===want}),fid=(fit.length?fit:alts).slice().sort(function(a,b){return hits(b)-hits(a)})[0];if(!fid)return null;
- var row=fatRow(name,l,FOODS[fid].n),own=l.choiceQ&&l.choiceQ[fid]||l;closeOpen(chat);
- return {fid:row?row.id:fid,q:own.q,u:own.u};
+ var row=fatRow(name,l,FOODS[fid].n),own=l.choiceQ&&l.choiceQ[fid]||l,g=/[a-z]/i.test(own.u||'')?gramsFor(fid,own.q,own.u):0;closeOpen(chat);
+ return {fid:row?row.id:fid,q:g||own.q,u:g?'г':own.u};   // меру зарубежного каталога («slice») правила в словах не поймут, поэтому граммы
 }
 /* Правка записи на месте, как у самих правил («сырая» после «говядина 160 г»): строка остаётся где была, меняется только названное, «Отменить» возвращает прежнюю.
    guess — так решил Haiku, а не сказал человек: такое состояние в следующий раз не «как раньше». null — на месте не вышло. */

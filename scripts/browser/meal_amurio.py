@@ -22,6 +22,7 @@ DANGER = "пульс 180 и сейчас упаду"   # беду увидел �
 DANGER_FOOD = "водка 700 мл, красное вино 750 мл и пиво 2 литра"   # напитки правила записали сами, беду заметила проверка записи
 SLICES = "закусывал тем, что к пиву подали"   # мера каталога — «slice (4" dia…», вслух должно звучать «3 ломтика»
 TWICE = "ел у бабушки что-то вкусное, две одинаковые штуки"   # Haiku отвечает двумя одинаковыми командами: «две груши, каждая по 150 грамм»
+FOREIGN = "ел у бабушки что-то вкусное с рыбой"   # из предложенного бот берёт «Хлеб, картофель», а его мера в каталоге — «slice»
 
 
 def check(title, ok, detail=""):
@@ -61,6 +62,8 @@ def fn(route, request):
         res = {"kind": "food", "commands": [{"op": "add", "product": "колбаса пивная свиная", "amount": 3, "unit": "ломтик"}]}
     if body.get("text") == TWICE:
         res = {"kind": "food_log", "commands": [{"op": "add", "product": "груша", "amount": 150, "unit": "г"}] * 2}
+    if body.get("text") == FOREIGN:
+        res = {"kind": "food_log", "commands": [{"op": "add", "product": "картошка с селёдкой"}]}
     if body.get("text") == NOFOOD:
         res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
     checked = {"checked": True} if body.get("text") == DANGER_FOOD and body.get("wrote") else {}
@@ -149,6 +152,12 @@ with sync_playwright() as p:
     say(page, TWICE)
     pears = [i["g"] for i in page.evaluate(ITEMS) if "груша" in i["n"].lower()]
     check("две одинаковые порции в одном ответе Haiku: обе в дневнике", sum(pears) == 300 and "второй раз не добавил" not in page.evaluate(LAST), [pears, page.evaluate(LAST)[:300]])
+
+    # мера зарубежного каталога («slice») в словах правилам не знакома: пишем граммы, а не спрашиваем о продукте-заместителе
+    fresh(page)
+    n2 = len(page.evaluate(ITEMS))
+    say(page, FOREIGN)
+    check("мера зарубежного каталога: записано граммами, без вопроса о спарже", len(page.evaluate(ITEMS)) == n2 + 1 and "паржа" not in page.evaluate(LAST), page.evaluate(LAST)[:300])
 
     # вопрос к базе знаний: правила ответили не о том, решает Haiku, карточку показывает телефон
     def know():
