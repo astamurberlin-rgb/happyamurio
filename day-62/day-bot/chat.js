@@ -1680,7 +1680,7 @@
       const live = DayLive.first(x);
       if (/(?:^| )(?:проснул|встал)/u.test(DaySpeech.clean(x))) return live?.kind === 'sleep';   // «вес встал», «проснулся среди ночи» — подъёма со временем нет
       return ownMark(x) && !/(?:^| )(?:плюс|минус) /u.test(DaySpeech.clean(x)) || x.split(W.join).some(p => p && countPart(p, date, sections)) || ['sleep', 'slept_for'].includes(live?.kind)
-        || live?.kind === 'timed' && /^(?:(?:я|вчера|сегодня|ночью|днем|всего|только|почти) )*(?:по|про)?спал[аи]?(?: (?:вчера|сегодня|ночью|днем|всего|только|почти))*$/u.test(live.what);
+        || live?.kind === 'timed' && (beside || /^(?:(?:я|вчера|сегодня|ночью|днем|всего|только|почти) )*(?:по|про)?спал[аи]?(?: (?:вчера|сегодня|ночью|днем|всего|только|почти))*$/u.test(live.what));
     };
     // Без знаков препинания, как в диктовке («спал 5 часов это мало»), где кончается сделанное, знает общий разбор. «Это плохо» — вопрос, если стоит «?» или он узнал вопрос.
     const beside = K.beside(original), cut = original.split(/[;!?\n]+|[.,](?!\d)/).map(t => t.trim()).filter(Boolean), rate = /\?\s*$/u.test(original) || beside || known;
@@ -1700,9 +1700,10 @@
     const about = original.replace(/(?<![а-яё])(?:у меня|я|мне|меня|сегодня|вчера)(?![а-яё])\s?/giu, '').replace(/(?<![а-яё])поспал/giu, 'спал');
     const find = text => K.answer(text, 'day', 'ru');
     const k = known || [original, about, asks[0]].reduce((was, text) => was || find(text), null) || beside && K.besideFind(about, beside, find);
-    if (!k) return false;
+    if (!k && !beside) return false;
     linksCtx = null;
-    lastFact = {turn, text:factText(k), sources:factSources(k).trim()}; bubble([k.title].concat(k.lines).join('\n') + factSources(k));
+    if (k) { lastFact = {turn, text:factText(k), sources:factSources(k).trim()}; bubble([k.title].concat(k.lines).join('\n') + factSources(k)); }
+    else { B?.miss?.(asks[0], 'day'); bubble(K.SAY.ru.none.split(/(?<=\.)\s/u)[0]); }   // «выпил кофе, это заменит завтрак»: справки нет, а сделанное пишем
     submit(did.join(', '), null, false, SHOWN);
     return true;
   }
