@@ -77,7 +77,7 @@
    const atEnd=()=>thread.scrollHeight-thread.scrollTop-thread.clientHeight<4;
    const leave=end=>{if(picking.on())picking.stop();if(end)thread.scrollTop=thread.scrollHeight;};   // был виден конец переписки — он и остаётся над строкой ввода
    const check=()=>{if(!picking.on())return;const end=atEnd();
-    setTimeout(()=>{if(picking.on()&&!thread.querySelector('.hcsPick'))leave(end);},0);};
+    setTimeout(()=>{if(!picking.on()||!thread.querySelector('.hcsPick'))leave(end);},0);};   // «Готово» выбор уже закрыло — остаётся вернуть конец переписки (24.12.2026)
    for(const el of [root,form])el.addEventListener('click',check,true);   // капсула выбора («Снять выбор») — в строке ввода, она вне листа
    let from=null;
    thread.addEventListener('pointerdown',e=>{from=picking.on()?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;},{passive:true});
