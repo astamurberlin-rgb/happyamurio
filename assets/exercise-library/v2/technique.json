@@ -414,14 +414,14 @@
   "nsca-wl-position": {
    "tag": "М",
    "org": "NSCA",
-   "title": "Position Statement on Weightlifting for Sports Performance (Comfort и соавт., JSCR 2023)",
+   "title": "Position Statement on Weightlifting for Sports Performance (Comfort et al., JSCR 2023)",
    "url": "https://www.nsca.com/globalassets/about/position-statements/weighlifting-for-sports-performance.pdf",
    "checked": "2026-12-24"
   },
   "iwf-snatch": {
    "tag": "Н",
-   "org": "IWF (Международная федерация тяжёлой атлетики)",
-   "title": "Knowing one of the basic lifts: Snatch (правила рывка)",
+   "org": "IWF",
+   "title": "Knowing one of the basic lifts: Snatch",
    "url": "https://iwf.sport/2025/03/29/iwf120y-47-2025-knowing-one-of-the-basic-lifts-snatch/",
    "checked": "2026-12-24"
   },
