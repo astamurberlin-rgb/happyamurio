@@ -208,7 +208,7 @@ var MealSpeech=(function(){
     s=s.replace(/(^|\s)(?:(\d{1,2})\s+)?(\d)\s*\/\s*(\d{1,2})(?=\s|[,.;!?]|$)(?!\s*\/)/g,function(m,a,w,n,d){ n=+n; d=+d; if(!(d>=2&&d<=10&&n>=1&&n<d)) return m;
       var v=(w?+w:0)+n/d; return a+String(Math.round(v*100)/100).replace('.',',') });
     /* ранние искажения речи (speech_fixes с early): до разбора блюд и мер — «макароны с курицей сливочном соусе» → «… в сливочном соусе» (22.11.2026) */
-    (D.speech_fixes||[]).forEach(function(e){ if(e.early) s=s.replace(new RegExp(e.match,'g'),e.to) });
+    (D.speech_fixes||[]).forEach(function(e){ if(e.early) s=s.replace(new RegExp(e.match.replace(/\(\?=\\s\|\$\)/g,'(?=[\\s,.;!?]|$)'),'g'),e.to) });
     /* личные слова человека (bot-words.js, 27.11.2026): «пышка» у этого человека — «пончик»; раньше общего словаря */
     if(typeof MealBotWords!=='undefined') s=MealBotWords.apply(s);
     function hold(txt){ keep.push(txt); return '\u0001'+String.fromCharCode(0x2460+keep.length-1) }

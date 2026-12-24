@@ -37,6 +37,10 @@ var MealBotLive=(function(){
     });
     return t;
   }
+  /* «тёртая» — о «морковке», а не о «сыре»: слово согласовано с едой */
+  function agrees(adj,noun){
+    return /(?:ая|яя|ую|юю)$/.test(adj)?/[аяьую]$/.test(noun):/(?:ое|ее)$/.test(adj)?/[ое]$/.test(noun):/(?:ые|ие)$/.test(adj)?/[ыиае]$/.test(noun):/(?:ый|ий)$/.test(adj)?/[^аяоеыиую]$/.test(noun):true;
+  }
   /* «морковка такая острая, корейская, тёртая», «каша, гречневая» — один продукт с описанием, а не три */
   function traits(t){
     var D=data(), bits=t.split(/(\s*,\s*)/), out=[bits[0]], adj=rx(D.trait), any=rx(D.adj), noun=rx(D.trait_noun), notAdj=rx(D.adj_noun);
@@ -49,6 +53,9 @@ var MealBotLive=(function(){
         if(!own&&ws.length===1&&any.test(c)&&!notAdj.test(c)) own=!pw.some(function(w){ return any.test(w) });
         if(!own&&rx(D.brine).test(c)) own=true;   // «сыр, солёный, в рассоле»
       }
+      /* «морковка острая, корейская, тёртая 80 г» — вес у той же морковки, а не у тёртого какао (карта ситуаций 179) */
+      var wt=own?null:/^([а-я ]+?)( \d+(?:[.,]\d+)? ?(?:г|гр|грам+[а-я]*|мл|шт[а-я]*)?)$/.exec(c), noun0=wt&&pw.filter(function(w){ return /[а-я]{3}/.test(w)&&!adj.test(w)&&!any.test(w) })[0];
+      if(wt&&noun0&&/[а-я]{3,}$/.test(prev)&&wt[1].split(' ').every(function(w){ return adj.test(w)&&agrees(w,noun0) })) own=true;
       if(own) out[out.length-1]=prev+' '+c; else out.push(bits[i],bits[i+1]||'');
     }
     return out.join('');
@@ -205,6 +212,21 @@ var MealBotLive=(function(){
     if(!o&&F.ordered_but&&(o=rx(F.ordered_but).exec(t))){   // «заказал суши, а съел борщ» — суши не съедены; «заказал плов, а съел 200 г» — плов съеден
       var own=t.slice(o.index+o[0].length), first=o[1].replace(/^\S+ /,'');
       if(food(first)&&food(own)&&!first.split(' ').some(function(w){ return w.length>3&&own.indexOf(w.slice(0,4))>=0 })){ hit=true; out.later.push(o[1]); t=t.slice(0,o.index)+' '+own }
+    }
+    if(!hit&&F.ordered_left&&(o=rx(F.ordered_left).exec(t))){   // «взял курицу 200 г и рис 90 г, рис не съел» — съедено остальное
+      var had=o[1].replace(/^\S+ (?:(?:себе|нам|с собой) )*/,'').split(/\s*,\s*|\s+и\s+/).filter(Boolean), key=o[2].split(' ').filter(function(w){ return w.length>2&&food(w) }).map(function(w){ return w.slice(0,w.length>3?4:3) });
+      var ate1=had.filter(function(x){ return !key.some(function(k){ return rx('(?:^|\\s)'+k).test(x) }) });
+      if(key.length&&ate1.length&&ate1.length<had.length&&had.every(function(x){ return food(x) })){ hit=true; t=t.slice(0,o.index)+' съел '+ate1.join(' и ')+' ' }
+    }
+    if(!hit&&F.ordered_ate&&(o=rx(F.ordered_ate).exec(t))){   // «заказал борщ и чай, выпил чай» — съедено названное после глагола, и один раз
+      var ate=o[2]+t.slice(o.index+o[0].length), verb=o[1].split(' ')[0], meal='', part=o[1].replace(/^\S+ (?:(?:себе|нам|с собой) )*/,'').replace(/^(?:на )?(завтрак|обед|ужин|перекус)[ :—–-]+/,function(x,m){ meal='на '+m+' '; return '' }).split(/\s*,\s*|\s+и\s+/).filter(Boolean);
+      var said=function(x,where){ return x.split(' ').some(function(w){ return w.length>2&&food(w)&&rx('(?:^|\\s)'+w.slice(0,w.length>3?4:3)).test(where) }) };
+      var rest=part.filter(function(x){ return !said(x,ate) }), own1=part.filter(function(x){ return said(x,ate) });
+      /* «взял рис 200 г и котлету 90 г, съел только котлету» — вес уже назван */
+      if(!/\d/.test(ate)&&own1.some(function(x){ return /\d/.test(x) })&&ate.slice(o[2].length).replace(/[.,!]/g,' ').split(/\s+/).every(function(w){ return !w||/^(?:и|только|лишь|весь|всю|все|свой|свою|целиком|полностью)$/.test(w)||own1.some(function(x){ return x.split(' ').some(function(y){ return y.length>2&&y.slice(0,4)===w.slice(0,4) }) }) })) ate=o[2]+own1.join(' и ');
+      if(meal&&!rx('(?:завтрак|обед|ужин|перекус)').test(ate)) ate=meal+ate;
+      if(food(ate)&&part.every(function(x){ return food(x) })&&(rest.length<part.length||/^заказ/.test(verb))){
+        hit=true; t=t.slice(0,o.index)+' '+ate; if(rest.length){ out.later.push(verb+' '+rest.join(' и ')); if(!rx(F.far).test(t)) out.soon.push(rest.join(' и ')) } }
     }
     bits=clauses(' '+t+' ');
     for(var i=0;i<bits.length;i+=2){
@@ -744,6 +766,12 @@ var MealBotLive=(function(){
     var N=D.not_so, tl=!q&&!A.steps&&N&&la&&A.wrote()&&A.retell&&(rx(N.tail_not).exec(flat)||rx(N.tail).exec(flat));
     if(tl){
       var was=A.told(), rt=was&&(!tl[1]||(' '+nrm(was)).indexOf(' '+tl[1].slice(0,4))>=0)?retail(was,tl[3]?tl[2]:'',tl[3]||tl[2],A.food):null;
+      /* «с молоком», «со сливками», «с сахаром» сами по себе не еда. Названо, что с чем («нет, кофе с молоком»), — это замена, как раньше; не названо — к напитку из прошлых слов */
+      if(rt&&rt.add&&rx(N.mix).test(rt.add)){
+        if(tl[1]) return {text:'нет, '+tl[1]+' '+rt.add};
+        var cup=/^со? молок/.test(rt.add)&&rx(N.cup).exec(' '+nrm(was)+' ');
+        if(cup) return {text:'нет, '+cup[1].replace(/^ча[яю]$/,'чай')+' '+rt.add};
+      }
       if(rt&&A.parts()) return {text:'нет, '+(tl[3]||tl[2])};
       if(rt) return rt.add?{text:rt.add}:A.retell(rt.text,tl[3]||tl[2]);
     }

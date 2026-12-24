@@ -150,7 +150,8 @@ var MealBot=(function(){
     if(SFX) return SFX;
     var D=window.HappyMealSpeechData;
     if(!D) return [];
-    SFX=(D.speech_fixes||[]).map(function(e){ return [new RegExp(e.match,'g'),e.to] });
+    /* «соевое молоко, стакан»: после слова бывает и запятая, а «(?=\s|$)» в словаре её не пускал — и вместо соевого писалось коровье (24.12.2026) */
+    SFX=(D.speech_fixes||[]).map(function(e){ return [new RegExp(e.match.replace(/\(\?=\\s\|\$\)/g,'(?=[\\s,.;!?]|$)'),'g'),e.to] });
     return SFX;
   }
   function orphanGuess(t){
@@ -1764,7 +1765,7 @@ var MealBot=(function(){
     }
     cp.bread=bread; cps.push(cp);
     var inS=/\s(?:в|под)\s/.test(' '+txt+' ')&&!/\s(?:с|со)\s/.test(' '+ps[0]+' ');
-    return ps.map(function(x,i){ return part(x,i===0?{dishId:pastaDish?pinFid(pasta.part):null,fac:c.fac,vague:c.vague,approx:c.approx||(bread?true:undefined),cookDish:inS||undefined}:null) });
+    return ps.map(function(x,i){ return part(x,i===0?{each:c.each||undefined,dishId:pastaDish?pinFid(pasta.part):null,fac:c.fac,vague:c.vague,approx:c.approx||(bread?true:undefined),cookDish:inS||undefined}:null) });
   }
 
   /* ── запись в дневник: то же, что «Сохранить» в шторке «Подобрано» ── */
@@ -6770,9 +6771,15 @@ var MealBot=(function(){
     if(rv&&!/\?/.test(raw)&&!/(^|\s)(можно|могу|нельзя|чем|что|какой|какая|какое|лучше)(\s|$)/.test(rv[1])&&findItem(rv[2])){ var ri=insteadText(S,rv[1],rv[2]); if(ri) return ri }
     var rp=bare.match(/^(?:замени|поменяй|исправь|перепиши|переделай)\s+(.+?)\s+на\s+(.+)$/)||bare.match(/^вместо\s+(.+?)\s+(?:запиши\s+|был[аио]?\s+|пил\S*\s+|ел\S*\s+)?(.+)$/)||bare.match(/^(?:нет\s*,?\s*)?не\s+(.+?)\s*,?\s+а\s+(.+)$/)||bare.match(/^(?:у\s+)?(.+?)\s+(?:(?:там\s+)?был[аои]?\s+)?не\s+[\d.,]+\s*[а-я]*\s*,?\s+а\s+(.+)$/);
     /* «вместо мяса съел тофу 150 г», а мяса в дневнике нет — записать съеденное (24.12.2026). Слова берём как сказаны: в словаре «курицы» уже «мясо курицы» */
-    var ins=!m.inbox&&!S.ask&&!(S.pend||[]).length&&!/\?/.test(raw)&&(ORIG.match(/^вместо (.+?),? (?:я )?(?:съел|сьел|поел|скушал|выпил|пил|ел|был)[аио]? (.+)$/)||ORIG.match(/^вместо ([а-я]+) ([а-я]+(?: \d.*)?)$/));
+    var insT=ORIG.replace(/^(?:(?:ой|ну|а|сегодня|я|решил[аи]?)[\s,]+)+(?=вместо )/,''),   // «ой, вместо гречки рис», «сегодня вместо сладкого съел орехи»
+        insU='[\\s,]+(?:(?:не)?(?:больш|маленьк|полн|цел)[а-я]* )?(?:\\d|(?:один|одн[ауо]|дв[ае]|три|четыре|пять|пол|полтор[аы])(?=\\s)|половин|пол(?:стакан|порци|тарел|банк|пачк)|(?:чайн|столов|десертн)[а-я]* лож|лож[ке]|стакан|чаш[ке]|круж[ке]|кус(?:ок|оч|ка(?![а-я])|ков)|ломт|тарел|миск|бокал|рюмк|порци|штук|бан(?:к|оч)|пачк|горст|дол(?:ь|е)к|щепот|бутыл|грам|(?:гр?|мл|шт)(?![а-я])).*',
+        ins=!m.inbox&&!S.ask&&!(S.pend||[]).length&&!/\?/.test(raw)&&(insT.match(/^вместо (.+?),? (?:я )?(?:съел|сьел|съесть|поел|скушал|выпил|пил|ел|был|взял|брал|налил|положил|добавил|намазал|сварил|пожарил|приготовил|сделал)[аио]? (.+)$/)||insT.match(new RegExp('^вместо ([а-я]+) ([а-я]+(?:'+insU+')?)$')));
+    /* «вместо обычного молока взял овсяное 200 мл» — овсяное молоко, а не овсяные хлопья: продукт назван в первой половине, берём его оттуда, вид ставим в тот же падеж */
+    var insN=ins&&/^[а-я]+(?:ого|его|ой|ей|ых|их) ([а-я]{3,})$/.exec(ins[1]), insA=insN&&new RegExp('^([а-я]{2,}?)(ое|ее|ый|ий|ой|ая|яя|ую|юю|ые|ие)(?=$|'+insU+')').exec(ins[2]);
+    if(insA&&onlyAdj(insA[1]+insA[2])) ins[2]=insA[1]+({'ое':'ого','ый':'ого','ой':'ого','ее':'его','ий':/[гкх]$/.test(insA[1])?'ого':'его','ая':'ой','ую':'ой','яя':'ей','юю':'ей','ые':'ых','ие':'их'})[insA[2]]+' '+insN[1]+ins[2].slice(insA[0].length);
     if(ins&&numOf(ins[1].split(' ')[0])===null&&!mealIn(ins[1]).mk){ rp=[ins[0],ins[1],ins[2]];
-      if(!findItem(ins[1])&&tokensOf(ins[2].replace(FILL,' ')).length){ NEST++; try{ return handle(chat,S,{kind:'text',text:ins[2],ate:EATEN}) } finally{ NEST-- } } }
+      var insF=!/ (?:взял|брал|сделал|положил|добавил)[аио]? /.test(ins[0])||spoken(function(){ return liveFood(ins[2]) });   // «вместо работы сделал уборку» — не еда
+      if(insF&&!findItem(ins[1])&&tokensOf(ins[2].replace(FILL,' ')).length){ NEST++; try{ return handle(chat,S,{kind:'text',text:ins[2],ate:EATEN}) } finally{ NEST-- } } }
     if(rp){ var rme=mealIn(rp[1]), rit=rme.mk&&rme.rest.trim()?namedDiaryItem(cd(),rme.rest.trim(),rme.mk):null;   // «в обед лосось был не 150, а 180» — запись этого приёма
       var rr=replaceCmd(S,rit?rme.rest.trim():rp[1],rp[2],rit||undefined); if(rr) return rr }
     var del=bare.match(/^(удали|убери|сотри)\s+(.+)$/);
@@ -9387,9 +9394,9 @@ var MealBot=(function(){
     if(w&&how.length){ var r2=parseText(w+' '+how.join(' ')).lines[0], id=r2&&(r2.fid||(r2.alts||[])[0]); if(id&&headOk(id,[w])) out.push(id) }
     return out.concat(ids.slice(0,2),alts).filter(function(x,i,a){ return FOODS[x]&&a.indexOf(x)===i }).slice(0,4);
   }
-  function garnish(id,food){
+  function garnish(id,food,of){
     var nn=foodNouns(food); if(!nn.length||!FOODS[id]) return false;
-    var ws=nrm(FOODS[id].n).split(/[^а-яa-z]+/).filter(Boolean), at=ws.findIndex(function(w,i){ return i&&/^(с|со|на|в|под)$/.test(w) }); if(at<0) return false;
+    var ws=nrm(FOODS[id].n).split(/[^а-яa-z]+/).filter(Boolean), at=ws.findIndex(function(w,i){ return i&&(/^(с|со|на|в|под)$/.test(w)||of&&w==='из') }); if(at<0) return false;
     function has(list){ return nn.some(function(q){ return list.some(function(w){ return sim(norm(q),norm(w))>=1.8 }) }) }
     return !has(ws.slice(0,at))&&has(ws.slice(at+1));
   }
@@ -9496,6 +9503,8 @@ var MealBot=(function(){
     /* блюдо каталога кухни (bls:Z…), уже записанное раньше и потому лежащее в списке: слово не в начале его названия — как у справочников,
        ищем дальше по базе. Иначе после «свадебного супа» «бульон с фрикадельками» находил свадебный суп (23.11.2026) */
     if(src==='BLS'&&/^bls:Z/.test(String(id))&&!f.mine&&!headOk(id,food)) return true;
+    /* так же любое записанное раньше блюдо, где сказанное — только его состав: после котлеты «жареная говядина» — сама говядина, а не «Котлета из говядины и свинины» и не соседи по справочнику */
+    if(src==='BLS'&&/^bls:/.test(String(id))&&!f.mine&&!headOk(id,food)&&garnish(id,food,true)) return true;
     if(src==='BLS'||src==='Мои'||f.mine) return false;      // свой короткий список и свои продукты — как раньше
     if(!headOk(id,food)||extraState(id,food)) return true;  // «говядина» → «Машкичири с говядиной», «хурма» → «Хурма сушёная»
     return /MEXT|USDA|KFCT|CIQUAL/.test(src);                      // большие справочники — после основной базы (Meal 33.9: и корейский KFCT — иначе один и тот же продукт находился то в нём, то в основной базе)
