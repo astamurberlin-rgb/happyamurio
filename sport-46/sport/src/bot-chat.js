@@ -274,18 +274,24 @@
  let asked=null;   // прошлый вопрос о записях
  function say(text,shown=text){
   turn++;lockChoices();bubble(shown,true);
+  // беда — раньше любых подходов, вопросов и «остановись и отдохни», по всей фразе: текст по её виду с номером и первые шаги (карта ситуаций 219)
+  const help=helpText(text);if(help){bubble(help);return;}
   const two=BOT.factAsk?.(text,context());   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
   if(two){hear(two.fact);hear(two.ask);return;}
-  hear(text);
+  const from=thread.lastElementChild;hear(text);painLine(text,from);
+ }
+ /* Беды в словах нет, бот фразу не понял, а в ней боль, кровь или температура: под ответом ещё строка, куда звонить
+    (Астамур, «Да, как в документе», 24.12.2026). from — облачко человека, раньше него не ищем. */
+ const LOST=/^(?:Я записываю подходы|Ничего не записал|В справочнике нет|Справки |Не понял|Не разобрал|Еду ведёт|Здесь только тренировки)/;
+ function painLine(text,from){
+  const s=window.HappyKnow?.pain?.(text);if(!s)return;
+  for(let b=thread.lastElementChild;b&&b!==from;b=b.previousElementSibling)if(b.classList.contains('sc-msg')&&LOST.test(b.textContent)){b.append('\n'+s);thread.scrollTop=thread.scrollHeight;return;}
  }
  function hear(text){
   const ctx=context();let action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons&&!action.said)action.said=text;   // said — кусок длинной диктовки
   }catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
   if(action.kind==='s2_removeSet'&&!action.exerciseId&&action.index>0&&(state.active?.exercises[lastIndex]?.sets||[]).filter(s=>s.done).length>=action.index)action={kind:'remove',target:'last',index:action.index-1};   // «убери первый подход» — то же, что «удали первый»
-  // беда (вред себе, насилие, признаки инсульта, кровь не останавливается) — раньше любых подходов и вопросов: общий текст помощи с номером
-  // задыхается после орехов, отравление, упавший сахар, лишние таблетки, перекошенное лицо — тоже он, а не «остановись и отдохни» (карта ситуаций 219)
-  if(action.kind!=='health'||window.HappyKnowledge?.acute?.(text)||new RegExp(window.HappySportSpeechData.intents.notStrain).test(text.toLowerCase())){const help=helpText(text);if(help){bubble(help);return;}}
   // фраза записана в базе слово в слово — её ответ раньше своих команд: «что делать при обмороке», «съел неизвестный гриб, что делать»,
   // «каждый час делать паузу это правильно» — вопрос, а не час отдыха; что Sport оставляет себе — bot/commands-s15.js (24.12.2026)
   const known=!ctx.pending&&!BOT.ownShow(action,text,state.active)&&window.HappyKnow?.first?.(text,'sport',null,null,!BOT.ownStory(action,text));if(known){asked=null;fact(known);return;}
@@ -310,10 +316,11 @@
   answer(action,ctx);
  }
  /* Слова о беде узнают общие правила Day, Meal и Sport (shared/happy-knowledge.js, карта ситуаций 132–134). Острая жалоба на тренировке
-    получает свой текст раньше (healthNote). «Больше не могу» посреди тренировки — о подходе, а не о жизни. */
+    получает свой текст (healthNote): «кружится голова» словарь бедой не считает. «Больше не могу» посреди тренировки — о подходе, а не о жизни.
+    Тексты (Астамур, «Да, как в документе», 24.12.2026) и первые шаги одни на Day, Meal и Sport. */
  function helpText(text){
   const K=window.HappyKnowledge;if(!K?.crisis?.(text)||state.active&&/^\s*(?:(?:я|вс[её]|ну)[,\s]+)*больше не могу[\s.!…]*$/i.test(text))return '';
-  return K.answer(text,{app:'sport'})?.text||'';
+  const a=window.HappyKnow.answer(text,'sport');return [a.title,...a.lines].join('\n\n');
  }
  /* Астамур 21.12.2026: «Как недосып влияет на качество тренировки — это наша тема»; где знаний нет — «хайку отправить» и собирать
     вопросы. Знание — ответ с источниками; нет знания, а фраза — вопрос: записи нет, ответ модели (если страница её дала) или

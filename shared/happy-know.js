@@ -168,7 +168,7 @@ function fromBase(text,app,L,chat,links){
 function shape(r,L){
  var parts=String(r.text).split('\n'),body=parts[0],m=/^(.+?[.!?])\s+(.+)$/.exec(body);
  var out={topic:'kb:'+r.id,title:m?m[1]:body,lines:(m?[m[2]]:[]).concat(parts.slice(1)),sources:r.kind==='source'?[]:(r.sources||[]).map(function(x){return {t:x.t,url:x.url}}),sourcesWord:SAY[L].sources};
- if(r.kind==='source'||r.kind==='crisis'||r.urgent){out.title=r.text;out.lines=[];}
+ if(r.kind==='source'||r.kind==='crisis'||r.urgent){out.title=r.text;out.lines=r.steps?[r.steps.text]:[];}   // под текстом помощи — первые шаги
  return out;
 }
 /* Для чата с Haiku. sure — ответить сразу: тревожная фраза, «откуда это?» или вопрос из базы слово в слово. Остальное решает Haiku,
@@ -191,12 +191,15 @@ function first(text,app,forced,links,story){
  if(!story&&!B.isQuestion(text)&&!asked(text,true)&&!ASKED.test(norm(text))&&!e.aid)return null;   // рассказ: «просыпаюсь каждый час»
  return fromBase(text,app,lang(forced),true,links);
 }
-function card(id,app,forced){var L=lang(forced),B=root.HappyKnowledge,r=L==='ru'&&B&&B.card?B.card(id,{app:app||''}):null;return r?shape(r,L):null}
+// opts.help — вид беды от Haiku (now, doctor, life, person), opts.raw — сама фраза: по ней под текстом помощи встают первые шаги.
+function card(id,app,forced,opts){var L=lang(forced),B=root.HappyKnowledge,r=(L==='ru'||id==='crisis')&&B&&B.card?B.card(id,Object.assign({app:app||''},opts)):null;return r?shape(r,L):null}
+/* Строка под обычным ответом: приложение фразу не поняло, а в ней боль, кровь или температура (Астамур, «Да, как в документе», 24.12.2026). '' — не нужна. */
+function pain(text){var B=root.HappyKnowledge;return B&&B.pain?B.pain(text):''}
 function crisisOf(text){var B=root.HappyKnowledge;return !!(B&&B.crisis&&B.crisis(text))}
 function answer(text,app,forced){
- /* «Не хочется жить», «мне очень плохо, помогите»: только текст помощи с номером экстренной службы по стране — без справки,
-    без модели и без записи в журнал вопросов (решение в канале 21.12.2026). */
- if(crisisOf(text)){var c=root.HappyKnowledge.answer(text,{app:app||''});return {topic:'crisis',title:c.text,lines:[],sources:[],sourcesWord:SAY[lang(forced)].sources}}
+ /* «Не хочется жить», «подавился», «муж бьёт»: текст помощи по виду беды с номером экстренной службы по стране и, если о такой беде есть
+    карточка первой помощи, её шаги — без модели и без записи в журнал вопросов (21.12.2026; виды и шаги — 24.12.2026). */
+ if(crisisOf(text)){var c=root.HappyKnowledge.answer(text,{app:app||''});return {topic:'crisis',title:c.text,lines:c.steps?[c.steps.text]:[],sources:[],sourcesWord:SAY[lang(forced)].sources}}
  /* вопрос записан в базе слово в слово — отвечает его карточка: темы выше узнают вопрос по паре слов и могут ответить о соседнем
     («улучшают ли тренировки сон?» — «Недосып и тренировка»). «Сколько спать» отвечает по-прежнему сама: это и есть её вопрос */
  var k=topicOf(text),B=root.HappyKnowledge,own=!!(B&&B.sure&&B.sure(text));
@@ -307,7 +310,7 @@ function gap(text,app,show,forced){
  });
  return {lines:[W.wait],wait:true};
 }
-var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
+var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,pain:pain,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);

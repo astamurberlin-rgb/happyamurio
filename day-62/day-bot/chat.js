@@ -55,6 +55,17 @@
     return box;
   }
 
+  // Помощь при беде: текст по её виду, первые шаги, если о ней есть карточка, и где остались слова человека.
+  const sayHelp = said => ownLanguage(bubble(DayScaleWords.helpFor(said) + '\n\nТвои слова пока в чате.'), said);
+  const inTrouble = said => DayScaleWords.inDistress(saidWhole || said);
+  // Строка «Если кому-то плохо прямо сейчас…» под ответом, в котором бот фразу не понял. from — последний пузырь до неё.
+  function painLine(said, from) {
+    const line = globalThis.HappyKnow?.pain?.(said);
+    if (!line) return;
+    for (let box = thread.lastElementChild; box && box !== from; box = box.previousElementSibling)
+      if (box.matches('.dc-msg:not(.dc-mine)') && DayScaleWords.lost.test(box.textContent)) { box.append('\n\n' + line); thread.scrollTop = thread.scrollHeight; return; }
+  }
+
   // Что значит число (отчёт проверки, 09.12.2026): «5 из 10», «−1 (от −2 до 2)», у подписанного деления — «5 · полон сил».
   function meaning(metric, label) {
     if (!Number.isInteger(metric.lo) || !Number.isInteger(metric.hi)) return label;
@@ -3527,7 +3538,7 @@
     if (!read) { if (typeof dayLinks === 'function' && typeof DayLinksSpeech !== 'undefined') linksCtx = null; return false; }
     const q = read.q;
     // Сначала беда: человеку плохо — «Связи» не разбираем, отвечают правила помощи.
-    if (DayScaleWords.inDistress(answer)) { linksCtx = null; bubble(DayScaleWords.help + ' Твои слова пока в чате.'); return true; }
+    if (inTrouble(answer)) { linksCtx = null; sayHelp(answer); return true; }
     if (DayScaleWords.links.unwell.test(DaySpeech.clean(answer))) { linksCtx = null; askUnwell(answer); return true; }
     linksNow = read.layer;
     if (q.should && q.fid) q.fact = oftenFact(answer, q.fid);
@@ -5235,7 +5246,15 @@
   const WRITES = /^\s*(?:запиши|записать|запишем|добавь|внеси|допиши|сделай запись|заметка|дневник)(?=[\s:,])/iu;
   // «Амурио» может быть и своим тегом или счётчиком («Амурио 3 часа»): тогда обращение — только с запятой.
   const ownNamed = word => [...DB.metrics.map(m => m.t), ...(DB.tags || []), ...DB.sections.flatMap(s => s.tags || []), ...(DB.taps || []).map(c => c.t), ...(DB.counters || []).map(c => c.t)].some(t => DaySpeech.clean(t).split(' ').includes(word));
+  let parsing = false;   // фразу уже разбираем: дальше submit зовёт сам себя для её частей
   function submit(text, chosen = null, again = false, shown = false) {
+    if (parsing || chosen || again || shown) return take(text, chosen, again, shown);
+    // Беду решает вся фраза, а не кусок, который submit передаёт сам себе (shared/happy-knowledge.js: hear).
+    const from = thread.lastElementChild, B = globalThis.HappyKnowledge, run = () => take(text, null, false, false);
+    parsing = true;
+    try { return B?.hear ? B.hear(text, run) : run(); } finally { parsing = false; painLine(text, from); }
+  }
+  function take(text, chosen, again, shown) {
     let answer = text.trim();
     if (!answer || savingQuantity) return;
     // Одно число («3» на вопрос об энергии) — тот же язык, что и раньше.
@@ -5255,6 +5274,10 @@
         return;
       }
       if (plain !== answer) { bubble(answer, true); shown = true; answer = text = plain; }
+    }
+    // Беда — раньше всех правил и раньше уборки слов: «съела пачку парацетамола» получало «Еду ведёт Meal». Запись в дневник остаётся записью.
+    const trouble = fromPerson && !pending?.flow && !pending?.textReply && inTrouble(answer) && !DayChatText.isCommand(answer) && !WRITES.test(answer);
+    if (fromPerson && !trouble && !pending?.textReply) {
       // Бот сам спросил «во сколько был подъём» — «в семь» и есть ответ (24.12.2026).
       const rise = newPhrase && !pending && liveMemo.night?.asked === heardNo ? DayLive.riseSaid(answer, liveMemo.night.turn === turn) : null;
       if (rise) {
@@ -5290,10 +5313,7 @@
     // again — та же фраза ещё раз, мимо блокнотов («Нет, это отметка»).
     if (!again && !shown) bubble(answer, true);
     let day = null;
-    // Беда — раньше всех правил: «съела пачку парацетамола» получало «Еду ведёт Meal». Запись в дневник остаётся записью.
-    if (fromPerson && !prior?.flow && !prior?.textReply && DayScaleWords.inDistress(answer) && !DayChatText.isCommand(answer) && !WRITES.test(answer)) {
-      linksCtx = null; ownLanguage(bubble(DayScaleWords.help + ' Твои слова пока в чате.'), answer); return;
-    }
+    if (trouble) { linksCtx = null; sayHelp(answer); return; }
     // Идёт диалог создания отметки: сначала ответ на его вопрос.
     if (!chosen && prior?.flow) {
       try { if (prior.reply(answer)) return; } catch (e) { bubble(e.message); return; }
@@ -5420,8 +5440,8 @@
         return;
       }
     } catch (e) { bubble(e.message); return; }
-    if (DayScaleWords.inDistress(answer)) {
-      ownLanguage(bubble(DayScaleWords.help + ' Твои слова пока в чате.'), answer);
+    if (inTrouble(answer)) {
+      sayHelp(answer);
       return;
     }
     try {

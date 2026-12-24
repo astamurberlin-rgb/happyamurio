@@ -285,7 +285,7 @@ const DayChatText = (() => {
     });
     // Запись сохранена словами человека; если ему, по его словам, очень плохо — показать, куда обратиться.
     // Помощь — на языке фразы человека (16.12): русская фраза — пузырь не переводится.
-    if (DayScaleWords.inDistress(text)) { const help = bubble(DayScaleWords.help); if (help && /[А-Яа-яЁё]/u.test(text)) help.setAttribute('translate', 'no'); }
+    if (DayScaleWords.inDistress(text)) { const help = bubble(DayScaleWords.helpFor(text)); if (help && /[А-Яа-яЁё]/u.test(text)) help.setAttribute('translate', 'no'); }
   }
 
   /* Свободный рассказ без зацепки: chat.js спрашивает «Записать это в дневник?» и зовёт сюда. */

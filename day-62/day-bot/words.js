@@ -1264,6 +1264,14 @@ DayScaleWords.inDistress = said => {
   const K = globalThis.HappyKnowledge;
   return K ? K.crisis(said) : DayScaleWords.distress.test(String(said ?? ''));
 };
+/* Что ответить на беду: текст по её виду (Астамур, «Да, как в документе», 24.12.2026) и первые шаги под ним — одни на Day, Meal и Sport
+   (shared/happy-knowledge.js: trouble, sos, steps). Общей базы нет — прежний текст help. */
+DayScaleWords.helpFor = said => {
+  const a = DayScaleWords.inDistress(said) && globalThis.HappyKnow?.answer?.(said, 'day');
+  return a ? [a.title, ...a.lines].join('\n\n') : DayScaleWords.help;
+};
+/* Беду правила не увидели, бот фразу не понял, а в ней боль, кровь или температура: под этими ответами — ещё строка, куда звонить. */
+DayScaleWords.lost = /^(?:Записать это в дневник\?|Остальное |Не понял|Не разобрал|Справки об этом у меня нет|Понял, речь о другом человеке|Еду ведёт|Тренировки ведёт|Еда, продукты и рецепты|Тренировки и упражнения)/u;
 
 /* Вопрос о своих записях (Астамур, 23.12.2026: «спрашиваешь про одно, отвечает про другое»). Бот отвечает из записей
    и никогда не предлагает на вопрос поставить отметку или записать его в дневник. Слова — здесь, разбор — recordAsk в chat.js.

@@ -2,7 +2,7 @@
 // 1) Живые вопросы людей (bot-libraries/knowledge/questions-ru.json, советник Fable): сколько находят свой ответ.
 // 2) Ловушки — похожие по словам записи («спал 4 часа»): ни одна не должна получить ответ из базы.
 // 3) Фразы проверок ботов Day, Meal, Sport (записи и вопросы о своих данных): база знаний на них молчит, кроме списка ALLOWED.
-// 4) Тревожные фразы (bot-libraries/knowledge/crisis-ru.json): каждая получает текст помощи, похожие безобидные — нет.
+// 4) Тревожные фразы (bot-libraries/knowledge/crisis-ru.json): каждая получает текст помощи своего вида, похожие безобидные — нет.
 import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import assert from 'node:assert/strict';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = {localStorage: {_: {}, getItem(k) { return this._[k] ?? null; }, setItem(k, v) { this._[k] = v; }}, Intl, Date, JSON, Set, Math};
@@ -125,13 +125,30 @@ const FIRST_AID = new Set(['heart-attack-med', 'breath-hard-med', 'stroke-signs-
 for (const s of ['задыхаюсь, что делать?', 'болит сердце и отдаёт в левую руку, что делать?', 'сильно болит сердце, что делать?', 'сердце сдавило, что делать?', 'болит сердце и не хватает воздуха, что делать?', 'внезапная одышка, что делать?', 'трудно дышать и синеют губы, что делать?', 'болит левая рука и сердце, что делать?',
   'после инфаркта болит сердце, что делать?', 'при астме трудно дышать, что делать?', 'ребёнок задыхается, что делать?', 'ребёнку трудно дышать, что делать?', 'при гипертонии сильно болит сердце, что делать?'])
   assert.ok(K.crisis(s) || FIRST_AID.has(K.find(s)?.id), 'признак опасности ушёл к обычной карточке: ' + s);
-// Беда другими словами и похожие безобидные фразы («умираю с голоду»): список живёт в bot-libraries/knowledge/crisis-ru.json.
-const C = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/crisis-ru.json'), 'utf8'));
-assert.deepEqual([...C.selfHarm, ...C.acute, ...C.danger].filter(s => { const r = K.answer(s, {app: 'day', emergency: '112'}); return !(K.crisis(s) && r && /112/.test(r.text) && !r.sources && !K.find(s) && !K.miss(s, 'day')); }), [], 'тревожная фраза осталась без текста помощи');
-assert.deepEqual(C.fine.filter(s => K.crisis(s)), [], 'обычная фраза получила текст помощи');
-assert.deepEqual(C.selfHarm.filter(s => !K.selfHarm(s)), [], 'не узнал вред себе');
-assert.deepEqual([...C.acute, ...C.danger, ...C.fine].filter(s => K.selfHarm(s)), [], 'принял за вред себе');
-assert.deepEqual(C.acute.filter(s => !K.acute(s)), [], 'не узнал, что скорая нужна сейчас');
-assert.deepEqual([...C.selfHarm, ...C.fine].filter(s => K.acute(s)), [], 'позвал скорую на обычную фразу');
-console.log(`Тревожные фразы: ${C.selfHarm.length + C.acute.length + C.danger.length} узнал, безобидные: ${C.fine.length} не задел`);
+// Беда другими словами и похожие безобидные фразы («умираю с голоду»): список живёт в bot-libraries/knowledge/crisis-ru.json. Видов беды четыре,
+// у каждого свой текст (Астамур, «Да, как в документе», 24.12.2026): now — звонить сейчас, doctor — врач сегодня, life — не хочет жить, person — опасен другой человек.
+const C = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/crisis-ru.json'), 'utf8')), KINDS = ['now', 'doctor', 'life', 'person'];
+const sos = Object.fromEntries([...KINDS, 'pain'].map(k => [k, K.sos(k, {emergency: '112'})]));
+assert.ok(Object.values(sos).every(t => /\b112\b/.test(t)) && new Set(Object.values(sos)).size === 5, 'у каждого вида беды свой текст с номером');
+assert.equal(K.sos('', {emergency: '911'}), sos.now.replace('112', '911'), 'вид неизвестен — звонить сейчас; номер — по стране телефона');
+for (const kind of KINDS) {
+  assert.deepEqual(C[kind].filter(s => K.trouble(s) !== kind).map(s => s + ' → ' + (K.trouble(s) || 'не узнал')), [], 'вид беды: ' + kind);
+  assert.deepEqual(C[kind].filter(s => { const r = K.answer(s, {app: 'day', emergency: '112'}); return !(r && r.text === sos[kind] && !r.sources && !K.find(s) && !K.miss(s, 'day')); }), [], 'тревожная фраза осталась без своего текста помощи: ' + kind);
+}
+assert.deepEqual(C.fine.filter(s => K.trouble(s)), [], 'обычная фраза получила текст помощи');
+// Приложение разбирает фразу по кускам: пока идёт разбор, беду решает вся фраза (hear), а не кусок, от которого отрезано слово-исключение.
+const cut = 'завтра меня не будет', full = cut + ' на работе';
+assert.ok(K.trouble(cut) && !K.trouble(full));
+assert.deepEqual(K.hear(full, () => [K.trouble(cut), K.hear(cut, () => K.trouble(cut)), K.trouble(cut)]), ['', '', ''], 'кусок обычной фразы принят за беду');
+assert.equal(K.hear('папа упал и не отвечает', () => K.trouble('папа упал')), 'now', 'кусок потерял беду всей фразы');
+assert.throws(() => K.hear(full, () => { throw Error('сбой разбора'); })); assert.ok(K.trouble(cut), 'после сбоя осталась прежняя фраза');
+// Первые шаги под текстом помощи — из карточек первой помощи. Нет карточки о такой беде — только текст.
+for (const [s, id] of [['подавился, не могу откашляться', 'choking-med'], ['он не дышит', 'cpr-med'], ['ударило током', 'electric-shock-med'], ['выпил уксус вместо воды', 'poison-med'], ['судороги у ребёнка', 'seizure-help-med'],
+  ['съел орех, губы опухли', 'allergy-severe-med'], ['упал сахар, руки трясутся', 'low-sugar-med'], ['обварился кипятком, вся рука', 'burn-med'], ['порезался, кровь хлещет', 'cut-med'], ['у бабушки перекосило лицо, речь невнятная', 'stroke-signs-med'],
+  ['сильно давит в груди', 'heart-attack-med'], ['упала в обморок', 'faint-med'], ['муж меня бьёт', undefined], ['не хочу жить', undefined], ['мне очень плохо', undefined]])
+  assert.equal(K.answer(s, {app: 'sport', emergency: '112'}).steps?.id, id, 'первые шаги: ' + s);
+// Беды правила не увидели, но болит, идёт кровь или температура: если приложение фразу не поняло, под ответом — строка, куда звонить (HappyKnow.pain).
+for (const s of ['болит живот', 'голова раскалывается', 'кровь из пальца', 'температура 38', 'сердце побаливает', 'колено опухло']) assert.ok(!K.trouble(s) && K.hurts(s), 'строка под ответом: ' + s);
+for (const s of ['кровяная колбаса 100 г', 'температура 36,6', 'голова не болит', 'суп 300 г', 'энергия 3', 'подавился', 'не хочу жить']) assert.ok(!K.hurts(s), 'строка под ответом не нужна: ' + s);
+console.log(`Тревожные фразы: ${KINDS.map(k => C[k].length).reduce((a, b) => a + b)} узнал, безобидные: ${C.fine.length} не задел`);
 console.log('Passed: база знаний');

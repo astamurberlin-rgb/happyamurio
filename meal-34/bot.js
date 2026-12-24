@@ -5395,8 +5395,18 @@ var MealBot=(function(){
   }
   function reply(chat,m){
     var t=typeof m.text==='string'&&!m.inbox&&!m.dry&&m.kind!=='photo'?m.text.trim():'';
+    var B=window.HappyKnowledge, run=function(){ return painLine(chat,m,t) };
     WHOLE=t&&doctorAsk(t)?t:'';
-    try{ return heardReply(chat,m) } finally { WHOLE='' }
+    try{ return t&&B&&B.hear?B.hear(t,run):run() } finally { WHOLE='' }   // беду решает вся фраза, а не кусок: «завтра меня не будет на работе»
+  }
+  /* Беды в словах нет, правила фразу не поняли, а в ней боль, кровь или температура: под ответом ещё строка, куда звонить
+     (Астамур, «Да, как в документе», 24.12.2026). Отвечает Haiku (m.haiku) — строку ставит amurio.js. */
+  var LOST=/^\s*(?:Это не про еду|В базе нет: «|Не записал — это не съедено тобой|Ничего не записал|Этого я пока не знаю|Пока не знаю|Пока так не умею|Не нашёл|Не понял|Я помогаю только с едой)/;
+  function painLine(chat,m,t){
+    var K=window.HappyKnow, line=t&&!m.haiku&&K&&K.pain?K.pain(t):'';
+    if(!line) return heardReply(chat,m);
+    boot(); var S=state(chat), made=function(){ return (S.commits||[]).length+'/'+(S.acts||[]).length }, was=made(), h=heardReply(chat,m);
+    return typeof h==='string'&&LOST.test(h.replace(/<[^>]*>/g,' '))&&made()===was&&!S.ask&&!S.pend.length?h+p(esc(line)):h;   // еда записана или бот о ней спросил — фразу он понял
   }
   function heardReply(chat,m){
     var t=knowHeard(m); if(!t) return replyAll(chat,m);
@@ -5622,18 +5632,19 @@ var MealBot=(function(){
     if(d&&d.wo!=null&&d.wo>0) out.push(actT(C.burned_more_sport,{k:Math.round(d.wo)}));
     return out.join(' ');
   }
-  /* Сначала свой точный текст (дыхание, перепутанное лекарство, голодание), потом общий текст помощи трёх приложений:
-     насилие, признаки инсульта, кровь не останавливается. Такая фраза не доходит ни до еды, ни до справок, ни до модели. */
+  /* Беда — раньше всего: текст по её виду (Астамур, «Да, как в документе», 24.12.2026) и первые шаги под ним, одни на Day, Meal и Sport
+     (shared/happy-knowledge.js: trouble, sos, steps). Такая фраза не доходит ни до еды, ни до справок, ни до модели. Потом свои точные слова Meal. */
   function healthReply(chat,S,m){
+    if(inDanger(m)) return helpHTML(HappyKnow.answer(m.text,'meal'));
     var own=healthOwn(chat,S,m), C=(window.HappyMealSpeechData||{}).health_replies;
-    if(own!=null&&!inDanger(m)&&['medical','supplement','child','two_year_old','minor_reference','habit'].some(function(x){ return own===p(esc(C['answer_'+x])) })){
+    if(own!=null&&['medical','supplement','child','two_year_old','minor_reference','habit'].some(function(x){ return own===p(esc(C['answer_'+x])) })){
       var t=nrm(m.text).replace(/[?!.,;:…]+/g,' ').replace(/\s+/g,' ').trim(), says=function(k){ return actRx(C[k]).test(t) };
       /* сколько принимать добавки или лекарства, решает врач: «сколько железа принимать при анемии», «сколько капать витамина D грудничку» */
       return (says('dose_request')||says('personal_dose')&&says('dose_action'))&&(says('supplement_context')||says('minor_dose'))?own:knowCase(m.text)||own }
-    if(own!=null||!inDanger(m)) return own;
-    var help=HappyKnowledge.answer(m.text,{app:'meal',emergency:mealEmergency()});
-    return help?p(esc(help.text))+'<p class="mlHint">'+esc(HappyKnow.SAY[HappyKnow.lang()].kept)+'</p>':null;
+    return own;
   }
+  function helpHTML(a){ return p(esc(a.title))+a.lines.map(function(x){ return p(esc(x)) }).join('')+'<p class="mlHint">'+esc(HappyKnow.SAY[HappyKnow.lang()].kept)+'</p>' }
+  function sosHTML(kind){ return helpHTML({title:HappyKnowledge.sos(kind,{emergency:mealEmergency()}),lines:[]}) }
   function inDanger(m){ var K=window.HappyKnowledge; return !!(K&&K.crisis&&window.HappyKnow&&typeof m.text==='string'&&!m.inbox&&!m.dry&&m.kind!=='photo'&&K.crisis(m.text)) }
   /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
   function healthOwn(chat,S,m){
@@ -5643,16 +5654,11 @@ var MealBot=(function(){
     function says(key,text){ return actRx(C[key]).test(text||t) }
     var breathing=t.replace(actRx(C.breathing_negated),' ').trim();
     if(actRx(C.breathing).test(breathing)||actRx(C.choking_alone).test(breathing)||
-       (actRx(C.choking).test(breathing)&&actRx(C.allergy_signal).test(breathing))) return p(esc(C.answer_breathing.replace('112',mealEmergency())));
+       (actRx(C.choking).test(breathing)&&actRx(C.allergy_signal).test(breathing))) return sosHTML('now');
     var kernel=says('apricot')&&says('kernel')&&!says('kernel_exclude');
-    if(kernel&&says('kernel_symptoms')) return p(esc(C.answer_breathing.replace('112',mealEmergency())));
-    if(window.HappyKnowledge&&HappyKnowledge.acute&&inDanger(m)&&HappyKnowledge.acute(raw)) return p(esc(C.answer_breathing.replace('112',mealEmergency())));   // опухли губы, подавился, выпил уксус вместо воды (23.12.2026)
-    if(says('medication_error')) return p(esc(C.answer_medication_error));
-    // Вред себе другими словами узнают общие правила Day, Meal и Sport (shared/happy-knowledge.js), слова поддержки прежние.
-    var K=window.HappyKnowledge;
-    if(says('crisis')||K&&K.selfHarm&&K.selfHarm(raw)) return p(esc(C.answer_crisis.replace('112',mealEmergency())));
-    // Рвота с кровью, обморок: сразу общий текст помощи, а не слова о рвоте и голодании.
-    if(says('help_first')&&inDanger(m)) return null;
+    if(kernel&&says('kernel_symptoms')) return sosHTML('now');
+    if(says('medication_error')) return p(esc(C.answer_medication_error.replace('112',mealEmergency())));
+    if(window.HappyKnowledge&&HappyKnowledge.trouble&&HappyKnowledge.trouble(raw)==='life') return sosHTML('life');   // и в диктовке с шортката «Еда», которую inDanger не слушает
     // «Почему не худею» (Астамур 20.12.2026): только цифры за 28 дней и фраза о темпе; про врача — только на медицинский вопрос.
     if(says('why_not_losing')) return says('why_not_losing_medical')?p(esc(C.answer_medical)):p(esc(whyNotLosing(C)));
     if((says('burned_more')||says('burned_more_training')&&says('burned_more_eat'))&&says('burned_more_ask')&&!says('burned_more_not')) return p(esc(burnedMore(C)));
