@@ -188,10 +188,11 @@
     if (!f.length) { api.bubble('Не нашёл шкалу «' + name + '». Есть: ' + (DB.metrics || []).map(m => m.t).join(', ') + '.'); return; }
     choose(api, 'Какую шкалу?', f, m => m.t, act);
   }
-  function openBtn(api, box, k) {
+  // place — место из карты guide.js: разделы открываются под чатом, и оно обведено
+  function openBtn(api, box, k, place) {
     if (typeof go !== 'function') return;
     api.button(box, k ? 'Открыть раздел' : 'Открыть разделы', () => {
-      try { if (k && typeof DayPeriods !== 'undefined' && DayPeriods.openPeriod) DayPeriods.openPeriod(k); else go('marks'); } catch (e) { api.bubble(e.message); }
+      try { if (!k && place && globalThis.DayGuide && DayGuide.show(place)) return; if (k && typeof DayPeriods !== 'undefined' && DayPeriods.openPeriod) DayPeriods.openPeriod(k); else go('marks'); } catch (e) { api.bubble(e.message); }
     });
   }
   // Правка с «Отменить»: target — 'sections' (все разделы) или одна шкала; снимок до и после, отмена — только если с тех пор ничего не менялось.
@@ -302,7 +303,7 @@
       api.bubble('Кнопка «Вернуть» видна около 5 секунд после удаления и уже пропала. Скажи, что вернуть: «верни шкалу сонливость» или «добавь раздел Полдник».');
     },
     d3_reorder(a, api) {
-      openBtn(api, api.bubble('Порядок меняется перетаскиванием за ручку — это пока только руками. ' + (a.what === 'sections' ? 'Разделы: зажми ручку в строке раздела и тяни.' : 'Раскрой раздел, открой «Настройка» у шкалы и тяни за три полоски.')), null);
+      openBtn(api, api.bubble('Порядок меняется перетаскиванием за ручку — это пока только руками. ' + (a.what === 'sections' ? 'Разделы: зажми ручку в строке раздела и тяни.' : 'Раскрой раздел, открой «Настройка» у шкалы и тяни за три полоски.')), null, a.what === 'sections' ? 'order' : 'sections');
     },
     d3_icon(a, api, answer) {
       if (a.sub != null) return withSec(api, a.name, true, S => {
@@ -311,7 +312,7 @@
       });
       const f = a.what === 'tag' ? [] : secs(a.name);
       openBtn(api, api.bubble('Иконку выбирают из сетки — это пока только руками. ' + (f.length === 1 ? 'Раскрой раздел «' + f[0].t + '» и нажми кружок слева от названия.'
-        : a.what === 'tag' ? 'У тега — кружок рядом с названием в окне «Тег».' : 'У раздела — кружок слева от названия в раскрытой строке.')), f.length === 1 ? f[0].k : null);
+        : a.what === 'tag' ? 'У тега — кружок рядом с названием в окне «Тег».' : 'У раздела — кружок слева от названия в раскрытой строке.')), f.length === 1 ? f[0].k : null, a.what === 'tag' ? null : 'name');
     },
     d3_scale_steps(a, api) {
       withScale(api, a.scale, m => {

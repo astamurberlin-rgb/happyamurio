@@ -1427,8 +1427,8 @@
         {name:SAY.other, run:() => api.askScale(m)}, {name:SAY.no, run:() => api.bubble(SAY.ok)}
       ]);
     },
-    right(a, api, raw, ctx) { if (!yes(ctx)) return false; },
-    praise(a, api, raw, ctx) { if (/так и (?:запис|запиш|пиш)|(?:все )?(?:верно|правильно)/.test(low(raw)) && yes(ctx)) return; api.bubble(SAY.praise); },
+    right(a, api, raw, ctx) { if (!yes(ctx, api)) return false; },
+    praise(a, api, raw, ctx) { if (/так и (?:запис|запиш|пиш)|(?:все )?(?:верно|правильно)/.test(low(raw)) && yes(ctx, api)) return; api.bubble(SAY.praise); },
     fine(a, api, raw, ctx) { if (ctx.open) { api.again(ctx.open); return; } api.bubble(RIGHT.test(bare(raw)) ? SAY.ok : fill(SAY.fine, {e:example()})); },
     bye(a, api) { api.bubble(cap(a.said) + '!'); },
     thanks(a, api) { api.bubble(DayScaleWords.refuse.thanksSay); },
@@ -1578,10 +1578,10 @@
   };
   const ctxOpen = api => api.asking();
   // «Вот теперь всё верно» на вопрос с ответом «Да, средне» — это «Да».
-  function yes(ctx) {
+  function yes(ctx, api) {
     const hit = Array.isArray(ctx.prior) && ctx.prior.find(o => /^Да(?:$|[\s,])/.test(o.name) || (o.also || []).includes('да'));
     if (!hit) return false;
-    hit.run();
+    api.accept(ctx.prior, () => { hit.run(); });
     return true;
   }
   function run(action, api, raw, ctx = {}) {
