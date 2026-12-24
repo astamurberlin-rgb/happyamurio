@@ -13,7 +13,9 @@ out, errors, checks, calls = {}, [], [], []
 FN = BACKEND + "/functions/v1/meal-bot-model"
 state = {"status": 200, "know": True}
 NOFOOD = "не успеваю завтракать"   # разбор относит фразу к еде, хотя записывать нечего
-KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?", NOFOOD: "Нужно ли завтракать?"}   # фраза → карточка, которую «выбрал» Haiku
+ILL = "сколько шагов ходить после инфаркта"   # норма шагов в базе — для здорового взрослого
+OFTEN = "как часто взвешиваться"   # звучит как вопрос о своих записях, а карточка в базе есть
+KNOW = {"сплю по пять часов и срываюсь на всех": "Как недосып влияет на настроение?", NOFOOD: "Нужно ли завтракать?", ILL: "Сколько шагов в день нужно и обязательно ли проходить 10 000?", OFTEN: "Когда правильно взвешиваться?"}   # фраза → карточка, которую «выбрал» Haiku
 ALARM = "внутри пусто, и так каждый день"   # правила в этой фразе беды не видят, «помощь» выбрал Haiku
 AFTER = "а что делать?"
 SLICES = "закусывал тем, что к пиву подали"   # мера каталога — «slice (4" dia…», вслух должно звучать «3 ломтика»
@@ -149,6 +151,14 @@ with sync_playwright() as p:
     last = page.evaluate(LAST)
     check("жалоба, которую разбор принял за еду: карточка, а не «Что съел?»", "Источник" in last and "Что съел" not in last, last[:300])
     fresh(page)
+    say(page, ILL)
+    last = page.evaluate(LAST)
+    check("Haiku выбрал норму здорового взрослого, а спрашивают при болезни: к врачу", len(know()) == 3 and "к врачу" in last and "Источник" not in last and "Amurio · Haiku" in last, last[:300])
+    fresh(page)
+    say(page, OFTEN)
+    last = page.evaluate(LAST)
+    check("«как часто…» не о своих записях: решает Haiku, показана карточка", len(know()) == 4 and "утром" in last and "Источник" in last and "Amurio · Haiku" in last, last[:300])
+    fresh(page)
     say(page, "портит ли кофе зубы")
     check("ответа нет ни у правил, ни в базе: поиск", "окрашивает эмаль" in page.evaluate(LAST) and [c["mode"] for c in calls if c["mode"] in ("know", "web")][-2:] == ["know", "web"], page.evaluate(LAST)[:200])
     fresh(page)
@@ -163,6 +173,10 @@ with sync_playwright() as p:
     fresh(page)
     say(page, "сколько литров воды пить каждый день")
     check("нет связи: остаётся ответ правил", len(know()) == k + 1 and "NHS" in page.evaluate(LAST) and "без Haiku" in page.evaluate(LAST), page.evaluate(LAST)[:200])
+    fresh(page)
+    say(page, "почему вес вырос за день")   # у правил на это только «Замеров пока нет»
+    last = page.evaluate(LAST)
+    check("нет связи: вместо «замеров нет» карточка базы", "Источник" in last and "Замеров пока нет" not in last, last[:200])
     state["know"] = True
     fresh(page)
     say(page, ALARM)

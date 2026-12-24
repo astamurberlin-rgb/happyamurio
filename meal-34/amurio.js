@@ -503,6 +503,11 @@ function knowAsk(chat,m){
  if((digit||!/\?$/.test(t))&&!HappyKnowledge.near(t))return false;
  return !seesFood(m);
 }
+/* «как часто взвешиваться», «сколько раз в неделю ходить в зал» звучат как вопрос о своих записях. Правилам ответить нечем, а карточка в базе есть — решает Haiku */
+function baseAsk(chat,m){
+ var t=String(m&&m.text||'').trim();
+ return !pending&&!!t&&canKnow()&&!ORDER.test(t)&&!waiting(MealBot.state(chat))&&MealBot.inBase(t)&&!seesFood(m);
+}
 /* Правила ответили, но и в базе есть карточка об этом: чей ответ о том, что спросили, решает Haiku. Сразу показываем: помощь и медицинские отказы,
    точный ответ базы (S.final), состав продукта («Это справка из базы.»), всё, что изменило дневник, и вопрос самих правил — его ждёт человек.
    Беду узнаём ещё раз: такая фраза к Haiku не уходит, в каком бы месте бота на неё ни ответили. */
@@ -556,14 +561,17 @@ async function knowTurn(chat,m,ctx,text,slot,rule){
  var again=slot.vague?'<p>'+esc(slot.vague)+'</p>':'';
  if(!d&&again){show(chat,slot,again,ctx);return}
  if(!d){   /* нет входа, доступа, связи или ответа — как без Haiku: ответ правил, карточка по словам или честное «не знаю» */
-  if(rule){say(rule+'<p class="mlHint">Правила бота · без Haiku · $0</p>');return}
-  var e=B.find(q);if(e){html=MealBot.knowCard(e.id);title=e.q}
+  var e=B.find(q);
+  if(rule&&!(e&&MealBot.gaveUp(rule))){say(rule+'<p class="mlHint">Правила бота · без Haiku · $0</p>');return}   // «замеров пока нет» на «почему вес вырос за день» — не ответ, карточка лучше
+  if(e){html=MealBot.knowCard(e.id);title=e.q}
   say((html||line(KSAY.none))+'<p class="mlHint">Amurio не ответил ('+esc(j.error||'нет связи')+').</p>');return;
  }
  spent+=j.cost_usd||0;count++;prev={ms:nowMs,text:q};setTimeout(spendShow,800);
  if(j.turn_id)slot.turn={id:j.turn_id,at:at};
  /* тревожная фраза другими словами, чем знают правила: тот же текст помощи, и следующей фразе она уже не «прошлый вопрос» */
  if(d.do==='help'){prev=lastQA=null;show(chat,slot,MealBot.knowCard('crisis')+meta(j),ctx);TALKS.length=0;return}
+ /* выбрана норма здорового взрослого, а спрашивают при болезни, о лекарстве, о беременной или ребёнке: к врачу */
+ if(d.do==='card'&&all[d.card-1]&&B.adultOnly(all[d.card-1].id,(back?back.text+' ':'')+q))d={do:'doctor'};
  if(d.do==='card'&&all[d.card-1]){html=MealBot.knowCard(all[d.card-1].id);if(html){title=all[d.card-1].q;say(html);return}}
  if(d.do==='own'){
   html=d.ask&&ruled(ctx,m,d.ask)||rule||'';if(html){say(html);return}   // в ask — вопрос попроще: ответ правил был не о том
@@ -839,7 +847,7 @@ function heardText(t){
  if(halfTurn(chat,m,CTX))return;
  if(whenceTurn(chat,m,CTX))return;
  if(rulesOwn(chat,m)&&rulesTurn(chat,m,CTX))return;   // голосом тоже сначала правила (07.12.2026): Haiku — только если они не поняли
- if(knowAsk(chat,m)){if(!svcTurn(chat,m,CTX))knowTurn(chat,m,CTX,t);return}
+ if(knowAsk(chat,m)||baseAsk(chat,m)){if(!svcTurn(chat,m,CTX))knowTurn(chat,m,CTX,t);return}
  turn(chat,t,CTX,m);
 }
 function listen(){
@@ -1297,7 +1305,7 @@ function rulesTurn(chat,m,ctx,svc){
  if(idle&&!asks&&!waiting(kept)&&refused(h,m.text,!talkBefore(chat,m).some(function(x){return Date.now()-x.ms<3e5}))){rewind(S,kept);if(miss)DB.botMiss=miss;else delete DB.botMiss;return false}
  /* ответ на вопрос правил они не поняли («не знаю какая, белая») — второй раз не спрашиваем, решает Haiku */
  if(open&&idle&&/жду ответа/.test(plain(h))){rewind(S,kept);turn(chat,m.text,ctx,m,open);return true}
- if(svc&&!pending&&aside(m,h)&&was===acted(MealBot.state(chat))){knowTurn(chat,m,ctx,m.text,null,h);return true}
+ if(svc&&!pending&&was===acted(MealBot.state(chat))&&(aside(m,h)||MealBot.gaveUp(h)&&baseAsk(chat,m))){knowTurn(chat,m,ctx,m.text,null,h);return true}
  var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
   var f=findItem(id);if(f)NOTE.push('Записал: '+nameAmount(f.item)+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
  Object.keys(after).forEach(function(id){if(!before[id])sayTold(chat,id)});
@@ -1341,5 +1349,5 @@ async function spendShow(){
 }
 (function(){var sw=document.getElementById('mealAmurioSwitch');if(sw)sw.addEventListener('change',function(){setTimeout(spendShow,50)})})();
 setTimeout(spendShow,1500);
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!amurioOn())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}remember(chat,m.text,m);if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(whenceTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;if(svcTurn(chat,m,ctx))return true;if(!mixed(m)&&knowAsk(chat,m)){knowTurn(chat,m,ctx,m.text);return true}turn(chat,m.text,ctx,m);return true}};
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!amurioOn())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}remember(chat,m.text,m);if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(whenceTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;if(svcTurn(chat,m,ctx))return true;if(!mixed(m)&&(knowAsk(chat,m)||baseAsk(chat,m))){knowTurn(chat,m,ctx,m.text);return true}turn(chat,m.text,ctx,m);return true}};
 })();
