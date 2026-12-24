@@ -268,8 +268,8 @@ function pickFirst(chat,name){
  /* из подходящих — тот, где больше названных слов: «фарш говяжий 20% жира» — это «Фарш говяжий», а не «Свинина, фарш, 16% жира» */
  var said=letters(name).filter(function(w){return w.length>2&&!PLAIN.test(w)&&!/^жир/.test(w)}),hits=function(a){var n=letters(FOODS[a].n);return said.filter(function(w){return n.some(function(o){return kin(w,o)})}).length},
   fit=alts.filter(function(a){return want&&rawOf(FOODS[a].n)===want}),fid=(fit.length?fit:alts).slice().sort(function(a,b){return hits(b)-hits(a)})[0];if(!fid)return null;
- var row=fatRow(name,l,FOODS[fid].n),own=l.choiceQ&&l.choiceQ[fid]||l;closeOpen(chat);
- return {fid:row?row.id:fid,q:own.q,u:own.u};
+ var row=fatRow(name,l,FOODS[fid].n),own=l.choiceQ&&l.choiceQ[fid]||l,g=/[a-z]/i.test(own.u||'')?gramsFor(fid,own.q,own.u):0;closeOpen(chat);
+ return {fid:row?row.id:fid,q:g||own.q,u:g?'г':own.u};   // меру зарубежного каталога («slice») правила в словах не поймут, поэтому граммы
 }
 /* Правка записи на месте, как у самих правил («сырая» после «говядина 160 г»): строка остаётся где была, меняется только названное, «Отменить» возвращает прежнюю.
    guess — так решил Haiku, а не сказал человек: такое состояние в следующий раз не «как раньше». null — на месте не вышло. */
@@ -383,10 +383,11 @@ function lateSort(c,list,text,t){
  return near.length===1?{op:'change',target:near[0].id,product:c.product}:null;
 }
 var BATCH=0;   // команды одного ответа Amurio: бот дописывает их в один список без строки «Добавил … выше» (17.12.2026)
-function write(chat,c,t,result,batch){
+/* own — что этот же ответ Haiku уже записал: «две груши, каждая по 150 грамм» — две команды подряд, и правила не должны считать вторую повтором первой */
+function write(chat,c,t,result,batch,own){
  var today=t.slice(0,10);
  if(!c.time&&(!c.date||c.date===today))c=Object.assign({},c,{time:t.slice(11,16)});   // время не названо — время фразы (иначе бот приложения ставит время приёма)
- var before=allIds(),m={id:'m'+(++chat.seq),who:'me',kind:'text',text:phraseOf(c)};if(batch)m.batch=batch;
+ var before=allIds(),m={id:'m'+(++chat.seq),who:'me',kind:'text',text:phraseOf(c)};if(batch)m.batch=batch;if(own)m.wrote=own;
  if(c.date&&c.date!==today)m.at=new Date(c.date+'T12:00:00');
  MealBot.state(chat).last=null;   // «один утром, один днём» — две записи: повтор слов здесь не случайный, его разобрал Haiku
  var h='';try{var w=put(chat,c,m);h=w.h;if(result){result.ok=true;if(w.first)result.first=w.first}}catch(e){h='<p>Не получилось записать «'+esc(phraseOf(c))+'».</p>'}
@@ -531,9 +532,9 @@ function whenceTurn(chat,m,ctx){
  NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
  show(chat,slot,lastQA.from,ctx);return true;
 }
-/* правила бота на вопрос: еду не разбирают, в дневник не пишут; ответа нет — пустая строка */
-function ruled(ctx,m,text){
- var h='';try{h=ctx.respond(Object.assign({},m,{text:text,serviceOnly:true,haiku:canKnow()}))||''}catch(e){h=''}
+/* правила бота на вопрос: еду не разбирают, в дневник не пишут; ответа нет — пустая строка. alone — Haiku не ответил: правила говорят то же, что без него */
+function ruled(ctx,m,text,alone){
+ var h='';try{h=ctx.respond(Object.assign({},m,{text:text,serviceOnly:true,haiku:!alone&&canKnow()}))||''}catch(e){h=''}
  var t=plain(h);return !t||NOANS.test(t)||SVCNO.test(t)?'':h;
 }
 /* «муж отключился», «пульс 180 и сейчас упаду»: правила этих слов не знают, беду увидел Haiku. Номер помощи приложение показывает сразу и своими словами,
@@ -563,11 +564,13 @@ async function knowTurn(chat,m,ctx,text,slot,rule){
  var line=function(a,b){return '<p>'+esc(a)+'</p><p class="mlHint">'+esc((b?b+' ':'')+KSAY.kept)+'</p>'};
  var again=slot.vague?'<p>'+esc(slot.vague)+'</p>':'';
  if(!d&&again){show(chat,slot,again,ctx);return}
- if(!d){   /* нет входа, доступа, связи или ответа — как без Haiku: ответ правил, карточка по словам или честное «не знаю» */
-  var e=B.find(q);
-  if(rule&&!(e&&MealBot.gaveUp(rule))){say(rule+'<p class="mlHint">Правила бота · без Haiku · $0</p>');return}   // «замеров пока нет» на «почему вес вырос за день» — не ответ, карточка лучше
+ if(!d){   /* нет входа, доступа, связи или ответа — как без Haiku: ответ одних правил, карточка по словам, «к врачу» или честное «не знаю».
+              rule — ответ для Haiku, соседний по теме; одни правила находят свою карточку («ванна перед сном помогает уснуть?») */
+  var e=B.find(q),solo=ruled(ctx,m,q,true),sick=!solo&&!e&&MealBot.doctorAsk(q);
+  if(solo){rule=solo;if(MealBot.state(chat).final===m.id)title=e?e.q:q}
+  if(!sick&&rule&&!(e&&MealBot.gaveUp(rule))){say(rule+'<p class="mlHint">Правила бота · без Haiku · $0</p>');return}   // «замеров пока нет» на «почему вес вырос за день» — не ответ, карточка лучше
   if(e){html=MealBot.knowCard(e.id);title=e.q}
-  say((html||line(KSAY.none))+'<p class="mlHint">Amurio не ответил ('+esc(j.error||'нет связи')+').</p>');return;
+  say((html||line(sick?KSAY.doctor:KSAY.none))+'<p class="mlHint">Amurio не ответил ('+esc(j.error||'нет связи')+').</p>');return;
  }
  spent+=j.cost_usd||0;count++;prev={ms:nowMs,text:q};setTimeout(spendShow,800);
  if(j.turn_id)slot.turn={id:j.turn_id,at:at};
@@ -1060,7 +1063,7 @@ async function turn(chat,text,ctx,m,open){
    var k=c.guard==='old_record'&&c.change&&c.change.sort?c.change:null,o=k&&findItem(c.target);
    if(o&&!sorted(k,k.product||headOf(nameOf(o.item)).join(' '),o.date,t.slice(0,10))){none.push(noSort(k.sort,nameOf(o.item),true));return}
    ask=c;return}
-  if(c.op==='add'&&c.product){c=branded(c,c.date||t.slice(0,10),t.slice(0,10));var w={},so=c.sort?sorted(c,c.product,c.date||t.slice(0,10),t.slice(0,10)):null,miss=c.sort&&!so?c.sort:'';c=so||unsorted(c);h+=write(chat,c,t,w,batch);
+  if(c.op==='add'&&c.product){c=branded(c,c.date||t.slice(0,10),t.slice(0,10));var w={},so=c.sort?sorted(c,c.product,c.date||t.slice(0,10),t.slice(0,10)):null,miss=c.sort&&!so?c.sort:'';c=so||unsorted(c);h+=write(chat,c,t,w,batch,made);
    var ns=(w.ids||[]).map(function(id){var f=findItem(id);return f?nameOf(f.item):''}).filter(Boolean),e1=ns.length===1&&entryOf(MealBot.state(chat),w.ids[0]);
    if(!miss&&e1&&fatLack(c.product,e1.line,ns[0]))miss=c.product;
    if(miss&&ns.length)none.push(noSort(miss,ns.join('; ')));made=made.concat(w.ids||[]);if(!(w.ids||[]).length)lost.push(c.product);else if(!w.ids.some(function(id){return sortTold(chat,id)}))alien=alien.concat(odd(c,w.ids));wrote=true;if(w.first)first.push(w.first);if(!saysState(text))byGuess(w.ids)}
@@ -1195,7 +1198,7 @@ async function second(chat,m,ctx,adds,html,id){
     var into=fresh(c.target)&&findItem(c.target).item.q,same=moved.some(function(x){return x.id!==c.target&&x.q===into});
     if(!(fresh(c.target)&&(same||spare(findItem(c.target),j.result,ids,m.text,entryOf(S,c.target)))||twins.indexOf(c.target)>=0)){skip=true;return}
     var f=remove(c.target);if(f){backs.push(dropped(f));if(named.indexOf(nameOf(f.item))>=0)twice=true;else named.push('убрал «'+nameOf(f.item)+'»')}}
-   else if(c.op==='add'&&c.product){if(repeats(c,adds)){skip=true;return}var w={},sa=c.sort&&sorted(c,c.product,c.date||t.slice(0,10),t.slice(0,10)),no=sa?'':c.sort;h+=write(chat,sa||unsorted(c),t,w);made=made.concat(w.ids||[]);if(!(w.ids||[]).length)lost.push(c.product);else if(no)miss(noSort(no,nameOf(findItem(w.ids[0]).item)));if(!saysState(m.text))byGuess(w.ids)}
+   else if(c.op==='add'&&c.product){if(repeats(c,adds)){skip=true;return}var w={},sa=c.sort&&sorted(c,c.product,c.date||t.slice(0,10),t.slice(0,10)),no=sa?'':c.sort;h+=write(chat,sa||unsorted(c),t,w,null,made);made=made.concat(w.ids||[]);if(!(w.ids||[]).length)lost.push(c.product);else if(no)miss(noSort(no,nameOf(findItem(w.ids[0]).item)));if(!saysState(m.text))byGuess(w.ids)}
   });
   /* одна правка не вышла — отменяем все: «курица с рисом» одним блюдом не нашлась, а рис отдельно уже убран */
   if(fail){backs.reverse().forEach(function(b){b()});unwrite(chat,made);refresh();backs=[];h='';NOTE=[]}
