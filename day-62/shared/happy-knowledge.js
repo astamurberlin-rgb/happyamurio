@@ -333,6 +333,8 @@
   const aside = (e, text) => { const m = text.match(ASIDE); return !!m && !(e && e.need.some(g => group(g, m[0], tokens(m[0])))); };
   // «Как мне уснуть», «что мне есть при запоре»: слова о себе разрывают сочетание, по которому узнаётся карточка. Ищем без них, запреты смотрим по всей фразе.
   const ME = / (?:у (?:меня|нас|него|нее)|я|мы|мне|меня|мой|моя|мое|мои|моего|моей|моих|моим|моему|мою|нам|нас|ему|ей|им)(?= )/gu;
+  // «Можно ли кефир за полчаса до сна» — то же, что «перед сном»: у части карточек записано только второе (24.12.2026).
+  const BED = / за (?:пол ?часа|полтора часа|час|(?:\d+|пару|два|три|четыре|пять) час\S*|(?:\d+|пять|десять|пятнадцать|двадцать|тридцать|сорок) минут\S*) до (?:сна|отбоя) /u;
   function find(raw, chat) {
     const text = spoken(raw), list = tokens(text);
     if (crisis(raw)) return null;
@@ -343,7 +345,8 @@
     if (own) return own;
     if (!asks || ownData(text)) return null;
     const short = OWN.test(text) ? text.replace(ME, '') : text;
-    const e = alike(raw) || search(raw, text, list) || (short !== text ? search(raw, short, tokens(short), text) : null);
+    const bed = text.replace(BED, ' перед сном '), again = [short, bed].filter(x => x !== text);
+    const e = again.reduce((was, x) => was || search(raw, x, tokens(x), text), alike(raw) || search(raw, text, list));
     // «Тревога 4, как мне успокоиться», «я выпил две чашки кофе, как уснуть»: запись важнее, ею займётся приложение. Отвечаем о здоровье («я съел незнакомые
     // ягоды») и о лишнем («я съел много сладкого, что делать»): сколько и чего, там не сказано.
     if (e && mine(text) && (RATED.test(text) || FACT.test(text) && !e.med && !/ (?:лишн\S*|много|больше|слишком) (?!\S+ \d)/u.test(text))) return null;
