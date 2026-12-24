@@ -46,6 +46,10 @@ var MealBotLive=(function(){
     var D=data(), bits=t.split(/(\s*,\s*)/), out=[bits[0]], adj=rx(D.trait), any=rx(D.adj), noun=rx(D.trait_noun), notAdj=rx(D.adj_noun);
     for(var i=1;i<bits.length;i+=2){
       var c=(bits[i+1]||'').trim(), prev=out[out.length-1].trim(), ws=c.split(/\s+/), pw=prev.split(/\s+/), own=false;
+      if(prev&&rx(D.tasty).test(c)) continue;   // «хлеб, чёрный, вкусный, 80 г» — вкусный не продукт
+      /* «творог 150 г, обезжиренный», «яблоко 150 г, зелёное»: вид назван после веса — тот же продукт, а не ещё стакан кефира и чашка чая (24.12.2026) */
+      var af=ws.length===1&&any.test(c)&&!rx(D.trait_state).test(c)&&!rx(D.trait_other).test(c)&&/^(.*?([а-я]{3,}))( \d+(?:[.,]\d+)? ?(?:г|гр|грам+[а-я]*|мл))$/.exec(prev);
+      if(af&&!any.test(af[2])&&(/^(?:кофе|какао)$/.test(af[2])?/[ыио]й$|ое$/.test(c):/ой$/.test(c)?agrees('ый',af[2]):agrees(c,af[2]))&&(!rx(D.trait_bread).test(c)||rx(D.trait_bread_for).test(af[2]))){ out[out.length-1]=af[1]+' '+c+af[3]; continue }
       if(prev&&ws.length===1&&D.trait_state&&rx(D.trait_state).test(c)&&rx(D.trait_after).test(out.slice(-3).join('').trim())) own=true;   // «говядина 160 г, сырая» — та же говядина, а не говядина и зелень
       else if(prev&&/[а-я]{3,}$/.test(prev)&&ws.length<=4&&!notAdj.test(pw[pw.length-1])){
         own=ws.some(function(w){ return adj.test(w) })&&ws.every(function(w){ return adj.test(w)||/^(?:и|не|очень|чуть|немного)$/.test(w) })&&
@@ -155,9 +159,11 @@ var MealBotLive=(function(){
      Из придаточного остаётся время, если другого не названо, и съеденное («после того как поел суп, выпил чай»). food — есть ли в словах еда */
   function moment(text,numbers,food){
     var D=data(), K=D&&D.moment; if(!K||typeof text!=='string'||/\?/.test(text)) return text;
+    var bed=rx(K.skip).test(' '+commas(nrm(text))+' ')?text:text.replace(/(^|\s)за (?:(?:[а-яё]+|\d+) )?(?:минут[ыу]?|час(?:а|ов)?|полчаса) до сна(?=[\s,.;!?]|$)/gi,'$1перед сном'); if(bed!==text) return moment(bed,numbers,food);   // «кефир за полчаса до сна»: раньше в название шло «кефир за полчаса»
     var t=' '+commas(nrm(text))+' ', first=t, any=rx(K.any), eat=rx(K.eat), m, n;
     if(!any.test(t)||rx(K.skip).test(t.replace(/ т(?:ого|ем)[ ,]+как /g,' '))) return text;
     t=hourWords(t); if(numbers) t=' '+commas(nrm(numbers(t)))+' ';
+    var same=commas(t);                                                                        // ничего не убрано — фраза как была: «добавь кофе в девять ноль пять»
     for(n=0;n<3&&(m=rx(K.join).exec(t));n++){
       var before=t.slice(0,m.index).trim(), rest=t.slice(m.index+m[0].length).trim(), e=rest.search(/[.;!]/), tail='', body, x;
       if(e>=0){ tail=rest.slice(e); rest=rest.slice(0,e).trim() }
@@ -178,7 +184,7 @@ var MealBotLive=(function(){
       t=' '+(lead?[main,clock,rest.replace(/^[\s,]+/,'')]:[main,clock]).filter(Boolean).join(' ')+(lead?'':rest)+tail+' ';
     }
     var cut=t.replace(rx(K.noun,'g'),'$1'); if(cut!==t&&food(cut)) t=cut;
-    t=commas(t); return t===commas(first)||!/[а-яa-z]{2,}/.test(t)?text:t;
+    t=commas(t); return t===commas(first)||t===same||!/[а-яa-z]{2,}/.test(t)?text:t;
   }
   /* «через полчаса после того как проснулся в 10» — в 10:30; «за час до того как лёг в 11 вечера» — в 10 вечера */
   function shift(clock,off,back){
@@ -784,10 +790,16 @@ var MealBotLive=(function(){
       if(rt) return rt.add?{text:rt.add}:A.retell(rt.text,tl[3]||tl[2]);
     }
     /* «чай с сахаром» и «вместо сахара мёд» — другой стала добавка: чай с мёдом, а не чашка мёда */
-    if(!q&&!A.steps&&!A.pending&&N&&la&&A.wrote()&&A.retell&&!A.parts()&&(m=/^(?:(?:нет|ой|а|но|только) )*вместо ([а-я]{3,}) (?:был[аио]? |(?:по|на)ложил[аи]? |добавил[аи]? |взял[аи]? )?([а-я]{3,})$/.exec(flat))){
-      var told=' '+nrm(A.told()||'')+' ', w1=Object.keys(N.with).filter(function(k){ return N.with[k]===m[1]&&told.indexOf(' '+k+' ')>0 })[0], w2=w1&&byWord(m[2]), swap=w2&&retail(told,'с '+w1,'с '+w2,A.food);
+    /* так же «не сахар, а мёд» и «сахара не было, был мёд» (24.12.2026) */
+    var gone=!q&&!A.steps&&!A.pending&&N&&/^(?:(?:нет|ой|а|но) )*([а-я]{3,}) не было (?:(?:а|но|зато) )?(?:был[аио]? |(?:по|на)ложил[аи]? |добавил[аи]? |взял[аи]? )([а-я]{3,})$/.exec(flat);
+    if(gone&&!(A.food(gone[1])&&A.food(gone[2]))) gone=null;
+    var told=' '+nrm(la&&A.told&&A.wrote()&&A.told()||'')+' ';
+    if(!q&&!A.steps&&!A.pending&&N&&la&&A.wrote()&&A.retell&&!A.parts()&&(m=gone||/^(?:(?:нет|ой|а|но|только) )*вместо ([а-я]{3,}) (?:был[аио]? |(?:по|на)ложил[аи]? |добавил[аи]? |взял[аи]? )?([а-я]{3,})$/.exec(flat)||/^(?:(?:нет|ой|а|но) )*не ([а-я]{3,}) а ([а-я]{3,})$/.exec(flat))){
+      var w1=Object.keys(N.with).filter(function(k){ return told.indexOf(' '+k+' ')>0&&(N.with[k]===m[1]||byWord(m[1])===k) })[0], w2=w1&&byWord(m[2]), swap=w2&&retail(told,'с '+w1,'с '+w2,A.food);
       if(swap&&swap.text) return A.retell(swap.text,'с '+w2);
     }
+    /* «сметаны не было, было варенье»: сметана записана — «не сметаны, а варенье», не записана — только варенье. Раньше дописывалась и сметана */
+    if(gone) return {text:told.indexOf(' '+gone[1].slice(0,Math.max(3,gone[1].length-2)))>=0?'не '+gone[1]+', а '+gone[2]:gone[2]};
     /* «не белый, а чёрный», «не жареная картошка, а варёная» — поправка: верное второе */
     if(!q&&D.not_so&&(m=rx('^(?:(?:нет|ой|это|точнее|вернее|упс|он[аои]?|был[аио]?|а|но|ну|да) )*не (?:'+D.not_so.what+')(?: ([а-я]{3,}))? (?:а|но) ('+D.not_so.what+')((?: \\d+(?:,\\d+)?(?: ?(?:г|гр|грам+[а-я]*|мл|шт[а-я]*))?)?)$').exec(flat))){ var good=m[2]+(m[1]?' '+m[1]:'')+m[3]; return A.pending?turn(good,A)||{text:good}:{text:(m[1]&&!(la&&A.fresh())?'':'нет, ')+good} }
     if(A.pending){
@@ -859,7 +871,8 @@ var MealBotLive=(function(){
         /* «большая тарелка» — как кнопка «Больше»: бот записал одну обычную */
         if(dish&&(m=is('big',flat1))&&(!m[1]||m[1].slice(0,3)===lastIt.u.slice(0,3))){ var bm=A.press('more'); if(bm) return {html:bm} }
         if(dish&&(m=is('small',flat1))) return {text:'нет, '+m[1]+' '+lastIt.u};
-        if((m=is('portion',said))) return {text:'нет, '+m[1]};
+        /* «омлет», следом «около восьми» — время, а «8» — неясно что: не восемь порций (1200 г) */
+        if((m=is('portion',said))&&!/^(?:(?:это|был[аио]?|где-то|примерно) )*около (?:[1-9]|1[0-2])$/.test(said)&&!(dish&&/^(?:[5-9]|1\d)$/.test(m[1]))) return {text:'нет, '+m[1]};
         if((m=is('portion2',said))){ var bm2=dish&&/^больш/.test(m[2])&&A.press('more'); return bm2?{html:bm2}:{text:'нет, '+m[2]+' '+m[1]} }
         if((m=is('less_more'))){ var lm=A.press(/меньш/.test(flat)?'less':'more'); if(lm) return {html:lm} }
       }
@@ -1020,12 +1033,13 @@ var MealBotLive=(function(){
       var last=out[out.length-1];
       if(x.h&&last&&last.h&&!words(buf)){
         var punct=buf.some(function(b){ return b.sep }), and=buf.some(function(b){ return b.w==='и'||/^[.;!?]$/.test(b.w||'')||b.w==='а'||b.w==='потом' });
-        if(canMerge(last.h,x.h)&&!and&&!(punct&&last.tail)){ last.h=mergeHead(last.h,x.h); buf=[]; return }
+        if(canMerge(last.h,x.h)&&!and&&!(punct&&(last.tail||last.row))){ last.h=mergeHead(last.h,x.h); buf=[]; return }
       }
       if(x.h){
         var prev=[]; for(var i=buf.length-1;i>=0&&!buf[i].hard;i--) prev.unshift(buf[i]);
         buf.forEach(function(b){ out.push(b) }); buf=[];
-        out.push({h:x.h,src:x.src,tail:words(prev)}); return;
+        /* «кофе в 8 и в 11, в обед борщ»: 11 — тоже про кофе, и «в обед» к нему не относится */
+        out.push({h:x.h,src:x.src,tail:words(prev),row:!!last&&!!last.h&&!words(prev)&&(last.tail||last.row)}); return;
       }
       buf.push(x);
     });
@@ -1079,8 +1093,9 @@ var MealBotLive=(function(){
         if(words(mine)){
           /* «вчера кофе в 8 и в 11», «вечером чай в 8 и в 9»: день и часть дня, названные до еды, — у каждого часа */
           var over=cur&&!words(cur.items)&&!words(buf.slice(0,mine!==after?lastSep+1:buf.length))?cur.h:null;
+          var whole=mine!==after&&/^[:—–-]$/.test(buf[buf.length-1].w||'');                                       // «600 мл воды: утром и вечером» — это на всё
           if(mine!==after){ buf=buf.slice(0,lastSep+1); flush(); cur=null } else { flush(); i=j-1; cur=null }
-          var part=share(textOf(mine===after?mine:mine.concat(add)),list.length);
+          var part=share(textOf(mine===after?mine:mine.concat(add)),list.length,whole);
           if(part) list.forEach(function(y,q){ var h=over&&canMerge(over,y.h)?mergeHead(over,y.h):y.h; if(q&&h!==y.h) h.date=y.h.date; segs.push({h:h,text:part,tail:true,each:true}) });
           if(!part) return [];
           if(mine!==after) i=add.length?j-1:end;
@@ -1109,17 +1124,21 @@ var MealBotLive=(function(){
     return segs.filter(function(q){ q.text=(q.text!=null?q.text:textOf(q.items)).replace(/^([а-я].*[а-я])\s+пил[аи]?$/,'$1'); return /[а-яa-z]{2,}/.test(q.text) });      // «воду пил в 9 и в 12» — вода
   }
   /* «три стакана воды: утром, в обед и вечером» — по одному; «кофе утром и вечером» — по чашке; «съел два яблока: в 9 и в 12» — по яблоку;
-     «кофе два раза: в 8 и в 11» — по чашке; «два йогурта по 150 г» — по одному в 150 г. Поровну не делится или разов не столько — null */
+     «кофе два раза: в 8 и в 11» — по чашке; «два йогурта по 150 г» — по одному в 150 г; «200 г творога в 8 и в 11» — вес одной порции,
+     каждый раз по 200 г, как и «творог 200 г в 8 и в 11». Поровну не делится или разов не столько — null */
   var LEADV='(?:(?:[⊙≈]|(?:вы|по)?пил[аи]?|(?:съ|по)?ел[аи]?|был[аои]?|сегодня|вчера|я|еще)\\s+)*';
-  function share(text,n){
+  function share(text,n,whole){
     var t=text.replace(/^по\s+/,''), m;
     if(t!==text) return t;
     t=t.replace(/^(?:я )?(?:вы|по)?пил[аи]? (?=[а-я\d])/,'');                                       // «пил кофе» — кофе
     if(m=/^(.+?)\s+(?:(\d+)\s+раза?|(дважды)|трижды)$/.exec(t)) return (+m[2]||(m[3]?2:3))===n?m[1]:null;
-    if(m=new RegExp('^'+LEADV+'(\\d+)\\s+раза?\\s+(?=[а-я⊙])').exec(t)) return +m[1]===n?share(t.slice(m[0].length),n):null;
+    if(m=new RegExp('^'+LEADV+'(\\d+)\\s+раза?\\s+(?=[а-я⊙])').exec(t)) return +m[1]===n?share(t.slice(m[0].length),n,whole):null;
+    /* «литр воды: утром и вечером» — литр на весь день: по 500 мл */
+    if(whole&&(m=new RegExp('^('+LEADV+')(?:(\\d+(?:[.,]\\d+)?|полтора) )?(л|литр[а-я]*|кг|кило(?:грамм[а-я]*)?) (?=[а-я])').exec(t)))
+      return m[1]+Math.round((m[2]==='полтора'?1.5:m[2]?+m[2].replace(',','.'):1)*1000/n)+(/^л/.test(m[3])?' мл ':' г ')+t.slice(m[0].length);
     if(/[,]|\sи\s/.test(t)) return t;
     m=new RegExp('^('+LEADV+')(\\d+)(\\s+(?=[а-я]).*)$').exec(t)||/^([а-я][а-я ]*\s)(\d+)( шт(?:\s.*)?)$/.exec(t);
-    if(!m||+m[2]===1) return t;
+    if(!m||+m[2]===1||!whole&&/^ (?:г|гр|грамм[а-я]*|мл|миллилитр[а-я]*) /.test(m[3])) return t;
     return +m[2]%n===0?m[1]+(+m[2]/n)+m[3]:null;
   }
   /* «съел три яйца: два в 8 и одно в 11» — три на всё, а не ещё три; не сошлось — берём сказанное первым */

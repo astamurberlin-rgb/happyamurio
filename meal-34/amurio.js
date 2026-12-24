@@ -1147,13 +1147,15 @@ function unsure(chat,m,adds,left){
    такую правку Haiku не принимаем, человек увидел бы лишнюю замену */
 function kin(a,b){return alike(a,b)||a.length>3&&b.length>3&&a.slice(0,4)===b.slice(0,4)}
 function rawOf(n){return /сыр(?:ой|ая|ое|ые)(?![а-я])|сух(?:ой|ая|ое|ие)(?![а-я])|хлопья(?! вар)/i.test(n)?'сырое':STATE.test(n)||/каша|готов/i.test(n)?'готовое':''}
+/* «пожарил 400 г фарша, съел 100»: съедено готовое, правила так и записали. «Сырой» здесь берём, только если это слово сказал человек (24.12.2026) */
+var MADE=/(?:^|[^а-яё])(?:[а-яё]{0,3}(?:варил|жарил|тушил|готовил|пекл|пёк|пек)[аи]?|разогрел[аи]?)(?![а-яё]).*(?:съел|поел|скушал|себе|отрезал|попробовал)/i,RAWSAID=/(?:^|[^а-яё])(?:сыр|сух)(?:ой|ая|ое|ые|ие|ого|ую|ых|их|ым|им|ом|ем)(?![а-яё])/i;
 function matters(c,x,text){
  var now=nameOf(x),old=letters(now),want=rawOf(c.product||''),u=c.unit||'',gram=/^(?:г|гр|мл)?\.?$/.test(u);
  /* «ложка ткемали» записана порцией: число то же, мера другая. Другую меру берём, только если человек её назвал */
  var said=/л\.$/.test(u)?/ложк|ложеч/i.test(text):letters(u).some(function(w){return letters(text).some(function(o){return alike(w,o)})});
  var same=c.amount===x.q&&(u===x.u||gram&&/^(?:г|мл)$/.test(x.u)||!u||!said)||c.amount===x.g&&gram;
  if(c.whole||c.amount!=null&&!same||c.time&&c.time!==x.t||c.date)return true;
- return !!c.product&&(!!want&&want!==rawOf(now)||letters(c.product).some(function(w){return w.length>2&&letters(text).some(function(o){return kin(w,o)})&&!old.some(function(o){return kin(w,o)})}));
+ return !!c.product&&(!!want&&want!==rawOf(now)&&!(want==='сырое'&&MADE.test(text)&&!RAWSAID.test(text))||letters(c.product).some(function(w){return w.length>2&&letters(text).some(function(o){return kin(w,o)})&&!old.some(function(o){return kin(w,o)})}));
 }
 /* Haiku пересказал уже записанное вместо того, чтобы промолчать: второй раз не пишем */
 function repeats(c,adds){
@@ -1166,7 +1168,10 @@ function repeats(c,adds){
 var ONCE=/(?:если|не помню|кажется|вроде|может)[^.!?]*(?:запис|внес|внёс|добав|отмеч|там)|(?:уже|ещ[её] не)\s+(?:запис|внес|внёс|добав|отмеч)/i;
 var PLAIN=/^(?:мяс|филе|без|кож|кост|сыр(?:ой|ая|ое|ые)$|сух|вар|жар|туш|запеч|обжар|приготовл|масл|духовк|гриль|свеж|мышечн|ткань)/;
 function sameFood(a,b){var x=letters(nameOf(a)).filter(function(w){return w.length>2&&!PLAIN.test(w)}),y=letters(nameOf(b));return a.fid===b.fid||x.some(function(w){return y.some(function(o){return kin(w,o)})})}
+/* «кофе выпил, круассан не стал», «съел только котлету»: этого человек не ел, сам сказал. Хоть одна запись из фразы остаётся (24.12.2026) */
+var LEFT=/(?:^|[^а-яё])(?:не\s+(?:стал[аи]?|съел[аи]?|ел[аи]?|доел[аи]?|выпил[аи]?|пил[аи]?|допил[аи]?|осилил[аи]?|тронул[аи]?|притронул\S*|успел[аи]?|смог(?:ла|ли)?|буду|хочу|захотел[аи]?)|только|лишь|оставил[аи]?|отдал[аи]?|выбросил[аи]?|вернул[аи]?|отказал\S*)(?=[^а-яё]|$)/i;
 function spare(f,res,ids,text,a){
+ if(LEFT.test(text)&&ids.some(function(x){return x!==f.item.id&&findItem(x)}))return true;
  var guess=!a||!a.line.explicit||a.line.usual||a.line.habit||a.line.sameAs||a.line.approx;   // «разделываю курицу, филе 330»: «курица, 1 кусок» человек не взвешивал
  return res.meaning==='нечего писать'||(DB.days[f.date].items||[]).some(function(y){
   return y!==f.item&&!y.of&&(ids.indexOf(y.id)>=0&&y.t===f.item.t||ONCE.test(text)||guess&&y.fid===f.item.fid&&justNow(y.id)&&!AGAIN.test(text))&&(y.fid===f.item.fid||kin(letters(nameOf(y))[0]||'',letters(nameOf(f.item))[0]||'')||guess&&sameFood(f.item,y))})}

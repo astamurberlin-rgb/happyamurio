@@ -27,6 +27,9 @@ FOREIGN = "ел у бабушки что-то вкусное с рыбой"   # 
 AT_NINE = "это я ещё до работы успела, часов в девять наверное"   # вес штуки назвал человек, Haiku меняет только время
 HONEY = "нет, с мёдом"   # после чая с сахаром: одного такого продукта в базе нет, запись меняется на чай и мёд
 NOWHERE = "нет, это была кракозябра"   # такого продукта нет совсем: прежняя запись остаётся
+GAVE = "были борщ и котлета, котлету отдал сыну"   # правила пишут обе, котлету убирает проверка записи
+GAVE_ALL = "был плов, половину порции отдал сыну"   # Haiku просит убрать единственную запись фразы: она остаётся
+FRIED = "пожарил 400 г фарша, съел 100"   # съедено жареное, а Haiku меняет его на сырое: не берём
 
 
 def check(title, ok, detail=""):
@@ -74,7 +77,11 @@ def fn(route, request):
         res = {"meaning": "поправка", "kind": "food_log", "commands": [{"op": "change", "target": body["records"][-1]["id"], "product": "чай чёрный с мёдом" if body["text"] == HONEY else "кракозябра с мёдом"}]}
     if body.get("text") == NOFOOD:
         res = {"kind": "food_log", "commands": [{"op": "none"}], "reply": "Что съел? Запишу."}
-    checked = {"checked": True} if body.get("text") == DANGER_FOOD and body.get("wrote") else {}
+    if body.get("text") in (GAVE, GAVE_ALL) and body.get("wrote"):
+        res = {"meaning": "уже съел", "kind": "food_log", "commands": [{"op": "delete", "target": r["id"]} for r in body["records"] if ("котлет" if body["text"] == GAVE else "плов") in r["product"].lower()]}
+    if body.get("text") == FRIED and body.get("wrote"):
+        res = {"meaning": "съел", "kind": "food_log", "commands": [{"op": "change", "target": r["id"], "product": "сырой фарш свиной", "amount": 100, "unit": "г"} for r in body["records"] if "фарш" in r["product"].lower()]}
+    checked = {"checked": True} if body.get("text") in (DANGER_FOOD, GAVE, GAVE_ALL, FRIED) and body.get("wrote") else {}
     return route.fulfill(status=200, headers=h, body=_json.dumps({"result": res, "cost_usd": 0.0003, "ms_model": 900, "turn_id": 1, **checked}))
 
 
@@ -181,6 +188,23 @@ with sync_playwright() as p:
     check("отмена замены: снова чай с сахаром", page.evaluate(TEA) == tea, page.evaluate(TEA))
     say(page, NOWHERE)
     check("замена на то, чего в базе нет: прежняя запись на месте", page.evaluate(TEA) == tea, [page.evaluate(TEA), page.evaluate(LAST)[:300]])
+
+    # правила записали и то, что человек отдал: проверка записи это убирает, но последнюю запись фразы не трогает
+    MINE = "()=>Object.values(DB.days).flatMap(d=>d.items||[]).map(x=>(FOODS[x.fid]||{}).n||'').filter(x=>/борщ|котлет|плов/i.test(x))"
+    fresh(page)
+    say(page, GAVE)
+    wait_for(page, lambda: len(page.evaluate(MINE)) == 1, 10, 200)
+    check("«котлету отдал сыну»: в дневнике только борщ", ["борщ" in x.lower() for x in page.evaluate(MINE)] == [True], [page.evaluate(MINE), page.evaluate(LAST)[:300]])
+    fresh(page)
+    say(page, GAVE_ALL)
+    page.wait_for_timeout(1500)
+    check("единственную запись фразы проверка не убирает", len([x for x in page.evaluate(MINE) if "плов" in x.lower()]) == 1, [page.evaluate(MINE), page.evaluate(LAST)[:300]])
+    # съедено из приготовленного: «сырой» от Haiku не берём
+    fresh(page)
+    say(page, FRIED)
+    page.wait_for_timeout(1500)
+    mince = [x["n"] for x in page.evaluate(ITEMS) if "фарш" in x["n"].lower()]
+    check("пожарил и съел: фарш остаётся жареным", len(mince) == 1 and "сыр" not in mince[0].lower(), [mince, page.evaluate(LAST)[:300]])
 
     # мера зарубежного каталога («slice») в словах правилам не знакома: пишем граммы, а не спрашиваем о продукте-заместителе
     fresh(page)
