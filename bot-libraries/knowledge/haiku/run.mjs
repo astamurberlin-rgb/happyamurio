@@ -5,6 +5,7 @@
 //   node bot-libraries/knowledge/haiku/run.mjs files ПАПКА          запросы в файлы, чтобы прогнать их на Haiku без ключа;
 //                                                                  ответы положить туда же: out-1.json, out-2.json …
 //   TRIAL_KEY=… node bot-libraries/knowledge/haiku/run.mjs server ПАПКА   через функцию на сервере: ещё цена и время;
+//                                                                  EFFORT=low перед командой — с другим размышлением, чтобы сравнить (low, medium, high)
 //   node bot-libraries/knowledge/haiku/run.mjs score ПАПКА [подробно]     счёт по ответам в папке
 //
 // Нужен Node 22.18 или новее: он сам читает know.ts. TRIAL_KEY — пропуск x-trial-key, как его открыть и закрыть: README функции.
@@ -39,7 +40,7 @@ function shelf(q, prev) {
   return { cards, ...(hit ? { found: number(hit.id) } : {}) };
 }
 const phrases = read(path.join(here, 'phrases-ru.json')).map((x, i) => ({ ...x, n: i + 1, body: {
-  mode: 'know', text: x.q, now: '2026-12-23T12:00:00', via: 'chat', v: K.version(), titles, ...shelf(x.q, x.prev), 
+  mode: 'know', text: x.q, now: '2026-12-23T12:00:00', via: 'chat', v: K.version(), titles, ...shelf(x.q, x.prev), ...(process.env.EFFORT ? { effort: process.env.EFFORT } : {}),
   ...(x.rule ? { rule: x.rule } : {}), ...(x.prev ? { previous: { text: x.prev[0], answer: x.prev[1], card: true } } : {}) } }));
 
 if (cmd === 'files') {

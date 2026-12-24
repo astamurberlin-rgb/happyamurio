@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'; import crypto from 'node:crypto'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import vm from 'node:vm';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..'), src = path.join(root, 'supabase/functions/meal-bot-model');
-const OWNER = /ALLOWED_USERS = new Set\(\["([^"]+)"/.exec(fs.readFileSync(path.join(src, 'index.ts'), 'utf8'))[1];
+const [OWNER, OURS] = [/ALLOWED_USERS = new Set\(\["([^"]+)"/, /KNOW_EFFORT: Effort = "(\w+)"/].map((x) => x.exec(fs.readFileSync(path.join(src, 'index.ts'), 'utf8'))[1]);   // OURS — размышление на вопросах к базе
 const ctx = {}; ctx.globalThis = ctx; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(root, 'shared/happy-knowledge-ru.js'), 'utf8'), ctx);
 const TITLES = ctx.HappyKnowledgeData.E.map((e) => e.q), N = TITLES.length;
 
@@ -64,6 +64,9 @@ await test('порядок пути держит сервер: опасност�
   for (const no of ['doctor', 'fact', 'search', 'off']) assert.deepEqual(await way({ card: 11, fits: true, do: no }), { do: 'card', card: 11, text: '', ask: '', near: 0 }, no);
   assert.deepEqual(await way({ card: 11, do: 'search' }), { do: 'search', card: 0, text: '', ask: 'сколько спать', near: 11 });
   assert.deepEqual(await way({ rule: 'о другом', do: 'own' }, rule), { do: 'own', card: 0, text: '', ask: 'сколько спать', near: 0 });
+});
+await test('размышление на вопросе к базе задаёт функция, телефон его не меняет', async () => {
+  for (const effort of [undefined, 'low', 'medium', 'high']) { says({ card: 11, fits: true }); assert.equal((await post(know({ effort }))).model.output_config.effort, OURS); }
 });
 await test('ответ правил и прошлый вопрос попадают в запрос', async () => {
   says({ do: 'own', rule: 'об этом' }); const r = await post(know({ rule: 'NHS советует … стаканов', previous: { text: 'можно кофе вечером', answer: 'За сколько часов до сна не пить кофе?', card: true } }));
@@ -140,6 +143,8 @@ await test('прогон пачкой: решение и цена приходя
     await import(path.join(dir, 'index.ts'));
     says({ do: 'search', ask: 'x' }); const r = await post(know(), { 'x-trial-key': 'trial' });
     assert.equal(r.s, 200); assert.equal(r.j.result.do, 'search'); assert.ok(r.j.cost_usd > 0); assert.equal(r.rpc('meal_haiku_log').length + r.rpc('amurio_gap_add').length, 0);
+    // Размышление сравнивают тем же пропуском, без перевыкладки.
+    for (const [effort, want] of [['low', 'low'], ['high', 'high'], ['max', OURS], [undefined, OURS]]) assert.equal((await post(know({ effort }), { 'x-trial-key': 'trial' })).model.output_config.effort, want);
   } finally { handler = was; fs.rmSync(dir, { recursive: true }); }
 });
 console.log(`Функция meal-bot-model, вопрос к базе: верно ${ok} из ${ok + bad}`);
