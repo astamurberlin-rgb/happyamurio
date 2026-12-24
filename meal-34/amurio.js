@@ -205,13 +205,14 @@ function forget(had){
 /* Что бот приложения записал бы по этим словам. Пробная запись идёт в отдельный чат и сразу снимается: разговор человека и его дневник не меняются.
    На время пробы приложение ничего не сохраняет, не перерисовывает и не считает фастинг прерванным. */
 var TRYING=false;
+var TRIED=0;   // сколько записей вышло на последней пробе
 function trial(c,date,today){
  var chat=newChat('meal'),m={id:'m1',who:'me',kind:'text'},ids=[],before=allIds(),first='',had=Object.assign({},DB.bls),bags=['botMiss','botCombos'].map(function(k){return [k,DB[k]&&structuredClone(DB[k])]}),
   fast=window.MealFast,keep=[save,renderAll,fast&&fast.recorded];if(date!==today)m.at=new Date(date+'T12:00:00');
  TRYING=true;window.save=window.renderAll=function(){};if(fast)fast.recorded=function(){return false};
  try{
   try{var w=put(chat,c,m);ids=w.ids;first=w.first}catch(e){ids=Object.keys(allIds()).filter(function(id){return !before[id]})}
-  var a=chat.bot?madeBy(chat.bot,ids):[],f=a.length===1?findItem(a[0].item.id):null;
+  var a=chat.bot?madeBy(chat.bot,ids):[],f=a.length===1?findItem(a[0].item.id):null;TRIED=a.length;
   ids.forEach(function(id){var x=findItem(id);if(x)takeOff(x.date,id)});
   bags.forEach(function(b){if(b[1])DB[b[0]]=b[1];else delete DB[b[0]]});forget(had);
  }finally{TRYING=false;window.save=keep[0];window.renderAll=keep[1];if(fast)fast.recorded=keep[2]}
@@ -292,10 +293,11 @@ function mend(chat,c,t,guess){
    try{return trial({product:p,fid:p===c.product?c.fid:'',amount:amt?c.amount:x.g,unit:amt?c.unit||(other?'':x.u):'г',time:c.time||x.t},c.date||f.date,today)}
    finally{day.items=all}};
   got=ask(other?c.product:a&&a.line.spoken||c.product||now);
+  if(other&&!got&&TRIED>1&&/\sсо?\s/.test(c.product))return null;   // «чай с сахаром» — «нет, с мёдом»: одного такого продукта в базе нет, чай и мёд запишутся вместо прежней записи
   /* нового слова нет в найденном: «Крупа перловая варёная (каша)» Haiku назвала по образцу записи, а в каталоге это «Перловка варёная» */
   var has=function(g){return nw.some(function(w){return letters(nameOf(g.item)).some(function(o){return kin(w,o)})})};
   /* «Говядина для варки (огузок), тушёная» в каталоге нет: ищем словами человека — «говядина тушёная» */
-  if(other&&a&&(!got||got.item.fid===x.fid||nw.length&&!has(got))){var g2=ask((a.line.spoken||letters(now)[0])+' '+nw.join(' '));if(g2&&g2.item.fid!==x.fid&&(!got||got.item.fid===x.fid||has(g2)))got=g2}
+  if(other&&a&&(!got||got.item.fid===x.fid||nw.length&&!has(got))){var g2=ask((a.line.spoken||letters(now)[0])+' '+nw.join(' '));if(g2&&g2.item.fid!==x.fid&&(nw.length?has(g2):!got||got.item.fid===x.fid))got=g2}
   if(other&&got&&got.first&&nw.length&&!has(got))none='Взял самое близкое: '+nameOf(got.item)+'. Если другое, поправлю.';
   var lack=other&&got?fatLack(c.product,got.line,nameOf(got.item)):'';
   if(lack){   // такой жирности нет: ближе то, что записано, — оставляем его
@@ -419,19 +421,25 @@ function change(chat,c,t){
  /* Не отдаём исправление в чужой незаконченный диалог: он может записать другой продукт. */
  var S=chat.bot;
  if(S&&((S.pend||[]).length||S.ask||S.offer||S.steps))return '<p>Сначала закончи или отмени предыдущий вопрос. Исходную запись оставил.</p>';
- var prev=(S&&S.commits||[]).slice(),result={},h=write(chat,merged,t,result);S=chat.bot;
+ /* пока пишется новое, прежней записи в дне нет: иначе «чай» из «чай с мёдом» — опять тот же чай с сахаром. Не вышло — она снова на своём месте */
+ var prev=(S&&S.commits||[]).slice(),result={},h='',at0=DB.days[f.date].items.indexOf(x),
+  old=function(){if(!findItem(x.id))DB.days[f.date].items.splice(at0,0,x);refresh()};
+ takeOff(f.date,x.id);
+ try{h=write(chat,merged,t,result)}catch(e){old();throw e}
+ S=chat.bot;
  var fresh=(S&&S.commits||[]).filter(function(cm){return prev.indexOf(cm)<0}),cm=fresh.length===1?fresh[0]:null;
  /* Новый ID сам по себе не доказывает успешную запись: исключение, частичный ответ, незакрытый вопрос, иной день или нет commit. */
  if(!result.ok||!cm||cm.undone||!result.ids.length||!cm.add||cm.add.length!==result.ids.length||
     !cm.add.every(function(a){return a.date===merged.date&&result.ids.indexOf(a.item.id)>=0})||
     (S.pend||[]).length||S.ask||S.offer||S.steps||/В базе нет:|не записал|не получилось записать/i.test(h)){
+  old();
   var msg='Исходную запись оставил. Замена не завершена.';
   if(result.ids&&result.ids.length)msg+=' Часть новых записей появилась — проверь дневник перед повтором.';
   NOTE.push(msg);return '<p>'+esc(msg)+'</p>'+h;
  }
  /* Штатная отмена Meal удалит новую запись и вернёт прежнюю со всеми полями и датой. */
  cm.del=(cm.del||[]).concat([f]);cm.msg='Отменил замену. Прежнюю запись вернул.';
- remove(c.target);
+ NOTE.push('Убрал: '+nameOf(x)+(x.t?' из '+x.t:''));refresh();
  return '<p>Убрал «'+esc(nameOf(x))+'»'+(x.t?' из '+esc(x.t):'')+'.</p>'+h;
 }
 function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}

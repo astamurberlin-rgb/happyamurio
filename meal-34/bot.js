@@ -1676,6 +1676,18 @@ var MealBot=(function(){
   }
   /* «котлеты в сливочном соусе», «рыба под маринадом» — то же, что «А с Б»: блюдо и то, в чём оно (решение Астамура 18.11.2026 00:55) */
   var SEPW=/\s(?:с|со)\s|\s(?:в|под)\s(?=(?:[а-я-]+\s+){0,2}(?:соус|сметан|подлив|кляр|маринад|сливк|сироп|глазур))/;
+  /* «чай с мёдом 1 чашка», «вода с лимоном 1 стакан», «яйцо с солью 2 шт», «хлеб с маслом 2 куска»: чашками лимон, а штуками соль не меряют, такая мера в конце —
+     о самом блюде, как «чашка чая с мёдом». «Печенье с молоком 1 стакан», «чай с лимоном 1 долька», «чай с сахаром 2 кусочка» — о том, что после «с» (24.12.2026) */
+  var NOCUP=/^(?:лимон|лайм|имбир|кориц|мят[аоыу]|ванил|сироп|сахар|мед|мёд|варень|джем|сгущ|сол[ьи]|уксус|перц|перец|масл|горчиц|хрен|майонез|кетчуп|аджик|зелень|укроп|петрушк|чеснок)/,
+      NOPIECE=/^(?:сметан|майонез|кетчуп|горчиц|хрен|аджик|соус|масл|мед|мёд|варень|джем|сгущ|сахар|сол[ьи]|зелень|укроп|петрушк|икр)/;
+  function wholeMeasure(head,add){
+    var m=/\s((?:\d+(?:,\d+)?\s+)?(стакан|чашк|кружк|бокал|шт|кус|ломт)[а-я]*)$/.exec(add), h=tokensOf(head), w=m?tokensOf(add.slice(0,m.index)):[]; if(!w.length||/\d/.test(head)) return null;
+    if(m[2]==='шт'&&h.some(function(x){ return BREADHEAD.test(x) })) return m;
+    var slice=/^(?:кус|ломт)/.test(m[2]), cup=!slice&&m[2]!=='шт', drink=function(t){ var l=parseText(t).lines[0]; return !!l&&isDrink(l.fid||l.alts[0]) };
+    if(slice&&!h.some(function(x){ return /^(?:хлеб|батон|багет|лаваш|лепешк|булк|булоч)/.test(x) })) return null;
+    if(w.some(function(x){ return (cup?NOCUP:NOPIECE).test(x) })) return m;
+    return cup&&drink(head)&&(/^сливк/.test(w[0])||!drink(add.slice(0,m.index)))?m:null;   // «чай с печеньем 1 чашка» — чашка чая, «водка с соком 1 стакан» — как раньше
+  }
   function splitComposite(c,cps){
     if(c.corr||c.dup||c.range||c.minus||c.mealOnly||c.soft||c.size) return null;
     var txt=String(c.textAdd&&c.textAt===c.text?c.textAdd:c.text).trim(); if(!SEPW.test(' '+txt+' ')||/^\s*(с|со|в|под)\s/.test(txt)) return null;   // мера добавки после «с» — из prepChunk
@@ -1691,10 +1703,12 @@ var MealBot=(function(){
     var lead=txt.match(/^(\d+(?:,\d+)?)\s*(?:г|гр|грам+[а-я]*|мл)\s/), trail=txt.match(/\s(\d+(?:,\d+)?)\s*(?:г|гр|грам+[а-я]*|мл)$/),
         cnt=!lead&&txt.match(/^(\d+(?:,\d+)?)\s+(?:порци[а-я]*\s+|тарелк[а-я]*\s+|штук[а-я]*\s+)?(?=[а-я])/), num=function(x){ return parseFloat(String(x).replace(',','.')) };
     if(cnt&&unitOf(norm(txt.split(' ')[1]||''))&&!/^(порци|тарелк|штук)/.test(txt.split(' ')[1])) cnt=null;
+    var ps=(' '+txt+' ').split(new RegExp(SEPW.source,'g')).map(function(x){ return x.trim() }), whole=!lead&&!cnt&&ps.length>1&&wholeMeasure(ps[0],ps[ps.length-1]), wn=whole&&/^\d/.test(whole[1])?num(whole[1]):0;
     /* 1. человек уже записывал это блюдо по частям — так же, без вопроса */
     var meal0=null; try{ meal0=parseText(txt).meal||null }catch(e){}
-    cp.n=cnt?num(cnt[1]):1;
+    cp.n=cnt?num(cnt[1]):wn||1;
     var mo=memOf(key), mem=mo&&mo.parts;
+    if(wn&&mem&&mem[0]&&FRESH!==key&&mem[0].u!==unitOf(norm(whole[1].split(' ')[1]))) mem=null;   // запомнена порция, а сейчас названы штуки: считаем заново
     if(mem&&mem.length&&mem.every(function(x){ return FOODS[x.fid] })){
       /* запомнено для двух котлет, сказано про три — в полтора раза больше */
       var sum=mem.reduce(function(t,x){ return t+(x.g||0) },0), k=FRESH===key?1:trail&&sum?num(trail[1])/sum:cp.n/(mo.n||1);
@@ -1707,7 +1721,7 @@ var MealBot=(function(){
     var dc=SP.composite(txt);
     if(dc){ cps.push(cp); cp.name=dc.name; cp.named=true; return dc.parts.map(function(x){ return part(x.w+' '+x.g+' г',{approx:true,mealFix:meal0}) }) }
     /* 3. общее правило */
-    var ps=(' '+txt+' ').split(new RegExp(SEPW.source,'g')).map(function(x){ return x.trim() }); if(ps.length<2||ps.length>4||ps.some(function(x){ return !tokensOf(x).length })) return null;
+    if(ps.length<2||ps.length>4||ps.some(function(x){ return !tokensOf(x).length })) return null;
     var pasta=(window.HappyMealSpeechData||{}).pasta_dish_head;
     var pastaWord=tokensOf(ps[0]).join(' ');
     var pastaDish=pasta&&actRx(pasta.said).test(pastaWord)&&/\sсо?\s/.test(txt);
@@ -1727,6 +1741,7 @@ var MealBot=(function(){
     var bread=head.some(function(w){ return BREADHEAD.test(w) }), toast=bread&&!head.some(function(w){ return /^(бутерброд|сэндвич|сендвич)/.test(w) });
     var tailW=tokensOf(tw).filter(function(w){ return head.indexOf(w)<0 }), dsh=toast?null:ids.filter(function(id){ return dishOk(id,head,tailW,!!kh) })[0];   // «тост с сыром» — тост и сыр, а не «тост со спаржей и ветчиной»
     if(dsh){ c.dishId=dsh; return null }
+    if(whole){ ps[ps.length-1]=ps[ps.length-1].slice(0,whole.index).trim(); if(bread) cnt=wn?whole:null; else ps[0]+=' '+whole[1] }
     if(bread) ps[0]=toast?(cnt?String(Math.round(25*num(cnt[1]))):'25')+' г тост':(cnt?String(Math.round(50*num(cnt[1]))):'50')+' г хлеб';   // бутерброд — 50 г хлеба и то, что на нём; тост — поджаренный ломтик 25 г
     if(SP.partAs) ps=ps.map(function(x,i){ return i?SP.partAs(x):x });
     /* «борщ со сметаной тарелка» — тарелка борща, а не тарелка сметаны: мера блюда без граммов — к самому блюду, добавка — своей обычной мерой (22.11.2026) */
@@ -6944,7 +6959,7 @@ var MealBot=(function(){
         else if(!l.ask&&en.early){ l.ask='early'; asks.push(en) }
         else if(!l.ask) ready.push(en);
         else if(l.ask==='name'&&!/[а-яё]/i.test(String(l.name||''))){ latin.push(en) }   // Meal 33.12: латиница без единого русского слова — не еда, в список недостающего не идёт
-        else if(l.ask==='name'&&!l.explicit&&!selected&&NOT_DID.test(nrm(l.name))) return;   // «всю ночь не спал, утром йогурт» — не еда: молча, а не «в базе нет: ночь не спал»
+        else if(l.ask==='name'&&!l.explicit&&NOT_DID.test(nrm(l.name))) return;   // «всю ночь не спал, утром йогурт» — не еда: молча, а не «в базе нет: ночь не спал»
         else if(l.ask==='name'&&(!l.explicit||l.km)&&!selected&&!(SP&&SP.similarKind&&SP.similarKind(String(l.name||'')))) miss.push(l);
         /* Meal 34.12: напитка нет в базе («компот из фейхоа») — не просто «в базе нет», а вопрос с похожими того же вида (решение Астамура 24.11.2026) */   // «пельмени 200 г» — с весом тоже «в базе нет», а не «что это?» (хвосты разборов, 22.11.2026)
         else asks.push(en);
