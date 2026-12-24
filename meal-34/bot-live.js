@@ -903,7 +903,8 @@ var MealBotLive=(function(){
     /* «ем мало овощей», «в огурцах одна вода», «закончилось молоко» — разговор о еде, а не съеденное: в дневник ничего (карта ситуаций 198) */
     function remarkOf(raw){
       var num=/\d/.test(t), x, kept=function(text,hint){ return A.model?null:say(text||Y.kept,hint==null?Y.remark_hint:hint) };
-      function fact(){ var ref=!num&&is('amount')&&T.about.filter(function(z){ return rx(z[0]).test(flat) })[0]; return ref?{text:ref[1]}:q?null:kept() }
+      function fact(){ if(!A.model&&A.habitAsk&&A.habitAsk(raw)&&A.knows(raw)) return null;   // «ем мало овощей, как добавить» — ответ в базе, а не норма овощей в день
+        var ref=!num&&is('amount')&&T.about.filter(function(z){ return rx(z[0]).test(flat) })[0]; return ref?{text:ref[1]}:q?null:kept() }
       if(is('few')&&!num) return fact();
       if(is('ate')){
         /* «молоко закончилось, выпил чай» — чай; «люблю кофе, выпил две чашки» — кофе, две чашки */

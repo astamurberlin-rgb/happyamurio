@@ -4268,6 +4268,7 @@ var MealBot=(function(){
     if(L.find(o,'advice')) return null;   // «если вместо сахара всегда брать подсластитель, есть смысл» — совет (adviceAsk / knowAsk), а не замена в рецепте (пакет C, 26.11.2026)
     var c=L.find(o,'swap');
     if(!c){ var t=L.find(o,'tip'); if(t&&/вместо|замен/.test(t.said||'')) c=t; else if(t) return null }   // замены нет, а приём о замене есть: «можно заменить шоколад какао» — отвечает он (24.11.2026, Астамур «поправляй»); другой приём — как раньше, через tipAsk
+    if(c&&c.id==='swap-saxar-med'&&/(^|\s)(ча[йяюе]|чаем|кофе|какао|каш\S*|овсянк\S*|напит\S*|компот\S*|йогурт\S*|творог\S*|мюсли|гранол\S*|завтрак\S*)(\s|$)/.test(o)){ var sk=knowRule(raw); if(sk) return sk }   // «чем мне заменить сахар в чае» — не о выпечке, в базе об этом своя справка
     if(!c){ missLog('вопросы без ответа (не продукты)',o,o);
       return p('Пока не знаю, чем это заменить: такой замены в справочнике ещё нет. Вопрос записал, чтобы добавить.')+'<p class="mlHint">В дневник ничего не записал.</p>' }
     var src=c.sources.map(function(id){ var x=L.sources[id]; return x?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>':'' }).filter(Boolean).join(', ');
@@ -5246,6 +5247,7 @@ var MealBot=(function(){
       weight:function(){ return p(esc(whyNotLosing(C))) },
       nutrient:function(w){ var k=cmpKey(w); return !!k&&k!=='all' },
       knows:function(t){ return !!(K&&!K.personal(t)&&K.answer(t,'meal')) },
+      habitAsk:habitAsk,
       last:function(){ if(!lc) return null; var add=lc.add.filter(function(a){ return day(a.date).items.indexOf(a.item)>=0 }), z=add[add.length-1]; return {items:add.map(function(a){ return a.item }),one:add.every(function(a){ return a.line===z.line }),dish:dishOf(add),date:z.date,t:z.item.t,sec:z.item.sec,assumed:!!(z.item.approx||z.line&&(z.line.usual||z.line.approx||z.line.tapFirst||z.line.explicit===false))} },
       fresh:function(){ return !!lc&&(lc.turn||0)>=(S.turn||0)-1 },
       /* сколько миллисекунд назад была последняя запись; то же ли самое сказано второй раз подряд */
@@ -5373,9 +5375,16 @@ var MealBot=(function(){
   function kidAsk(t){ t=' '+nrm(t||'').replace(/[^а-яёa-z0-9-]+/g,' ').trim()+' '; return CHILD.test(t)&&CHILD_ASK.test(t)&&!TELLS.test(t) }
   /* Meal собрался ответить «не знаю», «в базе нет», «помогаю только с едой» или «записей нет», а карточка на этот вопрос в базе есть — показываем её. «В спальне жарко, как спать?»
      разбор принимал за готовку, «за сколько до сна последний кофе» — за продукт. Ищем по словам, как сказано. С Haiku карточку выбирает она (23.12.2026) */
-  var HABIT=/\s(?:ем|едим|кушаю|кушаем)\s/,   // «ем ночью от стресса, что делать» — о привычке, а не о съеденном сейчас
+  var HABIT=/\s(?:ем|едим|кушаю|кушаем|пью|пь[её]м)\s/,   // «ем ночью от стресса, что делать» — о привычке, а не о съеденном сейчас
       GAVE_UP=/Этого я пока не знаю|это не съедено тобой|По описанию не узнаю, что это за ягода|Не знаю, что такое «|Пока так не умею|Пока не знаю|В базе нет: «|Не понял, какой продукт|Я помогаю только с едой|Это не про еду|Запоминать, чего ты не ешь, пока не умею|Замеров пока нет|пока ничего не записано|в дневнике не нашёл/,
       OF_MINE=/\s(?:я|мы|мне|меня|мной|мо[йяеи]\S*|нас|нам|бы(?:л|ла|ло|ли)|(?!(?:зал|стол|стул|футбол|волейбол|баскетбол)\S*\s)\S+[аеиояуы]л(?:а|и|ся|ась|ись)?)\s/;   // «сколько раз я бегал», «когда была тренировка» — о своих записях
+  /* «я ем на ночь, как перестать», «пью мало воды, как приучить себя» — вопрос о привычке: в нём частота, желание отвыкнуть или не названа еда.
+     «Ем яблоко, сколько в нём клетчатки» и «ем 200 г гречки, сколько белка» — запись (24.12.2026) */
+  var OFTEN=/\s(?:много|мало|часто|редко|постоянно|всегда|обычно|ежедневно|кажд\S+|раз в день|на ночь|ночью|по (?:ночам|вечерам|утрам|выходным|пятницам)|на выходных|поздно|быстро|сколько можно)\s/,
+      QUIT=/\s(?:перестать|остановиться|отвыкнуть|отучить(?:ся)?|приучить|привыкнуть|бросить|отказаться|сократить|уменьшить|удержаться|меньше|реже)\s/;
+  function habitAsk(t){ var o=' '+nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ').trim()+' ';
+    return HABIT.test(o)&&!TELLS.test(o)&&!/\d/.test(o)&&(ASKS.test(o)||/\s(?:как|чем) \S+ \S+(?:ть|ти|чь)(?:ся|сь)?\s|\sэто (?:нормально|хорошо|правильно|полезно)\s$/.test(o))
+      &&(OFTEN.test(o)||QUIT.test(o)||!namesFood(o.replace(/ ([а-я]{3})у(?= )/g,' $1а'))) }   // «кашу» — это «каша»
   function gaveUp(h){ return GAVE_UP.test(String(h).replace(/<[^>]*>/g,' ')) }
   /* вопрос не о своих записях, и карточка на него в базе есть */
   function inBase(t){
@@ -6584,7 +6593,7 @@ var MealBot=(function(){
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped&&!(ownAsked&&(ownAsked.how||ownAsked.dish))&&appAsked(m.text)){ var hq=appHelp(m.text); if(hq) return hq+(S.pend.length?askHTML(S):'') }   // «что ты умеешь», «где журнал» — справка раньше команд и «этого я пока не знаю» (23.12.2026); «как добавить свой продукт» отвечает ниже: заводит прямо в чате
     if(m.kind!=='photo'&&!m.inbox&&!m.eaten&&!m.dry&&!NEST){ var kitchen=knowAsk(raw,true); if(kitchen) return kitchen }
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var ls=leastAsk(raw); if(ls) return ls; var fa=fullAsk(raw); if(fa) return fa; var cq=compareAsk(raw); if(cq) return cq; var rv=reviewAsk(raw); if(rv) return rv }   // «сравни гречку и рис», «где больше кальция: в X или Y» (27.11.2026)
-    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var wh=whereAsk(raw); if(wh) return wh }   // «где много железа» — обычные источники из словаря, числа из базы
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&!(habitAsk(m.heard||raw)&&!/(^|\s)(где|в ч[её]м|каких|какие)(\s|$)/.test(raw))){ var wh=whereAsk(raw); if(wh) return wh }   // «где много железа» — обычные источники из словаря, числа из базы
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var sw=swapAsk(raw); if(sw) return sw }   // «чем заменить муку в сырниках» — замена из справочника
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var tq=tipAsk(raw); if(tq) return tq }   // «когда солить рис» — кулинарный приём
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var rq=rcpAsk(S,raw); if(rq) return rq }   // «рецепт плова» — рецепт из готового, а не «готовка на несколько человек»
@@ -6795,11 +6804,12 @@ var MealBot=(function(){
        (Д153-01, «банан съел…» — запись), 23.12.2026. В ORIG знака вопроса уже нет, поэтому «недосып мешает похудению?» узнаём по asked. Вопрос без знака,
        как его слышит диктовка («панические атаки что делать», «норма сна для взрослого»), — когда еды во фразе нет: записывать нечего */
     var kr=m.kind!=='photo'&&!m.inbox&&!m.comp?!m.haiku&&!m.part&&m.heard&&knowRule(m.heard)||knowRule(ORIG.trim()+(asked?'?':''),m.haiku):'';   // «как недосып влияет на аппетит» — знания правил с источниками (shared/happy-know.js, 21.12.2026)
-    if(kr&&!m.haiku&&!asked&&!HappyKnow.isQuestion(ORIG.trim(),true)&&!HappyKnowledge.topicAsk(ORIG.trim(),true)&&(EATEN||namesFood(ORIG)&&!asksIn(ORIG))) kr=knowDrop();   // «кофе после обеда мешает спать» — не чашка кофе в дневник (24.12.2026)
+    if(kr&&!m.haiku&&!asked&&!HappyKnow.isQuestion(ORIG.trim(),true)&&!HappyKnowledge.topicAsk(ORIG.trim(),true)&&(EATEN||namesFood(ORIG)&&!asksIn(ORIG))&&!habitAsk(m.heard||ORIG)) kr=knowDrop();   // «кофе после обеда мешает спать» — не чашка кофе в дневник (24.12.2026)
     /* «что ты умеешь», «куда записать вес» — справка о приложении. Есть и карточка базы — справка отвечает только на «как, где, куда сделать»:
        «что можно пить в окне голодания?» — не о настройке фастинга */
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped&&(!kr||HOWTO.test(ORIG))){ var hp1=appHelp(m.text); if(hp1){ var kf=m.haiku?'':fastKnow(ORIG.trim()); if(kf){ S.final=m.id; return kf } if(kr) knowDrop(); return hp1+(S.pend.length?askHTML(S):'') } }
     if(kr){ S.final=m.id; return kr }
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&!m.haiku&&habitAsk(m.heard||ORIG)&&!namesFood(ORIG)){ var hg=knowGap(chat,ORIG.trim(),m,true); if(hg!=null) return hg }   // «ем один раз в день, это нормально» — справки нет: «пока не знаю», а не продукт «день»
     var QLEAD=/^(сколько|почему|зачем|как|какой|какая|какие|чего|чем|можно ли|посоветуй|что лучше)(\s|$)/;   // такой вопрос разбирается ниже: о еде — «пока не знаю» или модель, не о еде — короткий отказ (23.12.2026)
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&!/\d/.test(bare)&&(m.haiku||!QLEAD.test(bare))){ var kg=knowGap(chat,ORIG.trim(),m); if(kg!=null) return kg }   // вопрос вне знаний правил: не запись; ответ модели или «пока не знаю» (Астамур 21.12.2026)
     /* Meal 34.52 · «рис вместо гречки», «да не, рис вместо гречки, гречки не было» — новое названо первым; если рис только что добавлен
