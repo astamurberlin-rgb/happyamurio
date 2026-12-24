@@ -9349,9 +9349,9 @@ var MealBot=(function(){
     if(w&&how.length){ var r2=parseText(w+' '+how.join(' ')).lines[0], id=r2&&(r2.fid||(r2.alts||[])[0]); if(id&&headOk(id,[w])) out.push(id) }
     return out.concat(ids.slice(0,2),alts).filter(function(x,i,a){ return FOODS[x]&&a.indexOf(x)===i }).slice(0,4);
   }
-  function garnish(id,food){
+  function garnish(id,food,of){
     var nn=foodNouns(food); if(!nn.length||!FOODS[id]) return false;
-    var ws=nrm(FOODS[id].n).split(/[^а-яa-z]+/).filter(Boolean), at=ws.findIndex(function(w,i){ return i&&/^(с|со|на|в|под)$/.test(w) }); if(at<0) return false;
+    var ws=nrm(FOODS[id].n).split(/[^а-яa-z]+/).filter(Boolean), at=ws.findIndex(function(w,i){ return i&&(/^(с|со|на|в|под)$/.test(w)||of&&w==='из') }); if(at<0) return false;
     function has(list){ return nn.some(function(q){ return list.some(function(w){ return sim(norm(q),norm(w))>=1.8 }) }) }
     return !has(ws.slice(0,at))&&has(ws.slice(at+1));
   }
@@ -9458,6 +9458,8 @@ var MealBot=(function(){
     /* блюдо каталога кухни (bls:Z…), уже записанное раньше и потому лежащее в списке: слово не в начале его названия — как у справочников,
        ищем дальше по базе. Иначе после «свадебного супа» «бульон с фрикадельками» находил свадебный суп (23.11.2026) */
     if(src==='BLS'&&/^bls:Z/.test(String(id))&&!f.mine&&!headOk(id,food)) return true;
+    /* так же любое записанное раньше блюдо, где сказанное — только его состав: после котлеты «жареная говядина» — сама говядина, а не «Котлета из говядины и свинины» и не соседи по справочнику */
+    if(src==='BLS'&&/^bls:/.test(String(id))&&!f.mine&&!headOk(id,food)&&garnish(id,food,true)) return true;
     if(src==='BLS'||src==='Мои'||f.mine) return false;      // свой короткий список и свои продукты — как раньше
     if(!headOk(id,food)||extraState(id,food)) return true;  // «говядина» → «Машкичири с говядиной», «хурма» → «Хурма сушёная»
     return /MEXT|USDA|KFCT|CIQUAL/.test(src);                      // большие справочники — после основной базы (Meal 33.9: и корейский KFCT — иначе один и тот же продукт находился то в нём, то в основной базе)
