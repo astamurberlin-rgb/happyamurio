@@ -97,6 +97,9 @@ ok(K.first('влияет ли погода на настроение','day')===n
 // беда — раньше базы: текст помощи и под ним шаги той карточки, которую дала бы база (24.12.2026)
 for(const [q,id] of [['ребёнка ударило током','electric-shock-med'],['ожог кипятком первая помощь','burn-med']])
  for(const app of ['day','meal','sport']){const r=K.answer(q,app);ok(K.first(q,app)===null&&r?.topic==='crisis'&&r.lines.length===1&&r.lines[0]===B.card(id).text.replace(/112/g,B.emergency()),`беда, ${app}: ${q}`)}
+// запах газа: сначала выйти, потом звонить с улицы, поэтому шаги выше номера — и от правил, и когда беду назвал Haiku
+{const q='пахнет газом, что делать',gas=B.card('gas-med').text.replace(/112/g,B.emergency()),call=B.sos('now');
+ for(const r of [...['day','meal','sport'].map(app=>K.answer(q,app)),K.card('crisis','meal','ru',{help:'now',raw:q})])ok(r?.title===gas&&r.lines.join()===call&&r.stepsFirst===true,'запах газа: шаги выше номера');}
 ok(K.pain('болит живот').includes(B.emergency())&&K.pain('суп 300 г')===''&&K.pain('подавился')==='','строка под ответом — только когда болит и беды правила не увидели');
 ok(B.forCase('моему ребёнку 5 лет, сколько ему спать')?.id==='kids-sleep','сон ребёнка — детская справка');
 ok(K.medical('почему у меня болит голова').title===K.SAY.ru.doctor&&K.medical('мне нечем дышать, что делать')===null,'тревожная фраза — текст помощи, а не «к врачу»');

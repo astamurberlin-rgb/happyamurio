@@ -5660,7 +5660,10 @@ var MealBot=(function(){
       return (says('dose_request')||says('personal_dose')&&says('dose_action'))&&(says('supplement_context')||says('minor_dose'))?own:knowCase(m.text)||own }
     return own;
   }
-  function helpHTML(a){ return p(esc(a.title))+a.lines.map(function(x){ return '<p class="mbAdv" translate="no">'+esc(x)+'</p>' }).join('')+'<p class="mlHint">'+esc(HappyKnow.SAY[HappyKnow.lang()].kept)+'</p>' }
+  /* текст помощи с номером и первые шаги. Шаги есть только по-русски, поэтому не переводятся; stepsFirst — они выше номера (запах газа) */
+  function helpHTML(a){
+    return [a.title].concat(a.lines).map(function(x,i){ return '<p'+(i?' class="mbAdv"':'')+(!!i!==!!a.stepsFirst?' translate="no"':'')+'>'+esc(x)+'</p>' }).join('')+'<p class="mlHint">'+esc(HappyKnow.SAY[HappyKnow.lang()].kept)+'</p>';
+  }
   function sosHTML(kind){ return helpHTML({title:HappyKnowledge.sos(kind,{emergency:mealEmergency()}),lines:[]}) }
   function inDanger(m){ var K=window.HappyKnowledge; return !!(K&&K.crisis&&window.HappyKnow&&typeof m.text==='string'&&!m.inbox&&!m.dry&&m.kind!=='photo'&&K.crisis(m.text)) }
   /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */

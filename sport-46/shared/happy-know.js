@@ -164,11 +164,16 @@ function fromBase(text,app,L,chat,links){
  log({app:app||null,q:String(text||'').slice(0,500),topic:out.topic,by:'rules',a:out.title});
  return out;
 }
+/* Помощь: текст с номером и под ним первые шаги. steps.first — шаги выше номера: при запахе газа сначала выходят, звонят уже с улицы (24.12.2026) */
+function helped(out,r){
+ var s=r.steps;out.title=s&&s.first?s.text:r.text;out.lines=s?[s.first?r.text:s.text]:[];if(s&&s.first)out.stepsFirst=true;
+ return out;
+}
 /* карточка базы → ответ, каким его рисует бот: заголовок, строки, источники */
 function shape(r,L){
  var parts=String(r.text).split('\n'),body=parts[0],m=/^(.+?[.!?])\s+(.+)$/.exec(body);
  var out={topic:'kb:'+r.id,title:m?m[1]:body,lines:(m?[m[2]]:[]).concat(parts.slice(1)),sources:r.kind==='source'?[]:(r.sources||[]).map(function(x){return {t:x.t,url:x.url}}),sourcesWord:SAY[L].sources};
- if(r.kind==='source'||r.kind==='crisis'||r.urgent){out.title=r.text;out.lines=r.steps?[r.steps.text]:[];}   // под текстом помощи — первые шаги
+ if(r.kind==='source'||r.kind==='crisis'||r.urgent)helped(out,r);
  return out;
 }
 /* Для чата с Haiku. sure — ответить сразу: тревожная фраза, «откуда это?» или вопрос из базы слово в слово. Остальное решает Haiku,
@@ -199,7 +204,7 @@ function crisisOf(text){var B=root.HappyKnowledge;return !!(B&&B.crisis&&B.crisi
 function answer(text,app,forced){
  /* «Не хочется жить», «подавился», «муж бьёт»: текст помощи по виду беды с номером экстренной службы по стране и, если о такой беде есть
     карточка первой помощи, её шаги — без модели и без записи в журнал вопросов (21.12.2026; виды и шаги — 24.12.2026). */
- if(crisisOf(text)){var c=root.HappyKnowledge.answer(text,{app:app||''});return {topic:'crisis',title:c.text,lines:c.steps?[c.steps.text]:[],sources:[],sourcesWord:SAY[lang(forced)].sources}}
+ if(crisisOf(text))return helped({topic:'crisis',sources:[],sourcesWord:SAY[lang(forced)].sources},root.HappyKnowledge.answer(text,{app:app||''}));
  /* вопрос записан в базе слово в слово — отвечает его карточка: темы выше узнают вопрос по паре слов и могут ответить о соседнем
     («улучшают ли тренировки сон?» — «Недосып и тренировка»). «Сколько спать» отвечает по-прежнему сама: это и есть её вопрос */
  var k=topicOf(text),B=root.HappyKnowledge,own=!!(B&&B.sure&&B.sure(text));
