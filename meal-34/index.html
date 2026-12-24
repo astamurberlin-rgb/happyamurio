@@ -6854,7 +6854,7 @@ function dropCost(t,o){
   if((DROPPABLE.test(t)&&!NOUNADJ.test(t))||(o&&o.drop&&o.drop[t])) return 1.5;
   return 2.5;
 }
-var QSTOP={}; 'без с со из в во на для и по к от до'.split(' ').forEach(function(w){ QSTOP[w]=1 });
+var QSTOP={}; 'без не ни с со из в во на для и по к от до'.split(' ').forEach(function(w){ QSTOP[w]=1 });
 var BLS_HEAD=/^(мясо|филе|ножки|грудка|бедро|окорок|фарш|печень)$/;
 function blsScoreTok(i,alts,partial){
   var W=BLS_W[i], best=0, first=false, fw=0, at=[], strong=false;
