@@ -501,12 +501,13 @@ Deno.serve(async (req) => {
   const model_commands = result && who === "trial" ? JSON.parse(JSON.stringify(result.commands ?? [])) : undefined;
   const guarded = result ? guard(result, b) : 0;
   let turn_id: number | null = null;
+  const alarm = result?.kind === "help";   // тревожная фраза: в журнал идёт только счёт, слова человека — нет, как в knowAnswer
   if (callerId) {   // журнал разговоров (30 дней): фраза, разбор, ответ; итог присылает копия отдельно
     try {
       turn_id = Number(await rpc("meal_haiku_log", { p: {
-        uid: callerId, via: b.via === "voice" ? "voice" : "chat", phrase: clean(b.text, MAX_TEXT), local_time: clean(b.now, 40),
-        pending: b.pending ? clean(b.pending, 300) : null, kind: result?.kind ?? "invalid", commands: result?.commands ?? [],
-        reply: result?.reply ?? text.slice(0, 500), guarded, cost_usd: Number(cost.toFixed(7)), ms, sent: message.slice(0, 6000),
+        uid: callerId, via: b.via === "voice" ? "voice" : "chat", phrase: alarm ? "(тревожная фраза)" : clean(b.text, MAX_TEXT), local_time: clean(b.now, 40),
+        pending: b.pending && !alarm ? clean(b.pending, 300) : null, kind: result?.kind ?? "invalid", commands: alarm ? [] : result?.commands ?? [],
+        reply: alarm ? "" : result?.reply ?? text.slice(0, 500), guarded, cost_usd: Number(cost.toFixed(7)), ms, sent: alarm ? "" : message.slice(0, 6000),
       } })) || null;
     } catch { turn_id = null; }
   }
