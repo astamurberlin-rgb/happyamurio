@@ -140,6 +140,8 @@ var MealBotLive=(function(){
     var l=left(w); if(l!==commas(n)) c=l;
     c=commas(rules(D.dishes,' '+traits(each(c,numbers))+' '));
     if(c===commas(t)) return s;
+    /* «у мамы сахар 14», «сахар перед сном 12» — так говорят о сахаре крови: фраза остаётся как есть, иначе в дневник легло бы 14 г сахара (24.12.2026) */
+    if(D.sugar_alone&&rx(D.sugar_alone[0]).test(c)&&rx(D.sugar_alone[1]).test(t)) return s;
     return /[а-яa-z]{2,}/.test(c)?c:s;
   }
 
