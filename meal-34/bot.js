@@ -7924,6 +7924,7 @@ var MealBot=(function(){
       if(!/(^|\s)(было|были|был|была|это|нет|ой)(\s|$)/.test(t)) return null;
       var dw=dayWords(t); if(!dw.shift) return null;
       if(hisFood(hisRest(dw.text,H))) return null;                                  // «вчера было 200 г гречки» — это еда
+      if(takeTimes(nrm(SP?SP.prepare(dw.text):dw.text),new Date()).hits.length) return null;   // «это было вчера в восемь» — и день, и время: moveLast
       to=hisIso(dw.shift); var mm=hisMeals(dw.text); tgt=mm.length?mm[0].k:null; list=hisLast(S); form='it';
       if(!list.length) return null;
     }
@@ -8623,6 +8624,12 @@ var MealBot=(function(){
     S.commits.splice(n,0,c);   // сказанное следом («…, а на ужин плов») отменяется раньше переноса
     return fresh?h+chips([['undo:'+c.id,'Отменить']]):h;
   }
+  /* Час без «утра» и «вечера» при переносе — по приёму записи; сегодня — уже прошедший: «омлет» в 19:30, следом «в 10» — 10:00, а не 22:00 (24.12.2026).
+     Полчаса вперёд — округлил: «в 8» в 19:30 остаётся ужином. Приём назван («на ужин в 9») — как сказано */
+  function movedHour(hit,said,sec,date){
+    var h=hit.amb?byMeal(hit.amb,said||sec):null, t=h!=null?pad2(h)+hit.t.slice(2):hit.t;
+    return hit.amb&&!said&&date===todayISO()&&+t.slice(0,2)>12&&mins(t)>mins(nowHM())+30?pad2(+t.slice(0,2)-12)+t.slice(2):t;
+  }
   /* «нет, на завтрак», «нет, в 9 утра» — переносим всё, что записано последним сообщением */
   function moveLast(S,rest){
     function alive(a){ return day(a.date).items.indexOf(a.item)>=0 }
@@ -8634,7 +8641,7 @@ var MealBot=(function(){
     var SW=secWords(), mk=null; restT.split(/\s+/).forEach(function(w){ var n=norm(w); if(n.length>2) Object.keys(SW).forEach(function(k){ if(isSecWord(n,k)) mk=SW[k] }) });
     var hitT=tt.hits[0]||null; if(!mk&&!hitT) return null;
     if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
-    var nt=null, guess=null; if(hitT){ nt=hitT.t; if(hitT.amb){ var hr=byMeal(hitT.amb,mk||c.add[0].item.sec); if(hr!=null) nt=pad2(hr)+hitT.t.slice(2) } }
+    var guess=null, nt=hitT?movedHour(hitT,mk,c.add[0].item.sec,tt.dayShift?'':c.add[0].date):null;
     /* Meal 34.72 (Астамур 08.12.2026): ночью, до 05:00, «перенеси в ужин» — во вчерашний ужин, как «на ужин…» ночью */
     if(mk&&!nt&&ORDK.indexOf(mk)>=0&&c.add.every(function(a){ return a.date===todayISO()&&a.item.t&&mins(a.item.t)<300 })){
       var yd0=new Date(todayISO()+'T12:00:00'); yd0.setDate(yd0.getDate()-1); var yd=isoOf(yd0), yt=mealTime(yd,mk,null);
@@ -8643,6 +8650,9 @@ var MealBot=(function(){
       touch();
       return p('Перенёс: '+esc(whenText(c.add[0].en)))+'<div class="mlRows">'+c.add.filter(function(a){ return !a.hide }).map(function(a){ return row(a.line,true) }).join('')+'</div>'+(yt?timeNote(yt):'');
     }
+    /* «это было вчера в восемь» — и день, и время: раньше переносилось что-то одно (24.12.2026). «Вчера в два ночи» — ночь после вчерашнего дня: дата сегодняшняя, как и была */
+    if(nt&&tt.dayShift&&!(tt.dayShift===-1&&nt<'05:00')){ var toDay=new Date(curDate+'T12:00:00'); toDay.setDate(toDay.getDate()+tt.dayShift); toDay=isoOf(toDay);
+      c.add.forEach(function(a){ if(a.date===toDay) return; var e=day(a.date); e.items=e.items.filter(function(x){ return x!==a.item }); a.date=toDay; a.en.date=toDay; day(toDay).items.push(a.item) }) }
     c.add.forEach(function(a){
       if(nt){ a.item.t=nt; a.item.tm=1; a.en.t=nt; a.en.tm=true; a.en.approx=hitT.approx }
       if(mk){ if(!nt){ var mt=movedTime(a.date,mk,a.item.t,c.add.map(function(z){ return z.item })); if(mt.set){ a.item.t=mt.t; delete a.item.tm; a.en.t=mt.t; a.en.tm=false; a.en.approx=false; guess=mt.t } }
@@ -8673,7 +8683,7 @@ var MealBot=(function(){
       if(many&&many.length>1){ var found=[], miss=[]; many.forEach(function(z){ var y=findItem(z); if(y&&found.indexOf(y)<0) found.push(y); else if(!y) miss.push(z) });
         if(found.length){
           if(writeGuard()){ out+=p('Чтобы менять записи, войди в аккаунт.'); did=true; return }
-          var nt2=null; if(hitT){ nt2=hitT.t; if(hitT.amb){ var hr2=byMeal(hitT.amb,mi.mk||found[0].sec); if(hr2!=null) nt2=pad2(hr2)+hitT.t.slice(2) } }
+          var nt2=hitT?movedHour(hitT,mi.mk,found[0].sec,cd()):null;
           var g2=null, mt2=mi.mk&&!nt2?movedTime(cd(),mi.mk,found[0].t,found):null;
           found.forEach(function(y){ if(nt2){ y.t=nt2; y.tm=1 } if(mi.mk){ if(mt2&&mt2.set){ y.t=mt2.t; delete y.tm; g2=mt2.t } y.sec=mi.mk } else { var k0=y.sec; y.sec='__'; y.sec=secFor(cd(),nt2,kcalOf(found))||k0 } });
           touch(); did=true;
@@ -8683,7 +8693,7 @@ var MealBot=(function(){
       }
       if(!x){ later.push(c); return }
       if(writeGuard()){ out+=p('Чтобы менять записи, войди в аккаунт.'); did=true; return }
-      var nt=null; if(hitT){ nt=hitT.t; if(hitT.amb){ var hr=byMeal(hitT.amb,mi.mk||x.sec); if(hr!=null) nt=pad2(hr)+hitT.t.slice(2) } }
+      var nt=hitT?movedHour(hitT,mi.mk,x.sec,cd()):null;
       if(nt){ x.t=nt; x.tm=1 }
       var g1=null;
       if(mi.mk){ if(!nt){ var mt=movedTime(cd(),mi.mk,x.t,[x]); if(mt.set){ x.t=mt.t; delete x.tm; g1=mt.t } } x.sec=mi.mk } else { var keep=x.sec; x.sec='__'; x.sec=secFor(cd(),nt,kcalOf([x]))||keep }
@@ -8886,6 +8896,9 @@ var MealBot=(function(){
     /* время и день: «завтрак сегодня был в одиннадцать», «ой, это было вчера в два ночи», «десять минут назад, нет, пять минут назад» */
     if((mm=/^\s*(?:ой\s+)?(?:(?:завтрак|обед|ужин|перекус|полдник)\s+(?:сегодня\s+)?был\S*|(?:это|он|она|оно)?\s*был[аио]?)\s+((?:вчера|позавчера|сегодня|в\s|до\s|около\s|\d).*)$/.exec(t))) return correct(S,mm[1]);
     if((mm=/^\s*\d+\s+минут\S*\s+назад\s+нет\s+(\d+\s+минут\S*\s+назад)\s*$/.exec(t))) return correct(S,mm[1]);
+    /* «омлет», следом «в 7:30» — время той же записи, пока она свежая (24.12.2026) */
+    var fresh=S.commits.filter(function(c){ return c.add&&c.add.indexOf(ad)>=0 })[0], tOnly=LIVE&&fresh&&fresh.at&&Date.now()-fresh.at<LIVE.soon&&takeTimes(t,new Date());
+    if(tOnly&&tOnly.hits.length===1&&!/(?:^|\s)(?:и|тоже|также|еще|ещё|потом|затем|снова|опять|плюс)(?=\s)/.test(t)&&!tokensOf(tOnly.text.replace(FILL,' ')).length&&!/\d/.test(tOnly.text)) return correct(S,t);
     /* «первый был 28 г, второй 31» — общий вес штук */
     if((mm=/^\s*(?:перв\S*)\s+(?:был\S*\s+)?(\d+(?:,\d+)?)\s*(?:г|гр|грам\S*)?\s+(?:а\s+)?(?:втор\S*)\s+(?:был\S*\s+)?(\d+(?:,\d+)?)\s*(?:г|гр|грам\S*)?\s*$/.exec(t))){ var sg=+mm[1].replace(',','.')+ +mm[2].replace(',','.'); return setG(sg) }
     /* «тоже 125 г, каждое взвешивала отдельно» — вес последней записи */

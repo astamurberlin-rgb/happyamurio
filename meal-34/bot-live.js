@@ -155,9 +155,11 @@ var MealBotLive=(function(){
      Из придаточного остаётся время, если другого не названо, и съеденное («после того как поел суп, выпил чай»). food — есть ли в словах еда */
   function moment(text,numbers,food){
     var D=data(), K=D&&D.moment; if(!K||typeof text!=='string'||/\?/.test(text)) return text;
+    var bed=rx(K.skip).test(' '+commas(nrm(text))+' ')?text:text.replace(/(^|\s)за (?:(?:[а-яё]+|\d+) )?(?:минут[ыу]?|час(?:а|ов)?|полчаса) до сна(?=[\s,.;!?]|$)/gi,'$1перед сном'); if(bed!==text) return moment(bed,numbers,food);   // «кефир за полчаса до сна»: раньше в название шло «кефир за полчаса»
     var t=' '+commas(nrm(text))+' ', first=t, any=rx(K.any), eat=rx(K.eat), m, n;
     if(!any.test(t)||rx(K.skip).test(t.replace(/ т(?:ого|ем)[ ,]+как /g,' '))) return text;
     t=hourWords(t); if(numbers) t=' '+commas(nrm(numbers(t)))+' ';
+    var same=commas(t);                                                                        // ничего не убрано — фраза как была: «добавь кофе в девять ноль пять»
     for(n=0;n<3&&(m=rx(K.join).exec(t));n++){
       var before=t.slice(0,m.index).trim(), rest=t.slice(m.index+m[0].length).trim(), e=rest.search(/[.;!]/), tail='', body, x;
       if(e>=0){ tail=rest.slice(e); rest=rest.slice(0,e).trim() }
@@ -178,7 +180,7 @@ var MealBotLive=(function(){
       t=' '+(lead?[main,clock,rest.replace(/^[\s,]+/,'')]:[main,clock]).filter(Boolean).join(' ')+(lead?'':rest)+tail+' ';
     }
     var cut=t.replace(rx(K.noun,'g'),'$1'); if(cut!==t&&food(cut)) t=cut;
-    t=commas(t); return t===commas(first)||!/[а-яa-z]{2,}/.test(t)?text:t;
+    t=commas(t); return t===commas(first)||t===same||!/[а-яa-z]{2,}/.test(t)?text:t;
   }
   /* «через полчаса после того как проснулся в 10» — в 10:30; «за час до того как лёг в 11 вечера» — в 10 вечера */
   function shift(clock,off,back){
@@ -859,7 +861,8 @@ var MealBotLive=(function(){
         /* «большая тарелка» — как кнопка «Больше»: бот записал одну обычную */
         if(dish&&(m=is('big',flat1))&&(!m[1]||m[1].slice(0,3)===lastIt.u.slice(0,3))){ var bm=A.press('more'); if(bm) return {html:bm} }
         if(dish&&(m=is('small',flat1))) return {text:'нет, '+m[1]+' '+lastIt.u};
-        if((m=is('portion',said))) return {text:'нет, '+m[1]};
+        /* «омлет», следом «около восьми» — время, а «8» — неясно что: не восемь порций (1200 г) */
+        if((m=is('portion',said))&&!/^(?:(?:это|был[аио]?|где-то|примерно) )*около (?:[1-9]|1[0-2])$/.test(said)&&!(dish&&/^(?:[5-9]|1\d)$/.test(m[1]))) return {text:'нет, '+m[1]};
         if((m=is('portion2',said))){ var bm2=dish&&/^больш/.test(m[2])&&A.press('more'); return bm2?{html:bm2}:{text:'нет, '+m[2]+' '+m[1]} }
         if((m=is('less_more'))){ var lm=A.press(/меньш/.test(flat)?'less':'more'); if(lm) return {html:lm} }
       }
