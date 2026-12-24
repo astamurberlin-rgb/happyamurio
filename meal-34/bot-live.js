@@ -46,6 +46,10 @@ var MealBotLive=(function(){
     var D=data(), bits=t.split(/(\s*,\s*)/), out=[bits[0]], adj=rx(D.trait), any=rx(D.adj), noun=rx(D.trait_noun), notAdj=rx(D.adj_noun);
     for(var i=1;i<bits.length;i+=2){
       var c=(bits[i+1]||'').trim(), prev=out[out.length-1].trim(), ws=c.split(/\s+/), pw=prev.split(/\s+/), own=false;
+      if(prev&&rx(D.tasty).test(c)) continue;   // «хлеб, чёрный, вкусный, 80 г» — вкусный не продукт
+      /* «творог 150 г, обезжиренный», «яблоко 150 г, зелёное»: вид назван после веса — тот же продукт, а не ещё стакан кефира и чашка чая (24.12.2026) */
+      var af=ws.length===1&&any.test(c)&&!rx(D.trait_state).test(c)&&!rx(D.trait_other).test(c)&&/^(.*?([а-я]{3,}))( \d+(?:[.,]\d+)? ?(?:г|гр|грам+[а-я]*|мл))$/.exec(prev);
+      if(af&&!any.test(af[2])&&(/^(?:кофе|какао)$/.test(af[2])?/[ыио]й$|ое$/.test(c):/ой$/.test(c)?agrees('ый',af[2]):agrees(c,af[2]))&&(!rx(D.trait_bread).test(c)||rx(D.trait_bread_for).test(af[2]))){ out[out.length-1]=af[1]+' '+c+af[3]; continue }
       if(prev&&ws.length===1&&D.trait_state&&rx(D.trait_state).test(c)&&rx(D.trait_after).test(out.slice(-3).join('').trim())) own=true;   // «говядина 160 г, сырая» — та же говядина, а не говядина и зелень
       else if(prev&&/[а-я]{3,}$/.test(prev)&&ws.length<=4&&!notAdj.test(pw[pw.length-1])){
         own=ws.some(function(w){ return adj.test(w) })&&ws.every(function(w){ return adj.test(w)||/^(?:и|не|очень|чуть|немного)$/.test(w) })&&
