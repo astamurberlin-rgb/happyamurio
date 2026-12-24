@@ -1,4 +1,4 @@
-// meal-bot-model · Бот Meal, этап 2: фраза + сводка дня → список команд (по умолчанию Claude Haiku, без размышлений).
+// meal-bot-model · Бот Meal, этап 2: фраза + сводка дня → список команд (по умолчанию Claude Haiku с минимальным размышлением).
 // Модель для разбора фраз выбирает секрет функции BOT_MODEL (переходник models.ts, 21.12.2026): haiku, luna, deepseek,
 // gemini-lite; пусто — haiku. Ключ каждой фирмы — только в её секрете функции. Потолок ответа и предел фразы задаёт сервер.
 // Проба 05.12.2026: в приложение не подключена. Вызывать может только владелец шортката «Еда» (вход в аккаунт)
@@ -19,7 +19,7 @@ import { SCHEMA, SYSTEM } from "./prompt.ts";
 import { askModel, costUsd, MODELS, pickModel } from "./models.ts";
 
 const WEB_MODEL = MODELS.haiku; // поиск по нашему списку сайтов — только у Claude
-const MAX_TOKENS = 1200;
+const MAX_TOKENS = 4000; // вместе с размышлением: с прежними 1200 ответ мог бы оборваться
 const MAX_TEXT = 600;
 const MAX_RECORDS = 60;
 const MAX_WORDS = 40;
