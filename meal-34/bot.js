@@ -801,6 +801,8 @@ var MealBot=(function(){
     var carry=null, carryOther=false, carryBuy=false, lastOtherFood='', wantFood=false;
     function qtyOf(txt){ return txt.split(' ').filter(function(w){ var k=kindOf(w); return k==='N'||k==='U' }).join(' ') }
     function foodOf(txt){ return txt.split(' ').filter(function(w){ var k=kindOf(w); return k!=='N'&&k!=='U' }).join(' ') }
+    /* вес после «с кетчупом», «со сметаной» меньше 50 г — это вес добавки: сосисок сколько сказано, столько и есть (24.12.2026) */
+    function addOwn(txt,w){ var m=/^(.+?)\sсо?\s/.exec(txt), g=/(\d+(?:,\d+)?)\s*(?:г|гр|грам+[а-я]*|мл)$/.exec(w); return !!m&&!!g&&parseFloat(g[1].replace(',','.'))<50&&!!qtyOf(m[1])&&topped(txt) }
     /* «купил булку и сразу съел» — купленное потом съедено: глагол без еды после покупки относится к ней (экзамен 13.12.2026) */
     cs.forEach(function(c,i){ var pv=cs[i-1]; if(i&&(c.own||/(^|\s)(съел\S*|выпил\S*|скушал\S*)(?=\s|$)/.test(' '+c.raw+' '))&&!c.neg&&pv&&!pv.neg&&BOUGHT.test(' '+pv.text+' ')&&!/\d/.test(c.text)&&!tokensOf(c.text.replace(/(^|\s)(сразу|потом|тут|же|там|все|целиком|его|ее|их)(?=\s|$)/g,' ')).length){
       pv.text=(' '+pv.text+' ').replace(/(^|\s)(?:в|из)\s+(?:магазин|холодильник|морозилк)\S*/g,' ').replace(BOUGHT,' ').replace(/\s+/g,' ').trim(); pv.own=true; c.skip=true } });
@@ -860,8 +862,8 @@ var MealBot=(function(){
         if(last&&c.hasNum&&!last.hasNum){ last.text+=' '+c.text; last.hasNum=true; last.range=last.range||c.range; if(c.approx) last.approx=true; if(c.fac) last.fac=c.fac; return }   // «борщ, две тарелки»
         /* Meal 33.9: «полвилка капусты, после очистки 400 г» — названный вес заменяет долю и штуки, а не складывается с ними */
         if(SP&&last&&c.hasNum&&last.hasNum&&new RegExp('\\d\\s*'+VOL+'(?=\\s)').test(' '+c.text+' ')&&!new RegExp('\\d\\s*'+VOL+'(?=\\s)').test(' '+last.text+' ')){
-          /* «два бутерброда с колбасой 30 г»: бутербродов по-прежнему два, 30 г — колбаса */
-          last.text=(/^\d+\s.*\sсо?\s/.test(last.text)&&BREADHEAD.test(tokensOf(last.text)[0]||'')?last.text:foodOf(last.text))+' '+c.text; last.fac=null; return }
+          /* «два бутерброда с колбасой 30 г», «три яйца с майонезом 10 г»: бутербродов по-прежнему два, яиц три, а граммы — колбасы и майонеза */
+          last.text=(/^\d+\s.*\sсо?\s/.test(last.text)&&BREADHEAD.test(tokensOf(last.text)[0]||'')||addOwn(last.text,c.text)?last.text:foodOf(last.text))+' '+c.text; last.fac=null; return }
         /* «на обед 2 помидора 124 г» — кусок «на обед 2»: приём пищи остаётся приёмом, число ждёт еду, как раньше (аудит Codex A1, тема 3, 29.11.2026) */
         if(c.hasNum&&hasMeal(c.text)){ var mc={}, nq=qtyOf(c.text); for(var mk0 in c) mc[mk0]=c[mk0];
           mc.text=c.text.split(' ').filter(function(w){ var k=kindOf(w); return k!=='N'&&k!=='U' }).join(' '); mc.hasNum=false; mc.mealOnly=true; merged.push(mc);
@@ -1156,6 +1158,12 @@ var MealBot=(function(){
     cp.lines.forEach(function(l,i){ var g=i===cp.lines.length-1?Math.max(1,Math.round(left)):Math.max(1,Math.round(l.g*k)); left-=g; l.q=g; l.u='г'; l.g=gramsFor(l.fid||l.alts[0],g,'г'); if(l.ask==='pick') l.explicit=true; l.approx=true });   // Meal 33.13: последняя часть добирает остаток
   }
   /* после «с» — масло, сметана, соус и другая добавка, а не часть блюда */
+  /* «рис 200 г», следом «с маслом 10 г»: добавка с весом — своя запись. Без веса («с маслом») и к тому, где она уже есть («кофе с молоком», потом «с молоком 30 мл»), — уточнение прежней (24.12.2026) */
+  function addAfter(S,t){
+    var m=/^(\s*(?:(?:и|а|еще|плюс)\s+)*)со?\s+(?=(сахар|сол|молок|сливк|масл|майонез|соус|жир|лук)[а-я]*\s+\d+(?:,\d+)?\s*(?:г|гр|грам+[а-я]*|мл|миллилитр[а-я]*|ст|ч|ложк[а-я]*|ложек|ложечк[а-я]*|чайн[а-я]*|столов[а-я]*|стакан[а-я]*|щепот[а-я]*|кап[а-я]*)(?=[\s,.;!?]|$))/.exec(t), la=m&&lastAdd(S);
+    return m&&!(la&&norm((FOODS[la.item.fid]||{}).n||'').indexOf(m[2])>=0)?SP.prepare(m[1]+t.slice(m[0].length)):t }
+  /* «сосиски с кетчупом», «блины со сметаной» — блюдо и добавка к нему; «печенье с шоколадом», «пирог с маслом» — такое печенье и такой пирог */
+  function topped(src){ var kh=tokensOf(String(src).split(/\sсо?\s/)[0]).filter(function(w){ return KINDHEAD.test(w) })[0]; return (toppings(src)||/\sсо?\s+(?:молок|сливк|лимон|сироп)/.test(src))&&(!kh||TOPHEAD.test(kh)) }
   function toppings(src){ return String(src).split(/\s(?:с|со)\s/).slice(1).some(function(x){ return tokensOf(x).some(function(w){ return TOPPING.test(w) }) }) }
   /* ── блюдо «А с Б» ──
      Есть такое блюдо в базе или у человека — берётся оно. Нет — части по отдельности обычными порциями; бот предлагает, человек подтверждает или называет свои граммы,
@@ -1526,6 +1534,8 @@ var MealBot=(function(){
   var TOPHEAD=/^(суп|борщ|щи$|солянк|окрошк|ух[аиу]$|салат|запеканк|рагу|плов|вареник|пельмен|мант|хинкал|голубц|блин)/, TOPPING=/^(сметан|майонез|кетчуп|горчиц|хрен|аджик|соус|масл|мед|мёд|варень|джем|сгущ|хлеб|сахар|зелень|укроп|петрушк|сало|салом|чеснок|икр)/;
   var KINDHEAD=/^(торт|суп|борщ|щи$|солянк|окрошк|ух[аиу]$|салат|пирог|пирож|пицц|булочк|булк|запеканк|рагу|плов|вареник|пельмен|мант|хинкал|голубц|чебурек|беляш|шаурм|хачапур|лазань|ролл|суши|рулет|сырок|сырк|блин|слойк|круассан|пончик|кекс|маффин|эклер|вафл|трубочк|печень|пряник|конфет|шоколад|морожен|ватрушк|самс)/;
   var BREADHEAD=/^(бутерброд|сэндвич|сендвич|тост)/;
+  /* меньше 50 г этого не бывает: «чай с сахаром 10 г», «рис с маслом 10 г» — вес сахара и масла. «Сало с чесноком 20 г», «чипсы со сметаной 30 г» — вес всего */
+  var BIGHEAD=/^(?:ча[йяюе]$|чаем$|кофе$|какао$|цикори|капучино|латте$|американо|рис|греч|каш|овсянк|перлов|булгур|кускус|киноа|макарон|спагетти|лапш|вермишел|картош|картоф|пюре|творог|омлет|сосиск|сардел|котлет)/;
   var ADJ=/^.{3,}(ый|ий|ая|яя|ое|ее|ые|ие|ого|его|ую|юю|ым|им|ых|их|ыми|ими)$/;
   var ADJF=/^.{2,}(н|ск|ов|ев|ян|чат|ист|лив|ч|ж|ш|щ)(ой|ей)$/;
   /* блюдо «А с Б» есть в базе: в названии А стоит до «с», Б — после, и сверх сказанного не больше одного существительного
@@ -1704,12 +1714,13 @@ var MealBot=(function(){
     var lead=txt.match(/^(\d+(?:,\d+)?)\s*(?:г|гр|грам+[а-я]*|мл)\s/), trail=txt.match(/\s(\d+(?:,\d+)?)\s*(?:г|гр|грам+[а-я]*|мл)$/),
         cnt=!lead&&txt.match(/^(\d+(?:,\d+)?)\s+(?:порци[а-я]*\s+|тарелк[а-я]*\s+|штук[а-я]*\s+)?(?=[а-я])/), num=function(x){ return parseFloat(String(x).replace(',','.')) };
     if(cnt&&unitOf(norm(txt.split(' ')[1]||''))&&!/^(порци|тарелк|штук)/.test(txt.split(' ')[1])) cnt=null;
-    var ps=(' '+txt+' ').split(new RegExp(SEPW.source,'g')).map(function(x){ return x.trim() }), whole=!lead&&!cnt&&ps.length>1&&wholeMeasure(ps[0],ps[ps.length-1]), wn=whole&&/^\d/.test(whole[1])?num(whole[1]):0;
+    var ps=(' '+txt+' ').split(new RegExp(SEPW.source,'g')).map(function(x){ return x.trim() }), whole=!lead&&!cnt&&ps.length>1&&wholeMeasure(ps[0],ps[ps.length-1]), wn=whole&&/^\d/.test(whole[1])?num(whole[1]):0,
+        hn=/\s(\d+(?:,\d+)?)\s*(?:шт|штук[а-я]*)$/.exec(ps[0]), addG=ps.length>1&&!!trail&&num(trail[1])<50&&topped(txt);   // «сосиски 2 шт с горчицей 10 г», «чай с сахаром 10 г»: 10 г — вес добавки, а не всего блюда
     /* 1. человек уже записывал это блюдо по частям — так же, без вопроса */
     var meal0=null; try{ meal0=parseText(txt).meal||null }catch(e){}
-    cp.n=cnt?num(cnt[1]):wn||1;
+    cp.n=cnt?num(cnt[1]):wn||(hn?num(hn[1]):1);
     var mo=memOf(key), mem=mo&&mo.parts;
-    if(wn&&mem&&mem[0]&&FRESH!==key&&mem[0].u!==unitOf(norm(whole[1].split(' ')[1]))) mem=null;   // запомнена порция, а сейчас названы штуки: считаем заново
+    if(mem&&FRESH!==key&&(addG||wn&&mem[0]&&mem[0].u!==unitOf(norm(whole[1].split(' ')[1])))) mem=null;   // запомнена порция, а сейчас названы штуки или вес добавки: считаем заново
     if(mem&&mem.length&&mem.every(function(x){ return FOODS[x.fid] })){
       /* запомнено для двух котлет, сказано про три — в полтора раза больше */
       var sum=mem.reduce(function(t,x){ return t+(x.g||0) },0), k=FRESH===key?1:trail&&sum?num(trail[1])/sum:cp.n/(mo.n||1);
@@ -1741,10 +1752,11 @@ var MealBot=(function(){
     ids=withVariants(ids).filter(function(x,i,a){ return x&&FOODS[x]&&a.indexOf(x)===i&&(!c.wo||woOk(x,c.wo)) });
     var bread=head.some(function(w){ return BREADHEAD.test(w) }), toast=bread&&!head.some(function(w){ return /^(бутерброд|сэндвич|сендвич)/.test(w) });
     var tailW=tokensOf(tw).filter(function(w){ return head.indexOf(w)<0 }), dsh=toast?null:ids.filter(function(id){ return dishOk(id,head,tailW,!!kh) })[0];   // «тост с сыром» — тост и сыр, а не «тост со спаржей и ветчиной»
-    if(dsh){ c.dishId=dsh; return null }
+    if(dsh&&!(addG&&(cnt||hn||BIGHEAD.test(h0)))){ c.dishId=dsh; return null } cp.own=!!dsh;   // «2 сосиски с горчицей 10 г»: две сосиски и 10 г горчицы, а не 10 г «Сосисок с горчицей»
+    if(/^кофе$/.test(h0)&&ps.slice(1).every(function(x){ return /^(?:молок|сливк)/.test(x) })) ps[0]=ps[0].replace(/кофе$/,'кофе чёрный');   // «кофе со сливками 20 мл» — сливки в чёрный кофе, а не в кофе с молоком
     if(whole){ ps[ps.length-1]=ps[ps.length-1].slice(0,whole.index).trim(); if(bread) cnt=wn?whole:null; else ps[0]+=' '+whole[1] }
     if(bread) ps[0]=toast?(cnt?String(Math.round(25*num(cnt[1]))):'25')+' г тост':(cnt?String(Math.round(50*num(cnt[1]))):'50')+' г хлеб';   // бутерброд — 50 г хлеба и то, что на нём; тост — поджаренный ломтик 25 г
-    if(SP.partAs) ps=ps.map(function(x,i){ return i?SP.partAs(x):x });
+    if(SP.partAs) ps=ps.map(function(x,i){ return i?addG?SP.prepare(SP.partAs(x)).trim():SP.partAs(x):x });   // «сахаром 10 г» — обычный сахар, а не ванильный
     /* «борщ со сметаной тарелка» — тарелка борща, а не тарелка сметаны: мера блюда без граммов — к самому блюду, добавка — своей обычной мерой (22.11.2026) */
     var dm=ps[ps.length-1].match(/\s((?:\d+(?:,\d+)?\s+)?(?:тарелк|порци|миск|пиал|половник)[а-я]*)$/);
     if(dm&&!bread&&!/\d/.test(ps[0])&&tokensOf(ps[ps.length-1].slice(0,dm.index)).length){ ps[0]+=' '+dm[1]; ps[ps.length-1]=ps[ps.length-1].slice(0,dm.index).trim() }
@@ -6668,6 +6680,7 @@ var MealBot=(function(){
       }
     }
     if(SP&&m.kind!=='photo'&&!prepped){ raw=SP.prepare(vsegoFix(raw));
+      if(!NEST&&!m.inbox&&!S.ask&&!S.offer&&!S.pend.length) raw=addAfter(S,raw);
       /* «ребёнок съел…» — ел не владелец дневника; «мне», «себе», «я» — пометка «это моё» (ставится здесь, пока слова не убраны как пустые) */
       raw=(' '+raw+' ').replace(/(^|\s)(ребенок|дети|малыш|сын|сынок|дочь|дочка|муж|жена|мама|папа|бабушка|дедушка|брат|сестра|гости|гость|друг|подруга|кот|кошка|собака|пес)\s+(?:не\s+)?⊙/g,'$1$2 ')
         .replace(/(^|\s)(мне|себе|сам|сама|у меня)(?=\s)/g,'$1⊙').replace(/\s+/g,' ').trim(); }
@@ -7032,7 +7045,7 @@ var MealBot=(function(){
         if(!cpAsk){ var cpSaid=cp0.lines.map(function(l){ return esc(String(foodName(l)).split(/,\s|\(|—/)[0].trim().toLowerCase())+' '+fmt(l.g)+' г' }).join(' и ');
           var cpO=S.offer, cpH=handle(chat,S,{kind:'text',text:'да'}), cpLc=S.commits.filter(function(c){ return !c.undone }).pop();
           if(cpLc&&!S.offer) S.cpLast={commit:cpLc,offer:cpO};
-          return typeof cpH==='string'?p((cp0.named?esc(cp0.name)+' в базе нет':'Одним блюдом этого в базе нет')+', поэтому по отдельности: '+cpSaid+'.')+cpH:cpH }
+          return typeof cpH==='string'&&!cp0.own?p((cp0.named?esc(cp0.name)+' в базе нет':'Одним блюдом этого в базе нет')+', поэтому по отдельности: '+cpSaid+'.')+cpH:cpH }
         return p((cp0.named?esc(cp0.name)+' в базе нет. Предлагаю':'Одним блюдом этого в базе нет — предлагаю')+' записать по отдельности: '+
             cp0.lines.map(function(l){ return esc(String(foodName(l)).split(/,\s|\(|—/)[0].trim().toLowerCase())+' '+fmt(l.g)+' г' }).join(' и ')+'.')+
           p(S.offer.alt?'Записать так? Или '+fmt(cp0.alt.g)+' г — это всё блюдо? Можно сказать и свои граммы.':'Записать так? Или скажи свои граммы.')+(restN?'<p class="mlHint">Остальное из сообщения запишу вместе с этим.</p>':'')+chips([['offer:1','Записать так']].concat(S.offer.alt?[['offer:2',fmt(cp0.alt.g)+' г на всё блюдо']]:[]));
