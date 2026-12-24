@@ -284,7 +284,8 @@
   }catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
   if(action.kind==='s2_removeSet'&&!action.exerciseId&&action.index>0&&(state.active?.exercises[lastIndex]?.sets||[]).filter(s=>s.done).length>=action.index)action={kind:'remove',target:'last',index:action.index-1};   // «убери первый подход» — то же, что «удали первый»
   // беда (вред себе, насилие, признаки инсульта, кровь не останавливается) — раньше любых подходов и вопросов: общий текст помощи с номером
-  if(action.kind!=='health'){const help=helpText(text);if(help){bubble(help);return;}}
+  // задыхается после орехов, отравление, упавший сахар, лишние таблетки, перекошенное лицо — тоже он, а не «остановись и отдохни» (карта ситуаций 219)
+  if(action.kind!=='health'||window.HappyKnowledge?.acute?.(text)||new RegExp(window.HappySportSpeechData.intents.notStrain).test(text.toLowerCase())){const help=helpText(text);if(help){bubble(help);return;}}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
   if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague||ctx.pending.field==='either'))ctx.pending=pending=null;
   asked=BOT.LOOKS.has(action.kind)?{text,action}:['refuse','offer','ask'].includes(action.kind)&&asked&&!asked.late?{...asked,late:true}:null;   // «а в пятницу?», «а присед?» — только сразу после вопроса (bot/commands-s15.js)
@@ -295,6 +296,7 @@
   if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(action.query||text,action.kind!=='help',action.question))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js); query — тот же вопрос словами базы (bot/commands-s15.js)
   // «сколько отдыхать?», когда перерыв не идёт, — вопрос о паузе между подходами, а не об остатке перерыва
   if(action.kind==='s10_status'&&action.what==='rest'&&!/остал|ещ[её]/i.test(text)&&!(state.active?.countdown?.kind==='rest'&&!state.active.countdown.finished)&&know('сколько отдыхать между подходами',false))return;
+  if(action.eaten&&/\?|(?:^|[,.;!]\s*|\s)(?:что|чем|как|можно|нужно|надо ли|сколько|почему|когда|опасно|вредно)(?=\s|$)/i.test(text)&&know(text,true,true))return;   // «съел хлеб с плесенью, что будет» — вопрос, а не «здесь только тренировки»
   if(action.kind==='s9_source'&&!action.exerciseId&&know(text,false))return;   // «дай источник» сразу после справки — источники этой справки, а не вопрос об упражнении
   answer(action,ctx);
  }

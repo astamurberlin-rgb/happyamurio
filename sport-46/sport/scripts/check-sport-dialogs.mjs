@@ -323,6 +323,39 @@ const CASES=[
  [['жим 60 на 10','20 декабря жим 80 на 8'],'barbell-bench-press 60/10/-/-','s12_past'],
  [['в пятницу жал 80 на 8, в субботу присед 100 на 5'],'','s15_both'],
  [['20 декабря жим 80 на 8, 21 декабря присед 100 на 5'],'','s15_both'],
+ // названные дни, план рядом с сделанным, «не сделал», чужой подход, который оказался своим (24.12.2026)
+ [['жим 80 на 8','позавчера жал 70 на 10, вчера 75 на 8, сегодня 85 на 5'],'barbell-bench-press 80/8/-/- 85/5/-/-','s15_both'],
+ [['жим 80 на 8','сегодня 85 на 5, вчера 80 на 8'],'barbell-bench-press 80/8/-/- 85/5/-/-','s15_both'],
+ [['вчера планка минута, сегодня полторы минуты'],'forearm-plank -/-/90/-','s15_both'],
+ [['вчера жим лёжа 80 на 8, сегодня присед 100 на 5'],'barbell-back-squat 100/5/-/-','s15_both'],
+ [['вчера жим 80 на 8, а сегодня 85 на 6'],'barbell-bench-press 85/6/-/-','s15_both'],
+ [['вчера присед 100 на 5, а сегодня хочу 105'],'','s15_both'],
+ [['тренер сказал жать 80 на 8, я сделал 7'],'barbell-bench-press 80/7/-/-','record'],
+ [['тренер сказал 80 на 8, я сделал 7'],'','ask'],
+ [['по программе присед 100 на 5, сделал 90 на 5'],'barbell-back-squat 90/5/-/-','record'],
+ [['по плану жим лёжа 80 на 8, сделал 80 на 6'],'barbell-bench-press 80/6/-/-','record'],
+ [['по плану 5 подходов приседа 100 на 5, сделал 4'],'barbell-back-squat 100/5/-/- 100/5/-/- 100/5/-/- 100/5/-/-','record'],
+ [['тренер дал присед 100 на 5, сделал'],'barbell-back-squat 100/5/-/-','record'],
+ [['по программе бег 5 км, пробежал 3'],'running -/-/-/3000','record'],
+ [['по плану планка 2 минуты, простоял полторы'],'forearm-plank -/-/90/-','record'],
+ [['по плану присед 100 на 5, жим 80 на 8'],'barbell-back-squat 100/5/-/- | barbell-bench-press 80/8/-/-','record'],
+ [['по программе присед 100 на 5, не сделал'],'','s11_say'],
+ [['присед 100 на 5, не сделал'],'','s11_say'],
+ [['присед 100 на 5, но не успел'],'','s11_say'],
+ [['жим 80 на 8, а присед не делал'],'barbell-bench-press 80/8/-/-','record'],
+ [['подтягивания 10, отжимания не делал'],'pull-up -/10/-/-','record'],
+ [['брат пожал 120 на 5','это мой подход'],'barbell-bench-press 120/5/-/-','record'],
+ [['брат пожал 100 на 5','я тоже'],'barbell-bench-press 100/5/-/-','record'],
+ [['брат пожал 120 на 5','жим 80 на 8'],'barbell-bench-press 80/8/-/-','record'],
+ [['завтра жим лёжа 80 на 8','нет, это сегодня'],'barbell-bench-press 80/8/-/-','record'],
+ [['завтра бег 5 км','уже сделал'],'running -/-/-/5000','record'],
+ [['раньше приседал 140 на 3','запиши всё равно'],'','ask'],
+ [['раньше приседал 140 на 3','вчера'],'','s12_past'],
+ [['с братом жали 100 на 5'],'barbell-bench-press 100/5/-/-','record'],
+ [['жали с братом 100 на 5'],'barbell-bench-press 100/5/-/-','record'],
+ [['мы с другом пробежали 5 км'],'running -/-/-/5000','record'],
+ [['планировал пробежать 10 км, пробежал 6'],'running -/-/-/6000','record'],
+ [['жим 80 на 8','хотел пожать 100 на 5, сделал 90 на 5'],'barbell-bench-press 80/8/-/- 90/5/-/-','record'],
 ];
 let bad=0;
 for(const [said,want,end,reply] of CASES){
@@ -330,7 +363,7 @@ for(const [said,want,end,reply] of CASES){
  for(const p of said){
   const ctx={...bot.contextOf(state,{library,own:[],history:{},recentIds:[],programs:[]}),today:'2026-12-22',lastRecord:last,lastEdit,lastStatus:status,asked};last=lastEdit=null;
   const a=bot.parse(p,ctx);kind=a.kind;asked=bot.LOOKS.has(kind)?{text:p,action:a}:null;status=kind==='s10_status'?{what:a.what}:kind==='history'||kind==='rest'?{what:kind}:null;if(a.kind==='edit'&&a.index!=null)lastEdit=a.index;if(a.kind==='record'&&!a.next)last={exerciseId:a.exerciseId,count:a.sets.length};
-  if(['record','edit','copy','remove','undo','nextWeight','plan','ask'].includes(a.kind))bot.apply(state,a,ctx);
+  for(const x of kind==='s15_both'?a.list:[a])if(['record','edit','copy','remove','undo','nextWeight','plan','ask'].includes(x.kind))bot.apply(state,x,ctx);   // два дня в одной фразе — сегодняшний подход тоже встаёт в тренировку
  }
  const got=(state.active?.exercises||[]).filter(e=>e.sets.length).map(e=>e.id+' '+e.sets.filter(s=>s.done).map(s=>[s.weight,s.reps,s.seconds,s.distance].map(x=>x??'-').join('/')).join(' ')).join(' | ');
  if(got!==want||(end&&kind!==end)||(reply&&state.reply!==reply)){bad++;console.log('ОШИБКА: '+said.join(' → ')+'\n  ждали: '+want+'\n  вышло: '+got+' ['+kind+']'+(reply?' '+state.reply:''));}
