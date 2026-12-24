@@ -1627,6 +1627,40 @@
     if (did) submit(did, null, false, SHOWN);
     return true;
   }
+  /* Сделанное и вопрос рядом: «я выпил две чашки кофе, как уснуть», «спал 5 часов, как взбодриться», «тревога 4, как мне успокоиться». Отвечала либо
+     справка, и кофе молча терялся, либо запись, и терялся вопрос (карта ситуаций 127, 24.12.2026). Сначала справка, потом запись: её уточнение остаётся
+     последним. Состояние словами («тревога сильная, что делать?») — просьба о совете, а не отметка; чужое, привычка и план идут прежним путём. */
+  const DID_ASK = /^(?:(?:а|и|но|то) )?(?:почему|отчего|зачем)(?: |$)/u, DID_RATE = /^(?:(?:а|и|но) )?это (?:не )?(?:много|мало|нормально|хорошо|плохо|вредно|полезно|опасно)(?: |$)/u;
+  const DID_LEVEL = /^[а-я]+(?: [а-я]+)? (?:ноль|один|два|три|четыре|пять|шесть|семь|восемь|девять|десять)$/u;
+  function didAsk(original) {
+    const K = window.HappyKnow, B = globalThis.HappyKnowledge, W = DayScaleWords, spoken = DaySpeech.clean(original), asks = [], did = [];
+    if (!K || !ownRu || W.inDistress(original) || medicalAsk(original) || B?.health?.(original) || DayChatText.isCommand(original) || WRITES.test(original)) return false;
+    if (B?.sure?.(original)) return false;   // записан в базе слово в слово: «проснулся в 4 утра, как снова уснуть» — вопрос, а не подъём
+    const date = todayISO(), sections = DayChatMarks.sections(date), writes = x => {
+      const live = DayLive.first(x);
+      return ownMark(x) || x.split(W.join).some(p => p && countPart(p, date, sections)) || ['sleep', 'slept_for'].includes(live?.kind)
+        || live?.kind === 'timed' && /^(?:(?:я|вчера|сегодня|ночью|всего|только|почти) )*(?:по)?спал[аи]?(?: (?:вчера|сегодня|ночью|всего|только|почти))*$/u.test(live.what);
+    };
+    for (const x of original.split(/[;!?\n]+|[.,](?!\d)/).map(t => t.trim()).filter(Boolean)) {
+      const c = DaySpeech.clean(x);
+      if (SICK_ASK.test(c) || DID_ASK.test(c) || DayLive.asks(x) || /\?\s*$/u.test(original) && DID_RATE.test(c)) asks.push(x);
+      else if ((SICK_DID.test(c) || DID_LEVEL.test(c)) && !SICK_IF.test(c) && !DayLive.aside(x)) did.push(x);
+      else return false;
+    }
+    if (asks.length !== 1 || !did.some(writes) || K.personal(asks[0].replace(/(?<![а-яё])мне(?![а-яё])\s?/iu, ''))) return false;
+    // «Стоит ли», «это влияет на сон», «как отметить»: у этих ответов свои кнопки. «Проснулся в четыре, как уснуть» — ещё не подъём.
+    const ask = DaySpeech.clean(asks[0]).replace(/настроени\S*/gu, '');
+    if (W.advise.decide.test(spoken) || W.links.adviseApp.test(ask) || W.relate.verb.test(spoken) && W.relate.things.some(t => t.re.test(spoken))) return false;
+    if (/(?:^| )(?:проснул|встал)/u.test(spoken) && /(?:^| )(?:уснуть|заснуть|засыпать)(?: |$)/u.test(ask)) return false;
+    // О себе («я выпил», «мне», «сегодня») база молчит: запись важнее. Спрашиваем её без этих слов, потом — одним вопросом.
+    const about = original.replace(/(?<![а-яё])(?:у меня|я|мне|меня|сегодня|вчера)(?![а-яё])\s?/giu, '').replace(/(?<![а-яё])поспал/giu, 'спал');
+    const k = [original, about, asks[0]].reduce((was, text) => was || K.answer(text, 'day', 'ru'), null);
+    if (!k) return false;
+    linksCtx = null;
+    lastFact = {turn, text:factText(k), sources:factSources(k).trim()}; bubble([k.title].concat(k.lines).join('\n') + factSources(k));
+    submit(did.join(', '), null, false, SHOWN);
+    return true;
+  }
   /* Просьба о совете («стоит ли мне бросить кофе», «что делать с тревогой») — общая справка из базы знаний, а не отказ
      (Астамур, «Да» 22.12.2026). Справка не про этого человека: «Да,» и «Нет,» в начале убираем, чтобы ответ не звучал решением
      за него. Своя отметка из вопроса — кнопкой, записи со справкой не смешиваем. Лекарства, беда и вопрос о записях
@@ -5694,6 +5728,7 @@
       try { if (!prior?.reply && (!medicalAsk(answer) && sickAsk(answer) || baseFirst(answer))) return; } catch (e) { bubble(e.message); return; }
       try { if (neighbourAsk(answer, true) || liveSay(DayLive.first(answer), answer, prior) || neighbourAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if ((!prior?.reply || prior.idle) && didAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       const about = pastDayAsk(answer);
       if (about) {
         try { if (liveSay(DayLive.first(about), about)) { if (liveMemo.own) liveMemo.own.late = true; return; } } catch (e) { bubble(e.message); return; }
