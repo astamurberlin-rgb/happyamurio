@@ -2572,14 +2572,18 @@ EFSA называет для взрослых около 2 л воды в ден
 Справочники для населения:
 - NHS, Великобритания: [Benefits of quitting smoking](https://www.nhs.uk/better-health/quit-smoking/why-quit-smoking/benefits-of-quitting-smoking)
 
-## Стоит ли бросить алкоголь или пить его меньше? · вопрос о здоровье
+## Стоит ли бросить алкоголь или пить его меньше? · вопрос о здоровье · нужна проверка специалистом
 
-ВОЗ говорит, что безопасной дозы алкоголя нет: риск растёт с количеством. Если есть зависимость, резко бросать опасно, и NHS рекомендует сначала поговорить с врачом.
+ВОЗ говорит, что безопасной дозы алкоголя нет: риск растёт с количеством. Чтобы пить меньше, NHS советует заранее решить, сколько, брать бокал поменьше, чередовать алкоголь с водой и оставлять несколько дней в неделю без него. О зависимости говорят, когда трудно остановиться, выпить тянет с самого утра, а без алкоголя появляются дрожь, пот и тревога. Если при этом человека сильно трясёт, он путается, видит то, чего нет, или начались судороги, звонят 112. Резко бросать при зависимости опасно, поэтому сначала обычно идут к врачу.
 
-Проверено: 22.12.2026.
+Проверено: 24.12.2026.
 
 Справочники для населения:
 - ВОЗ (Европейское бюро), международная: [No level of alcohol consumption is safe for our health](https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health)
+- NHS, Великобритания: [Tips on cutting down on alcohol](https://www.nhs.uk/live-well/alcohol-advice/tips-on-cutting-down-alcohol/)
+- NHS, Великобритания: [Alcohol-use disorder](https://www.nhs.uk/conditions/alcohol-use-disorder/)
+- CDC, США: [Getting Started with Drinking Less](https://www.cdc.gov/drink-less-be-your-best/getting-started-with-drinking-less/)
+- MedlinePlus (National Library of Medicine), США: [Alcohol Use Disorder (AUD)](https://medlineplus.gov/alcoholusedisorderaud.html)
 - NHS, Великобритания: [Alcohol support](https://www.nhs.uk/live-well/alcohol-advice/alcohol-support/)
 
 ## Что делать, если тяжело на душе или плохое настроение? · вопрос о здоровье · нужна проверка специалистом
