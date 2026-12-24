@@ -5,6 +5,7 @@
 //   node bot-libraries/skills/bystraya-zapis/progon.mjs kontrolnye svezhie      только эти наборы
 //   node bot-libraries/skills/bystraya-zapis/progon.mjs kontrolnye --id=F5,C8   только эти разговоры, с ответами бота
 //   TRIAL_KEY=… node bot-libraries/skills/bystraya-zapis/progon.mjs svezhie --server   отвечает настоящая функция на сервере: ещё скорость и цена
+//   EFFORT=low|medium|high к той же строке: сравнить размышление. Без него — как у людей: запись на low, вопрос к базе на medium
 //
 // Ответ ищется по инструкции и сообщению слово в слово. Поменялась инструкция prompt.ts или то, что телефон кладёт в запрос, — записанных ответов не хватит:
 // вопросы лягут в ПАПКА/ochered.json, рядом инструкция и схема. Ответы на них ({"ключ": {…}}) добавить: --otvety=ФАЙЛ.
@@ -112,7 +113,7 @@ async function functionHere(calls, queue) {
 // Настоящая функция на сервере по пропуску x-trial-key: в журнал такие вызовы не пишутся.
 function functionThere(calls) {
   const pass = process.env.TRIAL_KEY; if (!pass) throw Error('нет TRIAL_KEY');
-  return async (body) => { const r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json', 'x-trial-key': pass }, body }), t = await r.text(), j = JSON.parse(t); calls.push({ key: '', answer: j.result ?? j, cost: j.cost_usd, ms: j.ms_model }); return new Response(t, { status: r.status }); };
+  return async (body) => { if (process.env.EFFORT) body = JSON.stringify({ ...JSON.parse(body), effort: process.env.EFFORT }); const r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json', 'x-trial-key': pass }, body }), t = await r.text(), j = JSON.parse(t); calls.push({ key: '', answer: j.result ?? j, cost: j.cost_usd, ms: j.ms_model }); return new Response(t, { status: r.status }); };
 }
 // Правки страницы только для стенда: сравнение слов запоминает ответ (тот же, но быстрее), у разговора с Haiku появляется сброс между разговорами.
 const STAND = [

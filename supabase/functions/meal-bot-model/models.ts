@@ -65,6 +65,7 @@ export interface AskInput {
   schema: Record<string, unknown>;
   maxTokens: number;
   temperature?: number | null;
+  effort?: "low" | "medium" | "high";   // сколько думать, только у Claude; не названо — low
   timeoutMs: number;
 }
 
@@ -104,7 +105,7 @@ function build(spec: ModelSpec, key: string, a: AskInput): { url: string; header
   switch (spec.provider) {
     case "anthropic":
       // минимальное размышление (24.12.2026, «Давай, выпускай» Астамура): модель сама решает, думать ли; усилие low, строгая схема,
-      // кэш инструкции. На 150 диктовках ошибок в дневнике 7 вместо 14 без размышления
+      // кэш инструкции. На 150 диктовках ошибок в дневнике 7 вместо 14 без размышления. Другое усилие просит только вопрос к базе (index.ts, KNOW_EFFORT)
       return {
         url: "https://api.anthropic.com/v1/messages",
         headers: { ...json, "x-api-key": key, "anthropic-version": "2023-06-01" },
@@ -112,7 +113,7 @@ function build(spec: ModelSpec, key: string, a: AskInput): { url: string; header
           model: spec.model,
           max_tokens: a.maxTokens,
           thinking: { type: "adaptive" },
-          output_config: { effort: "low", format: { type: "json_schema", schema: a.schema } },
+          output_config: { effort: a.effort ?? "low", format: { type: "json_schema", schema: a.schema } },
           ...(typeof a.temperature === "number" ? { temperature: a.temperature } : {}),
           system: [{ type: "text", text: a.system, cache_control: { type: "ephemeral" } }],
           messages: [{ role: "user", content: a.message }],

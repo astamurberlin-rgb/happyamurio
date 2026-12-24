@@ -25,7 +25,8 @@ const says = (commands, o = {}) => { answer = JSON.stringify({ meaning: 'съе�
 const post = async (body) => {
   calls = [];
   const r = await handler(new Request('https://f', { method: 'POST', headers: { authorization: 'Bearer t' }, body: JSON.stringify({ text: 'фраза', now: '2026-12-23T13:20:00', source: 'chat', ...body }) }));
-  return { s: r.status, j: await r.json(), msg: calls.find((c) => c.url.includes('anthropic'))?.body.messages[0].content, log: calls.find((c) => c.url.endsWith('/rpc/meal_haiku_log'))?.body.p };
+  const model = calls.find((c) => c.url.includes('anthropic'))?.body;
+  return { s: r.status, j: await r.json(), model, msg: model?.messages[0].content, log: calls.find((c) => c.url.endsWith('/rpc/meal_haiku_log'))?.body.p };
 };
 // Дневник: гречка утром (её правят только с вопросом) и две записи, сделанные только что.
 const ID = { old: 'i6e1f7a20-1111-4aaa-8aaa-000000000001', beef: 'i6e1f7a20-1111-4aaa-8aaa-000000000002', rice: 'i6e1f7a20-1111-4aaa-8aaa-000000000003' };
@@ -90,6 +91,7 @@ await test('беда: телефон получает «help» и её вид, �
   }
   says([{ op: 'add', product: 'Рис', amount: 100, unit: 'г' }]); assert.ok(!('help' in (await post({ records, talk: [] })).j.result));
 });
+await test('размышление при записи малое, телефон его не меняет', async () => { for (const effort of [undefined, 'high']) { says([{ op: 'none' }]); assert.equal((await post({ records, talk: [], effort })).model.output_config.effort, 'low'); } });
 await test('ответ не по схеме: телефон получает ok false и остаётся при записи правил', async () => { answer = 'не знаю'; const { s, j } = await post({ records, talk: [], wrote: [ID.beef] }); assert.equal(s, 200); assert.equal(j.ok, false); assert.equal(j.result, null); });
 
 console.log(`Функция meal-bot-model, разбор фразы: верно ${ok} из ${ok + bad}`);

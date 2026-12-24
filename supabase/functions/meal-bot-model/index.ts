@@ -21,10 +21,13 @@
 // Claude со слов Астамура · 05.12.2026
 import { helpKind, SCHEMA, SYSTEM } from "./prompt.ts";
 import { askModel, costUsd, MODELS, pickModel } from "./models.ts";
-import { KNOW_SCHEMA, knowInput, knowResult, knowWhy, scrub } from "./know.ts";
+import { KNOW_SCHEMA, knowInput, knowPath, knowResult, knowWhy, scrub } from "./know.ts";
 
 const WEB_MODEL = MODELS.haiku; // поиск по нашему списку сайтов — только у Claude
 const KNOW_MODEL = MODELS.haiku; // инструкция know.ts проверена только на Haiku
+// Вопрос к базе — выбор из сотен карточек. На low Haiku отвечала сходу и ошибалась в 15 % случаев, с размышлением в 4 % (прогоны 24.12.2026)
+type Effort = "low" | "medium" | "high";
+const KNOW_EFFORT: Effort = "medium";
 const MAX_TOKENS = 4000; // вместе с размышлением: с прежними 1200 ответ мог бы оборваться
 const MAX_TEXT = 600;
 const MAX_RECORDS = 60;
@@ -232,16 +235,16 @@ async function gapAdd(p: { base: unknown; question: string; why: string; way: st
 }
 
 // Вопрос к базе знаний: Haiku решает, чем ответить (know.ts), показывает ответ телефон.
-async function knowAnswer(b: any, reply: (d: unknown, s?: number) => Response) {
+async function knowAnswer(b: any, reply: (d: unknown, s?: number) => Response, effort: Effort = KNOW_EFFORT) {
   const q = knowInput(b);
   if (!q) return reply({ error: "invalid" }, 400);
   const key = Deno.env.get(KNOW_MODEL.keyEnv);
   if (!key) return reply({ error: "no_model_key", model: KNOW_MODEL.id }, 500);
-  const a = await askModel(KNOW_MODEL, key, { system: q.system, message: q.message, schema: KNOW_SCHEMA, maxTokens: MAX_TOKENS, timeoutMs: 12000 });
+  const a = await askModel(KNOW_MODEL, key, { system: q.system, message: q.message, schema: KNOW_SCHEMA, maxTokens: MAX_TOKENS, effort, timeoutMs: 12000 });
   if (!a.ok) return reply({ error: a.error, status: a.status, detail: a.detail ?? null, ms: a.ms }, 502);
   const cost = Number(costUsd(KNOW_MODEL, a.usage).toFixed(7));
   let result: ReturnType<typeof knowResult> = null;
-  try { result = knowResult(JSON.parse(a.text), q.titles.length); } catch { /* не JSON — телефон ответит как без Haiku */ }
+  try { result = knowResult(knowPath(JSON.parse(a.text), !!b.rule), q.titles.length); } catch { /* не JSON — телефон ответит как без Haiku */ }
   let turn_id: number | null = null;
   const alarm = result?.do === "help";   // тревожная фраза: в журнал идёт только счёт, ни слов человека, ни вида беды (решение 21.12.2026)
   if (callerId) {   // общий журнал разборов: отсюда считаются дневной предел и расход
@@ -482,14 +485,15 @@ Deno.serve(async (req) => {
     try { n = Number(await rpc("meal_haiku_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
     if (n >= COPY_PER_DAY) return reply({ error: "copy_limit", today: n }, 429);
   }
-  if (b.mode === "know") return knowAnswer(b, reply);
-  // прогон пробы (ключ x-trial-key) может назвать модель сам — так модели сравнивают без перевыкладки; остальным — BOT_MODEL
+  // прогон пробы (ключ x-trial-key) может назвать модель и размышление сам — так их сравнивают без перевыкладки; остальным — BOT_MODEL и наши значения
+  const effort: Effort | undefined = who === "trial" && ["low", "medium", "high"].includes(b.effort) ? b.effort : undefined;
+  if (b.mode === "know") return knowAnswer(b, reply, effort);
   const spec = pickModel(who === "trial" && typeof b.model === "string" ? b.model : Deno.env.get("BOT_MODEL"));
   const key = Deno.env.get(spec.keyEnv);
   if (!key) return reply({ error: "no_model_key", model: spec.id }, 500);
   const message = buildMessage(b);
   const temperature = who === "trial" && typeof b.temperature === "number" ? b.temperature : TEMPERATURE;
-  const a = await askModel(spec, key, { system: SYSTEM, message, schema: SCHEMA, maxTokens: MAX_TOKENS, temperature, timeoutMs: 30000 });
+  const a = await askModel(spec, key, { system: SYSTEM, message, schema: SCHEMA, maxTokens: MAX_TOKENS, temperature, effort, timeoutMs: 30000 });
   if (!a.ok) return reply(a.error === "model_unreachable" ? { error: a.error, ms: a.ms } : { error: a.error, status: a.status, detail: a.detail ?? null, ms: a.ms }, 502);
   const { ms, text } = a;
   const u = a.raw_usage;
