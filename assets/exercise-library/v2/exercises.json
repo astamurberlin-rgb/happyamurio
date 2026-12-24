@@ -5036,5 +5036,671 @@
    "trampoline-big",
    "gymnastics"
   ]
+ },
+ {
+  "id": "wl-snatch",
+  "name": "Рывок",
+  "en": "Snatch",
+  "aliases": [
+   "рывок штанги",
+   "классический рывок",
+   "snatch"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Штанга с помоста над головой одним движением, с уходом в сед. Одно из двух соревновательных упражнений тяжёлой атлетики. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-clean-and-jerk",
+  "name": "Толчок",
+  "en": "Clean and jerk",
+  "aliases": [
+   "толчок штанги",
+   "взятие на грудь и толчок",
+   "классический толчок",
+   "clean and jerk"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Два движения: взятие штанги на грудь с уходом в сед и толчок над головой. Второе соревновательное упражнение тяжёлой атлетики. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-power-clean",
+  "name": "Взятие на грудь в полуприсед",
+  "en": "Power clean",
+  "aliases": [
+   "силовое взятие на грудь",
+   "взятие на грудь",
+   "швунг на грудь",
+   "power clean"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Штанга с помоста на грудь, приём в четверть приседа, без глубокого седа. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-power-snatch",
+  "name": "Рывок в полуприсед",
+  "en": "Power snatch",
+  "aliases": [
+   "силовой рывок",
+   "рывок в стойку",
+   "power snatch"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Штанга с помоста над головой одним движением, приём в четверть приседа, без глубокого седа. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-hang-clean",
+  "name": "Взятие на грудь с виса",
+  "en": "Hang clean",
+  "aliases": [
+   "взятие с виса",
+   "взятие на грудь от бедра",
+   "hang clean"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Взятие на грудь не с помоста, а с виса: штанга в руках у бёдер или колен. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-hang-snatch",
+  "name": "Рывок с виса",
+  "en": "Hang snatch",
+  "aliases": [
+   "рывок от бедра",
+   "рывок с колен",
+   "hang snatch"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Рывок не с помоста, а с виса: штанга в руках у бёдер или колен. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-push-press",
+  "name": "Жимовой швунг",
+  "en": "Push press",
+  "aliases": [
+   "швунг жимовой",
+   "жим с подседом",
+   "push press"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell",
+   "rack"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Штанга с плеч над головой: короткий подсед, толчок ногами и дожим руками. Ноги в конце прямые.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-push-jerk",
+  "name": "Толчковый швунг",
+  "en": "Push jerk",
+  "aliases": [
+   "швунг толчковый",
+   "толчок с плеч",
+   "push jerk"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell",
+   "rack"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Штанга с плеч над головой: подсед, выталкивание ногами и приём на прямые руки в четверть приседа. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-overhead-squat",
+  "name": "Приседание со штангой над головой",
+  "en": "Overhead squat",
+  "aliases": [
+   "присед со штангой над головой",
+   "оверхед присед",
+   "overhead squat"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell",
+   "rack"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Присед со штангой на прямых руках над головой, рывковым хватом. Им начинают учить рывок.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-snatch-pull",
+  "name": "Рывковая тяга",
+  "en": "Snatch pull",
+  "aliases": [
+   "тяга рывковым хватом",
+   "рывковая тяга с помоста",
+   "snatch pull"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Как рывок, но без ухода под штангу: тяга с помоста и подрыв, широкий хват.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "wl-clean-pull",
+  "name": "Толчковая тяга",
+  "en": "Clean pull",
+  "aliases": [
+   "тяга толчковым хватом",
+   "тяга для взятия на грудь",
+   "clean pull"
+  ],
+  "category": "Тяжёлая атлетика",
+  "equipment": [
+   "barbell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Как взятие на грудь, но без приёма штанги: тяга с помоста и подрыв, хват чуть шире плеч.",
+  "groupIds": [
+   "weightlifting",
+   "gym"
+  ]
+ },
+ {
+  "id": "ath-b-skip",
+  "name": "B-скип",
+  "en": "B-skip",
+  "aliases": [
+   "б-скип",
+   "бэ скип",
+   "b skip"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Беговое упражнение: колено вверх, голень выносится вперёд и загребающим движением ставится под себя. Отрезок 15–20 м. Записывай время.",
+  "groupIds": [
+   "athletics",
+   "running",
+   "warmup"
+  ]
+ },
+ {
+  "id": "ath-wall-drill",
+  "name": "Упор в стену с подъёмом колена",
+  "en": "Wall drill",
+  "aliases": [
+   "вол дрилл",
+   "упор в стену бег",
+   "смена ног у стены",
+   "wall drill"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [
+   "wall"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Ладони в стену, тело наклонено как при стартовом разгоне; поочерёдно поднимаешь колени. Учит положению тела в разгоне. Записывай время.",
+  "groupIds": [
+   "athletics",
+   "running",
+   "warmup"
+  ]
+ },
+ {
+  "id": "ath-fast-feet",
+  "name": "Семенящий бег",
+  "en": "Fast feet",
+  "aliases": [
+   "семенящий",
+   "частый бег на месте",
+   "фаст фит",
+   "fast feet"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Очень частые короткие шаги на передней части стопы, колени почти не поднимаются. Отрезок 10–20 м или на месте. Записывай время.",
+  "groupIds": [
+   "athletics",
+   "running",
+   "warmup"
+  ]
+ },
+ {
+  "id": "ath-bounding",
+  "name": "Многоскоки",
+  "en": "Bounding",
+  "aliases": [
+   "скачки с ноги на ногу",
+   "прыжковый бег",
+   "баундинг",
+   "bounding"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [],
+  "profile": "distance_time",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Длинные прыжки с ноги на ногу, с толчком и выносом бедра вперёд-вверх. Отрезок 20–40 м. Записывай расстояние и время.",
+  "groupIds": [
+   "athletics",
+   "running"
+  ]
+ },
+ {
+  "id": "ath-hurdle-hops",
+  "name": "Прыжки через барьеры",
+  "en": "Hurdle hops",
+  "aliases": [
+   "запрыгивания через барьеры",
+   "прыжки через барьерчики",
+   "hurdle hops"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [
+   "hurdle"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прыжки на двух ногах через ряд низких барьеров, без паузы между ними. Повтор — один барьер; высоту пиши в заметке.",
+  "groupIds": [
+   "athletics",
+   "running"
+  ]
+ },
+ {
+  "id": "ath-depth-jump",
+  "name": "Прыжок в глубину",
+  "en": "Depth jump",
+  "aliases": [
+   "спрыгивание с тумбы и выпрыгивание",
+   "прыжок с тумбы",
+   "depth jump"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [
+   "plyo_box"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Шаг с низкой тумбы, короткое приземление на две ноги и сразу прыжок вверх. Высоту тумбы пиши в заметке.",
+  "groupIds": [
+   "athletics",
+   "running",
+   "gym"
+  ]
+ },
+ {
+  "id": "ath-sprint-start",
+  "name": "Ускорение с места",
+  "en": "Acceleration sprint",
+  "aliases": [
+   "стартовый разгон",
+   "спринт 30 м",
+   "ускорение 20 м",
+   "sprint"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [],
+  "profile": "distance_time",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Разгон с места в полную силу на 20–30 м, отдых до полного восстановления. Записывай расстояние и время.",
+  "groupIds": [
+   "athletics",
+   "running"
+  ]
+ },
+ {
+  "id": "ath-hurdle-walkover",
+  "name": "Перешагивание барьеров",
+  "en": "Hurdle walkover",
+  "aliases": [
+   "барьерный шаг",
+   "ходьба через барьеры",
+   "hurdle mobility"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [
+   "hurdle"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Шагом через ряд барьеров на высоте бедра, высоко поднимая колено. Подвижность тазобедренных суставов. Повтор — один ряд.",
+  "groupIds": [
+   "athletics",
+   "running",
+   "warmup",
+   "mobility"
+  ]
+ },
+ {
+  "id": "ath-medball-back-throw",
+  "name": "Бросок медбола назад через голову",
+  "en": "Overhead backward medicine ball throw",
+  "aliases": [
+   "бросок мяча назад",
+   "бросок медбола через голову",
+   "backward throw"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [
+   "medicine_ball"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "single_implement",
+  "scope": "app",
+  "description": "Из полуприседа мяч в руках внизу — разгибаешься и бросаешь его назад через голову как можно дальше. Нужно свободное место сзади. Впиши вес мяча.",
+  "groupIds": [
+   "athletics",
+   "running",
+   "gym"
+  ]
+ },
+ {
+  "id": "ath-skater-jump",
+  "name": "Прыжки «конькобежец»",
+  "en": "Skater jumps",
+  "aliases": [
+   "конькобежец",
+   "прыжки в стороны с ноги на ногу",
+   "skater jumps",
+   "скейтер"
+  ],
+  "category": "Лёгкая атлетика",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прыжки в сторону с одной ноги на другую, вторая нога заводится за опорную. Повтор — один прыжок.",
+  "groupIds": [
+   "athletics",
+   "running",
+   "gym",
+   "cardio"
+  ]
+ },
+ {
+  "id": "gym-wall-handstand",
+  "name": "Стойка на руках у стены",
+  "en": "Wall handstand",
+  "aliases": [
+   "стойка на руках",
+   "стойка у стены",
+   "handstand"
+  ],
+  "category": "Гимнастика",
+  "equipment": [
+   "wall"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Стойка на прямых руках вниз головой, ногами или спиной к стене. Записывай время. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "gymnastics",
+   "gym"
+  ]
+ },
+ {
+  "id": "gym-wall-handstand-push-up",
+  "name": "Отжимания в стойке на руках у стены",
+  "en": "Wall handstand push-up",
+  "aliases": [
+   "отжимания вниз головой",
+   "отжимания в стойке",
+   "hspu",
+   "handstand push-up"
+  ],
+  "category": "Гимнастика",
+  "equipment": [
+   "wall"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Из стойки на руках у стены сгибаешь руки до касания головой пола и выжимаешь себя вверх. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "gymnastics",
+   "gym"
+  ]
+ },
+ {
+  "id": "gym-ring-support",
+  "name": "Упор на кольцах",
+  "en": "Ring support hold",
+  "aliases": [
+   "упор на кольцах",
+   "удержание на кольцах",
+   "ring support"
+  ],
+  "category": "Гимнастика",
+  "equipment": [
+   "gymnastic_rings"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Упор на прямых руках над кольцами, корпус прямой, кольца у бёдер. Записывай время. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "gymnastics",
+   "gym"
+  ]
+ },
+ {
+  "id": "gym-ring-dip",
+  "name": "Отжимания на кольцах",
+  "en": "Ring dip",
+  "aliases": [
+   "отжимания на кольцах",
+   "брусья на кольцах",
+   "ring dips"
+  ],
+  "category": "Гимнастика",
+  "equipment": [
+   "gymnastic_rings"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Из упора на кольцах опускаешься, сгибая руки, и выжимаешь себя обратно. Труднее брусьев: кольца не стоят на месте. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "gymnastics",
+   "gym"
+  ]
+ },
+ {
+  "id": "gym-rope-climb",
+  "name": "Лазание по канату",
+  "en": "Rope climb",
+  "aliases": [
+   "канат",
+   "подъём по канату",
+   "лазание по канату с ногами",
+   "rope climb"
+  ],
+  "category": "Гимнастика",
+  "equipment": [
+   "climbing_rope"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Подъём по канату с помощью ног или на одних руках. Повтор — один подъём; высоту пиши в заметке. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "gymnastics",
+   "gym"
+  ]
+ },
+ {
+  "id": "gym-planche-lean",
+  "name": "Наклон в упоре к планшу",
+  "en": "Planche lean",
+  "aliases": [
+   "подводящее к планшу",
+   "планш наклон",
+   "planche lean"
+  ],
+  "category": "Гимнастика",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Упор лёжа на прямых руках, плечи уходят вперёд за кисти. Подводящее упражнение к планшу. Записывай время. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "gymnastics",
+   "gym"
+  ]
+ },
+ {
+  "id": "gym-bridge",
+  "name": "Гимнастический мост",
+  "en": "Gymnastic bridge",
+  "aliases": [
+   "мост",
+   "мостик",
+   "мост из положения лёжа",
+   "bridge",
+   "wheel pose"
+  ],
+  "category": "Гимнастика",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Из положения лёжа на спине выжимаешь себя на руки и ноги, прогибаясь дугой. Записывай время. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "gymnastics",
+   "mobility"
+  ]
+ },
+ {
+  "id": "gym-front-split",
+  "name": "Продольный шпагат",
+  "en": "Front split",
+  "aliases": [
+   "шпагат",
+   "продольный",
+   "front split"
+  ],
+  "category": "Гимнастика",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Одна нога вперёд, другая назад, таз опускается к полу. Записывай время на каждую сторону. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "gymnastics",
+   "mobility"
+  ]
+ },
+ {
+  "id": "gym-side-split",
+  "name": "Поперечный шпагат",
+  "en": "Side split",
+  "aliases": [
+   "поперечный",
+   "шпагат в стороны",
+   "side split",
+   "middle split"
+  ],
+  "category": "Гимнастика",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Ноги разводятся в стороны, таз опускается к полу. Записывай время. Для тех, кто учился с тренером.",
+  "groupIds": [
+   "gymnastics",
+   "mobility"
+  ]
  }
 ]

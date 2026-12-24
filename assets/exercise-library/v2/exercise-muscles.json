@@ -1108,5 +1108,157 @@
  "tramp-routine": [
   "legs",
   "core"
+ ],
+ "wl-snatch": [
+  "legs",
+  "glutes",
+  "back",
+  "shoulders",
+  "core"
+ ],
+ "wl-clean-and-jerk": [
+  "legs",
+  "glutes",
+  "back",
+  "shoulders",
+  "arms",
+  "core"
+ ],
+ "wl-power-clean": [
+  "legs",
+  "glutes",
+  "back",
+  "shoulders"
+ ],
+ "wl-power-snatch": [
+  "legs",
+  "glutes",
+  "back",
+  "shoulders"
+ ],
+ "wl-hang-clean": [
+  "legs",
+  "glutes",
+  "back",
+  "shoulders"
+ ],
+ "wl-hang-snatch": [
+  "legs",
+  "glutes",
+  "back",
+  "shoulders"
+ ],
+ "wl-push-press": [
+  "shoulders",
+  "arms",
+  "legs",
+  "core"
+ ],
+ "wl-push-jerk": [
+  "shoulders",
+  "arms",
+  "legs",
+  "core"
+ ],
+ "wl-overhead-squat": [
+  "legs",
+  "glutes",
+  "shoulders",
+  "core"
+ ],
+ "wl-snatch-pull": [
+  "legs",
+  "glutes",
+  "back"
+ ],
+ "wl-clean-pull": [
+  "legs",
+  "glutes",
+  "back"
+ ],
+ "ath-b-skip": [
+  "legs",
+  "core"
+ ],
+ "ath-wall-drill": [
+  "legs",
+  "core"
+ ],
+ "ath-fast-feet": [
+  "legs"
+ ],
+ "ath-bounding": [
+  "legs",
+  "glutes"
+ ],
+ "ath-hurdle-hops": [
+  "legs",
+  "glutes"
+ ],
+ "ath-depth-jump": [
+  "legs",
+  "glutes"
+ ],
+ "ath-sprint-start": [
+  "legs",
+  "glutes"
+ ],
+ "ath-hurdle-walkover": [
+  "legs",
+  "glutes",
+  "core"
+ ],
+ "ath-medball-back-throw": [
+  "legs",
+  "glutes",
+  "back",
+  "shoulders"
+ ],
+ "ath-skater-jump": [
+  "legs",
+  "glutes"
+ ],
+ "gym-wall-handstand": [
+  "shoulders",
+  "arms",
+  "core"
+ ],
+ "gym-wall-handstand-push-up": [
+  "shoulders",
+  "arms"
+ ],
+ "gym-ring-support": [
+  "chest",
+  "shoulders",
+  "arms",
+  "core"
+ ],
+ "gym-ring-dip": [
+  "chest",
+  "arms",
+  "shoulders"
+ ],
+ "gym-rope-climb": [
+  "back",
+  "arms",
+  "core"
+ ],
+ "gym-planche-lean": [
+  "shoulders",
+  "chest",
+  "arms",
+  "core"
+ ],
+ "gym-bridge": [
+  "back",
+  "shoulders",
+  "glutes"
+ ],
+ "gym-front-split": [
+  "legs",
+  "glutes"
+ ],
+ "gym-side-split": [
+  "legs"
  ]
 }

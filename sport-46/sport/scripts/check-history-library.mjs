@@ -14,13 +14,15 @@ const seed=await loadSeed();
 const muscles=await loadMuscles();
 // 08.12.2026 (Астамур, «да» на правки по исследованию): плавание в бассейне и в открытой воде.
 const expectedIds=['machine-plate-loaded-seated-calf','machine-independent-lever-row','dumbbell-bilateral-simultaneous-row','dumbbell-incline-chest-supported-reverse-fly','swimming-pool','swimming-open-water'];
-const old=seed.exercises.slice(0,133),added=seed.exercises.slice(133,139),outdoor=seed.exercises.slice(139,145),combat=seed.exercises.slice(145,153),parts=seed.exercises.slice(153,236),restEntries=seed.exercises.slice(236,237),trampolineEntries=seed.exercises.slice(237);
+const old=seed.exercises.slice(0,133),added=seed.exercises.slice(133,139),outdoor=seed.exercises.slice(139,145),combat=seed.exercises.slice(145,153),parts=seed.exercises.slice(153,236),restEntries=seed.exercises.slice(236,237),trampolineEntries=seed.exercises.slice(237,272),olympicEntries=seed.exercises.slice(272);
 // Library 2.15 (Астамур, 12.12.2026: «упражнение в библиотеку, так и называется „Отдых“, там просто время будет и тот самый значок»).
 const restIds=['rest'];
 // Library 2.16 (Астамур, 16.12.2026, «подключи»): батут — 20 упражнений на мини-батуте и 15 на большом батуте.
 const trampolineIds=trampolineEntries.map(e=>e.id),trampolineEquipment={mini_trampoline:'Мини-батут',trampoline:'Батут'};
 // Астамур, 16.12.2026 («да добавлять два вида спорта»): виды «Мини-батут (ребаундинг, джампинг)» и «Прыжки на батуте» в конце списка видов.
 const trampolineActivityIds=['hsp.activity.rebounding','hsp.activity.trampoline'];
+// Library 2.17 (Астамур, 24.12.2026: «Давай разрабатывай Олимпийские игры. Нарабатываем библиотеку»): тяжёлая атлетика, лёгкая атлетика, гимнастика.
+const olympicIds=olympicEntries.map(e=>e.id),olympicEquipment={hurdle:'Барьер',gymnastic_rings:'Гимнастические кольца',climbing_rope:'Канат для лазания'};
 // Sport 46.19, library 2.9 (Астамур, 08.12.2026): section «Уличные тренажёры» — six outdoor lever machines, checked separately below.
 const outdoorIds=['machine-outdoor-squat','machine-outdoor-leg-press','machine-outdoor-chest-press','machine-outdoor-bench-press','machine-outdoor-lat-pulldown','machine-outdoor-row'];
 // Library 2.10 (Астамур, 09.12.2026): section «Единоборства» — rounds are timed sets, 3 × 3:00 with 1:00 rest by default.
@@ -38,12 +40,19 @@ const {exercises:_x,equipment:_q,...rest}=seed;
 assert.equal(seed.equipment.outdoor_machine,'Уличный силовой тренажёр','Library 2.9 adds only the outdoor machine equipment');
 for(const [k,v] of Object.entries(partEquipment))assert.equal(seed.equipment[k],v,'Library 2.12 equipment: '+k);
 for(const [k,v] of Object.entries(combatEquipment))assert.equal(seed.equipment[k],v,'Library 2.10 combat equipment: '+k);
-assert.equal(hash({exercises:[],workouts:rest.workouts,measurements:rest.measurements,activities:rest.activities.filter(a=>!trampolineActivityIds.includes(a.id)),equipment:Object.fromEntries(Object.entries(seed.equipment).filter(([k])=>k!=='outdoor_machine'&&!Object.hasOwn(combatEquipment,k)&&!Object.hasOwn(partEquipment,k)&&!Object.hasOwn(trampolineEquipment,k))),icons:rest.icons,rawMeasurements:rest.rawMeasurements}),'879bff22476061537b060c52da42acf431d29fe5fc3964b6a7136abdb58b2396','All non-exercise seed content (incl. equipment from the library) remains unchanged; 10.12.2026 (Астамур): activities gained «Муай-тай» and «MMA»');
+assert.equal(hash({exercises:[],workouts:rest.workouts,measurements:rest.measurements,activities:rest.activities.filter(a=>!trampolineActivityIds.includes(a.id)),equipment:Object.fromEntries(Object.entries(seed.equipment).filter(([k])=>k!=='outdoor_machine'&&!Object.hasOwn(combatEquipment,k)&&!Object.hasOwn(partEquipment,k)&&!Object.hasOwn(trampolineEquipment,k)&&!Object.hasOwn(olympicEquipment,k))),icons:rest.icons,rawMeasurements:rest.rawMeasurements}),'879bff22476061537b060c52da42acf431d29fe5fc3964b6a7136abdb58b2396','All non-exercise seed content (incl. equipment from the library) remains unchanged; 10.12.2026 (Астамур): activities gained «Муай-тай» and «MMA»');
 assert.deepEqual(added.map(e=>e.id),expectedIds,'Only the currently approved additions exist');
 assert.equal(hash(added.slice(0,3)),'d484d073dec169e0a4bb726601db54dc2558c42c967cf6f9ee2ddc2571eed7ee','The first three reviewed additions remain exactly unchanged');
-assert.equal(hash(Object.fromEntries(Object.entries(muscles).filter(([id])=>!expectedIds.includes(id)&&!outdoorIds.includes(id)&&!combatIds.includes(id)&&!partIds.includes(id)&&!restIds.includes(id)&&!trampolineIds.includes(id)))),'9ab5d6a29681da18df70eb218e63734f7e3921edc08a24b83c803bee387e29b2','All old muscle-map entries remain unchanged');
-assert.deepEqual(Object.keys(muscles).filter(id=>!old.some(e=>e.id===id)),[...expectedIds,...outdoorIds,...combatIds,...partIds,...restIds,...trampolineIds]);
+assert.equal(hash(Object.fromEntries(Object.entries(muscles).filter(([id])=>!expectedIds.includes(id)&&!outdoorIds.includes(id)&&!combatIds.includes(id)&&!partIds.includes(id)&&!restIds.includes(id)&&!trampolineIds.includes(id)&&!olympicIds.includes(id)))),'9ab5d6a29681da18df70eb218e63734f7e3921edc08a24b83c803bee387e29b2','All old muscle-map entries remain unchanged');
+assert.deepEqual(Object.keys(muscles).filter(id=>!old.some(e=>e.id===id)),[...expectedIds,...outdoorIds,...combatIds,...partIds,...restIds,...trampolineIds,...olympicIds]);
 assert.equal(trampolineIds.length,35,'35 trampoline exercises');
+assert.deepEqual(['wl','ath','gym'].map(p=>olympicIds.filter(id=>id.startsWith(p+'-')).length),[11,10,9],'Library 2.17: 11 weightlifting, 10 athletics, 9 gymnastics');
+for(const [k,v] of Object.entries(olympicEquipment))assert.equal(seed.equipment[k],v,'Library 2.17 equipment: '+k);
+const olympicCoach=['wl-snatch','wl-clean-and-jerk','wl-power-clean','wl-power-snatch','wl-hang-clean','wl-hang-snatch','wl-push-jerk',...olympicIds.filter(id=>id.startsWith('gym-'))];
+for(const e of olympicEntries){assert.match(e.id,/^(wl|ath|gym)-/);assert.equal(e.scope,'app');assert.ok(e.groupIds.includes({wl:'weightlifting',ath:'athletics',gym:'gymnastics'}[e.id.split('-')[0]]),'Olympic group: '+e.id);assert.ok(muscles[e.id]?.length);assert.ok(e.equipment.every(k=>Object.hasOwn(seed.equipment,k)));assert.ok(e.aliases.length>0);assert.doesNotMatch(e.description,/лечени|реабилитац|излеч|гарантиру/i,'No medical claims: '+e.id);
+  // Астамур, 24.12.2026: рывку, толчку и гимнастике — пометка «для тех, кто учился с тренером».
+  assert.equal(e.description.endsWith('Для тех, кто учился с тренером.'),olympicCoach.includes(e.id),'Coach note: '+e.id);}
+assert.ok(!olympicEntries.some(e=>/лодочк|hollow/i.test(e.name+e.en)),'No second hollow hold');
 assert.deepEqual(rest.activities.slice(-2).map(a=>a.id),trampolineActivityIds,'Library 2.16: two trampoline activities at the end');
 for(const [k,v] of Object.entries(trampolineEquipment))assert.equal(seed.equipment[k],v,'Library 2.16 equipment: '+k);
 for(const e of trampolineEntries){assert.match(e.id,/^(rebound|tramp)-/);assert.ok(e.groupIds.includes('trampoline'));assert.ok(e.groupIds.includes(e.id.startsWith('rebound')?'trampoline-mini':'trampoline-big'));assert.ok(muscles[e.id]?.length);assert.ok(e.equipment.every(k=>Object.hasOwn(seed.equipment,k)));assert.doesNotMatch(e.description,/лечени|реабилитац|излеч|гарантиру/i,'No medical claims: '+e.id);}
@@ -146,8 +155,8 @@ run(groups.slice(groups.indexOf('const filterBeforeGroups'),groups.indexOf('cons
 run(config.slice(0,config.indexOf('function recordExerciseRename')));
 run(context.slice(context.indexOf('function exerciseContextInstructions'),context.indexOf('function mountExerciseContext')));
 run(line(app,'function volume('));
-assert.equal(run('SEED.exercises.length'),276);
-assert.equal(run('new Set(SEED.exercises.map(e=>e.id)).size'),276);
+assert.equal(run('SEED.exercises.length'),306);
+assert.equal(run('new Set(SEED.exercises.map(e=>e.id)).size'),306);
 assert.equal(run("allExercises().filter(e=>e.id==='dumbbell-single-arm-row').length"),1);
 assert.equal(run("allExercises().filter(e=>e.id==='dumbbell-chest-supported-row').length"),1);
 assert.equal(run("allExercises().filter(e=>e.id==='dumbbell-incline-chest-supported-reverse-fly').length"),1);

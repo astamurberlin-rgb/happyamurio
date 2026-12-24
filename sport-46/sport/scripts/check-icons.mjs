@@ -28,7 +28,11 @@ assert.equal(new Set(warmed).size,catalog.length);
 assert.equal(warmed.length,catalog.length);
 const pictures=catalog.filter(x=>x.cards);
 assert.equal(pictures.length,317);
-assert.equal(pictures.filter(p=>p.cards.length===2).length,16);
+// Library 2.17 (24.12.2026): 30 олимпийских упражнений пока берут ближайший готовый рисунок, свои ещё не нарисованы.
+const olympic=id=>/^(wl|ath|gym)-/.test(id);
+assert.equal(pictures.filter(p=>p.cards.filter(id=>!olympic(id)).length===2).length,16);
+assert.equal(pictures.flatMap(p=>p.cards).filter(olympic).length,30);
+assert.ok(pictures.every(p=>!p.cards.some(olympic)||p.cards.some(id=>!olympic(id))),'Olympic exercises share an existing picture');
 assert.equal(pictures.flatMap(p=>p.cards).length,seed.exercises.length+seed.activities.length);
 for(const {cards,src} of pictures){
   const file=await readFile(new URL(src,new URL('../../',import.meta.url)));
