@@ -300,6 +300,8 @@
   if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(!sick&&action.query||text,action.kind!=='help',action.question||sick&&window.HappyKnowledge.isQuestion(text)))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js); query — тот же вопрос словами базы (bot/commands-s15.js)
   // вопрос без знака вопроса, на который есть справка («норма сна для взрослого», «через сколько недель виден результат»), — не «это в Amurio Day» и не сводка за неделю (24.12.2026)
   if((action.kind==='s11_say'&&action.what==='other'||action.kind==='s15_period')&&!ctx.pending&&window.HappyKnowledge?.exact?.(text)&&know(text,false))return;
+  // «Справки о тренировках при высоком давлении у меня нет. Спроси врача.» — теперь справка в базе есть; можно ли начинать, там тоже решает врач (24.12.2026)
+  if(action.kind==='s11_say'&&action.what==='doctor'&&!ctx.pending&&(know(text,false)||action.query&&know(action.query,false)))return;
   // «сколько отдыхать?», когда перерыв не идёт, — вопрос о паузе между подходами, а не об остатке перерыва
   if(action.kind==='s10_status'&&action.what==='rest'&&!/остал|ещ[её]/i.test(text)&&!(state.active?.countdown?.kind==='rest'&&!state.active.countdown.finished)&&know(sick?text:'сколько отдыхать между подходами',sick))return;
   if(action.eaten&&/\?|(?:^|[,.;!]\s*|\s)(?:что|чем|как|можно|нужно|надо ли|сколько|почему|когда|опасно|вредно)(?=\s|$)/i.test(text)&&know(text,true,true))return;   // «съел хлеб с плесенью, что будет» — вопрос, а не «здесь только тренировки»
@@ -382,7 +384,7 @@
      const q=bubble(action.ask.question);
      askChoices(q,action.ask);
     }
-    if(action.also)bubble(action.also);   // «жим 80 на 8, давление 150, можно ещё?» — подход записан, ответ следом
+    if(action.also&&!(action.alsoQuery&&know(action.alsoQuery,false)))bubble(action.also);   // «жим 80 на 8, давление 150, можно ещё?» — подход записан, ответ следом
     return;
    }
    case 'plan':{
