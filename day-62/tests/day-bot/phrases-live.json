@@ -460,6 +460,50 @@
     {"said":"ой, это было вкусно","expect":null},
     {"said":"ой, это был второй кофе","expect":null},
     {"said":"ой, это было какао","expect":{"now":"какао","was":null,"sure":true}},
-    {"said":"не так","expect":null}
+    {"said":"не так","expect":null},
+    {"said":"нет, чай","expect":{"now":"чай","was":null,"sure":false}},
+    {"said":"нет, не кофе","expect":{"now":null,"was":"кофе","sure":true}},
+    {"said":"это не я, это жена","expect":{"other":true}},
+    {"said":"это жена выпила","expect":{"other":true}},
+    {"said":"это у мужа","expect":{"other":true}},
+    {"said":"это не моё","expect":{"other":true}},
+    {"said":"нет, не гулял","expect":{"now":null,"was":"гулял","sure":true}},
+    {"said":"нет, чай тоже","expect":null},
+    {"said":"ой, нет, ещё чай","expect":null},
+    {"said":"это был лучший кофе","expect":null},
+    {"said":"ерунда","expect":null}
+  ],
+  "around": [
+    {"said":"опять тревога 4","expect":"тревога 4"},
+    {"said":"думаю, тревога 4","expect":"тревога 4"},
+    {"said":"как всегда тревога 4","expect":"тревога 4"},
+    {"said":"мне кажется, тревога 4","expect":"тревога 4"},
+    {"said":"гулял с собакой","expect":"гулял"},
+    {"said":"гулял с Леной 40 минут","expect":"гулял 40 минут"},
+    {"said":"удалось погулять","expect":"погулял"},
+    {"said":"в целом тревога слегка","expect":"тревога слегка"},
+    {"said":"наконец-то погулял","expect":"погулял"},
+    {"said":"тревога 4","expect":null},
+    {"said":"погулять бы с собакой","expect":"погулять бы"}
+  ],
+  "nowIs": [
+    {"said":"обычно тревога 2, сегодня 4","expect":"тревога 4"},
+    {"said":"вчера тревога 2, сегодня 4","expect":null},
+    {"said":"тревога 4","expect":null},
+    {"said":"завтра встреча","expect":null}
+  ],
+  "numbered": [
+    {"said":"опять тревога на четыре","names":["тревога"],"expect":"тревога четыре"},
+    {"said":"тревога где-то 4","names":["тревога"],"expect":"тревога 4"},
+    {"said":"кофе 4","names":["тревога"],"expect":null}
+  ],
+  "afterAway": [
+    {"said":"и у меня 4","was":{"text":"у ребёнка тревога 3","kind":"other"},"expect":"у меня тревога 4"},
+    {"said":"у меня 4","was":{"text":"у жены тревога 5","kind":"other"},"expect":"у меня тревога 4"},
+    {"said":"уже отработал","was":{"text":"планирую работать 8 часов","kind":"plan"},"expect":"работал 8 часов"},
+    {"said":"сделал","was":{"text":"надо погулять 30 минут","kind":"plan"},"expect":"погулял 30 минут"},
+    {"said":"готово","was":{"text":"собираюсь погулять","kind":"plan"},"expect":"погулял"},
+    {"said":"не сделал","was":{"text":"собираюсь погулять","kind":"plan"},"expect":null},
+    {"said":"кофе","was":{"text":"собираюсь погулять","kind":"plan"},"expect":null}
   ]
 }

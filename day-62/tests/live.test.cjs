@@ -19,6 +19,10 @@ test('время по порядку рассказа', () => assert.deepEqual(w
 test('оговорка в числе', () => assert.deepEqual(wrong(D.amend, x => L.amend(x.said)), []));
 test('план, «обычно» и чужое — не отметка за сегодня', () => assert.deepEqual(wrong(D.aside, x => L.aside(x.said)), []));
 test('записано не то: «ой, это был чай»', () => assert.deepEqual(wrong(D.wrongThing, x => L.wrongThing(x.said)), []));
+test('слова вокруг отметки: «опять», «думаю», «с собакой»', () => assert.deepEqual(wrong(D.around, x => L.around(x.said)), []));
+test('«обычно 2, сегодня 4» — сегодня 4', () => assert.deepEqual(wrong(D.nowIs, x => L.nowIs(x.said)), []));
+test('число рядом с названием шкалы не теряется', () => assert.deepEqual(wrong(D.numbered, x => L.numbered(x.said, x.names)), []));
+test('своё после чужого и сделанное после плана', () => assert.deepEqual(wrong(D.afterAway, x => L.afterAway(x.said, x.was)), []));
 test('слова-паузы в начале', () => assert.deepEqual(wrong(D.lead, x => L.lead(x.said)), []));
 test('«а сколько…» — тот же вопрос без «а»', () => assert.deepEqual(wrong(D.plainAsk, x => L.plainAsk(x.said)), []));
 test('«подожди»', () => assert.deepEqual(wrong(D.waits, x => L.waits(x.said)), []));

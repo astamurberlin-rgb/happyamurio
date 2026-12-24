@@ -1725,6 +1725,16 @@
     }
     return null;
   }
+  // «Ребёнок болеет, тревога слегка»: в одной из частей шкала названа вместе с подписью. Ответ — эта часть или null.
+  function labelSaid(original, intent, sections, hints) {
+    const metric = intent.needsValue && !intent.candidate ? intent.options?.[0]?.metric : null, parts = original.split(/[,;.!]+/u).map(p => p.trim()).filter(Boolean);
+    if (!metric || /\?/u.test(original) || parts.length < 2 || notToday(original)) return null;
+    for (const part of parts) {
+      const own = DaySpeech.parse(part, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday:hints[0] === 'yesterday'}).intents || [];
+      if (own.length === 1 && !own[0].missing && !own[0].needsValue && own[0].options?.length && own[0].options.every(o => o.metric.k === metric.k)) return (hints[0] && !DaySpeech.dateHints(part, DayScaleWords).length ? DayScaleWords.dates[hints[0]][0] + ' ' : '') + part;
+    }
+    return null;
+  }
   function salvage(original) {
     const reduced = shorter(original);
     if (!reduced) return false;
@@ -2121,6 +2131,8 @@
       lastCounter = null;
       // «Сухость слегка, раздражения нет»: вторая шкала названа в другой форме — записаны обе, без вопроса о первой (23.12.2026).
       if (!scalesOnly && !selected && ownMore(original, parsed, sections, {yesterday, home:homeSection})) return;
+      const labelled = !selected && !saidSalvage && !onlyAsks && liveOn() && parsed.intents?.length === 1 ? labelSaid(original, parsed.intents[0], sections, hints) : null;
+      if (labelled) { saidSalvage = true; try { submit(labelled, null, true); } finally { saidSalvage = false; } return; }
       const unconfigured = parsed.unconfigured || parsed.intents?.find(intent=>intent.unconfigured)?.unconfigured;
       // Своё человека главнее словаря (Астамур, 08.12.2026): «нет сил» при своей шкале «Силы» — это она, а не «Энергия».
       if (unconfigured && !scalesOnly && !selected && ownNames(original)) return;
@@ -5133,7 +5145,7 @@
       const mine = text => { const timed = DayLive.first(text); text = timed?.kind === 'timed' ? timed.what : text; return ownMark(text) || ownMark(text.replace(/(?<=^| )по(?=[а-я]{4,}л(?:а|и|ся|ась|ись)?(?= |$))/u, '')); };   // «поработал» — «работал»
       // «В целом тревога слегка»: шкала узнана и так, а оценка — только без этих слов. «Мне кажется, кофе вызывает тревожность» — мысль о связи, не отметка.
       const reads = text => { const p = DaySpeech.parse(text, DB.sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {}); return p.intents ? p.intents.every(i => !i.needsValue || i.candidate) : ownMark(text); };
-      const near = was || DayLive.nowIs(answer) || DayScaleWords.relate.verb.test(DaySpeech.clean(answer)) ? null : DayLive.around(answer), plainer = was || DayLive.nowIs(answer) || (near && (!reads(answer) || DayLive.asks(answer)) ? near : null);
+      const near = was || DayLive.nowIs(answer) || DayScaleWords.relate.verb.test(DaySpeech.clean(answer)) ? null : DayLive.around(answer), plainer = was || DayLive.nowIs(answer) || (near && (!reads(answer) || DayLive.asks(answer)) && reads(near) ? near : null);   // «энергия как обычно» — свой ответ: без этих слов оценки нет
       if (plainer && mine(plainer)) {
         if (!shown) bubble(answer, true);
         liveMemo.away = null; saidWhole = answer; try { submit(plainer, null, false, true); } finally { saidWhole = null; }
