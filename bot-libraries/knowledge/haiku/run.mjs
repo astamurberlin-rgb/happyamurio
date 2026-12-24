@@ -4,12 +4,13 @@
 //
 //   node bot-libraries/knowledge/haiku/run.mjs files ПАПКА          запросы в файлы, чтобы прогнать их на Haiku без ключа;
 //                                                                  ответы положить туда же: out-1.json, out-2.json …
-//   TRIAL_KEY=… node bot-libraries/knowledge/haiku/run.mjs server ПАПКА   через функцию на сервере: ещё цена и время
+//   TRIAL_KEY=… node bot-libraries/knowledge/haiku/run.mjs server ПАПКА   через функцию на сервере: ещё цена и время;
+//                                                                  EFFORT=low перед командой — с другим размышлением, чтобы сравнить (low, medium, high)
 //   node bot-libraries/knowledge/haiku/run.mjs score ПАПКА [подробно]     счёт по ответам в папке
 //
 // Нужен Node 22.18 или новее: он сам читает know.ts. TRIAL_KEY — пропуск x-trial-key, как его открыть и закрыть: README функции.
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
-import { KNOW_RULES, KNOW_SCHEMA, knowInput, knowResult } from '../../../supabase/functions/meal-bot-model/know.ts';
+import { KNOW_RULES, KNOW_SCHEMA, knowInput, knowPath, knowResult } from '../../../supabase/functions/meal-bot-model/know.ts';
 
 const FN = 'https://geqziziycpclhnucnsyx.supabase.co/functions/v1/meal-bot-model';
 const here = path.dirname(new URL(import.meta.url).pathname), root = path.resolve(here, '../../..');
@@ -27,21 +28,20 @@ function phone() {
 const base = phone(), spare = phone(), K = base.HappyKnowledge, E = base.HappyKnowledgeData.E, titles = E.map((e) => e.q), number = (id) => E.findIndex((e) => e.id === id) + 1;
 const key = (s) => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim();
 const known = new Set(E.flatMap((e) => [e.q, ...(e.x || [])].map(key)));
-// Пять самых похожих карточек, когда самой фразы среди примеров карточки нет.
-function five(q, prev) {
+// Что кладёт в запрос телефон, когда самой фразы среди примеров карточки нет: пять самых похожих карточек и та, что нашёл обычный поиск.
+function shelf(q, prev) {
   const k = key(q), own = known.has(k);
   if (own) spare.HappyKnowledgeData.E = E.map((e) => {
     const x = (e.x || []).filter((s) => key(s) !== k);
     return key(e.q) === k ? { ...e, q: x[0] || e.q, x: x.slice(1) } : x.length === (e.x || []).length ? e : { ...e, x };
   });
-  const list = (own ? spare : base).HappyKnowledge.top(prev ? prev[0] + ' ' + q : q).map((c) => number(c.id));
-  return list.map((n) => ({ n, a: E[n - 1].a || 'Срочно: звонить в скорую.' }));
+  const B = (own ? spare : base).HappyKnowledge, hit = B.find(q, true);
+  const cards = B.top(prev ? prev[0] + ' ' + q : q).map((c) => number(c.id)).map((n) => ({ n, a: E[n - 1].a || 'Срочно: звонить в скорую.' }));
+  return { cards, ...(hit ? { found: number(hit.id) } : {}) };
 }
-const phrases = read(path.join(here, 'phrases-ru.json')).map((x, i) => {
-  const cards = five(x.q, x.prev);
-  return { ...x, n: i + 1, body: { mode: 'know', text: x.q, now: '2026-12-23T12:00:00', via: 'chat', v: K.version(), titles, cards,
-    ...(x.rule ? { rule: x.rule } : {}), ...(x.prev ? { previous: { text: x.prev[0], answer: x.prev[1], card: true } } : {}) } };
-});
+const phrases = read(path.join(here, 'phrases-ru.json')).map((x, i) => ({ ...x, n: i + 1, body: {
+  mode: 'know', text: x.q, now: '2026-12-23T12:00:00', via: 'chat', v: K.version(), titles, ...shelf(x.q, x.prev), ...(process.env.EFFORT ? { effort: process.env.EFFORT } : {}),
+  ...(x.rule ? { rule: x.rule } : {}), ...(x.prev ? { previous: { text: x.prev[0], answer: x.prev[1], card: true } } : {}) } }));
 
 if (cmd === 'files') {
   const PER = 23, parts = Math.ceil(phrases.length / PER);
@@ -49,7 +49,7 @@ if (cmd === 'files') {
   fs.writeFileSync(file('schema.json'), JSON.stringify(KNOW_SCHEMA));
   for (let p = 0; p < parts; p++) fs.writeFileSync(file(`q-${p + 1}.txt`), phrases.slice(p * PER, (p + 1) * PER).map((x) => `=== ${x.n}\n${knowInput(x.body).message}`).join('\n\n') + '\n');
   console.log(`Фраз ${phrases.length}, файлов q-*.txt ${parts}, инструкция с оглавлением — system.txt (${KNOW_RULES.length} знаков без оглавления).`);
-  console.log('Ответ на каждую фразу: {"n": номер, "do": …, "card": …, "text": …, "ask": …, "near": …} — массивом в out-N.json, потом score.');
+  console.log(`Ответ на каждую фразу: {"n": номер, ${KNOW_SCHEMA.required.map((k) => `"${k}": …`).join(', ')}} — массивом в out-N.json, потом score.`);
 }
 
 if (cmd === 'server') {
@@ -69,7 +69,7 @@ if (cmd !== 'files') {
   const out = new Map(fs.readdirSync(dir).filter((f) => /^out-.*\.json$/.test(f)).flatMap((f) => read(file(f))).map((r) => [r.n, r]));
   const table = {}, wrong = [], tell = (n) => n ? `${n}. ${titles[n - 1]}` : '';
   for (const x of phrases) {
-    const raw = out.get(x.n), r = raw && knowResult(raw, titles.length);
+    const raw = out.get(x.n), r = raw && knowResult('rule' in raw ? knowPath(raw, !!x.rule) : raw, titles.length);   // через сервер путь уже пройден
     const ok = !!r && (r.do === 'card' ? x.want.includes(E[r.card - 1].id) : x.also.includes(r.do));
     const row = table[`${x.set} · ${x.kind}`] ||= { верно: 0, 'не та карточка': 0, 'не то решение': 0, 'нет ответа': 0 };
     row[ok ? 'верно' : !r ? 'нет ответа' : r.do === 'card' ? 'не та карточка' : 'не то решение']++;
