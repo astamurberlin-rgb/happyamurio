@@ -228,7 +228,9 @@
       for (const x of seq) { const next = x.both.find(t => t >= (out.at(-1) || start)); if (!next) return null; out.push(next); }
       return out;
     };
-    const times = after ? from(after) : seq[0].both.slice().reverse().map(from).find(Boolean);
+    // Сегодня первый час — ближайший прошедший; у прошлого дня — как у одной отметки (tapTime): «вчера кофе в 8 и в 11» — утро, «в 3 и в 5» — день.
+    const [first, second] = seq[0].both, late = now || second && first < '06:00';
+    const times = after ? from(after) : (late ? [second, first] : [first, second]).filter(Boolean).map(from).find(Boolean);
     if (!times) return parts;
     return parts.map((part, i) => {
       const x = said[i];
@@ -243,48 +245,60 @@
   const RISE = '(?:встал[аи]?|проснул(?:ся|ась)|поднял(?:ся|ась)|подъем(?: был)?|разбудили|проспал[аи]?|спал[аи]?)';
   // «Вырубился в десять» — отбой, только когда больше ничего не названо: «телефон вырубился в десять» — не о сне.
   const OUT = '(?:вырубил(?:ся|ась)|отключил(?:ся|ась))';
-  const FILL_WORDS = 'а|и|ну|вот|но|я|сегодня|вчера|вечером|утром|ночью|днем|опять|снова|только|уже|спать|поздно|рано|наконец|потом|в итоге|кажется|вроде|сам|сама|меня|от будильника|по будильнику|без будильника|с кровати|из кровати|в кровать|в постель|быстро|сразу|под утро|наверное|наверно', FILL = '(?:(?:' + FILL_WORDS + ')\\s+)*';
+  const FILL_WORDS = 'а|и|ну|вот|но|я|сегодня|вчера|(?:этой|прошлой|минувшей) ночью|вечером|утром|ночью|днем|опять|снова|только|уже|спать|поздно|рано|наконец|потом|в итоге|кажется|вроде|сам|сама|меня|от будильника|по будильнику|без будильника|с кровати|из кровати|в кровать|в постель|быстро|сразу|под утро|наверное|наверно', FILL = '(?:(?:' + FILL_WORDS + ')\\s+)*';
   const ABOUT = '((?:(?:где-то|примерно|около|ближе|уже|только|аж|ровно)\\s+)*(?:(?:в|во|к|до|около|после)\\s+))';
   const SAID = new RegExp('^' + FILL + '(' + BED + '|' + OUT + '|' + NAP + '|' + RISE + ')\\s+' + FILL + ABOUT + CLOCK + '(?:\\s+(?:я|утром|ночью|ровно))?$', 'u');
   const FROM_TO = new RegExp('^' + FILL + '(' + NAP + '|(?:по|про)?спал[аи]?)\\s+' + FILL + 'с\\s+' + CLOCK + '\\s+до\\s+' + CLOCK + '(?:\\s+(утром|днем))?$', 'u');
   const VERBS = new RegExp('(?<=[а-я0-9])\\s+(?=(?:' + BED + '|' + NAP + '|встал[аи]?|проснул(?:ся|ась)|поднял(?:ся|ась))' + E + ')', 'gu');
+  // День, названный в части фразы: «вчера», «сегодня» или другой прошлый — «позавчера», «в субботу», «20 декабря», «три дня назад».
+  const dayIn = part => {
+    const q = ' ' + flat(part);
+    return / позавчера(?= |$)| (?:на прошлой неделе|на (?:прошлых )?выходных|\d{1,2}-?го(?: числа)?|\d{1,2} числа)(?= |$)/u.test(q) || SLEEP_DAY.test(q) || /^ (?:за )?\d{1,2}\.(?:0[1-9]|1[0-2])(?:\.\d{2,4})?(?= |$)/u.test(q) ? 'other'
+      : / вчера(?= |$)/u.test(q) ? 'yesterday' : / сегодня(?= |$)/u.test(q) ? 'today' : null;
+  };
   /* «лёг в час, встал в восемь», «а проснулся я в 6:20», «прилёг в два и проспал до трёх» → отбой, подъём и остальная фраза.
-     Вопрос, другой день и слова без часа — не сюда: их разбирают прежние правила. */
+     Вопрос, другой день и слова без часа — не сюда: их разбирают прежние правила. Прошлый день целиком — тоже: «вчера встал в шесть, выпил кофе»
+     записывает карточка «Понял так», иначе кофе уйдёт в сегодня (24.12.2026). */
   function slept(raw) {
     const text = String(raw == null ? '' : raw);
     if (/\?/.test(text) || !new RegExp('(?:' + BED + '|' + OUT + '|' + NAP + '|' + RISE + ')' + E, 'u').test(low(text))) return null;
     const out = {kind:'sleep', bed:null, about:null, rise:null, rest:''}, rest = [];
-    let nap = /(?:^|\s)днем(?=\s|$)/.test(bare(text)), seen = 0;
-    // «Вчера встал в восемь» — прошлая ночь; «вчера лёг в час» — ночь на сегодня.
-    if (new RegExp('(?:^|\\s)вчера\\s+(?:я\\s+)?' + RISE + E, 'u').test(low(text))) out.day = 'yesterday';
+    let nap = /(?:^|\s)днем(?=\s|$)/.test(bare(text)), seen = 0, when = null;
     // «Лёг в шесть, встал в два» — в два часа дня: иначе вышло бы двадцать часов сна.
     const later = (a, b) => a && b && lasting(a, b) > 960 && b < '12:00' ? two(+b.slice(0, 2) + 12) + b.slice(2) : b;
     const all = FROM_TO.exec(bare(text));
     if (all) {
       nap = nap || new RegExp('^' + NAP + '$', 'u').test(all[1]);
       const a = clock(all.slice(2, 9), nap ? 'day' : 'bed'), b = clock(all.slice(9, 16), nap ? 'day' : 'rise');
-      if (a && b) return nap ? {kind:'nap', from:a, to:b} : {...out, bed:a, rise:later(a, b)};
+      const past = dayIn(text) === 'yesterday' ? {day:'yesterday'} : {};
+      if (a && b) return nap ? {kind:'nap', from:a, to:b, ...past} : {...out, bed:a, rise:later(a, b), ...past};
       return null;
     }
     for (const part of text.replace(/[.!…]+\s*$/u, '').split(/\s*[,;]\s*|\s+(?:и|а потом|потом|затем)\s+/u).flatMap(p => p.split(new RegExp(VERBS.source.replace(/е/g, '[её]'), 'giu')))) {
-      const p = bare(part), m = p && SAID.exec(p);
-      if (!m) { if (p) rest.push(part.trim()); continue; }
+      const p = bare(part), m = p && SAID.exec(p), own = dayIn(p);
+      if (own) when = own;
+      if (!m) { if (p) rest.push({text:part.trim(), own, when}); continue; }
       const verb = m[1], how = m[2].trim(), isNap = new RegExp('^' + NAP + '$', 'u').test(verb), up = new RegExp('^' + RISE + '$', 'u').test(verb);
-      if (up && /спал/.test(verb) !== /(?:^|\s)до$/.test(how) && /спал/.test(verb)) { rest.push(part.trim()); continue; }   // «спал в девять» — не время подъёма
+      if (up && /спал/.test(verb) !== /(?:^|\s)до$/.test(how) && /спал/.test(verb)) { rest.push({text:part.trim(), own, when}); continue; }   // «спал в девять» — не время подъёма
       if (isNap) nap = true;
       const t = clock(m.slice(3, 10), nap ? 'day' : up ? 'rise' : 'bed');
-      if (!t || (up ? out.rise : out.bed)) return null;
+      if (!t || (up ? out.rise : out.bed) || when === 'other') return null;
       seen++;
-      if (up) out.rise = t;
+      // «Вчера встал в восемь» — прошлая ночь; «вчера лёг в час, встал в восемь» — ночь на сегодня, и дальше речь о сегодня.
+      if (up && out.bed && !own && !nap) when = null;
+      if (up) { out.rise = t; if (when === 'yesterday') out.day = 'yesterday'; }
       else { out.bed = t; if (/(?:где-то|примерно|около|ближе|к|до|после)$/.test(how)) out.about = p.replace(new RegExp('^' + FILL, 'u'), '').trim(); }
     }
     if (!seen) return null;
-    if (nap) return out.bed && out.rise && !rest.length ? {kind:'nap', from:out.bed, to:out.rise} : null;
     // Длинный рассказ о дне бот целиком предлагает в дневник: одну строку из него не выдёргиваем.
-    const more = rest.filter(x => !/^(?:(?:а|и|но|ну|я|нет|ой|не так|точнее|вернее|вчера|сегодня|ночью|утром|вечером|спать)\s*)+$/iu.test(x));
+    const more = rest.filter(x => !/^(?:(?:а|и|но|ну|я|нет|ой|не так|точнее|вернее|вчера|сегодня|(?:этой|прошлой|минувшей) ночью|ночью|утром|вечером|спать)\s*)+$/iu.test(x.text));
+    if (nap) return out.bed && out.rise && !more.length ? {kind:'nap', from:out.bed, to:out.rise, ...(when === 'yesterday' ? {day:'yesterday'} : {})} : null;
     if (more.length > 2) return null;
+    // Остальное — о прошлом дне, а сам день назван у сна, или дни в нём разные: такую фразу целиком разбирает карточка.
+    const past = more.map(x => x.when === 'yesterday' || x.when === 'other');
+    if (past[0] && !more[0].own || past.length > 1 && (past[0] !== past[1] || past[0] && more[1].own && more[1].own !== more[0].own)) return null;
     out.rise = later(out.bed, out.rise);
-    out.rest = more.join(', ');
+    out.rest = more.map(x => x.text).join(', ');
     return out;
   }
   /* «Спал шесть часов», «поспал днём полчаса». nap — дневной сон */
@@ -604,6 +618,8 @@
     [/^(?:а )?когда я ((?!лег|лож|вста|просн|просып|засн|засып|усн|подн|спал|был)\S+(?:л|ла|лся|лась)(?: (?!(?:на|за|в|во|до|с|и|то)(?: |$)|\S+л(?:а|о|и|ся|ась|ось|ись)?(?: |$))\S+){0,2})$/u, m => 'когда я последний раз ' + m[1]],
     [/^(?:а )?когда я (\S+л(?:а|ся|ась)?(?: \S+)?) ((?:на|за|в) (?:\S+ )?(?:недел[яеию]|месяц[ае]?))$/u, m => 'в какие дни я ' + m[1] + ' ' + m[2]],
     [/^(?:а )?что (?:у меня )?(вчера|позавчера)$/u, m => 'что я отметил ' + m[1]],
+    // «Какие теги были в субботу»: отметки названного дня. Про вчера и сегодня отвечает список тегов.
+    [new RegExp('^(?:а )?какие(?: у меня)? теги(?: (?:у меня|я|были|стоят|стояли|отмечены|отметил[аи]?|отмечал[аи]?))*(?: (?:в|во|за))? ' + DATE + '$', 'u'), m => /^(?:вчера|сегодня)$/.test(m[1]) ? null : dayOf(m[1])],
     [/^(?:а )?(?:о чем|про что) (?:ты |с тобой )?(?:можешь|можно|умеешь)(?: мне)? (?:рассказать|говорить|поговорить|спросить|спрашивать)$/u, 'что ты умеешь'],
     [/^как (?:работа[ею]т|устроен[аы]?)(?: (?:тут|здесь|этот|эта|мой|моя))* (счетчик|тег|шкала|раздел)[иы]?$/u, m => 'что такое ' + m[1]],
     [/^(?:(?:как|где)(?: (?:мне|тут|здесь|можно))* )?(?:(?:поменять|сменить|изменить|переключить|поменяй|смени|измени|переключи) язык(?: приложения| интерфейса)?(?: на \S+)?|(?:удалить|удали) (?:мой |свой )?(?:аккаунт|профиль))$|^(?:открой|покажи|где)(?: мой)? аккаунт$/u, 'открой мой профиль'],
@@ -1031,6 +1047,8 @@
   }
   const ownSleep = () => [...DB.metrics, ...(DB.counters || []), ...DayChatMarks.counters()].some(x => /(?:^|[^а-яё])с(?:он|на)(?![а-яё])/iu.test(x.t || ''));
   const wakeScale = () => DB.metrics.find(m => m.k === 'wakeup' || clean(m.t) === 'подъем');
+  // «Спал семь часов» в половине первого ночи — о прошлой ночи: в эту столько не проспать, если не лечь до восьми вечера.
+  const lastNight = a => { const [h, m] = nowHM().split(':').map(Number); return a.kind === 'slept_for' && !a.on && !a.page && h < 5 && a.min > (h + 4) * 60 + m; };
   // После сна — оценка подъёма, если её сегодня ещё нет. Прежний вопрос, на который не ответили, не повторяем (законы бота, 23.12.2026).
   function afterSleep(api, date, ctx, a, raw) {
     if (a.rest) { restOf(api, a, raw, date === todayISO() ? a.rise : null); return; }
@@ -1057,8 +1075,10 @@
     as(a, api) { api.submit(api.pastDay(a.text) || a.text); },   // после полуночи «сегодня» — прошедший день
     sleep(a, api, raw, ctx) {
       const today = todayISO(), memo = api.memo;
+      // a.on — прошлый день, уже подтверждённый карточкой: подъём того дня, а отбой — ночь после него. a.page — чат открыт со страницы прошлого дня.
+      if (a.on && a.on !== isoAdd(today, -1)) return false;
       // Подъём позже, чем сейчас («встал в восемь», а на часах час ночи), — это прошлое утро.
-      const date = a.day === 'yesterday' || (a.rise && a.rise > nowHM()) || (!a.rise && a.bed < '12:00' && a.bed > nowHM()) ? isoAdd(today, -1) : today;
+      const date = a.page || (a.on ? (a.bed ? today : a.on) : null) || (a.day === 'yesterday' || (a.rise && a.rise > nowHM()) || (!a.rise && a.bed < '12:00' && a.bed > nowHM()) ? isoAdd(today, -1) : today);
       const said = memo.night && memo.night.date === date ? memo.night : {}, bed = a.bed || said.bed, rise = a.rise || said.rise, c = night(date);
       memo.night = {date, bed, rise};
       // Ночь уже есть в записях, а дальше сказано ещё что-то: «лёг в час, встал в восемь, выпил кофе» — это не теряем.
@@ -1067,7 +1087,7 @@
       if (bed && rise) {
         if (c && !byHand(c)) { known(); return; }
         const save = () => { if (saveNight(api, date, lasting(bed, rise) || 1440, bed, rise)) afterSleep(api, date, ctx, a, raw); };
-        if (date === today) save(); else if (a.part) return 'later'; else api.past(raw, date, save);
+        if (date === today || a.on || a.page) save(); else if (a.part) return 'later'; else api.past(raw, date, save);
         return;
       }
       if (a.bed) { api.bubble(fill(SAY.bed, {b:(a.about ? 'около ' : '') + bed})); restOf(api, a, raw, null); return; }
@@ -1086,12 +1106,12 @@
     },
     slept_for(a, api, raw, ctx) {
       if ((a.noun || a.how) && ownSleep()) return false;   // «спал плохо, часов пять»: своя шкала сна главнее
-      const date = isoAdd(todayISO(), a.day === 'yesterday' ? -1 : 0), c = night(date);
+      const sure = a.on || a.page, past = !sure && (a.day === 'yesterday' || lastNight(a)), date = sure || isoAdd(todayISO(), past ? -1 : 0), c = night(date);
       if (c && !byHand(c)) { trackerNight(api, date, c, raw); return; }
       const save = () => { if (saveNight(api, date, a.min)) afterSleep(api, date, ctx, a, raw); };
-      if (a.day) api.past(raw, date, save); else save();
+      if (past) api.past(raw, date, save); else save();
     },
-    nap(a, api) { api.submit('дневной сон с ' + a.from + ' до ' + a.to); },
+    nap(a, api) { api.submit((a.day ? 'вчера ' : '') + 'дневной сон с ' + a.from + ' до ' + a.to); },
     nap_for(a, api) { api.submit((a.day ? 'вчера ' : '') + 'дневной сон ' + a.min + ' минут'); },
     sleep_ask(a, api) {
       if (a.how && ownSleep()) return false;
@@ -1219,12 +1239,12 @@
       for (const x of all.slice(-6)) line(box, (p.from === p.to ? '' : ruDate(x.d) + (x.t ? ', ' : ' · ')) + (x.t ? x.t + ' · ' : '') + x.s);
       if (typeof SelfCare !== 'undefined' && SelfCare.open) api.button(box, SAY.openDiary, () => SelfCare.open('diary'));
     },
-    idea(a, api) {
+    idea(a, api, raw) {
       const ui = {ask:api.ask, bubble:api.bubble, button:api.button}, key = low(a.name).slice(0, a.name === 'Сон' ? 2 : -1);
       const book = (DB.selfCare?.books || []).find(b => clean(b.name).split(' ')[0].startsWith(key) && clean(b.name).split(' ').length === 1);
       if (book) return DayChatText.book('Запиши в блокнот «' + book.name + '»: ' + a.text, ui, api.submit);
       if (a.name === 'Сон') return false;
-      DayChatText.diary(todayISO(), a.name + ': ' + a.text, ui);
+      DayChatText.diary(api.day(raw), a.name + ': ' + a.text, ui);
     },
     teach(a, api) {
       const tag = typeof DayMyWords !== 'undefined' && DayMyWords.tagsOf(a.means);
@@ -1240,8 +1260,8 @@
       const first = text.split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter(x => x.length > 24)[0];
       api.bubble(SAY.short + (first ? first[0].toLocaleLowerCase('ru') + first.slice(1) : text));
     },
-    unless(a, api) {
-      const date = todayISO(), sections = DayChatMarks.sections(date), found = DayTagSpeech.parse('отметь ' + a.what, sections, DayChatMarks.current());
+    unless(a, api, raw) {
+      const date = api.day(raw), sections = DayChatMarks.sections(date), found = DayTagSpeech.parse('отметь ' + a.what, sections, DayChatMarks.current());
       const names = [...new Set((found?.groups || []).flatMap(g => g.choices || []).map(r => r.tag))];
       if (names.length === 1) {
         const on = DayChatMarks.tagsOf(date).filter(r => r.tag === names[0]);
@@ -1311,7 +1331,7 @@
     help(a, api, raw) { if (!api.fact(a.q, raw)) return false; if (a.about === 'calm') api.button(api.last(), SAY.open, () => api.submit('открой осознанность')); },
     low(a, api, raw) {
       api.ask(SAY.low, [
-        {name:SAY.lowYes, run:() => DayChatText.diary(todayISO(), cap(raw.trim()), {ask:api.ask, bubble:api.bubble, button:api.button})},
+        {name:SAY.lowYes, run:() => DayChatText.diary(api.day(raw), cap(raw.trim()), {ask:api.ask, bubble:api.bubble, button:api.button})},
         {name:SAY.lowTip, also:['расскажи', 'да расскажи', 'давай расскажи', 'помогает', 'посоветуй', 'подскажи'], run:() => { api.fact(a.q, raw); }}, {name:SAY.lowNo, run:() => api.bubble(SAY.ok)}
       ]);
     },
@@ -1464,6 +1484,6 @@
     return !!f && (done === 'later' ? done : done !== false);
   }
 
-  root.DayLive = {unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, aside, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, run, SAY};
+  root.DayLive = {lastNight, unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, aside, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, run, SAY};
   if (typeof module !== 'undefined') module.exports = root.DayLive;
 })(globalThis);

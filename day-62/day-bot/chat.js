@@ -1878,8 +1878,10 @@
   const AT_HOUR = '(?:(?:в|около)\\s+(?:\\d{1,2}(?:[:.]\\d{2})?|[а-яё]+)(?:\\s+(?:утра|дня|вечера|ночи))?|утром|дн[её]м|вечером|ночью)', AT_HOURS = '\\s*[:,—–-]?\\s*(?<![а-яё])(' + AT_HOUR + '(?:' + AND_HOUR + AT_HOUR + '){1,5})[\\s.!]*$';
   const MANY = {'два':2, 'две':2, 'три':3, 'четыре':4, 'пять':5, 'шесть':6, 'дважды':2, 'трижды':3}, MANY_WORD = 'два|две|три|четыре|пять|шесть|[2-6]';
   const EVEN = new RegExp('^(.*?)(?<![а-яё\\d])(' + MANY_WORD + ')\\s+(?!(?:час|мин|раз|сек|дн|ноч|нед|мес|год|лет))([а-яё ]+?)' + AT_HOURS, 'iu'), TIMES = new RegExp('^(.*?[а-яё]{3}.*?)\\s+(?:(' + MANY_WORD + ')\\s+раза?|(дважды|трижды))' + AT_HOURS, 'iu');
+  // «Кофе был в 8» — время прежней чашки, а «кофе был в 8 и в 11» — две чашки, каждая в своё время (24.12.2026).
+  const WAS_AT = new RegExp('(?<![а-яё])был[аои]?\\s+(?=(?:[а-яё]+\\s+)?' + AT_HOUR + AND_HOUR + AT_HOUR + ')', 'iu');
   function evenHours(answer) {
-    answer = answer.replace(HOUR_ROW, (m, first, rest) => first + rest.replace(ROW_STEP, '$1в '));
+    answer = answer.replace(HOUR_ROW, (m, first, rest) => first + rest.replace(ROW_STEP, '$1в ')).replace(WAS_AT, '');
     const t = TIMES.exec(answer), m = t || EVEN.exec(answer);
     if (!m) return answer;
     const n = (m[2] || m[3]).toLocaleLowerCase('ru');
@@ -1894,10 +1896,13 @@
     const day = hints[0] ? w.dates[hints[0]][0] + ' ' : '', yesterday = hints[0] === 'yesterday', current = DayChatMarks.current();
     const plan = [];
     let last = '', place = null;
+    // Дневной сон — обычная отметка с временем, за день фразы: «вчера выпил кофе, поспал днём полчаса». Нет такой отметки — обычный путь предложит её создать.
+    const napPart = a => { const text = day + 'дневной сон ' + (a.kind === 'nap' ? 'с ' + a.from + ' до ' + a.to : a.min + ' минут'); return countPart(text, date, sections) || {kind:'tag', text, direct:false}; };
     const read = said => {
       // «Проснулся в 7»: сказано время, а не оценка подъёма.
       const rise = DayLive.first(said.replace(M.after, ''));
       if (rise?.kind === 'sleep' && !rise.rest) return {kind:'night', text:said.replace(M.after, ''), action:rise};
+      if (rise?.kind === 'nap') return napPart(rise);
       const own = DaySpeech.target(clean(said), sections, w).targets, bare = said.replace(M.after, ''), dated = t => DaySpeech.dateHints(t, w).length ? t : day + t;
       if (own.length === 1 && own[0]) place = own[0];
       // Раздел, названный раньше, действует и дальше: «утром кофе, тревога слегка». Нет в нём этой шкалы — об этом спросит сам разбор.
@@ -1917,8 +1922,8 @@
       const timed = DayLive.first(bare), tag = timed?.kind === 'timed' ? mixedPart(dated(timed.what), null, sections, current, yesterday) : null;
       if (tag?.direct && tag.name) return {...tag, note:DayLive.SAY.minutes.replace('%s', tag.name)};
       if (isNot(bare)) return {kind:'not', text:bare};
-      const night = [timed, DayLive.last(bare)].find(a => ['sleep', 'nap', 'slept_for', 'nap_for'].includes(a?.kind));
-      return night ? {kind:'night', text:bare, action:night} : null;
+      const night = [timed, DayLive.last(bare)].find(a => ['sleep', 'nap_for', 'slept_for'].includes(a?.kind));
+      return !night ? null : night.kind === 'nap_for' ? napPart(night) : {kind:'night', text:bare, action:night};
     };
     // Диктовка без запятых: режем там, где слева читается счётчик или время, а справа — отметка.
     const cut = (tokens, depth = 0) => {
@@ -1939,6 +1944,8 @@
     // «В семь кофе, в час ещё кофе»: у нажатий счётчика время по порядку рассказа, остальные части — словами человека.
     const timed = DayLive.inOrder(said, date === todayISO() ? nowHM() : null);
     const parts = said.map((p, i) => timed[i] !== p && (countPart(day + timed[i], date, sections)?.kind === 'tap' || i && /^(?:потом |еще )*в \d\d:\d\d$/u.test(timed[i])) ? timed[i] : p);
+    // «Прилёг в два, проспал до трёх, выпил кофе»: две первые части — один дневной сон, а не подъём в три.
+    for (let i = 0; i + 1 < parts.length; i++) if (DayLive.first(parts[i] + ', ' + parts[i + 1])?.kind === 'nap') parts.splice(i, 2, parts[i] + ', ' + parts[i + 1]);
     let away = null;
     for (const part of parts) {
       away = DayLive.aside(part, away);
@@ -1947,12 +1954,18 @@
       last = found.at(-1).kind === 'text' ? '' : found.at(-1).name && isCount(found.at(-1)) ? found.at(-1).name : last;
     }
     // «Лёг в час, встал в восемь, кофе в девять…»: отбой и подъём — одна ночь.
-    const nights = plan.filter(p => p.kind === 'night' && p.action.kind === 'sleep'), one = nights.length === 2 ? DayLive.first(nights.map(p => p.text).join(', ')) : null;
+    const nights = plan.filter(p => p.kind === 'night' && p.action.kind === 'sleep'), one = nights.length === 2 && (nights[0].action.bed || date === todayISO()) ? DayLive.first(nights.map(p => p.text).join(', ')) : null;
     if (one?.kind === 'sleep' && one.bed && one.rise && !one.rest) { Object.assign(nights[0], {text:nights.map(p => p.text).join(', '), action:one}); plan.splice(plan.indexOf(nights[1]), 1); }
     // «Планирую работать 8 часов, тревога слегка»: план не отметка, а тревогу отмечаем. «Спал семь часов, энергия бодро» — и сон, и энергия.
     return plan.length > 1 && (plan.some(isCount) || plan.some(p => p.kind === 'night' && p.action.kind === 'slept_for') || plan.some(p => p.away) && plan.some(p => p.kind !== 'text' && p.kind !== 'not')) ? plan : null;
   }
   const isCount = p => p.kind === 'tap' || p.kind === 'time';
+  /* Реплика или «спал семь часов» — без других отметок во фразе. on — день, который человек назвал и подтвердил карточкой, и вчера для «сегодня»
+     после полуночи: туда идёт только сон, остальным ответам live.js прошлый день не нужен. */
+  function lastSay(text, on) {
+    const action = DayLive.last(text), slept = action?.kind === 'slept_for';
+    return (slept || !saidDay) && liveSay(slept && on ? {...action, on} : action, text);
+  }
   const isNot = said => DayScaleWords.text.notDone.test(DaySpeech.clean(said)) || DayScaleWords.text.notDoneTail.test(DaySpeech.clean(said));
   // Шкала с оценкой названа, а раздел надо уточнить — часть всё равно читается сама.
   function scaleNeedsSection(text, sections, current, yesterday) {
@@ -2051,9 +2064,17 @@
       if (plan) {
         lastCounter = null;
         const queue = [...plan.filter(p => p.kind === 'tag' && p.direct), ...plan.filter(p => p.kind === 'time'), ...plan.filter(p => p.kind === 'tap'), ...plan.filter(p => p.kind === 'scale')];
-        const late = plan.filter(p => p.kind === 'state' || (p.kind === 'tag' && !p.direct)), rest = plan.some(p => p.kind === 'text');
-        // Время подъёма и сон записываются сразу, а вопрос о подъёме — в конце.
-        const nights = plan.filter(p => p.kind === 'night' && (p.action.kind !== 'sleep' || liveSay({...p.action, part:true}, p.text) === 'later'));
+        const late = plan.filter(p => p.kind === 'state' || (p.kind === 'tag' && !p.direct));
+        let rest = plan.some(p => p.kind === 'text');
+        // Время подъёма и сон записываются сразу, а вопрос о подъёме — в конце. У прошлого дня подъём без отбоя записать некуда — это «остальное».
+        // Прошлый день назван словом — on; без слова (страница прошлого дня, ночь после полуночи) — page: ночь этого дня.
+        const named = saidDay || original, past = date === todayISO() ? {} : DaySpeech.dateHints(named, DayScaleWords).length || DaySpeech.days(named, DayScaleWords).length ? {on:date} : {page:date};
+        const nights = plan.filter(p => {
+          if (p.kind !== 'night' || p.action.kind !== 'sleep') return p.kind === 'night';
+          const done = liveSay({...p.action, ...past, part:true}, p.text);
+          if (!done) rest = true;
+          return done === 'later';
+        });
         const finish = () => {
           for (const p of late) {
             if (p.kind === 'state') { if (!(p.skip && skipTag(p.skip.dated, clock, p.skip.part))) sayTagState(p.state, p.refused); }
@@ -2061,8 +2082,8 @@
           }
           let left = rest;
           for (const p of plan) if (p.kind === 'not' && !notDone(p.text)) left = true;
-          const slept = nights.length && nights.every(p => p.action.kind === 'slept_for');   // «Спал 5 часов, весь день хотелось есть»: сон записан, остальное — вопросом
-          for (const p of nights) liveSay(slept && left ? {...p.action, part:true} : p.action, p.text);
+          const slept = nights.length && nights.every(p => p.action.kind === 'slept_for' && !DayLive.lastNight({...p.action, ...past}));   // «Спал 5 часов, весь день хотелось есть»: сон записан, остальное — вопросом
+          for (const p of nights) liveSay({...p.action, ...past, ...(slept && left ? {part:true} : {})}, p.text);
           if (!left || late.length || nights.length && !slept) { done(); return; }
           const own = forDiary;
           ask(DayScaleWords.mixed.rest, [
@@ -2269,7 +2290,7 @@
         // Явный вопрос о «Связях» про то, чего у человека нет: бот сказал это прямо и дал его шкалы или отметки.
       } else if (!scalesOnly && !selected && salvage(original)) {
         // Факт внутри фразы с лишними словами — записан по короткой фразе.
-      } else if (!scalesOnly && !selected && !piece && !saidDay && liveOn() && liveSay(DayLive.last(original), original)) {
+      } else if (!scalesOnly && !selected && !piece && liveOn() && lastSay(original, (hints.length || saidDay) && date < todayISO() ? date : null)) {
         // Реплика, просьба о помощи или «спал шесть часов»: своих отметок во фразе нет (live.js, 23.12.2026).
       } else if (!scalesOnly && !selected && knowGap(original, true)) {
         // Вопрос, а не рассказ (21.12.2026): при модели страницы — её ответ, в дневник не предлагаем; без модели — как раньше.
@@ -2654,6 +2675,8 @@
     const hints = DaySpeech.dateHints(spoken, DayScaleWords);
     // «Какие теги отмечены вчера?» (Астамур, 19.12.2026): вчера — только для вопроса, команды остаются за сегодня.
     if (hints.some(h => h !== 'today' && h !== 'yesterday') || hints.length > 1) return false;
+    // «В субботу спал семь часов, гулял» — о субботе: день записи назовёт карточка, а не сегодняшняя отметка (24.12.2026).
+    if (liveOn() && !answer.includes('?') && !DayLive.asks(answer) && answer.split(DayScaleWords.join).some(p => p && DaySpeech.days(p, DayScaleWords).length && !ahead(p))) return false;
     const past = hints[0] === 'yesterday';
     const date = past ? spokenDate('yesterday') : (home?.date || todayISO());
     if (DayChatMarks.available(date)) return false;
@@ -5107,6 +5130,8 @@
 
   /* MORE_API — функции чата для модулей day-bot/more-*.js (19.12.2026). Модули дописывают сюда строки вида MORE_API.имя = выражение; */
   const MORE_API = {bubble, ask, button, undoButton, submit: raw => submit(raw, null, true),
+    // День, в который пишет чат: страница, с которой он открыт, а «сегодня» словом — сегодня.
+    day:(said = '') => DaySpeech.dateHints(said, DayScaleWords).includes('today') ? todayISO() : home?.date || todayISO(),
     // дорога (guide.js) идёт дальше без слов человека: прежний вопрос закрыт, его пилюли гаснут
     settle(){pending = null; turn++; thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });}};
   /* MORE_API: дописывать ниже */
@@ -5179,7 +5204,11 @@
   const liveOn = () => typeof DayLive !== 'undefined' && ownRu;
   // Вопрос об отметке, который был открыт: после дела, сказанного вместо ответа, бот его повторяет.
   const openMark = prior => prior && !prior.reply && (prior.scale || prior.retry) ? prior : null;
-  function liveSay(action, answer, prior = null) { return action ? DayLive.run(action, LIVE_API, answer, {prior, open:openMark(prior)}) : false; }
+  function liveSay(action, answer, prior = null) {
+    // Чат открыт со страницы прошлого дня («Пишу в … · 21 декабря»): сон без названного дня — тоже за этот день (24.12.2026).
+    if (action && home && home.date !== todayISO() && !action.on && !action.page && ['sleep', 'slept_for'].includes(action.kind) && !DaySpeech.dateHints(answer, DayScaleWords).length) action = {...action, page:home.date};
+    return action ? DayLive.run(action, LIVE_API, answer, {prior, open:openMark(prior)}) : false;
+  }
   function moreSay(answer, early = false) {
     for (const mod of (globalThis.DayBotMore || [])) {
       if ((mod.early || false) !== early) continue;   // early — раньше вопросов о «Связях» (наблюдение, 19.12.2026); 'app' — «где это в приложении», ещё и раньше справки (23.12.2026)

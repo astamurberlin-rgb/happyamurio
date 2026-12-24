@@ -213,6 +213,9 @@
     if (typeof DayChatMarks !== 'undefined' && DayChatMarks.available) return DayChatMarks.available(date) || '';
     return DB.days && DB.days[date] && DB.days[date].locked ? 'День закрыт — открой замок, чтобы менять.' : '';
   }
+  // Чат открыт со страницы прошлого дня («Пишу в «Сейчас» · 21 декабря»): правка идёт в тот день. «Кофе был в 8» двигало сегодняшнюю чашку (24.12.2026).
+  const dayOf = (api, said) => api.day ? api.day(said) : todayISO();
+  const dayWord = date => date === todayISO() ? 'сегодня' : dateRu(date);
   const care = () => typeof SelfCare !== 'undefined' && SelfCare.data ? SelfCare.data() : HappyCare.init(DB, todayISO());
   // Пузырь «сохранено» со строкой и «Отменить».
   function saved(api, head, text, undo, undone) { const box = api.bubble(head); line(box, text); api.undoButton(box, [{undo}], undone); return box; }
@@ -264,14 +267,14 @@
   }
 
   // Раздел дня: заметка и время — через HappyCare.editSection, как сохраняет сам раздел.
-  function writeSection(api, section, change, doneLine) {
-    const date = todayISO(), stop = blocked(date), k = section.k;
+  function writeSection(api, section, change, doneLine, date) {
+    const stop = blocked(date), k = section.k;
     if (stop) { api.bubble(stop); return; }
     const draft = ((DB.selfCare && DB.selfCare.wheelDrafts || {})[date] || {})[k];
     if (draft && draft.dirty) { api.bubble('В разделе «' + section.t + '» открыт черновик. Сохрани или отмени его и повтори фразу.'); return; }
     const d = day(date), had = k in d.cp, old = copy(d.cp[k] || null), cp = d.cp[k] || {};
     const next = HappyCare.editSection(cp, cp, change({...cp}), {id: HappyCare.uid()}, {t: now(), ms: Date.now()});
-    if (!next) { api.bubble('В разделе «' + section.t + '» сегодня нет отметок, а время без отметки не сохраняется. Сначала отметь шкалу или тег.'); return; }
+    if (!next) { api.bubble('В разделе «' + section.t + '» ' + dayWord(date) + ' нет отметок, а время без отметки не сохраняется. Сначала отметь шкалу или тег.'); return; }
     d.cp[k] = next;
     try { persist(); } catch (e) { if (had) d.cp[k] = old; else delete d.cp[k]; throw e; }
     paint();
@@ -283,15 +286,15 @@
       persist(); paint();
     }, 'Отменено · ' + dateRu(date) + ' · ' + section.t);
   }
-  function setTime(api, section, time) {
-    const cp = ((DB.days[todayISO()] || {}).cp || {})[section.k] || {};
-    if (!time && cp.tm !== 'm') { api.bubble('У раздела «' + section.t + '» сегодня своё время не стоит. Стирать нечего.'); return true; }
+  function setTime(api, section, time, date) {
+    const cp = ((DB.days[date] || {}).cp || {})[section.k] || {};
+    if (!time && cp.tm !== 'm') { api.bubble('У раздела «' + section.t + '» ' + dayWord(date) + ' своё время не стоит. Стирать нечего.'); return true; }
     if (time && cp.tm === 'm' && cp.time === time) { api.bubble(section.t + ': уже ' + time + '.'); return true; }
     writeSection(api, section, c => {
       if (time) { if (c.tm !== 'm' && c.time) c.t0 = c.time; c.time = time; c.tm = 'm'; }
       else { if (c.t0) c.time = c.t0; else delete c.time; delete c.t0; delete c.tm; }
       return c;
-    }, section.t + (time ? ' → время ' + time : ' → своё время убрано'));
+    }, section.t + (time ? ' → время ' + time : ' → своё время убрано'), date);
     return true;
   }
 
@@ -368,19 +371,19 @@
       const found = sectionsBy(a.section);
       if (found.length !== 1) return false;
       const section = found[0];
-      const write = text => writeSection(api, section, cp => { cp.note = cp.note ? cp.note + '\n' + text : text; return cp; }, section.t + ' → заметка: ' + text);
+      const write = text => writeSection(api, section, cp => { cp.note = cp.note ? cp.note + '\n' + text : text; return cp; }, section.t + ' → заметка: ' + text, dayOf(api, answer));
       const text = a.text ? afterColon(answer) || a.text : '';
       if (text) write(text);
       else askText(api, 'Что записать в заметку раздела «' + section.t + '»? Напиши или продиктуй.', [], said => { if (!said || /\?$/.test(said)) return false; write(said); return true; });
     },
-    d1_section_time(a, api) {
+    d1_section_time(a, api, answer) {
       const found = sectionsBy(a.section);
-      return found.length === 1 ? setTime(api, found[0], a.clear ? null : a.time) : false;
+      return found.length === 1 ? setTime(api, found[0], a.clear ? null : a.time, dayOf(api, answer)) : false;
     },
     // Время нажатия: как пилюля времени в листе нажатий (rec.t и save()).
-    d1_tap_time(a, api) {
-      const date = todayISO(), counters = pickBy(DB.taps || [], a.name, c => c.t);
-      if (!counters.length) { const s = a.nth == null ? sectionsBy(a.name) : []; return s.length === 1 ? setTime(api, s[0], a.time) : false; }
+    d1_tap_time(a, api, answer) {
+      const date = dayOf(api, answer), counters = pickBy(DB.taps || [], a.name, c => c.t);
+      if (!counters.length) { const s = a.nth == null ? sectionsBy(a.name) : []; return s.length === 1 ? setTime(api, s[0], a.time, date) : false; }
       const tapsOf = c => ((DB.days[date] || {}).taps || {})[c.k] || [];
       const set = (c, rec) => {
         const stop = blocked(date), old = rec.t || null, id = rec.counterEventId;
@@ -396,10 +399,10 @@
       };
       choose(api, 'У какого счётчика поправить время?', counters, c => c.t, c => {
         const list = tapsOf(c), order = list.map((x, i) => ({x, i})).sort((p, q) => (p.x.t || '99').localeCompare(q.x.t || '99') || p.i - q.i).map(o => o.x);
-        if (!list.length) { api.bubble('Сегодня «' + c.t + '» без нажатий. Менять нечего.'); return; }
+        if (!list.length) { api.bubble(cap(dayWord(date)) + ' «' + c.t + '» без нажатий. Менять нечего.'); return; }
         const rec = a.nth === 'last' ? order.filter(x => x.t).pop() || order[order.length - 1] : a.nth ? order[a.nth - 1] : null;
         if (rec) set(c, rec);
-        else if (a.nth) api.bubble('Сегодня у «' + c.t + '» ' + list.length + ' ' + plural(list.length, 'нажатие', 'нажатия', 'нажатий') + '. Такого по счёту нет.');
+        else if (a.nth) api.bubble(cap(dayWord(date)) + ' у «' + c.t + '» ' + list.length + ' ' + plural(list.length, 'нажатие', 'нажатия', 'нажатий') + '. Такого по счёту нет.');
         else choose(api, 'Какое нажатие «' + c.t + '» поправить?', order, (r, i) => (i + 1) + ' · ' + (r.t || 'без времени'), r => set(c, r));
       });
     },
@@ -447,8 +450,8 @@
         'Голос пока записывается только руками: в дневнике кнопка «Записать голос», потом «Остановить запись».') + ' Текст запишу отсюда: «запиши в дневник: …».');
       if (typeof SelfCare !== 'undefined' && SelfCare.open) api.button(box, 'Открыть дневник', () => { try { SelfCare.open('diary'); } catch (x) { api.bubble(x.message); } });
     },
-    d1_mind_log(a, api) {
-      const date = todayISO(), v = {name: a.name ? newName(a.name) : 'Практика', time: a.time, minutes: a.minutes};
+    d1_mind_log(a, api, answer) {
+      const date = dayOf(api, answer), v = {name: a.name ? newName(a.name) : 'Практика', time: a.time, minutes: a.minutes};
       if (v.minutes) { addPractice(api, date, v); return; }
       const g = guard();
       askText(api, 'Сколько минут длилась практика «' + v.name + '»?', [5, 10, 15, 20].map(n => ({name: String(n), run: g(() => addPractice(api, date, {...v, minutes: n}))})), (said, t) => {
@@ -457,21 +460,21 @@
         addPractice(api, date, {...v, minutes: n}); return true;
       });
     },
-    d1_mind_mark(a, api) {
-      const date = todayISO(), all = HappyCare.scheduled(care(), date);
+    d1_mind_mark(a, api, answer) {
+      const date = dayOf(api, answer), all = HappyCare.scheduled(care(), date);
       let list = a.part ? all.filter(p => partOf(p.time) === a.part) : all;
       if (a.name) list = pickBy(list, a.name, p => p.name);
-      if (!list.length) { api.bubble(all.length ? 'Не нашёл такую практику в расписании на сегодня. Есть: ' + all.map(p => p.time + ' ' + p.name).join(', ') + '.' : 'В расписании на сегодня практик нет.'); return; }
+      if (!list.length) { api.bubble(all.length ? 'Не нашёл такую практику в расписании на ' + dayWord(date) + '. Есть: ' + all.map(p => p.time + ' ' + p.name).join(', ') + '.' : 'В расписании на ' + dayWord(date) + ' практик нет.'); return; }
       choose(api, 'Какую практику отметить?', list, p => p.time + ' · ' + p.name, p => {
-        if (HappyCare.readDay(DB, date).practices.some(x => x.planId === p.id)) { api.bubble('«' + p.name + '» сегодня уже отмечена.'); return; }
+        if (HappyCare.readDay(DB, date).practices.some(x => x.planId === p.id)) { api.bubble('«' + p.name + '» ' + dayWord(date) + ' уже отмечена.'); return; }
         addPractice(api, date, {name: p.name, time: p.time, minutes: p.minutes, planId: p.id});
       });
     },
-    d1_mind_edit(a, api) {
-      const date = todayISO(), all = HappyCare.readDay(DB, date).practices;
+    d1_mind_edit(a, api, answer) {
+      const date = dayOf(api, answer), all = HappyCare.readDay(DB, date).practices;
       let list = a.name ? pickBy(all, a.name, p => p.name) : all;
       if (a.from != null && list.some(p => p.minutes === a.from)) list = list.filter(p => p.minutes === a.from);
-      if (!list.length) { api.bubble(all.length ? 'Не нашёл такую практику в «Выполнено» за сегодня. Есть: ' + all.map(p => p.time + ' ' + p.name).join(', ') + '.' : 'Сегодня записанных практик нет.'); return; }
+      if (!list.length) { api.bubble(all.length ? 'Не нашёл такую практику в «Выполнено» за ' + dayWord(date) + '. Есть: ' + all.map(p => p.time + ' ' + p.name).join(', ') + '.' : cap(dayWord(date)) + ' записанных практик нет.'); return; }
       choose(api, 'Какую практику исправить?', list, p => p.time + ' · ' + p.name + ' · ' + num(p.minutes) + ' мин', p => {
         const stop = blocked(date), old = {time: p.time, minutes: p.minutes}, next = {time: a.time || p.time, minutes: a.minutes == null ? p.minutes : Math.round(a.minutes * 100) / 100};
         if (stop) { api.bubble(stop); return; }
@@ -556,7 +559,7 @@
   }
 
   // Время раздела словами о подъёме («проснулся в 6:20») ставит live.js тем же путём, что «утро было в 6:20».
-  globalThis.DayBotSectionTime = (api, section, time) => setTime(api, section, time);
+  globalThis.DayBotSectionTime = (api, section, time) => setTime(api, section, time, todayISO());
   const M = {id:'d1', match, run};
   (globalThis.DayBotMore = globalThis.DayBotMore || []).push(M);
   if (typeof module !== 'undefined') module.exports = M;
