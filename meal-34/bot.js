@@ -4274,6 +4274,15 @@ var MealBot=(function(){
   /* ── ступень 2 · замены: «чем заменить муку в сырниках», «что можно вместо майонеза», «можно ли сметану заменить йогуртом»
      (решение Астамура 23.11.2026 «да»). Карточки swap справочника cooking, у каждой два источника; где спорят — обе версии.
      Только вопрос: команды дневника «замени кефир на ряженку», «вместо капучино латте» сюда не попадают. */
+  /* Назвал болезнь или аллергию — замены для здоровых молчат: при аллергии на молоко бот предлагал сухое молоко, на пшеницу — хлебные сухари,
+     при диабете — мёд. Остаются замены, где самого продукта нет (карта ситуаций, 218; 24.12.2026) */
+  var SWAP_ILL={'swap-yaica':/аллерги\S* (?:\S+ )*(?:яйц|яиц|яич)/,'swap-maslo-slivochnoe':/аллерги|непереносим|не переношу|лактоз/,'adv-napitki-zamena':/^(?!.*аллерги)/},
+      SHUN=[];   // на что аллергия, если человек назвал её сегодня раньше (S.avoid): «чем заменить молоко в тесте» следующим сообщением — тоже не сухое молоко
+  function swapOff(c){
+    var swap=/^swap-|-vmesto-/.test(c.id), shun=!WHOLE&&swap&&SHUN.some(function(g){ return nrm(c.answer).split(/[^а-я]+/).some(function(w){ return ingHit(g,w) }) }),
+        t=shun?'аллергия на '+SHUN.map(function(g){ return g.name_ru }).join(' '):nrm(WHOLE);
+    return (shun||!!WHOLE&&(swap||/замен|вместо/.test(t)))&&!(SWAP_ILL[c.id]&&SWAP_ILL[c.id].test(t));
+  }
   function swapAsk(raw){
     var o=nrm(raw).trim().replace(/[!.,…\s]+$/,''), q=/\?$/.test(o); o=o.replace(/\?+$/,'').trim();
     if(foodPropertyQuestion(o)) return null;
@@ -4293,6 +4302,7 @@ var MealBot=(function(){
     var c=L.find(o,'swap');
     if(!c){ var t=L.find(o,'tip'); if(t&&/вместо|замен/.test(t.said||'')) c=t; else if(t) return null }   // замены нет, а приём о замене есть: «можно заменить шоколад какао» — отвечает он (24.11.2026, Астамур «поправляй»); другой приём — как раньше, через tipAsk
     if(c&&c.id==='swap-saxar-med'&&/(^|\s)(ча[йяюе]|чаем|кофе|какао|каш\S*|овсянк\S*|напит\S*|компот\S*|йогурт\S*|творог\S*|мюсли|гранол\S*|завтрак\S*)(\s|$)/.test(o)){ var sk=knowRule(raw); if(sk) return sk }   // «чем мне заменить сахар в чае» — не о выпечке, в базе об этом своя справка
+    if(c&&swapOff(c)) return knowCase()||toDoctor();
     if(!c){ missLog('вопросы без ответа (не продукты)',o,o);
       return p('Пока не знаю, чем это заменить: такой замены в справочнике ещё нет. Вопрос записал, чтобы добавить.')+'<p class="mlHint">В дневник ничего не записал.</p>' }
     var src=c.sources.map(function(id){ var x=L.sources[id]; return x?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>':'' }).filter(Boolean).join(', ');
@@ -4393,6 +4403,7 @@ var MealBot=(function(){
       KQ_P=/(^|\s)(годит\S*|годн\S*|пойдет|подойдет|подойдут|можно|нельзя|нормально|выбрасыват\S*|выбросит\S*|съедобн\S*|безопасн\S*|обязательно|пора|получится|спасти|долежит|пролежит|считается|брать|достаточно|смысл|стоит|получается|рано|хватит|скольки|нужн\S*|надо|правильно|опасн\S*)(\s|$)/,
       KQ_N=/(^|\s)(хранени\S*|срок|разморозк\S*|заморозк\S*|пропорци\S*|соотношени\S*|признак\S*|готовност\S*|замачивани\S*|комк\S*|комочк\S*|расслоил\S*|разваливаются|пружинит|рвется|рвутся|проверк\S*|варка|частота)(\s|$)/;
   function libReply(L,c){
+    if(swapOff(c)) return knowCase()||toDoctor();
     if(!QSET&&(c.kind==='cook'||c.kind==='tip')&&LIBQ) QSET={kind:'cook',q:LIBQ,id:c.id};   // уточнение к этой карточке — следующим сообщением (05.12.2026)
     var src=c.sources.map(function(id){ var x=L.sources[id]; return x?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>':'' }).filter(Boolean).join(', ');
     if(c.kind!=='advice') return p(esc(c.answer))+'<p class="mlHint">Источник: '+src+'. В дневник ничего не записал.</p>';
@@ -6577,6 +6588,7 @@ var MealBot=(function(){
     return at?atTime({at:at},function(){ return handle0(chat,S,m) }):handle0(chat,S,m);
   }
   function handle0(chat,S,m){
+    SHUN=S.avoid&&S.avoid.check&&S.avoid.date===todayISO()?S.avoid.nots:[];
     if(SP&&(m.inbox||m.dry)&&m.kind!=='photo'&&typeof m.text==='string'){
       var cleaned=storyText(m.text);
       if(cleaned!==m.text)m=Object.assign({},m,{text:cleaned,storyOriginal:m.text});
