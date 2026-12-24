@@ -4305,6 +4305,13 @@ var MealBot=(function(){
   function ill(raw){ var B=window.HappyKnowledge; return !!WHOLE||!!(B&&B.health&&B.health(raw)) }
   function toDoctor(){ return p(esc(HappyKnow.SAY[HappyKnow.lang()].doctor)) }
   function adultsOnly(){ return p('С вопросами о болезнях, беременности, детях и лекарствах — к врачу. Я даю только общие советы для здоровых взрослых.')+'<p class="mlHint">В дневник ничего не записал.</p>' }
+  /* В базе есть справка именно об этом: «что нельзя есть при беременности», «сколько спать ребёнку», «можно ли финики при диабете». В ней и источник,
+     и что решает врач, поэтому она вместо общего «к врачу». Общая справка для здоровых сюда не проходит (forCase), нужной нет — остаётся «к врачу»
+     (база 1.4, 24.12.2026) */
+  function knowCase(raw){
+    var B=window.HappyKnowledge, e=B&&B.forCase&&B.forCase(WHOLE||raw);
+    return e&&e.id!=='ill-doctor-med'?knowCard(e.id):'';
+  }
   function adviceAsk(raw,haiku){
     var o=nrm(raw).trim().replace(/[!.,…\s]+$/,''), q=/\?$/.test(o); o=o.replace(/\?+$/,'').trim();
     if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
@@ -4319,7 +4326,7 @@ var MealBot=(function(){
     var ask=!!c||ADV_MED.test(o)&&/(можно|нельзя|сколько|вредн|вред(ен|на|но|ны)|полез|нужно|надо|стоит)/.test(o)||/(^|\s)(полезн\S*|вредн\S*|полез(ен|на|но|ны)|вред(ен|на|но|ны))(\s|$)|(^|\s)(можно|нужно|надо|стоит)\s+ли\s+(есть|пить|кушать|употреблять|съедать|пропускать)(\s|$)|(^|\s)сколько\s+(можно|нужно|надо)\s+(есть|пить|съедать|кушать)/.test(o);
     if(!ask) return null;
     var med=o.match(ADV_MED)||c&&ill(raw);   // «можно ли кофе при аритмии»: норма для здоровых тут не ответ
-    if(med) return adultsOnly();
+    if(med) return knowCase(raw)||adultsOnly();
     if(!L||L.state!=='ok'){ if(L&&L.state!=='loading') L.load(); return p('Справочник советов ещё загружается. Спроси ещё раз через пару секунд.')+'<p class="mlHint">В дневник ничего не записал.</p>' }
     if(!c&&/(^|\s)(сыр(ой|ую|ая|ое|ые|ым|ыми)|недоварен\S*|не\s+доварен\S*)(\s|$)/.test(o)){   // «можно ли есть сырую красную фасоль» — ответ карточки готовки: там, как сделать безопасно (Астамур 24.11.2026)
       var k=L.find(o,'cook'); if(k&&/(сыр\S*|вредн\S*|токсин\S*|°C|бурном кипении)/i.test(k.answer)){   // только карточки, где сказано о безопасности (фасоль, мясо)
@@ -4479,7 +4486,7 @@ var MealBot=(function(){
       var methodQuestion=/(?:сколько|какой режим|как долго|на каком|или|нужно ли)/.test(original)&&COOK_V.test(original);
       return (recipeConversion||(!early&&methodQuestion))&&kitchenFood(original,L)?cookMissing(original):null;
     }
-    if(c.kind==='advice'&&(ADV_MED.test(o)||ill(raw))) return adultsOnly();
+    if(c.kind==='advice'&&(ADV_MED.test(o)||ill(raw))) return knowCase(raw)||adultsOnly();
     return libReply(L,c);
   }
   /* «что съесть перед тренировкой» — сначала совет из справочника (карточка с dishes), под ним блюда подборок, как раньше */
@@ -4569,7 +4576,7 @@ var MealBot=(function(){
   function knowHTML(k){
     if(!k) return '';
     var K=window.HappyKnow, B=window.HappyKnowledge, id=String(k.topic||'').replace(/^kb:/,'');
-    if(WHOLE&&B&&B.adultOnly&&id!==k.topic&&B.adultOnly(id,WHOLE)) return toDoctor();
+    if(WHOLE&&(/^sleep_/.test(k.topic)||B&&B.adultOnly&&id!==k.topic&&B.adultOnly(id,WHOLE))) return knowCase()||toDoctor();   // «сколько спать, если пью антидепрессанты» — не норма здорового
     return p(esc(k.title))+'<p>'+k.lines.map(esc).join('<br>')+'</p>'+knowSrc(k.sources,k.sourcesWord)+'<p class="mlHint">'+esc(K.SAY[K.lang()].kept)+'</p>';
   }
   var knowSeq=0;
@@ -4595,7 +4602,7 @@ var MealBot=(function(){
     var o=nrm(raw).trim().replace(/[?!.,…\s]+$/,'').replace(/,/g,' ').replace(/\s+/g,' ');
     if(!TRAIN_W.test(o)||/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
     var prot=/(белк|белок|протеин)/.test(o)&&/(хват|достаточн|мало|много|норм|сколько|нужно|надо|набрал|добрал|добрать)/.test(o);
-    var when=/(можно|могу|пора|стоит|не рано|рано|когда|через сколько|сколько (?:ждать|подождать|времени)|подождать|сразу)/.test(o)&&/(после (?:еды|обеда|завтрака|ужина|перекуса)|пое(л|ла|сть)|съел|ел(\s|$)|еды|обеда|сейчас|уже|сегодня|сытый|плотно)/.test(o)||/(перед|до) (?:тренировк|зал)\S*.*(есть|поесть|еды|за сколько)|за сколько .*(есть|поесть|еды)/.test(o);
+    var when=/(можно|могу|пора|стоит|не рано|рано|когда|через сколько|сколько (?:ждать|подождать|времени)|подождать|сразу)/.test(o)&&/(после (?:еды|обеда|завтрака|ужина|перекуса)|пое(л|ла|сть)|съел|(^|\s)ел(\s|$)|еды|обеда|сейчас|уже|сегодня|сытый|плотно)/.test(o)||/(перед|до) (?:тренировк|зал)\S*.*(есть|поесть|еды|за сколько)|за сколько .*(есть|поесть|еды)/.test(o);
     if(!prot&&!when) return null;
     if(typeof BLS_ST!=='undefined'&&BLS_ST!=='ok'){ try{ blsLoad() }catch(x){} return p('Загружаю базу продуктов, без неё не посчитать. Спроси ещё раз через пару секунд.') }
     var today=todayISO(), items=day(today).items.slice(), h='';
@@ -5350,14 +5357,14 @@ var MealBot=(function(){
   /* Meal собрался ответить «не знаю», «в базе нет», «помогаю только с едой» или «записей нет», а карточка на этот вопрос в базе есть — показываем её. «В спальне жарко, как спать?»
      разбор принимал за готовку, «за сколько до сна последний кофе» — за продукт. Ищем по словам, как сказано. С Haiku карточку выбирает она (23.12.2026) */
   var HABIT=/\s(?:ем|едим|кушаю|кушаем)\s/,   // «ем ночью от стресса, что делать» — о привычке, а не о съеденном сейчас
-      GAVE_UP=/Этого я пока не знаю|Пока так не умею|Пока не знаю|В базе нет: «|Не понял, какой продукт|Я помогаю только с едой|Это не про еду|Замеров пока нет|пока ничего не записано|в дневнике не нашёл/,
+      GAVE_UP=/Этого я пока не знаю|это не съедено тобой|По описанию не узнаю, что это за ягода|Не знаю, что такое «|Пока так не умею|Пока не знаю|В базе нет: «|Не понял, какой продукт|Я помогаю только с едой|Это не про еду|Запоминать, чего ты не ешь, пока не умею|Замеров пока нет|пока ничего не записано|в дневнике не нашёл/,
       OF_MINE=/\s(?:я|мы|мне|меня|мной|мо[йяеи]\S*|нас|нам|бы(?:л|ла|ло|ли)|(?!(?:зал|стол|стул|футбол|волейбол|баскетбол)\S*\s)\S+[аеиояуы]л(?:а|и|ся|ась|ись)?)\s/;   // «сколько раз я бегал», «когда была тренировка» — о своих записях
   function gaveUp(h){ return GAVE_UP.test(String(h).replace(/<[^>]*>/g,' ')) }
   /* вопрос не о своих записях, и карточка на него в базе есть */
   function inBase(t){
     var K=window.HappyKnow, B=window.HappyKnowledge;
     if(!K||!B||!B.find||K.personal(t)&&OF_MINE.test(' '+nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ')+' ')) return false;
-    return (/\?\s*$/.test(t)||K.isQuestion(t)||asksIn(t))&&!!B.find(t);
+    return (/\?\s*$/.test(t)||K.isQuestion(t)||asksIn(t)||!!B.advice&&B.advice(t))&&!!B.find(t);   // «съел незнакомые ягоды, что делать» — не рассказ о съеденном
   }
   /* вопрос о болезни, лекарстве, беременности или кормлении, справки на него нет: «при тахикардии можно ли энергетики» — «это к врачу», а не «В базе нет: «энергетики»» */
   var OWN_DATA=/\s(?:сколько раз|(?:сколько|когда|где|во сколько|что) (?:я|мы)|как(?:ой|ая|ие) (?:был[аи]? )?(?:у меня|мо[йяи]) (?:был[аи]? )?(?:вес|рост|тали\S*|замер\S*|цел\S*|норм\S*)|запис\S*|дневник\S*|журнал\S*|за (?:неделю|месяц|вчера|сегодня))\s/,
@@ -5378,11 +5385,12 @@ var MealBot=(function(){
   function heardReply(chat,m){
     var t=knowHeard(m); if(!t) return replyAll(chat,m);
     boot();
-    var S=state(chat), had=(S.commits||[]).length, steps=S.steps, miss=JSON.stringify(botBag('botMiss')), h=replyAll(chat,m);
-    if(WHOLE&&S.steps&&!steps){ S.steps=null; S.final=m.id; return toDoctor() }   // «кормлю грудью, сколько калорий нужно в день» — не мастер целей
+    var S=state(chat), had=(S.commits||[]).length, steps=S.steps, open=!!S.ask||S.pend.length>0, miss=JSON.stringify(botBag('botMiss')), h=replyAll(chat,m);
+    if(WHOLE&&S.steps&&!steps){ S.steps=null; S.final=m.id; return knowCase(t)||toDoctor() }   // «кормлю грудью, сколько калорий нужно в день» — не мастер целей
+    if(WHOLE&&S.pend.length&&!open&&(S.commits||[]).length===had&&asksIn(t)&&!/\d/.test(t)){ S.pend=[]; S.ask=null; S.final=m.id; return knowCase(t)||toDoctor() }   // «у меня гипертония как распознать инсульт» без запятой — вопрос, а не продукт из списка
     if(typeof h!=='string'||!gaveUp(h)||EATEN&&!HABIT.test(' '+nrm(t)+' ')||(S.commits||[]).length!==had||S.ask||S.pend.length||S.offer||S.steps) return h;
     var card=inBase(t)?knowHTML(HappyKnow.answer(t,'meal')):'';
-    if(!card&&doctorAsk(t)&&!/Замеров пока нет|пока ничего не записано|в дневнике не нашёл/.test(h)) card=toDoctor();
+    if(!card&&doctorAsk(t)&&!/Замеров пока нет|пока ничего не записано|в дневнике не нашёл/.test(h)) card=knowCase(t)||toDoctor();
     if(!card) return h;
     var bag=botBag('botMiss'); Object.keys(bag).forEach(function(k){ delete bag[k] }); Object.assign(bag,JSON.parse(miss)); botSave();   // вопрос с ответом — не «недостающее»
     S.wordMiss=null; S.final=m.id; return card;
@@ -5601,7 +5609,12 @@ var MealBot=(function(){
   /* Сначала свой точный текст (дыхание, перепутанное лекарство, голодание), потом общий текст помощи трёх приложений:
      насилие, признаки инсульта, кровь не останавливается. Такая фраза не доходит ни до еды, ни до справок, ни до модели. */
   function healthReply(chat,S,m){
-    var own=healthOwn(chat,S,m); if(own!=null||!inDanger(m)) return own;
+    var own=healthOwn(chat,S,m), C=(window.HappyMealSpeechData||{}).health_replies;
+    if(own!=null&&!inDanger(m)&&['medical','supplement','child','two_year_old','minor_reference','habit'].some(function(x){ return own===p(esc(C['answer_'+x])) })){
+      var t=nrm(m.text).replace(/[?!.,;:…]+/g,' ').replace(/\s+/g,' ').trim(), says=function(k){ return actRx(C[k]).test(t) };
+      /* сколько принимать добавки или лекарства, решает врач: «сколько железа принимать при анемии», «сколько капать витамина D грудничку» */
+      return (says('dose_request')||says('personal_dose')&&says('dose_action'))&&(says('supplement_context')||says('minor_dose'))?own:knowCase(m.text)||own }
+    if(own!=null||!inDanger(m)) return own;
     var help=HappyKnowledge.answer(m.text,{app:'meal',emergency:mealEmergency()});
     return help?p(esc(help.text))+'<p class="mlHint">'+esc(HappyKnow.SAY[HappyKnow.lang()].kept)+'</p>':null;
   }
@@ -7076,7 +7089,7 @@ var MealBot=(function(){
     }
     if(others.length&&!m.inbox&&!m.dry) S.given={t:others.join(' ').replace(MK,' '),turn:S.turn||0};   // чужая доля — для «я съел её порцию», «остальное доел» (Т6)
     var othH=others.length?'<p class="mlHint">Не записал — это не съедено тобой: «'+esc(others.join('», «').replace(MK,'').replace(/\s+/g,' ').trim())+'».</p>':'';
-    if(!ready.length&&!asks.length&&othH&&!miss.length) return kidAsk(m.text)?adultsOnly():othH;   // «жена сварила борщ, а я съел тарелку пельменей» — своё «нет в базе» не теряется (сверка З33, 15.12.2026)
+    if(!ready.length&&!asks.length&&othH&&!miss.length) return kidAsk(m.text)?knowCase(m.text)||adultsOnly():othH;   // «жена сварила борщ, а я съел тарелку пельменей» — своё «нет в базе» не теряется (сверка З33, 15.12.2026)
     if(ready.length&&live&&live.some(function(c){ return c.miss==='train' })) othH+='<p class="mlHint">'+esc(LIVE.data().say.train_when)+'</p>';
     if(!ready.length&&!asks.length){
       if(miss.length) return missingFood(S,miss,false)+othH;
