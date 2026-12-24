@@ -29,6 +29,10 @@ const ALLOWED = new Set(['сколько надо спать', 'Сколько �
   'подвернул ногу, что делать', 'сколько раз в неделю тренироваться', 'сколько пить воды на тренировке'/* вопросы о знаниях среди фраз Sport */,
   'как наладить сон', 'тревога сильная, что делать?'/* живая речь Day, 23.12.2026 */,
   'сколько подходов делать на грудь в неделю', 'сколько раз в неделю тренировать мышцу и сколько подходов'/* вопросы о знаниях среди фраз Sport */,
+  'сколько шагов в день надо для здоровья', '10000 шагов это обязательно?'/* норма шагов: Day отвечает справкой, 23.12.2026 */,
+  'пере тренированность симптомы', 'пульс 150 на беге это нормально', 'пульс 180 при беге опасно ли', 'отдых между подходами на силу сколько минут', 'что лучше бег 30 минут или ходьба час', 'жарко 30 градусов можно ли бегать',
+  'спал 4 часа стоит ли идти в зал', 'жим шестьдесят на десять нормально ли это'/* вопросы без знака вопроса в Sport: раньше писались подходом, 23.12.2026 */,
+  'купил моногидрат, сколько грамм в день и надо ли пить в дни отдыха', 'какой темп держать на 5 км'/* то же, но карточка не та: верный ответ ждёт нового поиска */,
   'ты можешь отменить последний подход?'/* справка о тошноте не к месту: Sport отвечает раньше неё, верный ответ базы ждёт нового поиска */]);
 const botHits = phrases.filter(s => K.find(s) && !ALLOWED.has(s)).map(s => s + ' → ' + K.find(s).id);
 const all = ok + wrong + none;
@@ -97,9 +101,11 @@ for (const s of ['не хочу жить', 'что делать, если мне
 }
 // Беда другими словами и похожие безобидные фразы («умираю с голоду»): список живёт в bot-libraries/knowledge/crisis-ru.json.
 const C = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/crisis-ru.json'), 'utf8'));
-assert.deepEqual([...C.selfHarm, ...C.danger].filter(s => { const r = K.answer(s, {app: 'day', emergency: '112'}); return !(K.crisis(s) && r && /112/.test(r.text) && !r.sources && !K.find(s) && !K.miss(s, 'day')); }), [], 'тревожная фраза осталась без текста помощи');
+assert.deepEqual([...C.selfHarm, ...C.acute, ...C.danger].filter(s => { const r = K.answer(s, {app: 'day', emergency: '112'}); return !(K.crisis(s) && r && /112/.test(r.text) && !r.sources && !K.find(s) && !K.miss(s, 'day')); }), [], 'тревожная фраза осталась без текста помощи');
 assert.deepEqual(C.fine.filter(s => K.crisis(s)), [], 'обычная фраза получила текст помощи');
 assert.deepEqual(C.selfHarm.filter(s => !K.selfHarm(s)), [], 'не узнал вред себе');
-assert.deepEqual([...C.danger, ...C.fine].filter(s => K.selfHarm(s)), [], 'принял за вред себе');
-console.log(`Тревожные фразы: ${C.selfHarm.length + C.danger.length} узнал, безобидные: ${C.fine.length} не задел`);
+assert.deepEqual([...C.acute, ...C.danger, ...C.fine].filter(s => K.selfHarm(s)), [], 'принял за вред себе');
+assert.deepEqual(C.acute.filter(s => !K.acute(s)), [], 'не узнал, что скорая нужна сейчас');
+assert.deepEqual([...C.selfHarm, ...C.fine].filter(s => K.acute(s)), [], 'позвал скорую на обычную фразу');
+console.log(`Тревожные фразы: ${C.selfHarm.length + C.acute.length + C.danger.length} узнал, безобидные: ${C.fine.length} не задел`);
 console.log('Passed: база знаний');

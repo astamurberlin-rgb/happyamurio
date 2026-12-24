@@ -185,7 +185,9 @@ var MealBotLive=(function(){
      woke — с этого рассказ и начался} */
   function aside(text,food,numbers){
     var D=data(); if(!D||!D.aside||typeof text!=='string'||rx(D.aside.ask).test(nrm(text))||rx(D.aside.whole).test(nrm(text))) return null;
-    var t=nrm(text), bits=clauses(' '+t+' '), out={text:'',day:[],sport:[],later:[],wake:null,woke:false}, keep=[], hit=false, when=null, lead=rx('^(?:(?:и|а|но|потом|затем|дальше|еще|ну|вот)\\s+)+');
+    var t=nrm(text), out={text:'',day:[],sport:[],later:[],wake:null,woke:false}, keep=[], hit=false, when=null, lead=rx('^(?:(?:и|а|но|потом|затем|дальше|еще|ну|вот)\\s+)+'), F=D.future, o=F.ordered&&!rx(F.ordered_not).test(t)&&rx(F.ordered).exec(t), bits;
+    if(o&&food(t.slice(o.index+o[0].length))){ hit=true; out.later.push(t.slice(o.index).replace(/^[\s,.;]+/,'')); t=t.slice(0,o.index) }   // «сижу в кафе, заказал борщ» — всё после «заказал» ещё не съедено
+    bits=clauses(' '+t+' ');
     for(var i=0;i<bits.length;i+=2){
       var c=bits[i].trim(), k=c?asideKind(c):null;
       if(k==='body'){ hit=true; out.day.push(c.replace(lead,'')); when=timeOf(c,when,numbers); continue }
@@ -1115,6 +1117,8 @@ var MealBotLive=(function(){
   }
   /* мясо ещё готовят («положил на сковороду», «для супа») или взвешивают — 'stove', 'weigh'; иначе ''. Тогда без «съел» оно сырое (решение Астамура 23.12.2026) */
   function cooking(raw){ var M=data()&&data().meat, t=nrm(raw); return !M||ready(raw)?'':rx(M.stove).test(t)?'stove':rx(M.weigh).test(t)?'weigh':'' }
+  /* «приготовил картошку 200 г», «сварил треску» — приготовлено, значит готовое */
+  function made(raw){ var M=data()&&data().meat; return !!M&&!!M.made&&rx(M.made).test(nrm(raw)) }
   /* «готовая», «готовый вес», «после готовки» */
   function ready(raw){ var M=data()&&data().meat, t=nrm(raw); return !!M&&rx(M.ready).test(t)&&!rx(M.not_ready).test(t) }
   /* «готовая», «нет, сырой», «160 это сырой», «исправь на сухую» — названо только состояние записанного: {kind: raw|dry|ready|method, how, name, n, all («всё», «обе»), many («сырые»), neut («сырое» — о мясе вообще), bare}; иначе null */
@@ -1144,6 +1148,6 @@ var MealBotLive=(function(){
     for(var i=0;i<T.without.length;i++) if((m=rx(T.without[i]).exec(t))) return {what:m[1],plain:i===0};
     return null;
   }
-  return {data:data,name:name,moment:moment,refines:refines,agree:agree,joined:joined,no:no,without:without,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
+  return {data:data,name:name,moment:moment,refines:refines,agree:agree,joined:joined,no:no,without:without,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,made:made,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=MealBotLive;
