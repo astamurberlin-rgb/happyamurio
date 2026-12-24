@@ -1018,6 +1018,7 @@ var MealBot=(function(){
         if(c.cookDish) l.cookDish=true;
         if(SP){ var e0=EATEN; if(c.cookDish||inDish(l,c)) EATEN=true; rawNow(l,fw,c.comp); methodFix(l,fw); EATEN=e0 }   // блюдо в соусе — готовое, а не сырое
         if(SP) speechLine(l,c);
+        if(SP&&LIVE) leanFix(l,c.raw);
         /* «кефир 1 %», а в базе такого нет — не подставлять другую жирность молча, а спросить (Т7, 25.11.2026) */
         var wp=/(\d+(?:[,.]\d+)?)\s*(?:%|процент)/.exec(c.text), fP=FOODS[l.fid||(l.st==='pick'&&l.alts||[])[0]];
         if(wp&&(l.st==='ok'||l.st==='pick')&&fP&&/^(кефир|молок|сметан|творог|йогурт|сливк|ряженк|простокваш|айран|тан|снежок|варенец|бифидок)/.test(norm(fP.n))){ var want=parseFloat(wp[1].replace(',','.')), pcs=function(n){ return (String(n).match(/\d+(?:,\d+)?\s*%/g)||[]).map(function(x){ return parseFloat(x.replace(',','.')) }) }, fp=pcs(fP.n);
@@ -1622,6 +1623,15 @@ var MealBot=(function(){
     var named=(p?[p.fid].concat(p.alts||[]):[]).some(function(id){ var f=id&&availableFood(id), n=f?nrm(f.n):'';
       return n.indexOf(' без '+m[1])>=0&&ws.every(function(w){ return n.split(/[^a-zа-я0-9%]+/).some(function(x){ return x&&sim(w,x)>=1.8 }) }) });
     return named?t:t.replace(m[0],' ').replace(/\s(?:с?варен)[а-я]+(?=\s+каш)/,' ');
+  }
+  /* «пшённая каша без масла», «овсяная без сахара» — постная: вышла молочная или сладкая, а такая же есть на воде — берём её (сценарий Ис22) */
+  function leanFix(l,t){
+    var R=LIVE.data().plate, rich=/на молоке|сладк|с сахаром/, f=FOODS[l.fid||(l.alts||[])[0]]; t=nrm(t);
+    if(!R||!f||l.fav||l.asBefore||!rich.test(nrm(f.n))||!actRx(R.said).test(t)||!/\sбез\s(?:\S+\s)?(?:масла|сахара)(?=\s|$)/.test(' '+t)||/молок|молоч|сливк|\sна воде/.test(t)) return;
+    var ws=tokensOf(t.slice(0,t.search(/(?:^|\s)без\s/)).replace(FILL,' ')).filter(function(w){ return !/^каш/.test(w)&&kindOf(w)==='F' }); if(!ws.length) return;
+    var r=core(ws.join(' ')+' каша на воде').lines[0], g=r&&r.fid&&availableFood(r.fid);
+    if(!g||rich.test(nrm(g.n))||!ws.every(function(w){ return nrm(g.n).split(/[^a-zа-я0-9%]+/).some(function(x){ return x&&sim(w,x)>=1.8 }) })) return;
+    l.alts=[r.fid].concat((l.alts||[]).filter(function(x){ return x!==r.fid })).slice(0,4); l.fid=r.fid; l.st='ok'; l.picked=true; l.g=gramsFor(l.fid,l.q,l.u);
   }
   /* «каша с ягодами 200 г» — тарелка каши, а не 200 г сухих хлопьев из пачки: 226 ккал, а не 706 */
   function plateFix(l,t){
