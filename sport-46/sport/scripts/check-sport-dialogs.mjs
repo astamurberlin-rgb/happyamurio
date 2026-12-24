@@ -356,6 +356,10 @@ const CASES=[
  [['мы с другом пробежали 5 км'],'running -/-/-/5000','record'],
  [['планировал пробежать 10 км, пробежал 6'],'running -/-/-/6000','record'],
  [['жим 80 на 8','хотел пожать 100 на 5, сделал 90 на 5'],'barbell-bench-press 80/8/-/- 90/5/-/-','record'],
+ [['начни тренировку: планка, жим лёжа','60 на 10'],'forearm-plank  | barbell-bench-press 60/10/-/-','record'],
+ [['начни тренировку: планка, жим лёжа','2 минуты','60 на 10'],'forearm-plank -/-/120/- | barbell-bench-press 60/10/-/-','record'],
+ [['начни тренировку: жим лёжа, планка','60 на 10','60 на 8'],'barbell-bench-press 60/10/-/- 60/8/-/- | forearm-plank ','record'],
+ [['жим 60 на 10','после жима отжимания 20 раз'],'barbell-bench-press 60/10/-/- | push-up -/20/-/-','record'],
 ];
 let bad=0;
 for(const [said,want,end,reply] of CASES){

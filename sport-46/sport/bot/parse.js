@@ -299,6 +299,14 @@ function currentExercise(ctx,advance){
  for(let i=w.exercises.length-1;i>=0;i--)if(w.exercises[i].sets.some(s=>s.done))return w.exercises[i];
  return w.exercises[w.exercises.length-1];
 }
+/* «60 на 10» без названия — упражнению, где считают повторы: разминку на время можно не отмечать, а после последнего подхода впереди бывает растяжка (24.12.2026) */
+function countedExercise(ctx,tokens,cur){
+ const reps=e=>metricsOf(lib(ctx,e.id)?.profile).includes('reps'),units=tokens.map(unitOf),at=(k,n)=>tokens[k]&&(tokens[k].n!=null)===n;
+ if(!cur||reps(cur)||units.some(u=>u&&/^(?:km|m|min|hour|sec)$/.test(u)))return cur;
+ if(!tokens.some((t,k)=>/^(?:на|х|x|с)$/.test(t.t||'')&&at(k-1,true)&&at(k+1,true))&&!units.includes('weight')&&!units.includes('reps'))return cur;   // «60 50 40» после планки — секунды
+ const list=ctx.active.exercises;
+ return list.slice(list.indexOf(cur)+1).find(e=>reps(e)&&(!e.sets.length||e.sets.some(s=>!s.done)))||[...list].reverse().find(e=>reps(e)&&lastDoneSet(e))||cur;
+}
 function lastDoneSet(e){return e?[...e.sets].reverse().find(s=>s.done)||null:null;}
 function historySets(ctx,id){return (ctx.history&&ctx.history[id])||[];}
 function refSet(ctx,id){const e=ctx.active?.exercises.findLast?.(x=>x.id===id);return (e&&lastDoneSet(e))||historySets(ctx,id).filter(s=>s.type!=='warmup').at(-1)||null;}
@@ -866,7 +874,7 @@ function parseCore(text,ctx={}){
   const l=findLibrary(tokens,ctx);
   if(l&&l.ids.length===1)exerciseId=l.ids[0];else if(l)libraryAmbiguous=l.ids.slice(0,3);
  }
- const cur=currentExercise(ctx,!re('more').test(str));
+ const cur=countedExercise(ctx,tokens,currentExercise(ctx,!re('more').test(str)));
  // хват или вид подтягиваний без слова «подтягивания» — к текущему упражнению из семейства
  if(!exerciseId&&cur&&groupOf(cur.id)==='pullup'){
   for(const mod of W().pullUpModifiers){if(anyStem(tokens,mod.stems)&&(!mod.and||anyStem(tokens,mod.and))){exerciseId=mod.id;rule={id:mod.id,score:2,rule:{all:[mod.stems,mod.and||[]]}};break;}}

@@ -342,5 +342,15 @@
 {"n":"S15-340","phrase":"жим 80 на 8, а присед не делал","state":"active","expect":{"kind":"record","exerciseId":"barbell-bench-press","sets":[{"weight":80,"reps":8,"seconds":null,"distance":null,"type":"main"}]}},
 {"n":"S15-341","phrase":"волнуюсь перед выступлением, что делать","state":"none","expect":{"kind":"refuse","reply":"Я записываю подходы в тренировку."}},
 {"n":"S15-342","phrase":"нервничаю перед стартом","state":"active","expect":{"kind":"refuse","reply":"Я записываю подходы в тренировку."}},
-{"n":"S15-343","phrase":"перед обедом отдых 5 минут","state":"none","expect":{"kind":"rest","seconds":300,"exerciseId":null}}
+{"n":"S15-343","phrase":"перед обедом отдых 5 минут","state":"none","expect":{"kind":"rest","seconds":300,"exerciseId":null}},
+{"n":"S15-344","phrase":"перед жимом лёжа пробежал 2 км","state":"none","expect":{"kind":"record","exerciseId":"running","sets":[{"reps":null,"seconds":null,"distance":2000,"type":"main"}]}},
+{"n":"S15-345","phrase":"пробежал 2 км перед жимом","state":"none","expect":{"kind":"record","exerciseId":"running","sets":[{"reps":null,"seconds":null,"distance":2000,"type":"main"}]}},
+{"n":"S15-346","phrase":"после жима сделал отжимания 2 по 15","state":"active","expect":{"kind":"record","exerciseId":"push-up","sets":[{"reps":15,"seconds":null,"distance":null,"type":"main"},{"reps":15,"seconds":null,"distance":null,"type":"main"}]}},
+{"n":"S15-347","phrase":"перед становой тягой 10 минут на велосипеде","state":"none","expect":{"kind":"record","exerciseId":"stationary-bike","sets":[{"reps":null,"seconds":600,"distance":null,"type":"main"}]}},
+{"n":"S15-348","phrase":"до жима отжался 20 раз","state":"none","expect":{"kind":"record","exerciseId":"push-up","sets":[{"reps":20,"seconds":null,"distance":null,"type":"main"}]}},
+{"n":"S15-349","phrase":"перед жимом сделал разминку","state":"none","expect":{"kind":"offer"}},
+{"n":"S15-350","phrase":"перед жимом сделал разминку 40 на 10","state":"none","expect":{"kind":"record","exerciseId":"barbell-bench-press","sets":[{"weight":40,"reps":10,"seconds":null,"distance":null,"type":"warmup"}]}},
+{"n":"S15-351","phrase":"после жима 60 на 10","state":"none","expect":{"kind":"record","exerciseId":"barbell-bench-press","sets":[{"weight":60,"reps":10,"seconds":null,"distance":null,"type":"main"}]}},
+{"n":"S15-352","phrase":"жим до груди 60 на 10","state":"none","expect":{"kind":"record","exerciseId":"barbell-bench-press","sets":[{"weight":60,"reps":10,"seconds":null,"distance":null,"type":"main"}]}},
+{"n":"S15-353","phrase":"после жима отдых 2 минуты","state":"active","expect":{"kind":"rest","seconds":120,"exerciseId":"barbell-bench-press"}}
 ]}
