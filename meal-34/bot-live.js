@@ -780,10 +780,16 @@ var MealBotLive=(function(){
       if(rt) return rt.add?{text:rt.add}:A.retell(rt.text,tl[3]||tl[2]);
     }
     /* «чай с сахаром» и «вместо сахара мёд» — другой стала добавка: чай с мёдом, а не чашка мёда */
-    if(!q&&!A.steps&&!A.pending&&N&&la&&A.wrote()&&A.retell&&!A.parts()&&(m=/^(?:(?:нет|ой|а|но|только) )*вместо ([а-я]{3,}) (?:был[аио]? |(?:по|на)ложил[аи]? |добавил[аи]? |взял[аи]? )?([а-я]{3,})$/.exec(flat))){
-      var told=' '+nrm(A.told()||'')+' ', w1=Object.keys(N.with).filter(function(k){ return N.with[k]===m[1]&&told.indexOf(' '+k+' ')>0 })[0], w2=w1&&byWord(m[2]), swap=w2&&retail(told,'с '+w1,'с '+w2,A.food);
+    /* так же «не сахар, а мёд» и «сахара не было, был мёд» (24.12.2026) */
+    var gone=!q&&!A.steps&&!A.pending&&N&&/^(?:(?:нет|ой|а|но) )*([а-я]{3,}) не было (?:(?:а|но|зато) )?(?:был[аио]? |(?:по|на)ложил[аи]? |добавил[аи]? |взял[аи]? )([а-я]{3,})$/.exec(flat);
+    if(gone&&!(A.food(gone[1])&&A.food(gone[2]))) gone=null;
+    var told=' '+nrm(la&&A.told&&A.wrote()&&A.told()||'')+' ';
+    if(!q&&!A.steps&&!A.pending&&N&&la&&A.wrote()&&A.retell&&!A.parts()&&(m=gone||/^(?:(?:нет|ой|а|но|только) )*вместо ([а-я]{3,}) (?:был[аио]? |(?:по|на)ложил[аи]? |добавил[аи]? |взял[аи]? )?([а-я]{3,})$/.exec(flat)||/^(?:(?:нет|ой|а|но) )*не ([а-я]{3,}) а ([а-я]{3,})$/.exec(flat))){
+      var w1=Object.keys(N.with).filter(function(k){ return told.indexOf(' '+k+' ')>0&&(N.with[k]===m[1]||byWord(m[1])===k) })[0], w2=w1&&byWord(m[2]), swap=w2&&retail(told,'с '+w1,'с '+w2,A.food);
       if(swap&&swap.text) return A.retell(swap.text,'с '+w2);
     }
+    /* «сметаны не было, было варенье»: сметана записана — «не сметаны, а варенье», не записана — только варенье. Раньше дописывалась и сметана */
+    if(gone) return {text:told.indexOf(' '+gone[1].slice(0,Math.max(3,gone[1].length-2)))>=0?'не '+gone[1]+', а '+gone[2]:gone[2]};
     /* «не белый, а чёрный», «не жареная картошка, а варёная» — поправка: верное второе */
     if(!q&&D.not_so&&(m=rx('^(?:(?:нет|ой|это|точнее|вернее|упс|он[аои]?|был[аио]?|а|но|ну|да) )*не (?:'+D.not_so.what+')(?: ([а-я]{3,}))? (?:а|но) ('+D.not_so.what+')((?: \\d+(?:,\\d+)?(?: ?(?:г|гр|грам+[а-я]*|мл|шт[а-я]*))?)?)$').exec(flat))){ var good=m[2]+(m[1]?' '+m[1]:'')+m[3]; return A.pending?turn(good,A)||{text:good}:{text:(m[1]&&!(la&&A.fresh())?'':'нет, ')+good} }
     if(A.pending){
