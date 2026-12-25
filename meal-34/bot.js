@@ -4392,10 +4392,11 @@ var MealBot=(function(){
   function adultsOnly(){ return p('С вопросами о болезнях, беременности, детях и лекарствах — к врачу. Я даю только общие советы для здоровых взрослых.')+'<p class="mlHint">В дневник ничего не записал.</p>' }
   /* В базе есть справка именно об этом: «что нельзя есть при беременности», «сколько спать ребёнку», «можно ли финики при диабете». В ней и источник,
      и что решает врач, поэтому она вместо общего «к врачу». Общая справка для здоровых сюда не проходит (forCase), нужной нет — остаётся «к врачу»
-     (база 1.4, 24.12.2026) */
+     (база 1.4, 24.12.2026). Выбранную здесь карточку knowHTML второй раз не проверяет: «депрессия и сон?» записана у справки о недосыпе и настроении,
+     и проверка звала бы ту же карточку по кругу (25.12.2026) */
   function knowCase(raw){
     var B=window.HappyKnowledge, e=B&&B.forCase&&B.forCase(WHOLE||raw);
-    return e&&e.id!=='ill-doctor-med'?knowCard(e.id):'';
+    return e&&e.id!=='ill-doctor-med'?knowHTML(window.HappyKnow&&HappyKnow.card(e.id,'meal'),true):'';
   }
   function adviceAsk(raw,haiku){
     var o=nrm(raw).trim().replace(/[!.,…\s]+$/,''), q=/\?$/.test(o); o=o.replace(/\?+$/,'').trim();
@@ -4665,10 +4666,10 @@ var MealBot=(function(){
     if(id!=='crisis') return knowHTML(K.card(id,'meal'));
     var k=K.card(id,'meal','',o)||K.card(id,'meal','ru',o); return k?helpHTML(k):'';
   }
-  function knowHTML(k){
+  function knowHTML(k,fit){
     if(!k) return '';
     var K=window.HappyKnow, B=window.HappyKnowledge, id=String(k.topic||'').replace(/^kb:/,'');
-    if(WHOLE&&(/^sleep_/.test(k.topic)||B&&B.adultOnly&&id!==k.topic&&B.adultOnly(id,WHOLE))) return knowCase()||toDoctor();   // «сколько спать, если пью антидепрессанты» — не норма здорового
+    if(WHOLE&&!fit&&(/^sleep_/.test(k.topic)||B&&B.adultOnly&&id!==k.topic&&B.adultOnly(id,WHOLE))) return knowCase()||toDoctor();   // «сколько спать, если пью антидепрессанты» — не норма здорового
     return p(esc(k.title))+'<p>'+k.lines.map(esc).join('<br>')+'</p>'+knowSrc(k.sources,k.sourcesWord)+'<p class="mlHint">'+esc(K.SAY[K.lang()].kept)+'</p>';
   }
   var knowSeq=0;
