@@ -1550,6 +1550,12 @@ var MealBot=(function(){
     if(typeof DB!=='undefined'&&DB&&typeof DB==='object'){ var b=DB[field]; if(!b||typeof b!=='object'||Array.isArray(b)) b=DB[field]={}; return b }
     return BOTMEM[field]||(BOTMEM[field]={});
   }
+  /* снимок списка и возврат к нему. Списка не было — после вопроса его тоже нет: ответ ничего не записывает (25.12.2026) */
+  function bagShot(field){ var home=typeof DB!=='undefined'&&DB&&typeof DB==='object'?DB:BOTMEM; return home[field]?JSON.stringify(home[field]):'' }
+  function bagBack(field,shot){
+    if(!shot){ delete (typeof DB!=='undefined'&&DB&&typeof DB==='object'?DB:BOTMEM)[field]; return }
+    var bag=botBag(field); Object.keys(bag).forEach(function(k){ delete bag[k] }); Object.assign(bag,JSON.parse(shot));
+  }
   function botSave(){ if(PROBING||(typeof RO!=='undefined'&&RO)) return; try{ if(typeof save==='function'&&typeof MealData!=='undefined'&&MealData.signedIn()) save() }catch(e){} }
   function memGet(){ return botBag('botCombos') }
   function memSet(k,parts,n){ try{ botBag('botCombos')[k]={n:n>0?n:1,parts:parts}; botSave() }catch(e){} }
@@ -5485,8 +5491,8 @@ var MealBot=(function(){
   function heardReply(chat,m){
     var t=knowHeard(m), low=lowSugar(m), plea=!t&&!low&&pleaAsk(m); if(!t&&!low&&!plea) return replyAll(chat,m);
     boot();
-    var S=state(chat), had=(S.commits||[]).length, steps=S.steps, open=!!S.ask||S.pend.length>0, miss=JSON.stringify(botBag('botMiss')), h=replyAll(chat,m);
-    var unmiss=function(){ var bag=botBag('botMiss'); Object.keys(bag).forEach(function(k){ delete bag[k] }); Object.assign(bag,JSON.parse(miss)); botSave(); S.wordMiss=null; S.final=m.id };   // вопрос с ответом — не «недостающее»
+    var S=state(chat), had=(S.commits||[]).length, steps=S.steps, open=!!S.ask||S.pend.length>0, miss=bagShot('botMiss'), h=replyAll(chat,m);
+    var unmiss=function(){ bagBack('botMiss',miss); botSave(); S.wordMiss=null; S.final=m.id };   // вопрос с ответом — не «недостающее»
     if(plea){
       if(typeof h!=='string'||!(remarked(h)||plea==='advise'&&h.indexOf('В базе нет: «')>=0)||(S.commits||[]).length!==had||S.ask||S.pend.length||S.steps) return h;
       unmiss(); return knowGap(chat,m.text.trim(),m,true)||p(esc(HappyKnow.SAY[HappyKnow.lang()].none));   // вопрос — в журнал вопросов без ответа
@@ -5524,10 +5530,10 @@ var MealBot=(function(){
     function eat(){ return replyPart(chat,Object.assign({},did,{part:true})) }
     /* ответ правил на один вопрос; не знают — ни вопроса, ни «недостающего» после себя не оставляет */
     function tell(q){
-      var miss=JSON.stringify(botBag('botMiss')), t=probe({kind:'text',text:q}), h=t.n||!t.clean?'':say(q);
+      var miss=bagShot('botMiss'), t=probe({kind:'text',text:q}), h=t.n||!t.clean?'':say(q);
       if(h&&!gaveUp(h)&&!S.pend.length&&!S.ask&&!S.offer&&!S.steps) return h;
       S.pend=[]; S.ask=S.offer=S.steps=null;
-      var bag=botBag('botMiss'); Object.keys(bag).forEach(function(w){ delete bag[w] }); Object.assign(bag,JSON.parse(miss));
+      bagBack('botMiss',miss);
       return '';
     }
     function ate(){ return (S.commits||[]).slice(had).reduce(function(l,c){ return c.undone?l:l.concat(c.add.map(function(a){ return a.item })) },[]).filter(function(i){ return !i.of }) }
