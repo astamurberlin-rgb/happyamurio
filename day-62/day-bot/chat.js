@@ -1406,7 +1406,14 @@
     const said = DaySpeech.clean(saidWhole || answer), plain = answer.replace(/^(.*?)(?<![а-яё])не\s+[^,]+,?\s+а\s+/iu, '$1');
     if (!lastSaved || lastSaved.kind === 'text' || turn - savedTurn > 1 || !fresh(lastSaved) || lastOwn() || !/^(?:ой|нет|не|это|точнее|вернее|ошиб\S*|перепутала?|оговорил\S*)(?: |$)/u.test(said)) return false;
     const place = newPlace(lastSaved, plain);
-    return !!place && !place.section && place.iso !== lastSaved.date && aboutItem(lastSaved, plain);
+    if (!place || place.section || place.iso === lastSaved.date) return false;
+    // «Кофе и прогулка» — «ой, это было вчера»: переезжает вся фраза, а не последняя запись. Две шкалы сразу — прежний вопрос «Какую перенести?».
+    const phrase = [...new Set(itemsOf(saidBefore()).map(current))];
+    const all = phrase.includes(lastSaved) ? phrase.filter(i => i.kind !== 'text' && i.date === lastSaved.date && stateOf(i) === 'ok') : [lastSaved];
+    if (all.flatMap(i => i.kind === 'marks' ? savedMarks(i) : []).length > 1) return false;
+    if (all.length < 2) return aboutItem(lastSaved, plain);
+    (async () => { for (const item of all) await moveItem(item, place); })().catch(e => bubble(e.message));
+    return true;
   }
   const HOUR_SAID = /(?<![а-яё])(?:во?|к|до|после|с|перед)\s+(?:\d|один|два|две|три|четыр|пят|шест|сем|вос[еь]м|девят|десят|одиннадцат|двенадцат|полдень|полночь|пол)|\d\s*(?:утра|вечера|ночи|дня)(?![а-яё])|(?<![а-яё])раза?\s+(?:больше|меньше)/iu;
   function numberFix(answer) {
