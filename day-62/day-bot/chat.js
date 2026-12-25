@@ -235,6 +235,10 @@
         if (metrics.size === 1) pending.level = {metric:[...metrics.values()][0], pick:o => {
           if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
           commit(context, [o]); next();
+        }, at:context.added ? null : (section, date) => {   // «нет, в обед», «нет, вчера»: этот вопрос и оставшиеся от той же фразы — о другом разделе и дне (noPlace)
+          if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+          const there = i => { const m = i.options[0].metric, here = i.options.filter(o => section.scales?.includes(o.metric.k)); return here.length ? {...i, options:here} : {missing:m.t, missingKey:m.k, phrase:m.t}; };
+          choose({date, section}, [intent, ...questions.splice(0)].map(there), next);
         }};
       }
       function select(list) {
@@ -1413,6 +1417,52 @@
     if (all.flatMap(i => i.kind === 'marks' ? savedMarks(i) : []).length > 1) return false;
     if (all.length < 2) return aboutItem(lastSaved, plain);
     (async () => { for (const item of all) await moveItem(item, place); })().catch(e => bubble(e.message));
+    return true;
+  }
+  /* «Нет, в обед», «нет, вечером», «не вечером, а в обед», «нет, сегодня» — поправка раздела или дня, а не отметка. Раньше «нет» рядом с разделом писалось
+     как «Тревожность → нет» и могло заменить прежнюю оценку (25.12.2026). Первым идёт открытый вопрос, потом запись, потом вопрос человека
+     («какая была энергия утром?» — «нет, в обед»). Поправлять нечего — так и говорим и ничего не пишем. */
+  function noPlace(answer, prior, quote) {
+    if (prior?.textReply) return false;
+    const unclear = () => { bubble('Не понял, что и куда перенести. Например: «перенеси энергию на вечер».'); return true; };
+    const plain = answer.replace(/^(.*?)(?<![а-яё])не\s+[^,]+,?\s+а\s+/iu, '$1'), said = DaySpeech.clean(saidWhole || answer);
+    const no = plain !== answer || /^(?:(?:ой|ну|а|да|ай|так) )*(?:нет|неа) /u.test(said);
+    const open = Array.isArray(prior) && prior.after && !prior.idle && !prior.links ? prior : null, wondering = /\?\s*$/u.test(answer);   // after нет только у приветствия
+    if (!no && !open) return false;
+    const words = DaySpeech.clean(plain).replace(/^(?:(?:ой|ну|а|да|ай|так|нет|неа) )+/u, ''), now = /^(?:прямо |вот |именно )?(?:сейчас|щас)$/u.test(words);
+    const date = open?.context?.date || lastSaved?.date || todayISO(), day = dayIn(plain).iso;
+    const place = now ? {iso:todayISO(), section:DayChatMarks.current()} : newPlace({date}, plain);
+    if (!place || wondering && open) return false;
+    const to = place.section;
+    if (open) {
+      const name = DaySpeech.clean(!to ? ruDate(place.iso) : day ? '' : to.t), hit = open.filter(o => DaySpeech.clean(o.name) === name);
+      if (hit.length === 1) { accept(open, () => { hit[0].run(); }); return true; }   // «Где отметить?» — «нет, в обед», «в обед»
+      if (!no) return false;
+      if (open.reply && accept(open, () => open.reply(answer) || false)) return true;
+      const at = open.level && open.context, there = at && (to || DayChatMarks.sections(place.iso).find(s => s.k === at.section.k));
+      if (there && place.iso <= todayISO()) {
+        const same = there.k === at.section.k && place.iso === at.date, none = same && to ? open.find(o => DaySpeech.clean(o.name) === 'нет') : null;   // «вечером тревога» — «нет, вечером»: это оценка
+        if (none) { accept(open, () => { none.run(); }); return true; }
+        if (!same && open.level.at) { accept(open, () => { open.level.at(there, place.iso); }); return true; }
+      }
+      LIVE_API.again(open); return true;
+    }
+    if (quote) return wondering ? false : unclear();   // цитата, где нет ни вопроса, ни записи: последнюю запись вместо неё не трогаем
+    const before = saidBefore(), asked = !!before?.dcText && (/\?\s*$/u.test(before.dcText) || DayLive.asks(before.dcText));
+    const near = lastSaved && lastSaved.kind !== 'text' && !now && fresh(lastSaved) && !lastOwn() ? turn - savedTurn : Infinity;
+    if (asked && (near > 1 || wondering)) { submit('а ' + words + '?', null, false, {shown:true}); return true; }
+    if (wondering) return false;
+    if (near > 3) return unclear();
+    if (!to && place.iso === lastSaved.date) { bubble('Запись и так за ' + ruDate(place.iso) + '.'); return true; }
+    // Переезжает всё, что записала та фраза; у счётчика раздела нет, поэтому раздел меняем только у шкал и тегов.
+    const from = lastSaved.date, phrase = [...new Set(itemsOf(before).map(current))];
+    const all = (phrase.includes(lastSaved) ? phrase : [lastSaved]).filter(i => i.kind !== 'text' && i.date === from && stateOf(i) === 'ok');
+    const placed = place.iso === from ? all.filter(i => ['marks', 'tags'].includes(i.kind)) : all, there = i => place.iso === from && (i.kind === 'tags' ? i.rows.every(r => r.section.k === to.k) : !i.moment && i.section.k === to.k);
+    const able = placed.filter(i => !there(i)), list = able.length ? able : [placed[0] || lastSaved];
+    const marks = list.flatMap(i => i.kind === 'marks' ? savedMarks(i) : []);
+    if (marks.length > 1) { askMark('Какую перенести?', marks.slice(0, 4), mark => moveTo(from, mark, place.iso, to || (mark.moment ? null : mark.section))); return true; }
+    if (list.length < 2) return aboutItem(list[0], plain);
+    (async () => { for (const item of list) await moveItem(item, place); })().catch(e => bubble(e.message));
     return true;
   }
   const HOUR_SAID = /(?<![а-яё])(?:во?|к|до|после|с|перед)\s+(?:\d|один|два|две|три|четыр|пят|шест|сем|вос[еь]м|девят|десят|одиннадцат|двенадцат|полдень|полночь|пол)|\d\s*(?:утра|вечера|ночи|дня)(?![а-яё])|(?<![а-яё])раза?\s+(?:больше|меньше)/iu;
@@ -5579,6 +5629,7 @@
       const rows = item.rows.map(r => ({tag:r.tag, section:section || (r.section.k === 'care_current' ? DayChatMarks.current() : DayChatMarks.sections(iso).find(s => s.k === r.section.k)) || r.section}));
       const bad = rows.find(r => !r.section.tags?.includes(r.tag));
       if (bad) { bubble('В «' + bad.section.t + '» нет тега «' + bad.tag + '». Ничего не перенёс.'); return; }
+      if (iso === date && item.rows.every(r => r.section.k === section.k)) { bubble('Отметка уже в разделе «' + section.t + '».'); return; }
       const on = DayChatMarks.tagsOf(date).filter(t => item.rows.some(r => r.section.k === t.section.k && r.tag === t.tag));
       try {
         for (const row of on) receipts.push(DayChatMarks.removeTag(date, row));
@@ -5815,6 +5866,7 @@
     if (fromPerson && Array.isArray(prior) && prior.level) {
       try { if (levelSaid(prior, answer)) return; } catch (e) { bubble(e.message); return; }
     }
+    if (fromPerson) { try { if (noPlace(answer, prior, quote)) return; } catch (e) { bubble(e.message); return; } }
     if (fromPerson && !quote) {
       try { if ((!prior || prior.idle) && (levelFix(answer) || countFix(answer) || dayMove(answer) || thingFix(answer)) || !prior?.textReply && talkFix(answer)) return; } catch (e) { bubble(e.message); return; }
     }
