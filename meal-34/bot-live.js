@@ -1390,6 +1390,16 @@ var MealBotLive=(function(){
   }
   /* «бородинский», «минеральная», «горький» — какая еда стоит за словом, когда она сама не названа: «хлеб», «вода», «шоколад»; '' — ни за каким */
   function kindHome(w,ml){ var D=data(), H=D&&D.kind_home||{}, of=function(F){ return Object.keys(F||{}).filter(function(k){ return rx(F[k]).test(w) })[0] }; return of(H.foods)||ml&&of(H.poured)||'' }   // ml — вес в миллилитрах: «красное 150 мл» — вино
-  return {data:data,name:name,moment:moment,refines:refines,agree:agree,kindHome:kindHome,notKind:notKind,joined:joined,no:no,without:without,lacks:lacks,remark:remark,fits:fits,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,made:made,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
+  /* Ребёнок до трёх лет: «сыну год», «внучке 9 месяцев», «грудничку», но не «сыну год назад запретили орехи» и не «сыну год, что мне поесть».
+     K — слова dish_advice.small_child. null — не о нём. text — фраза без знаков; rest — что осталось без ребёнка и вопроса, чем кормить, а вопроса нет — null */
+  function small(raw,K){
+    if(!K) return null;
+    function put(s){ return s.replace(/\{([a-z]+)\}/g,function(x,k){ return K[k]||x }) }
+    var t=nrm(raw).replace(/(\d)[.,](?=\d)/g,'$1.').replace(/(\d)(?=[а-я])/g,'$1 ').replace(/[,!?;:…()—–]+|\.(?!\d)/g,' , ').replace(/\s+/g,' ').trim();
+    var said=K.said.map(function(s){ return rx(put(put(s))) }), ask=rx(K.feed);
+    if(rx(K.adult).test(t)||!said.some(function(r){ return r.test(t) })) return null;
+    return {text:t,rest:ask.test(t)?said.reduce(function(x,r){ return x.replace(r,' ') },t).replace(ask,' ').replace(/\s+/g,' ').trim():null};
+  }
+  return {data:data,name:name,small:small,moment:moment,refines:refines,agree:agree,kindHome:kindHome,notKind:notKind,joined:joined,no:no,without:without,lacks:lacks,remark:remark,fits:fits,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,made:made,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=MealBotLive;

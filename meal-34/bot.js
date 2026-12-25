@@ -5791,6 +5791,8 @@ var MealBot=(function(){
     var own=healthOwn(chat,S,m), C=(window.HappyMealSpeechData||{}).health_replies;
     if(own!=null&&['medical','supplement','child','two_year_old','minor_reference','habit'].some(function(x){ return own===p(esc(C['answer_'+x])) })){
       var t=nrm(m.text).replace(/[?!.,;:…]+/g,' ').replace(/\s+/g,' ').trim(), says=function(k){ return actRx(C[k]).test(t) };
+      /* «ребёнку год, аллергия на орехи, что поесть»: справка, когда вводить орехи, тут не ответ */
+      if(says('allergy_signal')&&smallDish(S,m.text)) return own;
       /* сколько принимать добавки или лекарства, решает врач: «сколько железа принимать при анемии», «сколько капать витамина D грудничку» */
       return (says('dose_request')||says('personal_dose')&&says('dose_action'))&&(says('supplement_context')||says('minor_dose'))?own:knowCase(m.text)||own }
     return own;
@@ -6037,10 +6039,11 @@ var MealBot=(function(){
       }
       return null;
     }
+    var small=!says('allergy_signal')&&smallDish(S,raw); if(small) return small;   // «ребёнку год, что на ужин». С аллергией ответ прежний, «к врачу»
     var dish=allergyDish(chat,S,raw); if(dish) return dish;
     var combined=mixedAdvice(); if(combined!=null) return combined;
     var answer=guidance(raw);
-    return answer?p(esc(answer)):null;
+    return answer?p(esc(answer)):!knowSaid(m)&&smallChild(raw,true)||null;   // «грудничку что дать на ужин» — не продукт, которого нет в базе
   }
   /* Обороты речи — в словаре; здесь только применение к живому диалогу. */
   function diaryWording(S,m){
@@ -8582,6 +8585,7 @@ var MealBot=(function(){
     if(/(^|\s)(сколько|съел|съела|ел|ела|поел|поела|скушал|выпил|выпила|перекусил|перекусила|позавтракал|пообедал|поужинал|запиши|записал|записала|добавь)(\s|$)/.test(T)) return null;   // это запись или вопрос о продукте, а не совет
     if(!prev||check) avoidNote(S,raw,false,check);
     if(wo.allergy) return p(esc(((window.HappyMealSpeechData||{}).health_replies||{}).answer_medical||''));   // «у ребёнка аллергия на рыбу, что на обед» — тот же ответ, что и об аллергии самого человека
+    var small=smallChild(raw); if(small) return small;
     /* «мне нельзя орехи», «я веган» сказано раньше в этом разговоре: сегодня подбираем без них. Раньше первыми шли арахисовая паста и миндаль (24.12.2026) */
     var ban=S.avoid&&S.avoid.date===todayISO()?S.avoid:null;
     if(ban){
@@ -8654,13 +8658,22 @@ var MealBot=(function(){
   /* «У меня аллергия на орехи, что поесть» — подборка без орехов и строка «Проверь состав» (решение Астамура 24.12.2026). null — ответ прежний, «к врачу»:
      в фразе есть что-то ещё (симптом, болезнь, лекарство, возраст), продукт не назван или в рецептах его не видно */
   function allergyDish(chat,S,raw){
-    var A=SP&&SP.advice?SP.advice():null, W=A&&A.without, line=W?allergyLine(W,raw):''; if(!line) return null;
+    var A=SP&&SP.advice?SP.advice():null, W=A&&A.without, line=W?allergyLine(W,raw):''; if(!line||smallChild(raw)) return null;
     var L=W.allergy, t=line.replace(/,/g,' ').replace(/\s+/g,' ').trim(), wo=withoutOf(A,t,line); if(!wo.nots.length||wo.unknown) return null;
     var plain=new RegExp(L.plain), hidden=new RegExp(L.hidden), rest=usedOf(W,wo.rest,function(w){ return ingsIn(A,w).length?'':w }).split(' ').filter(Boolean);
     if(rest.some(function(w){ return !plain.test(w) })||t.split(' ').some(function(w){ return hidden.test(w)&&wo.rest.split(' ').indexOf(w)<0 })) return null;
     var last=(chat.msgs||[]).filter(function(x){ return x.who!=='me'&&x.html }).pop(), prev=last&&S.adv&&S.adv.html&&last.html.indexOf(S.adv.html)>=0&&rest.indexOf('после')<0?S.adv.want:null;
     return spoken(function(){ return advice(S,line,null,true)||(prev?advice(S,line,prev,true):null) });
   }
+  /* Ребёнок до трёх лет («сыну год», «внучке 9 месяцев», «грудничку»): вместо взрослой подборки — ответ о ребёнке, '' — не о нём.
+     feed — вся фраза должна быть вопросом, чем кормить: «банан 100 г, а грудничку что дать» — ещё и запись */
+  function smallChild(raw,feed){
+    var A=SP&&SP.advice?SP.advice():null, C=(window.HappyMealSpeechData||{}).health_replies, x=LIVE&&A&&C?LIVE.small(raw,A.small_child):null; if(!x) return '';
+    if(feed&&(x.rest==null||/\d/.test(x.rest)||SP.eaten(x.rest)||isFood(x.rest))) return '';
+    return p(esc(actRx(C.two_year_old).test(x.text)?C.answer_two_year_old:C.answer_child));
+  }
+  /* малышу просят блюдо: на такую фразу вышла бы подборка */
+  function smallDish(S,raw){ var h=smallChild(raw); return h&&spoken(function(){ return advice(S,raw) })?h:'' }
   /* «без молока», «без мяса и лука» (словарь dish_advice.without): {rest — фраза без этих слов, nots — чего не должно быть, unknown — чего в составе не видно} */
   function withoutOf(A,t,raw){
     var W=A.without, out={rest:t,nots:[],unknown:'',allergy:false}; if(!W) return out;
