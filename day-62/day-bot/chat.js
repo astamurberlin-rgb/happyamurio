@@ -1327,11 +1327,17 @@
     else setTime(date, counter, last.said, n, unit, last);
     return true;
   }
+  /* «Выпил кофе, работал 8 часов» — «нет, 6»: из записей одной фразы поправляют сказанную последней (part), а «нет, 6 часов» — ту, что с часами. */
+  function lastCount(answer) {
+    const all = itemsOf(saidBefore()).map(current).filter(i => i.part != null && stateOf(i) === 'ok'), hours = !!DayLive.amount(DaySpeech.repairDictation(answer, DayScaleWords))?.min;
+    const fit = all.length > 1 && all.includes(lastSaved) ? all.filter(i => !hours || i.kind === 'time').sort((a, b) => b.part - a.part) : [];
+    return fit[0] || lastSaved;
+  }
   /* Поправка числа сразу после счётчика или времени: меняется то, что бот только что записал, прежние нажатия этого дня остаются (23.12.2026). */
   function countFix(answer) {
-    const {kind, date, counter, total, said:was} = lastSaved || {};
-    if (kind !== 'tap' && kind !== 'time' || !was || !fresh(lastSaved) || turn - savedTurn > 3) return false;
-    const now = amountSaid(lastSaved, answer);
+    const last = lastCount(answer), {kind, date, counter, total, said:was} = last || {};
+    if (kind !== 'tap' && kind !== 'time' || !was || !fresh(last) || turn - savedTurn > 3) return false;
+    const now = amountSaid(last, answer);
     if (!now || (now.bare && turn - savedTurn > 1)) return false;
     // «Выпил два кофе» (стало 3) — «нет, два»: число то же, значит речь обо всём дне.
     if (kind === 'tap' && now.n === was) { setTap(date, counter, was, was, Math.abs(total - was)); return true; }
@@ -2399,9 +2405,9 @@
         lastCounter = null;
         // Часть фразы о сегодня (now) идёт без названного дня и от настоящих часов.
         const say = (p, next, scales = false) => {
-          const day = saidDay;
+          const day = saidDay, was = lastSaved, after = () => { if (isCount(p) && lastSaved !== was) lastSaved.part = plan.indexOf(p); next(); };
           if (p.now) saidDay = null;
-          try { processPhrase(p.text, p.now ? new Date() : clock, null, next, scales, true); } finally { saidDay = day; }
+          try { processPhrase(p.text, p.now ? new Date() : clock, null, after, scales, true); } finally { saidDay = day; }
         };
         const queue = [...plan.filter(p => p.kind === 'tag' && p.direct), ...plan.filter(p => p.kind === 'time'), ...plan.filter(p => p.kind === 'tap'), ...plan.filter(p => p.kind === 'scale')];
         const late = plan.filter(p => p.kind === 'state' || (p.kind === 'tag' && !p.direct));
@@ -2440,7 +2446,9 @@
           const p = queue.shift();
           if (!p) { finish(); return; }
           if (p.kind === 'tag' || p.kind === 'time') {
+            const was = lastSaved;
             say(p, () => {});
+            if (p.kind === 'time' && lastSaved !== was) lastSaved.part = plan.indexOf(p);
             if (p.note) bubble(p.note);
             next();
           }
