@@ -238,6 +238,8 @@ function beside(text,limits){
  var x=besideTerms(text,limits)||besideCut(text)||(limits?besideLast(text,function(q){return ADVISE.test(q)}):null);   // «съел банан, что на ужин»: подбирает блюда только Meal, он и передаёт limits
  if(!x||!x.ask)return null;
  x.sick=illIn(x.did);
+ var tail=x.sick&&sickTail(x.did);
+ if(tail){x.did=tail.did;x.about=tail.about+(x.about?', '+x.about:'');x.bare=x.bare||x.ask;x.ask=x.about+', '+x.bare;x.sick=false}
  if(!x.about&&(illIn(x.ask)||!!limits&&limits(x.ask)))x.about=x.ask;
  if(x.habit=habit(x.did,x.bare||x.ask))x.did=(' '+norm(x.did)+' ').replace(new RegExp(OFTEN.source,'g'),' ').replace(/\s+/g,' ').trim()||x.did;
  return x;
@@ -245,8 +247,8 @@ function beside(text,limits){
 /* Рядом с сделанным и вопросом названа болезнь, беременность или лекарство: «съел банан, у меня аллергия на рыбу, что поесть», «жим 60 на 10, у меня
    гипертония, сколько отдыхать». В запись это не идёт, а ответ без этого — для здорового: при аллергии на рыбу Meal предлагал лосося (25.12.2026).
    Условие переходит к вопросу: did — сделанное, about — условие, bare — один вопрос, ask — условие и вопрос. limits(часть) — что ещё условие для самого
-   приложения: «мне нельзя орехи», «ребёнку год». Условие внутри вопроса («что поесть при диабете») — about без bare. sick — болезнь названа в самом
-   сделанном («съел банан при диабете»): делить нечего, фраза идёт прежним путём */
+   приложения: «мне нельзя орехи», «ребёнку год». Условие внутри вопроса («что поесть при диабете») — about без bare. Хвост у сделанного («съел банан
+   при диабете», «выпил вина на антибиотиках») — тоже условие. sick — лекарство или болезнь осталась в самом сделанном: «выпил вина и ибупрофен» */
 var FOR_ILL=/ (?:диабетическ\S*|для диабетиков|без холестерина)(?= )/g,   // «съел диабетическое печенье» — о печенье
  ILL_NUMBER=/ (?:давлени\S*|пульс\S*|сахар\S*|температур\S*|холестерин\S*|недел\S*|срок\S*|стади\S*|тип\S*) (?:\S+ ){0,2}?\d+(?:[.,]\d+)?(?: на \d+)?(?= )| \d+(?:[.,]\d+)?(?:-?[а-я]{1,2})? (?:лет|год\S*|мес\S*|недел\S*|дн\S*|день|тип\S*|стади\S*|триместр\S*)(?= )/g,
  ASKING=/ (?:что|чем|чего|сколько|как|как(?:ой|ая|ое|ие|ую|им)|можно|ли|почему|зачем|отчего|когда|где|куда) /,
@@ -254,6 +256,11 @@ var FOR_ILL=/ (?:диабетическ\S*|для диабетиков|без х
  TERM_ASK=/^(?:при|с|со|если|для|во время|после) .* (?:что|чем|чего|сколько|как(?:ой|ая|ое|ие|ую)?|можно|нельзя|ли) /,
  ADVISE=/^(?:что (?:\S+ ){0,2}на (?:завтрак|обед|ужин|перекус|полдник|десерт)|чем (?:\S+ ){0,2}(?:перекусить|позавтракать|пообедать|поужинать)|(?:посоветуй|предложи|подбери|подскажи|порекомендуй|придумай)(?:те)?) /;   // просьба подобрать: о самом съеденном она не спрашивает
 function illIn(text){var B=root.HappyKnowledge;return !!(B&&B.health&&B.health((' '+norm(text)+' ').replace(FOR_ILL,' ')))}
+function sickTail(did){
+ var raw=did.replace(/[\s,;.!…]+$/,''),cut=/\s(?=(?:при|во время|на фоне|после|на|со?) [^\s\d][^,;.!?]*$)/gi,x,y=null;   // «жим 60 на 10, выпил обезболивающее»: «на 10» — не хвост
+ while((x=cut.exec(raw))){var head=raw.slice(0,x.index).replace(/[\s,]+$/,''),tail=raw.slice(cut.lastIndex);if(head&&!illIn(head)&&illIn(tail))y={did:head,about:tail}}
+ return y;
+}
 function isTerm(part,limits){
  var t=' '+norm(part)+' ';
  return !DONE.test(t)&&!ASKING.test(t)&&!ADVISE.test(t.slice(1))&&!/\d/.test(t.replace(ILL_NUMBER,' '))&&(illIn(part)||!!limits&&!!limits(part));
@@ -312,9 +319,13 @@ function besideAsk(x,name){
  return !thing||ADVISE.test(t.slice(1))?'':(of?'сколько '+of[1]+' в '+thing:IT.test(t)?t.replace(IT,' '+thing):t+thing).trim();
 }
 function besideFind(text,x,pick,name){
- var q=besideAsk(x,name),much=HOW_MUCH.test(' '+norm(x.ask)+' '),slept=much&&SLEPT.test(' '+norm(x.did)+' '),thing=x.habit&&much&&(name||besideThing(x.did,true));
+ var q=besideAsk(x,name);
+ // названа болезнь или лекарство: справка только обо всём сразу. «Сколько кофе можно в день» и вопрос без условия — для здорового (25.12.2026)
+ if(x.sick||x.about&&illIn(x.about))return pick(text)||q&&pick((x.about&&x.ask.indexOf(x.about)<0?x.about+', ':'')+q+'?')||null;
+ var much=HOW_MUCH.test(' '+norm(x.ask)+' '),slept=much&&SLEPT.test(' '+norm(x.did)+' '),thing=x.habit&&much&&(name||besideThing(x.did,true));
  var late=/^(?:а )?это (?:не )?(?:слишком )?(поздно|рано) /.exec(norm(x.ask)+' '),verb=late&&LATE.find(function(v){return v[0].test(' '+norm(x.did)+' ')});
- return pick(text)||q&&pick(INSTEAD.test(' '+norm(x.ask))?q+'?':q)||verb&&(pick('вредно ли '+verb[1]+' '+late[1])||pick(late[1]+' '+verb[1]+' полезно'))||(slept?pick('сколько нужно спать'):thing&&pick('сколько '+thing+' можно в день'))
+ var stop=/^(?:(?:а|и|но) )?как (?:мне )?остановиться $/.test(norm(x.ask)+' ')&&/ (?:(?:по|съ)?ел[аи]?|ем|кушаю|жую) /.test(' '+norm(x.did)+' ');   // «ем чипсы каждый вечер, как остановиться» — не о том, вредно ли есть вечером
+ return stop&&pick('как остановиться, когда ем')||pick(text)||q&&pick(INSTEAD.test(' '+norm(x.ask))?q+'?':q)||verb&&(pick('вредно ли '+verb[1]+' '+late[1])||pick(late[1]+' '+verb[1]+' полезно'))||(slept?pick('сколько нужно спать'):thing&&pick('сколько '+thing+' можно в день'))
   ||!IT.test(' '+norm(x.ask)+' ')&&(pick(x.ask)||/ теперь /.test(' '+norm(x.ask)+' ')&&pick(norm(x.ask).replace(/(?:^| )теперь(?= )/,'').trim()))||null;   // «сколько там кофеина» без названия — чужая справка о кофе
 }
 /* Карточка рядом с записью: «Отметить можно здесь: …» уже лишнее, только что отмечено */

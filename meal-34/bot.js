@@ -5580,15 +5580,17 @@ var MealBot=(function(){
   }
   function ateAsk(m){
     var K=window.HappyKnow, B=window.HappyKnowledge, C=window.HappyMealSpeechData, x=!m.serviceOnly&&K&&K.beside&&(K.beside(m.heard||m.text,limits)||banAsk(m)), it=x&&OF_IT.exec(plainWords(x.bare||x.ask));   // «это вредно» из разбора еды уже убрано, вопрос — в том, как сказано
-    if(!x||(x.sick||WHOLE&&!x.about)&&(!it||!substanceOf(it[1])||B.health(x.did))) return null;   // «каждый день ем сало, сколько в нём холестерина» — вопрос о составе, а не о болезни
+    if(!x||WHOLE&&!x.about&&!x.sick&&(!it||!substanceOf(it[1])||B.health(x.did))) return null;   // «каждый день ем сало, сколько в нём холестерина» — вопрос о составе, а не о болезни
     var did=nrm(x.did).replace(/(\d):(?=\d)/g,'$1 ').trim();
     var eats=EATS.test(' '+did+' '), now=/\d/.test(did)&&(eats||/ на (?:завтрак|обед|ужин|перекус) /.test(' '+did+' '))&&!actRx(C.intake_story.guard).test(did);   // «ужинаю рыбой 150 г» — ест сейчас: сказано сколько
     if(!(x.habit?eats:now)&&!actRx(C.intake_story.ate).test(did)&&!(SP&&SP.eaten&&SP.eaten(x.did))||actRx(C.two_requests.unsafe_food).test(did)||actRx(C.intake_story.foreign).test(did)||!x.habit&&/ и т(?:о|от|у|е) же(?: |$)/.test(did)) return null;   // «ем одно и то же» — не о продукте
-    if(TELLS.test(' '+plainWords(x.bare||x.ask)+' ')||!x.about&&K.medical&&K.medical(m.text)||B&&B.hurts&&B.hurts(m.text)) return null;   // с условием — «к врачу» и запись: «съел банан, у меня диабет, что поесть»
+    if(TELLS.test(' '+plainWords(x.bare||x.ask)+' ')||!x.about&&!x.sick&&K.medical&&K.medical(m.text)||B&&B.hurts&&B.hurts(m.text)) return null;   // с условием — «к врачу» и запись: «съел банан, у меня диабет, что поесть»
     return x;
   }
   /* вопрос о самом съеденном: «это опасно», «можно его», «можно ещё» */
   var OF_ATE=/ (?:него|нее|них|нем|ней|его|ее|их|это|этого|этом|там|тут|столько|так(?:ое|ую|ой|ие)) | (?:можно|стоит|нужно|надо) (?:ли )?(?:мне )?еще(?: (?:раз|один|одну|одно|немного|чуть\S*|чашк\S*|кус\S*|порци\S*|стакан\S*))? $/;
+  /* просьба подобрать: «что поесть», «чем поужинать», «что на обед», «посоветуй» */
+  var WHAT_EAT=/ (?:что|чем|чего) (?:\S+ ){0,3}(?:(?:по|съ)?есть|покушать|перекусить|приготовить|позавтракать|пообедать|поужинать) | на (?:завтрак|обед|ужин|перекус|полдник|десерт) |^ (?:посоветуй|предложи|подбери|подскажи|порекомендуй|придумай) /;
   /* рядом с записью «В дневник ничего не записал» с ней спорит. Подборку без этой строки помним такой же, иначе «ещё» и «а без яиц» её не узнают */
   function besideSaved(S,h){
     var none=new RegExp(actRx(window.HappyMealSpeechData.two_requests.nothing_saved).source,'g');
@@ -5601,7 +5603,7 @@ var MealBot=(function(){
     var pick=function(t){ return K.answer(t,'meal') }, ill=!!x.about&&window.HappyKnowledge.health(x.about);
     function say(t){ return replyPart(chat,Object.assign({},m,{text:t,heard:null,part:true})) }
     /* запись — без условия: «к врачу» относится к вопросу, а не к съеденному */
-    function eat(){ var whole=WHOLE; if(x.about) WHOLE=''; try{ return replyPart(chat,Object.assign({},did,{part:true})) } finally { WHOLE=whole } }
+    function eat(){ var whole=WHOLE; if(x.about||x.sick) WHOLE=''; try{ return replyPart(chat,Object.assign({},did,{part:true})) } finally { WHOLE=whole } }
     /* ответ правил на один вопрос; не знают — ни вопроса, ни «недостающего» после себя не оставляет */
     function known(h,miss){
       if(h&&!gaveUp(h)&&!S.pend.length&&!S.ask&&!S.offer&&!S.steps) return h;
@@ -5645,12 +5647,19 @@ var MealBot=(function(){
     if(x.about){
       if(!food&&!x.habit) return null;
       avoidNote(S,x.about,true);
-      h=ill&&OF_ATE.test(' '+ask+' ')?'':alone();
-      if(!h&&(ill||smallChild(x.about))) h=knowCase(raw)||toDoctor();
+      /* Справка обо всём названном — «выпил вина, пью антидепрессанты», «выпил молока, можно ли антибиотик» — раньше ответа на один вопрос с условием:
+         в нём про вино уже ни слова. Просьба подобрать и вопрос о замене — не о съеденном: они спрашиваются сами. Общее «к врачу» — последним */
+      var swap=/(?:^| )(?:замен|подмен|вместо)/.test(ask), common, own;
+      k=ill?K.besideFind(raw,q,pick):null; common=k&&k.topic==='kb:ill-doctor-med';
+      own=k&&!common&&(!swap||/замен/i.test(k.lines.join(' ')));
+      h=ill&&OF_ATE.test(' '+ask+' ')||own&&!swap&&!WHAT_EAT.test(' '+ask+' ')?'':alone();
+      if(own&&(!h||swap&&h===toDoctor())) h=knowHTML(x.habit?k:K.noted(k));
+      if(!h&&(ill||smallChild(x.about))) h=knowCase(raw)||(common?knowHTML(x.habit?k:K.noted(k)):toDoctor());
       if(h){ S.final=m.id; return x.habit?h:besideSaved(S,h)+eat() }
     }
     k=/^(?:почему|отчего) /.test(ask)&&pick(ask+' после еды')||K.besideFind(raw,q,pick);
     if(k) S.final=m.id;
+    if(!k&&x.sick&&food){ h=toDoctor(); return x.habit?h:h+eat() }   // «выпил кофе и тироксин, это нормально»: лекарство в самом съеденном, справки о них нет
     if(!food&&!x.habit) return k?knowHTML(k):ATE_BARE.test(nrm(x.did).trim())&&tell(q.ask)||null;   // «ел мало, что съесть на ужин» — записывать нечего
     if(!k&&m.heard&&!K.beside(m.text,limits)&&!/\?\s*$/.test(m.heard)) return null;   // «съел яблоко, это полезно» — может быть и замечание: без справки молчим
     h=k?knowHTML(x.habit?k:K.noted(k)):tell(food?(K.besideAsk(q)||ask)+'?':m.text);   // «часто ем в кафе, как выбирать» — еда не названа: спрашиваем всей фразой
