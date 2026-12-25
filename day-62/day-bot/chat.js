@@ -7,6 +7,7 @@
   const clear={hidden:true};
   let pending=null, turn=0, lastMark=null, saidDay=null, lastSaved=null;
   let saidWhole=null;   // вся фраза человека, когда часть её уже записана, а остальное разбирается отдельно
+  let saidLate=false;   // «вчера работал 8 часов, сейчас выпил кофе»: сегодняшнее сказано последним, и «нет, два» — о кофе
   // Раздел и день, из которых открыт чат (микрофон в открытом разделе, Астамур 03.12.2026): фраза без раздела и дня
   // пишется туда. Раздел, названный во фразе, главнее; шкалы в разделе нет — прежние правила.
   let home=null;
@@ -2404,9 +2405,10 @@
       const plan = countPlan(answer, date, sections, hints, true) || (!retry && mixedPlan(answer, date, sections, hints)) || countPlan(answer, date, sections, hints);
       if (plan) {
         lastCounter = null;
+        const turned = saidLate, place = p => plan.indexOf(p) + (turned && p.now ? plan.length : 0);   // порядок, в котором это сказано
         // Часть фразы о сегодня (now) идёт без названного дня и от настоящих часов.
         const say = (p, next, scales = false) => {
-          const day = saidDay, was = lastSaved, after = () => { if (isCount(p) && lastSaved !== was) lastSaved.part = plan.indexOf(p); next(); };
+          const day = saidDay, was = lastSaved, after = () => { if (isCount(p) && lastSaved !== was) lastSaved.part = place(p); next(); };
           if (p.now) saidDay = null;
           try { processPhrase(p.text, p.now ? new Date() : clock, null, after, scales, true); } finally { saidDay = day; }
         };
@@ -2449,7 +2451,7 @@
           if (p.kind === 'tag' || p.kind === 'time') {
             const was = lastSaved;
             say(p, () => {});
-            if (p.kind === 'time' && lastSaved !== was) lastSaved.part = plan.indexOf(p);
+            if (p.kind === 'time' && lastSaved !== was) lastSaved.part = place(p);
             if (p.note) bubble(p.note);
             next();
           }
@@ -2909,10 +2911,10 @@
     inWords(answer, () => mine ? submit(bare, null, false, SHOWN) : submit(answer.replace(like, (m, day) => m.replace(day, 'тогда')), null, true));
     return true;
   }
-  /* «Только что погулял» на странице прошлого дня: «час назад» и «только что» — всегда сегодня, и слово нужно вслух.
-     Что вернуть, сказано у DayLive.ago (25.12.2026). */
-  function dayNow({before, word, part, said, many}) {
-    const own = ownMark(part);
+  /* «Вчера работал 8 часов, час назад выпил кофе», «только что погулял» на странице прошлого дня: «час назад», «только что» и «сейчас» — всегда сегодня,
+     иначе кофе уходил во вчера. Что вернуть, сказано у DayLive.ago (25.12.2026). */
+  function dayNow({before, here, word, part, said, many}) {
+    const now = /^(?:сейчас|щас)$/iu.test(word), own = ownMark(part);
     if (/назад$/iu.test(word)) {
       // «Последний раз пил кофе час назад», «кофе был час назад»: чашка могла уже стоять. Новую не ставим, прежнюю не двигаем; после «выпил кофе» — поправка.
       const last = /(?<![а-яё])последн/iu.test(part), was = /(?<![а-яё])был[аои]?(?![а-яё])/iu.test(part);
@@ -2921,9 +2923,14 @@
       const short = !own && shorter(said), found = short && ownFind(short);
       if (found && DayQuantity.missingActivity(found.text, DB.counters || [], DB.sections)) return null;
     }
-    const W = DayScaleWords, text = before.replace(W.days.like, ' ');
-    if (DaySpeech.dateHints(text, W).some(h => h !== 'today') || DaySpeech.days(text, W).length > 0 && !ahead(text) && !planned(text)) return null;
-    return nowHM() < '05:00' || !home || home.date === todayISO() ? '' : own ? 'сегодня ' : null;   // после полуночи «сегодня» — ещё прошедший день
+    const W = DayScaleWords, dated = said => {
+      const text = said.replace(W.days.like, ' ');
+      return DaySpeech.dateHints(text, W).some(h => h !== 'today') || DaySpeech.days(text, W).length > 0 && !ahead(text) && !planned(text);
+    }, other = dated(before);
+    if (nowHM() < '05:00') return other ? null : '';   // после полуночи «сегодня» — ещё прошедший день
+    if (!other && (now || !home || home.date === todayISO())) return '';
+    if (!own) return null;
+    return (saidLate = other && !dated(here) && (!home || home.date === todayISO())) ? DayLive.FIRST : 'сегодня ';
   }
   // Есть ли во фразе отметка, которую бот записал бы: шкала, тег, счётчик или время.
   function ownMark(text) {
@@ -5870,7 +5877,7 @@
       const start = DayLive.lead(neighborRule(answer) || DayChatText.isCommand(answer) ? answer : DayLive.ago(DayLive.pauses(answer), nowHM(), dayNow));   // «Съел борщ. Компот.» — целиком в Meal, «Вчера запиши в дневник. …» — слово в слово
       if (start !== answer) {
         if (!shown) showPhrase(answer, quote);
-        saidWhole = answer; try { submit(start, null, false, told); } finally { saidWhole = null; }
+        saidWhole = answer; try { submit(start, null, false, told); } finally { saidWhole = null; saidLate = false; }
         return;
       }
       // «Как всегда гулял час», «успел погулять», «уже отработал» после «планирую работать 8 часов»: своё дело названо, в дневник идёт вся фраза (24.12.2026).
