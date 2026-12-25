@@ -216,6 +216,12 @@
       function show(prompt, actions) {
         ask(prompt, actions);
         pending.context = context;
+        // «Нет, в обед», «нет, вчера»: этот вопрос и оставшиеся от той же фразы — о другом разделе и дне (noPlace).
+        if (metrics.size === 1 && !context.added) pending.at = (section, date) => {
+          if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+          const there = i => { const m = i.options[0].metric, here = i.options.filter(o => section.scales?.includes(o.metric.k)); return here.length ? {...i, options:here} : {missing:m.t, missingKey:m.k, phrase:m.t}; };
+          choose({date, section}, [intent, ...questions.splice(0)].map(there), next);
+        };
       }
       function select(list) {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
@@ -1345,7 +1351,13 @@
       sections:[...DB.sections, now].flatMap(s => [s.t, s.w, ...(DayScaleWords.sections[s.k] || [])].filter(Boolean))
     }, DayScaleWords);
   }
-  function ownNames(original) {
+  // Те же слова, но со своим днём: «кофе» → «вчера кофе», «вчера умывание» → «20 ноября умывание» (дата дошла сюда как «вчера»).
+  function inDay(text, iso) {
+    const day = dayIn(text), said = day.iso || todayISO();
+    if (said === iso) return text;
+    return (iso === todayISO() ? 'сегодня' : iso === spokenDate('yesterday') ? 'вчера' : ruDate(iso)) + ' ' + (day.iso ? day.rest : text);
+  }
+  function ownNames(original, date) {
     if (saidOwn) return false;
     const O = DayScaleWords.own, found = ownFind(original);
     if (!found) return false;
@@ -1353,14 +1365,14 @@
     const again = text => {
       if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
       saidOwn = original;
-      try { submit(text, null, true); } finally { saidOwn = null; }
+      try { submit(inDay(text, date), null, true); } finally { saidOwn = null; }   // «вчера был кофе» вставал в сегодня (25.12.2026)
     };
     if (found.confirm && isMedicine(found.confirm)) ask(O.ask.replace('%s', found.confirm), [{name:O.yes, run:() => again(found.confirm)}, {name:O.no, run:() => bubble(O.left)}]);
     else again(found.confirm || found.text);   // «йога» — «Йога для спины»: отмечаем сразу, есть «Отменить» (Астамур, 24.12.2026)
     return true;
   }
   // Бот понял из фразы одну шкалу и собрался спросить её деление, а с точными названиями фраза читается целиком (23.12.2026).
-  function ownMore(original, parsed, sections, options) {
+  function ownMore(original, parsed, sections, options, date) {
     const one = parsed.intents?.length === 1 ? parsed.intents[0] : null;
     if (saidOwn || !(one ? one.needsValue || one.missing : parsed.needsSection)) return false;
     const found = ownFind(original);
@@ -1371,7 +1383,7 @@
     // Рядом назван тег («…, третиноин») — шкалы и теги раскладывает общий разбор.
     const clear = whole.intents ? whole.intents.length > 1 && whole.intents.some(i => i.options && !i.needsValue)
       : whole.needsSection ? !whole.metricKey : sections.some(s => (s.tags || []).some(t => DaySpeech.has(text, t)));
-    return clear && ownNames(original);
+    return clear && ownNames(original, date);
   }
   /* Лишние слова рядом с понятным фактом (Астамур, 20.12.2026): обычные слова, которые не совпали ни с одной
      отметкой и ни с одним словом человека, бот отбрасывает молча и пишет факт с «Отменить». Только простой случай:
@@ -1865,10 +1877,10 @@
       }
       lastCounter = null;
       // «Сухость слегка, раздражения нет»: вторая шкала названа в другой форме — записаны обе, без вопроса о первой (23.12.2026).
-      if (!scalesOnly && !selected && ownMore(original, parsed, sections, {yesterday, home:homeSection})) return;
+      if (!scalesOnly && !selected && ownMore(original, parsed, sections, {yesterday, home:homeSection}, date)) return;
       const unconfigured = parsed.unconfigured || parsed.intents?.find(intent=>intent.unconfigured)?.unconfigured;
       // Своё человека главнее словаря (Астамур, 08.12.2026): «нет сил» при своей шкале «Силы» — это она, а не «Энергия».
-      if (unconfigured && !scalesOnly && !selected && ownNames(original)) return;
+      if (unconfigured && !scalesOnly && !selected && ownNames(original, date)) return;
       if (unconfigured) { offerNote(unconfigured,date,original,done); return; }
       const missing = !selected && parsed.intents?.length === 1 && parsed.intents[0].missingKey ? parsed.intents[0] : null;
       if (missing) {
@@ -1882,7 +1894,7 @@
           route(near, {others:alternatives.filter(s => s.k !== near.k)}); return;
         }
         if (alternatives.length) { offerSections(missing.missing,alternatives,parsed.section,missing.missingKey); return; }
-        if (!scalesOnly && !DB.metrics.some(m => m.k === missing.missingKey) && ownNames(original)) return;
+        if (!scalesOnly && !DB.metrics.some(m => m.k === missing.missingKey) && ownNames(original, date)) return;
         offerNote(missing.missing,date,original,done); return;
       }
       const plans = !selected && !tag?.groups && DaySpeech.periods(answer,sections,DB.metrics,DayScaleWords);
@@ -1913,7 +1925,7 @@
         else bubble('Не нашёл раздел с этой шкалой. Ничего не записано.');
       } else if (parsed.section && parsed.intents) {
         choose({date, section:parsed.section, ...(extra || {})}, copy(parsed.intents),done);
-      } else if (!scalesOnly && !selected && ownNames(original)) {
+      } else if (!scalesOnly && !selected && ownNames(original, date)) {
         // Своё название в другой форме, по части или с одной неверной буквой — фраза разобрана заново.
       } else if (linksNone(original)) {
         // Явный вопрос о «Связях» про то, чего у человека нет: бот сказал это прямо и дал его шкалы или отметки.
@@ -2554,6 +2566,7 @@
       {name:W.enough, run:() => bye()}
     ].filter(Boolean);
     ask((skipped ? W.skipped : '') + W.prompt, options);
+    pending.idle = true;   // предложение, а не вопрос о записи: «нет, в обед» после него — о самой записи
     pending.reply = answer => {
       if (!W.stop.test(DaySpeech.clean(answer))) return false;
       bye();
@@ -4828,6 +4841,25 @@
     item.next = lastSaved;
     return true;
   }
+  /* «Нет, в обед», «нет, вчера» — поправка раздела или дня. Раньше «нет» рядом с разделом писалось как «Тревожность → нет»
+     и могло заменить прежнюю оценку (25.12.2026). Сначала открытый вопрос, потом запись прошлой фразы; поправлять нечего — ничего не пишем. */
+  function noPlace(answer, prior, use) {
+    if (prior?.textReply || prior?.guide || prior?.links || /\?\s*$/u.test(answer) || !/^(?:(?:ой|ну|а) )*(?:нет|неа) /u.test(DaySpeech.clean(answer))) return false;
+    const open = Array.isArray(prior) && !prior.idle ? prior : null, at = open?.at && open.context;
+    const before = Array.from(thread.children).filter(n => n.className.includes('dc-mine')).at(-2);
+    const place = newPlace({date:at ? at.date : (itemsOf(before)[0] || {}).date || todayISO()}, answer);
+    if (!place) return false;
+    if (at) {
+      const section = place.section || DayChatMarks.sections(place.iso).find(s => s.k === at.section.k);
+      if (section && section.k === at.section.k && place.iso === at.date) return false;   // «вечером тревога» — «нет, вечером»: это оценка
+      if (section && place.iso <= todayISO()) { use(() => { open.at(section, place.iso); }); return true; }
+    } else if (open) {
+      const name = DaySpeech.clean(place.section ? place.section.t : ruDate(place.iso)), hit = open.filter(o => DaySpeech.clean(o.name) === name);
+      if (hit.length === 1) { use(() => { hit[0].run(); }); return true; }   // «Где отметить?» — «нет, в обед»
+    } else if (itemsOf(before).length && aboutMessage(before, answer)) return true;
+    bubble('Не понял, что и куда перенести. Например: «перенеси энергию на вечер».');
+    return true;
+  }
   function aboutMessage(box, answer) {
     const W = DayScaleWords.reply, items = [...new Set(itemsOf(box).map(current))];
     const here = items.filter(i => stateOf(i) === 'ok'), list = here.length ? here : items.slice(-1);
@@ -4899,6 +4931,9 @@
       // also — слова, которыми ту же кнопку называют голосом («да» на «Отметить»).
       const hit = prior.filter(o => DaySpeech.clean(o.name) === DaySpeech.clean(answer) || (o.also || []).includes(DaySpeech.clean(answer)));
       if (hit.length === 1) { try { use(() => { hit[0].run(); }); } catch (e) { bubble(e.message); } return; }
+    }
+    if (!chosen && !again && (!quote || asked) && !DayScaleWords.inDistress(answer)) {
+      try { if (noPlace(answer, prior, use)) return; } catch (e) { bubble(e.message + ' Ничего не изменил.'); return; }
     }
     // Чат показывает дорогу (guide.js): название и время нового раздела, «не вижу», «сделай сам», «готово». Другой вопрос бота главнее.
     if (!chosen && !again && !quote && globalThis.DayGuide && (!prior || prior.guide || DayGuide.lost(answer)) && !DayScaleWords.inDistress(answer)) {
