@@ -1497,8 +1497,8 @@
     // «Кофе был в 8 и в 11», «нет, кофе в 8», «кофе исправь на 9 утра»: названо время, а не число чашек (24.12.2026).
     if (form !== 'swap' && (HOUR_SAID.test(now) || /(?:час|мин)[а-яё]* назад(?![а-яё])/u.test(now) || /(?<![а-яё])время(?![а-яё])/u.test(head) && !/экран/u.test(head))) {
       // «Выпил кофе», потом «нет, кофе в 8» — время этой же чашки. «Нет, в 8» без названия — вопрос о дневнике, как и раньше.
-      const hour = form === 'lead' && fresh(lastSaved) && lastSaved.kind === 'tap' && turn - savedTurn <= 1 && lastSaved.date === todayISO() && /^(.*?)(?:^|\s)(в \S+(?: (?:утра|дня|вечера|ночи))?)$/u.exec(now);
-      if (hour && nameScore(hour[1], lastSaved.counter.t)) { submit('последний ' + lastSaved.counter.t + ' был ' + hour[2], null, true); return true; }
+      const hour = form === 'lead' && fresh(lastSaved) && lastSaved.kind === 'tap' && turn - savedTurn <= 1 && lastSaved.date === todayISO() && /^(.*?)(?:^|\s)(в \S+(?: [0-5]\d)?(?: (?:утра|дня|вечера|ночи))?)$/u.exec(now);
+      if (hour && nameScore(hour[1], lastSaved.counter.t)) { submit('последний ' + lastSaved.counter.t + ' был ' + hour[2].replace(/^(в \d{1,2}) (?=[0-5]\d)/u, '$1:'), null, true); return true; }
       return false;
     }
     const amount = text => {
