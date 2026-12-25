@@ -520,6 +520,8 @@ var MealBot=(function(){
     c=c.replace(MK,' ');
     /* «гречку не взвешивал», «не завтракал, на обед суп»: глагол уже убран, одинокое «не» — не часть названия. Раньше оно находило «Йогурт, не менее 3,5 % жира», и он записывался сам */
     if(SP&&/(?:^|\s)н[еи]\s*$/.test(c)){ c=c.replace(/(?:^|\s)н[еи]\s*$/,'').replace(/\s+/g,' ').trim(); o.text=o.raw=c; if(!c) o.skip=true }
+    /* «борщ 300 г, было жирно», «не очень» — о том, какой была еда. Раньше «жирно» дописывало «Творог жирный», а «очень» — «Горчица очень острая» (25.12.2026) */
+    if(SP&&LIVE&&LIVE.remark(c)){ c=''; o.text=o.raw=c; o.skip=true }
     var mn=c.match(/⊖([\d.]+)/); if(mn){ o.minus=+mn[1]; c=c.replace(mn[0],' ') }
     var tw=c.match(/⊜([\d.]+)/); if(tw){ o.each=+tw[1]; c=c.replace(/⊜[\d.]+/g,' ').replace(/\s+/g,' ').trim(); o.text=o.raw=c }   // «три котлеты по 80 г»: вес одной штуки
     var t=' '+c+' ';
@@ -910,6 +912,11 @@ var MealBot=(function(){
       if(r.lines.length) tailMeal=null;
       if(c.memPart&&!r.lines.length) r.lines=[{id:'l'+(++SEQ),raw:c.text,q:null,u:null,fid:null,alts:[],st:'none',name:c.text,explicit:false}];
       if(SP) r.lines=r.lines.filter(function(l){ return !/^н[еи]$/.test(norm(l.name||'').trim()) });   // «не обедал, съел яблоко»: «обедал» понято как приём, одинокое «не» — не «Йогурт, не менее 3,5 % жира»
+      /* «очень рад», «очень наелся»: нашлось по одному слову «очень» — это не продукт (25.12.2026) */
+      r.lines.forEach(function(l){
+        var ws=tokensOf(l.name||''), rest=ws.filter(function(w){ return !/^(?:не|очень)$/.test(w) }); if(!rest.length||ws.indexOf('очень')<0) return;
+        l.alts=(l.alts||[]).filter(function(x){ return related(x,rest) }); if(l.fid&&!related(l.fid,rest)) l.fid=null; if(!l.fid) l.st=l.alts.length?'pick':'none';
+      });
       r.lines.forEach(function(l,li){
         l.meal=curMeal;
         if(c.memPart){ if(li) return; var mp=c.memPart, mc=!c.comp.fresh&&rawGuess(mp.fid)&&cookedId(mp.fid); if(mc) mp=Object.assign({},mp,{fid:mc});   // блюдо из частей, как человек записывал его раньше; мясо в нём готовое
