@@ -932,9 +932,9 @@ bot.factAsk=(text,ctx,x)=>{
   const kind=bot.parse(text,ctx).kind;if(kind==='record'||kind==='notFound')return {fact:x.did,ask:x.ask.replace(/^(?:а|и|ну)\s+/i,''),know:'',name:'',last:false};
  }
  if(d){
-  const q=low(x.ask).replace(/[?.!,…]+/g,' ').trim(),b=BESIDE.find(z=>z[0].test(q)),name=d.exerciseId?nameOf(ctx,d.exerciseId):'',last=!!d.last;
+  const q=low(x.bare||x.ask).replace(/[?.!,…]+/g,' ').trim(),b=BESIDE.find(z=>z[0].test(q)),name=d.exerciseId?nameOf(ctx,d.exerciseId):'',last=!!d.last,know=b?b[1](d):d.rest?'сколько отдыхать между подходами':'';
   if(name&&/(?:^| )(?:какие|что за) (?:\S+ )?мышцы|(?:^| )что (?:он|она|оно|это) (?:качает|прокачивает|тренирует)/.test(q))return {fact:x.did,ask:'какие мышцы работают '+name,last};
-  return {fact:x.did,ask:x.ask.replace(/^(?:а|и|ну)\s+/i,''),know:b?b[1](d):d.rest?'сколько отдыхать между подходами':'',name:name.toLowerCase().split(/[\s,(]/)[0],last};
+  return {fact:x.did,ask:x.ask.replace(/^(?:а|и|ну)\s+/i,''),know:know&&x.about?x.about+', '+know:know,name:name.toLowerCase().split(/[\s,(]/)[0],last};   // «у меня гипертония, сколько отдыхать»: базу спрашиваем вместе с болезнью, норма для здорового тут не ответ (25.12.2026)
  }
  return apart?{fact:m[1],ask:m[2].replace(/^(?:а|и|ну)\s+/i,'')}:null;
 };

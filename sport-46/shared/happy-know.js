@@ -224,7 +224,8 @@ var BESIDE_IN=/^(?:(?:а|и|но|ну|то|так|вот|скажи|подска
    в день» — сделанное, «ставь зал каждый вторник» — просьба */
 var OFTEN=/ (?:кажд\S+ (?:\S+ )?(?:день|дня|дней|утро|вечер|ночь|час|часа|часов|раз|завтрак|обед|ужин|недел\S|месяц|выходн\S+|понедельник|вторник|сред[ау]|четверг|пятниц[ау]|суббот[ау]|воскресенье|тренировк\S)|(?<!как )(?:обычно|всегда|постоянно)|ежедневно|часто|регулярно|через день|по (?:утрам|вечерам|ночам|выходным|будням|понедельникам|вторникам|средам|четвергам|пятницам|субботам|воскресеньям)|(?:(?:(?:\d+|один|два|три|четыре|пять|шесть|семь) )?раза?|дважды|трижды) в (?:день(?! рожд)|сутки|неделю|месяц|год)|в (?:день(?! рожд)|сутки|неделю|месяц))(?= )/,
  NOW_DOING=/ (?:ем|едим|кушаю|кушаем|пью|пьем|съедаю|съедаем|выпиваю|выпиваем|завтракаю|обедаю|ужинаю|перекусываю|бегаю|хожу|плаваю|езжу|катаюсь|тренируюсь|занимаюсь|делаю|жму|приседаю|отжимаюсь|подтягиваюсь|тяну|качаю) /,
- ALREADY=/ (?:сейчас|только что|(?:съ|по|до|на|объ|пере)?ел(?:а|и|ся|ась|ись)?|(?:вы|по|до|за|на)?пил(?:а|и|ся|ась|ись)?|(?:пере|за)кусил[аи]?|(?:с|по)?кушал[аи]?|(?:по)?(?:завтрак|обед|ужин)ал[аи]?|(?:с|до)?делал[аи]?|(?:про|по|с)?(?:бежал|бегал|ходил|гулял|плавал|плыл|ехал|ездил|стоял)[аи]?|про(?:шел|шла|шли)|(?:по|вы|от)?жал(?:а|и|ся|ась|ись)?|отжимал(?:ся|ась|ись)|присел[аи]?|приседал[аи]?|подтя(?:нул|гивал)(?:ся|ась|ись)|(?:по|вы)?тянул[аи]?|закончил[аи]?|(?:по|от)?тренировал(?:ся|ась|ись)|взял[аи]?|выполнил[аи]?|был[аио]?|(?:по|за)?ставь|(?:за)?планируй|добавь|запиши|внеси|назначь|создай|сделай|напоминай|напомни|перенеси|убери|удали) /;
+ DID='(?:съ|по|до|на|объ|пере)?ел(?:а|и|ся|ась|ись)?|(?:вы|по|до|за|на)?пил(?:а|и|ся|ась|ись)?|(?:пере|за)кусил[аи]?|(?:с|по)?кушал[аи]?|(?:по)?(?:завтрак|обед|ужин)ал[аи]?|(?:с|до)?делал[аи]?|(?:про|по|с)?(?:бежал|бегал|ходил|гулял|плавал|плыл|ехал|ездил|стоял)[аи]?|про(?:шел|шла|шли)|(?:по|вы|от)?жал(?:а|и|ся|ась|ись)?|отжимал(?:ся|ась|ись)|присел[аи]?|приседал[аи]?|подтя(?:нул|гивал)(?:ся|ась|ись)|(?:по|вы)?тянул[аи]?|закончил[аи]?|(?:по|от)?тренировал(?:ся|ась|ись)|взял[аи]?|выполнил[аи]?|(?:по|за)?ставь|(?:за)?планируй|добавь|запиши|внеси|назначь|создай|сделай|напоминай|напомни|перенеси|убери|удали',
+ ALREADY=new RegExp(' (?:сейчас|только что|был[аио]?|'+DID+') '),DONE=new RegExp(' (?:'+DID+') ');
 function habit(did,ask){
  var d=' '+norm(did)+' ',q=' '+norm(ask)+' ';
  if(ALREADY.test(d))return false;
@@ -233,10 +234,51 @@ function habit(did,ask){
  return OFTEN.test(q)||/ (?:отучиться|отвыкнуть|перестать|бросить|отказаться|сократить|уменьшить|остановиться) /.test(q)||/ (?:на ночь|перед сном) /.test(d)||/ на (?:завтрак|обед|ужин|перекус) /.test(d)&&/ (?:можно|полез\S*|вред\S*|нормально|хорошо|плохо|правильно) /.test(q);
 }
 /* habit — о привычке: ответить, а записи не делать. В did тогда остаётся то, о чём речь, без «каждый день» и «обычно» */
-function beside(text){
- var x=besideCut(text);
- if(x&&(x.habit=habit(x.did,x.ask)))x.did=(' '+norm(x.did)+' ').replace(new RegExp(OFTEN.source,'g'),' ').replace(/\s+/g,' ').trim()||x.did;
+function beside(text,limits){
+ var x=besideTerms(text,limits)||besideCut(text);
+ if(!x||!x.ask)return null;
+ x.sick=illIn(x.did);
+ if(!x.about&&(illIn(x.ask)||!!limits&&limits(x.ask)))x.about=x.ask;
+ if(x.habit=habit(x.did,x.bare||x.ask))x.did=(' '+norm(x.did)+' ').replace(new RegExp(OFTEN.source,'g'),' ').replace(/\s+/g,' ').trim()||x.did;
  return x;
+}
+/* Рядом с сделанным и вопросом названа болезнь, беременность или лекарство: «съел банан, у меня аллергия на рыбу, что поесть», «жим 60 на 10, у меня
+   гипертония, сколько отдыхать». В запись это не идёт, а ответ без этого — для здорового: при аллергии на рыбу Meal предлагал лосося (25.12.2026).
+   Условие переходит к вопросу: did — сделанное, about — условие, bare — один вопрос, ask — условие и вопрос. limits(часть) — что ещё условие для самого
+   приложения: «мне нельзя орехи», «ребёнку год». Условие внутри вопроса («что поесть при диабете») — about без bare. sick — болезнь названа в самом
+   сделанном («съел банан при диабете»): делить нечего, фраза идёт прежним путём */
+var FOR_ILL=/ (?:диабетическ\S*|для диабетиков|без холестерина)(?= )/g,   // «съел диабетическое печенье» — о печенье
+ ILL_NUMBER=/ (?:давлени\S*|пульс\S*|сахар\S*|температур\S*|холестерин\S*|недел\S*|срок\S*|стади\S*|тип\S*) (?:\S+ ){0,2}?\d+(?:[.,]\d+)?(?: на \d+)?(?= )| \d+(?:[.,]\d+)?(?:-?[а-я]{1,2})? (?:лет|год\S*|мес\S*|недел\S*|дн\S*|день|тип\S*|стади\S*|триместр\S*)(?= )/g,
+ ASKING=/ (?:что|чем|чего|сколько|как|как(?:ой|ая|ое|ие|ую|им)|можно|ли|почему|зачем|отчего|когда|где|куда) /,
+ BANNED=/ (?:аллерги\S*|непереносимост\S*|нельзя|запретил[аи]?|не (?:ем|пью|люблю|переношу)) /,   // дальше через запятую может идти список: «аллергия на рыбу, орехи, молоко»
+ TERM_ASK=/^(?:при|с|со|если|для|во время|после) .* (?:что|чем|чего|сколько|как(?:ой|ая|ое|ие|ую)?|можно|нельзя|ли) /,
+ ADVISE=/^(?:что (?:\S+ ){0,2}на (?:завтрак|обед|ужин|перекус|полдник|десерт)|чем (?:\S+ ){0,2}(?:перекусить|позавтракать|пообедать|поужинать)|(?:посоветуй|предложи|подбери|подскажи|порекомендуй|придумай)(?:те)?) /;   // без условия такую просьбу приложение делит само
+function illIn(text){var B=root.HappyKnowledge;return !!(B&&B.health&&B.health((' '+norm(text)+' ').replace(FOR_ILL,' ')))}
+function isTerm(part,limits){
+ var t=' '+norm(part)+' ';
+ return !DONE.test(t)&&!ASKING.test(t)&&!ADVISE.test(t.slice(1))&&!/\d/.test(t.replace(ILL_NUMBER,' '))&&(illIn(part)||!!limits&&!!limits(part));
+}
+/* {did — фраза без условий, about — сами условия}; null — условий в ней нет */
+function terms(text,limits){
+ var raw=String(text||'').trim(),cut=/[,;.!?…]+\s*(?!\d)|\s[-—–]\s/g,at=0,said='',about=[],list=false,x,part,plain;
+ do{
+  x=cut.exec(raw);part=raw.slice(at,x?x.index:raw.length).trim();plain=' '+norm(part)+' ';
+  if(part&&(isTerm(part,limits)||list&&!DONE.test(plain)&&!ASKING.test(plain)&&!ADVISE.test(plain.slice(1))&&!/\d/.test(plain))){about.push(part);list=list||BANNED.test(plain)}
+  else if(part){said+=raw.slice(at,x?cut.lastIndex:raw.length);list=false}
+  at=cut.lastIndex;
+ }while(x);
+ if(!about.length)return null;
+ said=said.trim().replace(/[\s,;.!…—–-]+$/,'');
+ return {did:said+(/\?\s*$/.test(raw)&&!/\?$/.test(said)?'?':''),about:about.join(', ')};
+}
+function besideTerms(text,limits){
+ var x=terms(text,limits),y=x?besideCut(x.did)||besideLast(x.did,function(q){return ADVISE.test(q)}):besideLast(text,function(q,ask){return (ADVISE.test(q)||TERM_ASK.test(q))&&(illIn(ask)||!!limits&&!!limits(ask))});
+ return y&&x?{did:y.did,ask:x.about+', '+y.ask,bare:y.ask,about:x.about}:y||x;
+}
+/* последняя часть фразы — вопрос, который без условия рядом сам по себе не узнаётся: «что на ужин», «при аллергии на рыбу что поесть» */
+function besideLast(text,asks){
+ var x=/^(.*\S)\s*(?:[,;.!…]+\s*|\s[-—–]\s)(\S[^,;.!?…]*\??)\s*$/.exec(String(text||''));
+ return x&&asks(norm(x[2]).replace(/^(?:(?:а|и|ну|но|так|вот) )+/,'')+' ',x[2])?{did:x[1].replace(/[\s,;.!…]+$/,''),ask:x[2]}:null;
 }
 function besideCut(text){
  var raw=String(text||''),cut=/[,;.!…]+\s*(?!\d)|\s[-—–]\s/g,x;
@@ -270,10 +312,9 @@ function besideAsk(x,name){
  return !thing?'':(of?'сколько '+of[1]+' в '+thing:IT.test(t)?t.replace(IT,' '+thing):t+thing).trim();
 }
 function besideFind(text,x,pick,name){
- var q=besideAsk(x,name),thing=x.habit&&HOW_MUCH.test(' '+norm(x.ask)+' ')&&(name||besideThing(x.did,true));
- if(HOW_MUCH.test(' '+norm(x.ask)+' ')&&SLEPT.test(' '+norm(x.did)+' '))thing='';
+ var q=besideAsk(x,name),much=HOW_MUCH.test(' '+norm(x.ask)+' '),slept=much&&SLEPT.test(' '+norm(x.did)+' '),thing=x.habit&&much&&(name||besideThing(x.did,true));
  var late=/^(?:а )?это (?:не )?(?:слишком )?(поздно|рано) /.exec(norm(x.ask)+' '),verb=late&&LATE.find(function(v){return v[0].test(' '+norm(x.did)+' ')});
- return pick(text)||q&&pick(INSTEAD.test(' '+norm(x.ask))?q+'?':q)||verb&&(pick('вредно ли '+verb[1]+' '+late[1])||pick(late[1]+' '+verb[1]+' полезно'))||(thing===''?pick('сколько нужно спать'):thing&&pick('сколько '+thing+' можно в день'))
+ return pick(text)||q&&pick(INSTEAD.test(' '+norm(x.ask))?q+'?':q)||verb&&(pick('вредно ли '+verb[1]+' '+late[1])||pick(late[1]+' '+verb[1]+' полезно'))||(slept?pick('сколько нужно спать'):thing&&pick('сколько '+thing+' можно в день'))
   ||!IT.test(' '+norm(x.ask)+' ')&&(pick(x.ask)||/ теперь /.test(' '+norm(x.ask)+' ')&&pick(norm(x.ask).replace(/(?:^| )теперь(?= )/,'').trim()))||null;   // «сколько там кофеина» без названия — чужая справка о кофе
 }
 /* Карточка рядом с записью: «Отметить можно здесь: …» уже лишнее, только что отмечено */
@@ -392,7 +433,7 @@ function gap(text,app,show,forced){
  });
  return {lines:[W.wait],wait:true};
 }
-var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,pain:pain,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,beside:beside,besideAsk:besideAsk,besideFind:besideFind,noted:noted,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
+var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,pain:pain,medical:medical,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,beside:beside,terms:terms,besideAsk:besideAsk,besideFind:besideFind,noted:noted,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);

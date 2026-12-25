@@ -5556,54 +5556,91 @@ var MealBot=(function(){
       NO_DATA=/в базе нет данных для этого продукта/, EATS=/ (?:ем|едим|кушаю|кушаем|пью|пьем|(?:съеда|выпива|завтрака|обеда|ужина|перекусыва)(?:ю|ем)) /,
       ATE_BARE=/(?:^| )(?:(?:по)?ела?|перекусила?|(?:по)?(?:завтрак|обед|ужин)ала?)(?: (?:сегодня|вчера|утром|днем|вечером|мало|много|немного|плохо|плотно|рано|поздно|давно|недавно|(?:час|полчаса) назад|в \S+))*$/;
   function plainWords(t){ return nrm(t).replace(/[^а-яёa-z0-9-]+/g,' ').trim() }
+  /* «мне нельзя орехи», «я веган», «сыну год» рядом с едой и вопросом — условие к вопросу, как болезнь: не еда и не то, что записано */
+  function limits(part){
+    var A=SP&&SP.advice?SP.advice():null, W=A&&A.without, t=nrm(part).trim(), wo;
+    if(smallChild(part)) return true;
+    if(!W||!W.avoid_keep||!actRx(W.avoid_keep).test(t)) return false;
+    wo=withoutOf(A,t,t); return wo.nots.length>0||!!wo.unknown;
+  }
+  /* «Съел банан, у меня аллергия на рыбу», «…, мне нельзя орехи» — запрет без вопроса. Он писался продуктом или шёл в «недостающее», а на «что поесть»
+     следующей фразой выходил лосось. told — так и сказано: еда записывается, запрет действует на подборки до конца дня (25.12.2026) */
+  var BAN=/(?:^|\s)(?:аллерг\S*|непереносимост\S*|нельзя|запретил[аи]?|веган\S*|вегетариан\S*)(?=[\s,.]|$)/;
+  function banAsk(m){
+    var K=window.HappyKnow, x=!WHOLE&&K.terms&&K.terms(m.heard||m.text,limits);
+    return x&&x.did&&BAN.test(nrm(x.about))&&!actRx(window.HappyMealSpeechData.intake_story.guard).test(nrm(x.did))?{did:x.did,ask:'',about:x.about,sick:window.HappyKnowledge.health(x.did),told:true}:null;
+  }
   function ateAsk(m){
-    var K=window.HappyKnow, B=window.HappyKnowledge, C=window.HappyMealSpeechData, x=!m.serviceOnly&&K&&K.beside&&K.beside(m.heard||m.text), it=x&&OF_IT.exec(plainWords(x.ask));   // «это вредно» из разбора еды уже убрано, вопрос — в том, как сказано
-    if(!x||WHOLE&&(!it||!substanceOf(it[1])||B.health(x.did))) return null;   // «каждый день ем сало, сколько в нём холестерина» — вопрос о составе, а не о болезни
+    var K=window.HappyKnow, B=window.HappyKnowledge, C=window.HappyMealSpeechData, x=!m.serviceOnly&&K&&K.beside&&(K.beside(m.heard||m.text,limits)||banAsk(m)), it=x&&OF_IT.exec(plainWords(x.bare||x.ask));   // «это вредно» из разбора еды уже убрано, вопрос — в том, как сказано
+    if(!x||(x.sick||WHOLE&&!x.about)&&(!it||!substanceOf(it[1])||B.health(x.did))) return null;   // «каждый день ем сало, сколько в нём холестерина» — вопрос о составе, а не о болезни
     var did=nrm(x.did).replace(/(\d):(?=\d)/g,'$1 ').trim();
     var eats=EATS.test(' '+did+' '), now=/\d/.test(did)&&(eats||/ на (?:завтрак|обед|ужин|перекус) /.test(' '+did+' '))&&!actRx(C.intake_story.guard).test(did);   // «ужинаю рыбой 150 г» — ест сейчас: сказано сколько
     if(!(x.habit?eats:now)&&!actRx(C.intake_story.ate).test(did)&&!(SP&&SP.eaten&&SP.eaten(x.did))||actRx(C.two_requests.unsafe_food).test(did)||actRx(C.intake_story.foreign).test(did)||!x.habit&&/ и т(?:о|от|у|е) же(?: |$)/.test(did)) return null;   // «ем одно и то же» — не о продукте
-    if(TELLS.test(' '+plainWords(x.ask)+' ')||K.medical&&K.medical(m.text)||B&&B.hurts&&B.hurts(m.text)) return null;
+    if(TELLS.test(' '+plainWords(x.bare||x.ask)+' ')||!x.about&&K.medical&&K.medical(m.text)||B&&B.hurts&&B.hurts(m.text)) return null;   // с условием — «к врачу» и запись: «съел банан, у меня диабет, что поесть»
     return x;
   }
+  /* вопрос о самом съеденном: «это опасно», «можно его», «можно ещё» */
+  var OF_ATE=/ (?:него|нее|них|нем|ней|его|ее|их|это|этого|этом|там|тут|столько|так(?:ое|ую|ой|ие)) | (?:можно|стоит|нужно|надо) (?:ли )?(?:мне )?еще(?: (?:раз|один|одну|одно|немного|чуть\S*|чашк\S*|кус\S*|порци\S*|стакан\S*))? $/;
   function ateReply(chat,m,x){
-    var K=window.HappyKnow, S=state(chat), had=(S.commits||[]).length, ask=plainWords(x.ask), did=liveText(Object.assign({},m,{text:x.did,heard:null,sorts:null,weighLater:false}),S), trial=probe({kind:'text',text:x.did}), food=trial.n||!trial.clean, h, h2, k;
-    var none=new RegExp(actRx(window.HappyMealSpeechData.two_requests.nothing_saved).source,'g'), pick=function(t){ return K.answer(t,'meal') };
+    var K=window.HappyKnow, raw=m.heard||m.text, q=x.bare?Object.assign({},x,{ask:x.bare}):x, S=state(chat), had=(S.commits||[]).length, ask=plainWords(q.ask), did=liveText(Object.assign({},m,{text:x.did,heard:null,sorts:null,weighLater:false}),S), trial=probe({kind:'text',text:x.did}), food=trial.n||!trial.clean, h, h2, k;
+    var none=new RegExp(actRx(window.HappyMealSpeechData.two_requests.nothing_saved).source,'g'), pick=function(t){ return K.answer(t,'meal') }, ill=!!x.about&&window.HappyKnowledge.health(x.about);
     function say(t){ return replyPart(chat,Object.assign({},m,{text:t,heard:null,part:true})) }
-    function eat(){ return replyPart(chat,Object.assign({},did,{part:true})) }
+    /* запись — без условия: «к врачу» относится к вопросу, а не к съеденному */
+    function eat(){ var whole=WHOLE; if(x.about) WHOLE=''; try{ return replyPart(chat,Object.assign({},did,{part:true})) } finally { WHOLE=whole } }
     /* ответ правил на один вопрос; не знают — ни вопроса, ни «недостающего» после себя не оставляет */
-    function tell(q){
-      var miss=bagShot('botMiss'), t=probe({kind:'text',text:q}), h=t.n||!t.clean?'':say(q);
+    function known(h,miss){
       if(h&&!gaveUp(h)&&!S.pend.length&&!S.ask&&!S.offer&&!S.steps) return h;
       S.pend=[]; S.ask=S.offer=S.steps=null;
       bagBack('botMiss',miss);
       return '';
     }
+    function tell(q){ var miss=bagShot('botMiss'), t=probe({kind:'text',text:q}); return known(t.n||!t.clean?'':say(q),miss) }
+    /* вопрос с условием — как отдельной фразой: «у меня аллергия на рыбу, что поесть» */
+    function alone(){
+      var miss=bagShot('botMiss'), whole=WHOLE;
+      if(/\d/.test(ask)&&probe({kind:'text',text:ask}).n) return '';   // «можно ли творог 200 г» разбор записал бы
+      WHOLE=doctorAsk(x.ask)?x.ask:'';
+      try{ return known(heardReply(chat,Object.assign({},m,{text:x.ask,heard:null,sorts:null,weighLater:false,part:true})),miss) } finally { WHOLE=whole }
+    }
     function ate(){ return (S.commits||[]).slice(had).reduce(function(l,c){ return c.undone?l:l.concat(c.add.map(function(a){ return a.item })) },[]).filter(function(i){ return !i.of }) }
     function quiet(h){ return h.replace(none,function(s){ return s.charAt(0)===','?'.':'' }).replace(/<p[^>]*>\s*<\/p>/g,'') }   // рядом с записью «В дневник ничего не записал» с ней спорит
+    if(x.told){
+      var miss=bagShot('botMiss'); avoidNote(S,x.about,true); h=say(x.about);
+      return (/Запоминать, чего ты не ешь/.test(h)?h.replace(/\s*Ничего не записал\./,''):known(h,miss))+eat();
+    }
     var it=OF_IT.exec(ask), key=it&&substanceOf(it[1]), enough=ENOUGH.exec(ask), today=OF_DAY.test(' '+ask+' ')&&!OF_NORM.test(' '+ask+' ');
-    if(enough&&!substanceOf(enough[1])) enough=null;
+    if(x.about||enough&&!substanceOf(enough[1])) enough=null;   // «кормлю грудью, хватит ли белка» — цифра дня тут не ответ
     if(!x.habit&&(key||food&&(enough||today))){
       h=eat();
-      if(!ate().length||S.pend.length||S.ask) return h+(key&&['kcal','prot','fat','carb'].indexOf(key)>=0?'':pairUnknown(x.ask));   // калории и БЖУ покажет сама запись, когда вариант выбран
-      if(!key) h2=say(enough?'сколько '+enough[1]+' сегодня':x.ask);
+      if(!ate().length||S.pend.length||S.ask) return h+(key&&['kcal','prot','fat','carb'].indexOf(key)>=0?'':pairUnknown(q.ask));   // калории и БЖУ покажет сама запись, когда вариант выбран
+      if(!key) h2=say(enough?'сколько '+enough[1]+' сегодня':q.ask);
       else{
         var sum={}; ate().forEach(function(i){ sum[i.fid]=(sum[i.fid]||0)+i.g });   // «два яйца» — две записи, а ответ один
         h2=Object.keys(sum).map(function(f){ return productInfo('',key,f,sum[f])||'' }).join('');
-        if(NO_DATA.test(h2)&&(k=K.besideFind(m.heard||m.text,x,pick))) h2=knowHTML(K.noted(k));   // «выпил кофе, сколько в нём кофеина»: у продукта числа нет, в базе знаний есть
+        if(NO_DATA.test(h2)) h2=ill?knowCase(raw)||h2:(k=K.besideFind(raw,q,pick))?knowHTML(K.noted(k)):h2;   // «выпил кофе, сколько в нём кофеина»: у продукта числа нет, в базе знаний есть
       }
-      return h+(h2?quiet(h2):pairUnknown(x.ask));
+      return h+(h2?quiet(h2):pairUnknown(q.ask));
     }
     /* «обычно ем гречку 200 г, сколько в ней белка» — состав названного, без записи; «каждое утро ем творог, хватит ли белка» — сколько его в дневнике */
     if(x.habit&&food&&(key||enough)){
       h=tell(key?'сколько '+it[1]+' в'+(' '+nrm(x.did)+' ').replace(EATS,' ').replace(/ (?:я|мы|по|на (?:завтрак|обед|ужин|перекус))(?= )/g,'').trimEnd()+'?':'достаточно ли '+enough[1]+'?');
       if(h&&!NO_DATA.test(h)) return h;
     }
-    k=/^(?:почему|отчего) /.test(ask)&&pick(ask+' после еды')||K.besideFind(m.heard||m.text,x,pick);
+    /* «Съел банан, у меня аллергия на рыбу, что поесть», «…, я беременна, можно ли творог»: ответ — как на вопрос вместе с условием, запись — без него.
+       Раньше условие шло в «недостающее», а в подборке первым стоял лосось (25.12.2026) */
+    if(x.about){
+      if(!food&&!x.habit) return null;
+      avoidNote(S,x.about,true);
+      h=ill&&OF_ATE.test(' '+ask+' ')?'':alone();
+      if(!h&&(ill||smallChild(x.about))) h=knowCase(raw)||toDoctor();
+      if(h){ S.final=m.id; return x.habit?h:quiet(h)+eat() }
+    }
+    k=/^(?:почему|отчего) /.test(ask)&&pick(ask+' после еды')||K.besideFind(raw,q,pick);
     if(k) S.final=m.id;
-    if(!food&&!x.habit) return k?knowHTML(k):ATE_BARE.test(nrm(x.did).trim())&&tell(x.ask)||null;   // «ел мало, что съесть на ужин» — записывать нечего
-    if(!k&&m.heard&&!K.beside(m.text)&&!/\?\s*$/.test(m.heard)) return null;   // «съел яблоко, это полезно» — может быть и замечание: без справки молчим
-    h=k?knowHTML(x.habit?k:K.noted(k)):tell(food?(K.besideAsk(x)||ask)+'?':m.text);   // «часто ем в кафе, как выбирать» — еда не названа: спрашиваем всей фразой
-    if(!h){ var gap=x.habit?plainWords(m.heard||m.text):K.besideAsk(x)||ask; missLog('вопросы без ответа (не продукты)',gap,gap); h=p('Пока не знаю, что ответить: такого совета в справочнике ещё нет. Вопрос записал, чтобы добавить.') }   // одно «как выбирать» в журнале ни о чём не скажет
+    if(!food&&!x.habit) return k?knowHTML(k):ATE_BARE.test(nrm(x.did).trim())&&tell(q.ask)||null;   // «ел мало, что съесть на ужин» — записывать нечего
+    if(!k&&m.heard&&!K.beside(m.text,limits)&&!/\?\s*$/.test(m.heard)) return null;   // «съел яблоко, это полезно» — может быть и замечание: без справки молчим
+    h=k?knowHTML(x.habit?k:K.noted(k)):tell(food?(K.besideAsk(q)||ask)+'?':m.text);   // «часто ем в кафе, как выбирать» — еда не названа: спрашиваем всей фразой
+    if(!h){ var gap=x.habit?plainWords(raw):K.besideAsk(q)||ask; missLog('вопросы без ответа (не продукты)',gap,gap); h=p('Пока не знаю, что ответить: такого совета в справочнике ещё нет. Вопрос записал, чтобы добавить.') }   // одно «как выбирать» в журнале ни о чём не скажет
     return x.habit?h:quiet(h)+eat();   // «на завтрак ем яйца, можно их каждый день», «ем по два яйца в день, это нормально» — привычка: ответ без записи
   }
   function replyAll(chat,m){
