@@ -541,7 +541,12 @@
     {"said":"нет, чай тоже","expect":null},
     {"said":"ой, нет, ещё чай","expect":null},
     {"said":"это был лучший кофе","expect":null},
-    {"said":"ерунда","expect":null}
+    {"said":"ерунда","expect":null},
+    {"said":"ой, перепутал, кофе","expect":{"now":"кофе","was":null,"sure":false}},
+    {"said":"ой, перепутала, это был чай","expect":{"now":"чай","was":null,"sure":true}},
+    {"said":"перепутал таблетки","expect":null},
+    {"said":"ой, это было позавчера","expect":null},
+    {"said":"не сегодня, а вчера","expect":null}
   ],
   "around": [
     {"said":"опять тревога 4","expect":"тревога 4"},
