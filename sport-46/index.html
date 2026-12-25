@@ -20437,6 +20437,13 @@ const WRONG=/^(?:(?:ой|а|ну|но|да|это|бот|ты|опять|сно�
 const KM={трешку:'3',трешка:'3',пятерку:'5',пятерка:'5',пятерочку:'5',пятерочка:'5',десятку:'10',десятка:'10',десяточку:'10',десяточка:'10',двадцатку:'20',двадцатка:'20',полумарафон:'21,1',марафон:'42,2'};
 const FAR=new RegExp('(?<![а-я])((?:про|с|по)?(?:беж|бег)ал[аи]?|про(?:шел|шла|шли)|(?:про)?ехал[аи]?|бег|пробежка)((?:\\s+[а-я]+){0,2}?)\\s+('+Object.keys(KM).join('|')+')(?![а-я-])(?!\\s+(?:км|килом|метр|минут|секунд|час|дн|недел|раз|повтор|подход|сери|круг|отжим|присед|подтяг|кг))','g');
 const distance=t=>t.replace(FAR,(m,verb,between,word)=>verb+between+' '+KM[word]+' км');
+/* «жим 60 на 10, мне 70 лет»: возраст писался вторым подходом на 70 кг, а «мне 70 лет, жим 60 на 10» не разбиралось (25.12.2026) */
+let aged;
+function ageless(t){
+ if(!/лет|год/.test(t))return t;
+ aged=aged||new RegExp('(^|[,.;!]\\s*)(?:(?:и|а|кстати)\\s+)*мне\\s+(?:уже\\s+)?'+N()+'\\s+(?:лет|год[а]?)\\s*(?=[,.;!]|$)');
+ const rest=t.replace(aged,'$1').replace(/^[\s,.;!]+|[\s,;]+$/g,'');return /\d/.test(rest)?rest:t;
+}
 
 /* Шаги по порядку. Второе значение — какие уже узнанные команды прежних пачек шаг может перебить; true — фраза узнаётся целиком,
    сверять не с чем. Остальные шаги берут только то, что прежние пачки не поняли или приняли за подход. */
@@ -20451,7 +20458,7 @@ bot.parse=function(text,ctx={}){
  if(!t||['back','health'].some(k=>new RegExp(W().intents[k].replaceAll('\\b',B),'u').test(bot.clean(t))))return inner(text,ctx);   // острая жалоба и боль в спине — раньше всего
  const us=t.replace(/(?<![а-я])(по)?жали(?![а-я])/g,'$1жал').replace(/(?<![а-я])(подход|повтор|заход)ах(?![а-я])/g,'$1ов')
   .replace(/(?<![а-я])заход(а|ов)(?![а-я])/g,(m,x)=>/\d\s*(?:км|километр|м|метр)/.test(t)?m:'подход'+x);if(us!==t)text=t=us;   // «с братом жали 100 на 5», «60 на 10 в пяти подходах», «в пять заходов»
- const far=distance(t);if(far!==t)text=t=far;
+ const far=ageless(distance(t));if(far!==t)text=t=far;
  const left=skipped;skipped=null;const got=taken(t,ctx,left);if(got)return keep(got,ctx);
  const told=[],u=units(agoDay(dayWords(onDial(t)),ctx),told);if(u!==t)text=t=u;
  const x=oneMore(weigh(times(clock(order(short(t,ctx)),ctx),ctx),ctx),ctx).replace(/(?<![а-я])между ними(?![а-я])/g,'между подходами');if(x!==t)text=t=x;
