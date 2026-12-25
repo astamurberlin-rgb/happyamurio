@@ -1494,7 +1494,7 @@
     else if ((m = W.numberLead.exec(spoken))) { now = m[1]; form = 'lead'; }
     else return false;
     // «Кофе был в 8 и в 11», «нет, кофе в 8», «кофе исправь на 9 утра»: названо время, а не число чашек (24.12.2026).
-    if (form !== 'swap' && (HOUR_SAID.test(now) || /(?<![а-яё])время(?![а-яё])/u.test(head) && !/экран/u.test(head))) {
+    if (form !== 'swap' && (HOUR_SAID.test(now) || /(?:час|мин)[а-яё]* назад(?![а-яё])/u.test(now) || /(?<![а-яё])время(?![а-яё])/u.test(head) && !/экран/u.test(head))) {
       // «Выпил кофе», потом «нет, кофе в 8» — время этой же чашки. «Нет, в 8» без названия — вопрос о дневнике, как и раньше.
       const hour = form === 'lead' && fresh(lastSaved) && lastSaved.kind === 'tap' && turn - savedTurn <= 1 && lastSaved.date === todayISO() && /^(.*?)(?:^|\s)(в \S+(?: (?:утра|дня|вечера|ночи))?)$/u.exec(now);
       if (hour && nameScore(hour[1], lastSaved.counter.t)) { submit('последний ' + lastSaved.counter.t + ' был ' + hour[2], null, true); return true; }
@@ -2908,6 +2908,22 @@
     const today = todayISO(), mine = bare.split(join).some(part => part && ownMark(part)) || countPlan(bare, today, DayChatMarks.sections(today), DaySpeech.dateHints(bare, DayScaleWords)) || ['sleep', 'slept_for', 'nap', 'nap_for', 'timed'].includes((DayLive.first(bare) || DayLive.last(bare))?.kind);
     inWords(answer, () => mine ? submit(bare, null, false, SHOWN) : submit(answer.replace(like, (m, day) => m.replace(day, 'тогда')), null, true));
     return true;
+  }
+  /* «Только что погулял» на странице прошлого дня: «час назад» и «только что» — всегда сегодня, и слово нужно вслух.
+     Что вернуть, сказано у DayLive.ago (25.12.2026). */
+  function dayNow({before, word, part, said, many}) {
+    const own = ownMark(part);
+    if (/назад$/iu.test(word)) {
+      // «Последний раз пил кофе час назад», «кофе был час назад»: чашка могла уже стоять. Новую не ставим, прежнюю не двигаем; после «выпил кофе» — поправка.
+      const last = /(?<![а-яё])последн/iu.test(part), was = /(?<![а-яё])был[аои]?(?![а-яё])/iu.test(part);
+      if (!many && last !== was && (last || !(fresh(lastSaved) && lastSaved.kind === 'tap')) && DayChatMarks.counters().some(c => nameScore(part, c.t) > 0)) return null;
+      // «Вернулся с прогулки час назад»: тег без минут прежний разбор ставит сам.
+      const short = !own && shorter(said), found = short && ownFind(short);
+      if (found && DayQuantity.missingActivity(found.text, DB.counters || [], DB.sections)) return null;
+    }
+    const W = DayScaleWords, text = before.replace(W.days.like, ' ');
+    if (DaySpeech.dateHints(text, W).some(h => h !== 'today') || DaySpeech.days(text, W).length > 0 && !ahead(text) && !planned(text)) return null;
+    return nowHM() < '05:00' || !home || home.date === todayISO() ? '' : own ? 'сегодня ' : null;   // после полуночи «сегодня» — ещё прошедший день
   }
   // Есть ли во фразе отметка, которую бот записал бы: шкала, тег, счётчик или время.
   function ownMark(text) {
@@ -5851,7 +5867,7 @@
         return;
       }
       // «Ой, кофе»: разбору пауза мешает, а в дневник идёт вся фраза.
-      const start = DayLive.lead(neighborRule(answer) || DayChatText.isCommand(answer) ? answer : DayLive.pauses(answer));   // «Съел борщ. Компот.» — целиком в Meal, «Вчера запиши в дневник. …» — слово в слово
+      const start = DayLive.lead(neighborRule(answer) || DayChatText.isCommand(answer) ? answer : DayLive.ago(DayLive.pauses(answer), nowHM(), dayNow));   // «Съел борщ. Компот.» — целиком в Meal, «Вчера запиши в дневник. …» — слово в слово
       if (start !== answer) {
         if (!shown) showPhrase(answer, quote);
         saidWhole = answer; try { submit(start, null, false, told); } finally { saidWhole = null; }
