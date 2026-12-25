@@ -1,4 +1,4 @@
-# База знаний ботов Amurio · 1.4 · 24.12.2026
+# База знаний ботов Amurio · 1.5 · 25.12.2026
 
 Общая для Day, Meal и Sport: как связаны сон, еда, тренировки, вода, вес и самочувствие. Решение Астамура 21.12.2026.
 У каждого ответа есть дата проверки (поле `checked`). Перепроверил ответ по источникам — поставь новую дату. Ответ общий: без «тебе нужно» и без приказов (22.12.2026).
@@ -2573,7 +2573,7 @@ EFSA называет для взрослых около 2 л воды в ден
 Справочники для населения:
 - NHS, Великобритания: [Benefits of quitting smoking](https://www.nhs.uk/better-health/quit-smoking/why-quit-smoking/benefits-of-quitting-smoking)
 
-## Стоит ли бросить алкоголь или пить его меньше? · вопрос о здоровье · нужна проверка специалистом
+## Как пить меньше алкоголя или бросить и когда это зависимость? · вопрос о здоровье · нужна проверка специалистом
 
 ВОЗ говорит, что безопасной дозы алкоголя нет: риск растёт с количеством. Чтобы пить меньше, NHS советует заранее решить, сколько, брать бокал поменьше, чередовать алкоголь с водой и оставлять несколько дней в неделю без него. О зависимости говорят, когда трудно остановиться, выпить тянет с самого утра, а без алкоголя появляются дрожь, пот и тревога. Если при этом человека сильно трясёт, он путается, видит то, чего нет, или начались судороги, звонят 112. Резко бросать при зависимости опасно, поэтому сначала обычно идут к врачу.
 
@@ -2762,12 +2762,13 @@ NHS не советует много алкоголя вместе с ибупр
 
 ## Что делать, если забыл выпить таблетку? · вопрос о здоровье · нужна проверка специалистом
 
-Двойную дозу не принимают, если так не сказал врач, а что делать дальше, зависит от препарата. Ответ есть в инструкции, в разделе о том, как принимать лекарство. Если его там нет, подскажет фармацевт или врач. Особенно важно спросить сразу, если это лекарство от судорог, для разжижения крови, инсулин, противозачаточные, препарат от рака или после пересадки органа.
+Двойную дозу не принимают, если так не сказал врач, а что делать дальше, зависит от препарата: ответ есть в инструкции или у фармацевта. Опоздание до двух часов для большинства лекарств допустимо, пишет британская служба фармацевтов SPS. Если не вспомнить, выпита ли таблетка, вторую на всякий случай не пьют, а спрашивают фармацевта или врача. Особенно важно спросить сразу, если это лекарство от судорог, для разжижения крови, инсулин, противозачаточные, препарат от рака или после пересадки органа.
 
-Проверено: 23.12.2026.
+Проверено: 25.12.2026.
 
 Справочники для населения:
 - NHS Specialist Pharmacy Service, Великобритания: [Advising on missed or delayed doses of medicines](https://sps.nhs.uk/articles/advising-on-missed-or-delayed-doses-of-medicines/)
+- Poison Control, США: [Double dosing: What to do if you take too much](https://www.poison.org/articles/medication-errors-double-dosing)
 
 ## Можно ли пить кофе и молоко с антибиотиками? · вопрос о здоровье
 
@@ -3299,14 +3300,17 @@ RPE — это оценка усилия по ощущениям, обычно �
 
 ## Зачем нужен калий и где он есть? · вопрос о здоровье
 
-Калий нужен сердцу, мышцам и нервам. Много его в картошке с кожурой, фасоли, чечевице, йогурте, рыбе, шпинате и сухофруктах. Банан хорош, но не рекордсмен: в среднем банане около 420 мг калия, а в средней печёной картошке с кожурой около 950. NHS советует взрослым 3500 мг в день. При болезни почек и с некоторыми лекарствами от давления калия в крови может стать слишком много, поэтому количество тогда определяет врач.
+Калий нужен сердцу, мышцам и нервам. Много его в картошке с кожурой, фасоли, чечевице, йогурте, рыбе, шпинате и сухофруктах. Банан хорош, но не рекордсмен: в среднем банане около 420 мг калия, а в средней печёной картошке с кожурой около 950. NHS советует взрослым 3500 мг в день. Калий помогает выводить лишний натрий и смягчает действие соли, пишет Американская ассоциация сердца (AHA). При болезни почек и с некоторыми лекарствами от давления калия в крови может стать слишком много, поэтому количество тогда определяет врач.
 
-Проверено: 23.12.2026.
+Проверено: 25.12.2026.
 
 Справочники для населения:
 - NHS, Великобритания: [Others: vitamins and minerals](https://www.nhs.uk/conditions/vitamins-and-minerals/others/)
 - Harvard Health, США: [Putting potassium in perspective](https://www.harvardhealth.org/heart-health/putting-potassium-in-perspective)
 - NIH Office of Dietary Supplements, США: [Potassium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/Potassium-Consumer/)
+- American Heart Association (AHA), США: [How Potassium Can Help Control High Blood Pressure](https://www.heart.org/en/Health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/how-potassium-can-help-control-high-blood-pressure)
+Научные источники:
+- Aburto et al., BMJ, 2013. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/23558164/)
 
 ## Чем заменить упражнение?
 
@@ -4467,15 +4471,18 @@ VO2max, или МПК, — это сколько кислорода тело м�
 Научные источники:
 - Cuijpers et al., Acta Psychiatr Scand, 2021. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/34107050/)
 
-## Чем психиатр отличается от психолога? · нужна проверка специалистом
+## Чем отличаются психолог, психотерапевт и психиатр? · нужна проверка специалистом
 
-Психиатр — врач: он разбирается, есть ли болезнь, и может назначить лекарства. Психолог помогает разговором, а лекарств обычно не назначает. Если непонятно, с кого начать, обычно идут к терапевту: он подскажет.
+Психиатр — врач: он разбирается, есть ли болезнь, и может назначить лекарства. Психолог помогает разговором, а лекарств обычно не назначает. Психотерапевт лечит разговором по особому методу, а кто так называется, зависит от страны: в Германии это и врачи, и психологи с дополнительным обучением. Терапевт без «психо» — обычный врач, с него часто и начинают: он подскажет, к кому идти.
 
-Проверено: 23.12.2026.
+Проверено: 25.12.2026.
 
 Справочники для населения:
 - APA, США: [What is the Difference Between Psychologists, Psychiatrists and Social Workers?](https://www.apa.org/ptsd-guideline/patients-and-families/psychotherapy-professionals.pdf)
 - NHS, Великобритания: [Talking therapies](https://www.nhs.uk/tests-and-treatments/talking-therapies/)
+- gesundheitsinformation.de (IQWiG), Германия: [Wer bietet eine Psychotherapie an?](https://www.gesundheitsinformation.de/wer-bietet-eine-psychotherapie-an.html)
+- MSD Manual, международная: [Типы специалистов в области психического здоровья](https://www.msdmanuals.com/ru/home/multimedia/table/типы-специалистов-в-области-психического-здоровья)
+- Healthdirect Australia, Австралия: [Talking to your doctor (GP) about mental health](https://www.healthdirect.gov.au/talking-to-your-doctor-gp-about-mental-health)
 
 ## Сколько нужно спать ребёнку и подростку?
 
@@ -6109,7 +6116,7 @@ NHS предлагает перекусы без добавленного сах
 Научные источники:
 - Hayden et al., Cochrane Database Syst Rev, 2021. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/34580864/)
 
-## Как научиться подтягиваться?
+## Как научиться подтягиваться и подтягиваться больше?
 
 Обычно начинают с облегчённых вариантов: виса на перекладине, медленного опускания сверху, подтягиваний с прыжка или с помощью напарника. Учебник по подтягиваниям Корпуса морской пехоты США лучшим из них называет помощь напарника, а опускаться советует 3–7 секунд. Повторы прибавляют понемногу, несколько раз в неделю.
 
@@ -6913,7 +6920,7 @@ NHS предлагает перекусы без добавленного сах
 Научные источники:
 - Finkel et al., Psychol Sci, 2013. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/23804960/)
 
-## Как научиться отжиматься?
+## Как научиться отжиматься и отжиматься больше?
 
 Обычно начинают с упора повыше: сначала от стены, потом от стола или скамьи и только потом от пола. Каждый раз опускаются ниже, когда прежний вариант стал лёгким. Тело держат одной линией, таз не проваливается, вниз идут медленно. Американский совет по упражнениям ACE предлагает переходить к обычным отжиманиям, когда в облегчённых получается 3–4 подхода по 10–12 раз.
 
@@ -7811,3 +7818,659 @@ NHS предлагает перекусы без добавленного сах
 - CRU, Ирландия: [Gas Safety](https://cru.ie/consumer-information/home-safety/gas-safety)
 - HSE, Ирландия: [Carbon monoxide poisoning](https://www.hse.ie/conditions/carbon-monoxide-poisoning/)
 - St John Ambulance, Великобритания: [Carbon monoxide poisoning](https://www.sja.org.uk/first-aid-advice/carbon-monoxide-poisoning/)
+
+## Сколько бразильских орехов можно в день?
+
+Бразильские орехи едят поштучно, а не горстью: в одном бывает столько селена, сколько взрослому нужно на весь день. Поэтому обычно хватает одного-двух, и не обязательно каждый день. Верхняя граница вместе с остальной едой, по оценке EFSA, 255 мкг селена в день: её дают уже три-четыре ореха. Детям, беременным и кормящим немецкое ведомство радиационной защиты BfS эти орехи не советует: в них накапливается природный радий.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NIH Office of Dietary Supplements, США: [Selenium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/Selenium-Consumer/)
+- BfS, Германия: [Brazil nuts](https://www.bfs.de/EN/topics/ion/environment/foodstuffs/brazil-nuts/brazil-nuts.html)
+- BfR, Германия: [Selenium: levels in plant-based foods vary from region to region](https://www.bfr.bund.de/en/release/selenium-levels-in-plant-based-foods-vary-from-region-to-region/)
+Научные источники:
+- EFSA NDA Panel, EFSA J, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/36698500/)
+
+## Зачем нужен селен и сколько его нужно в день?
+
+Селен нужен щитовидной железе, иммунитету и защите клеток. Взрослым обычно советуют 55–75 мкг в день: в США 55, в Германии 60 женщинам и 70 мужчинам, в Великобритании 60 и 75. Он есть в рыбе, мясе, яйцах, хлебе и орехах, и при разной еде его, как правило, хватает. Больше всего его в бразильском орехе: в одном бывает целая дневная норма. Добавка при обычной еде чаще не нужна, а лишний селен вреден, поэтому о ней сначала говорят с врачом.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Others: vitamins and minerals](https://www.nhs.uk/conditions/vitamins-and-minerals/others/)
+- NIH Office of Dietary Supplements, США: [Selenium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/Selenium-Consumer/)
+- BfR, Германия: [Selenium: levels in plant-based foods vary from region to region](https://www.bfr.bund.de/en/release/selenium-levels-in-plant-based-foods-vary-from-region-to-region/)
+
+## Съедено много бразильских орехов или селена: что делать? · вопрос о здоровье · нужна проверка специалистом
+
+Лишний селен ничем не «нейтрализуют»: по справочнику MSD, помогает получать его меньше. Поэтому бразильские орехи и добавки с селеном на время убирают, а остальная еда остаётся обычной. После большого количества за раз бывают тошнота, рвота или понос. Если его много изо дня в день, появляются запах чеснока изо рта, металлический привкус, ломкие ногти, выпадают волосы. Если что-то из этого есть, орехов съедено очень много или их ел ребёнок, звонят врачу или в центр по отравлениям.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- MSD Manual, международная: [Selenium Excess](https://www.msdmanuals.com/home/disorders-of-nutrition/minerals/selenium-excess)
+- NIH Office of Dietary Supplements, США: [Selenium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/Selenium-Consumer/)
+- Tennessee Poison Center (Vanderbilt University Medical Center), США: [What causes garlic breath (besides garlic bread and arsenic)?](https://www.vumc.org/poison-control/toxicology-question-week/june-5-2017-what-causes-garlic-breath-besides-garlic-bread-and-arsenic)
+
+## Закончились таблетки: что делать? · вопрос о здоровье · нужна проверка специалистом
+
+Когда закончилось лекарство, которое принимают постоянно, в тот же день звонят врачу, который его выписал, или идут в аптеку с упаковкой либо старым рецептом. В некоторых странах аптека может выдать немного без нового рецепта, а сам рецепт дают дежурный врач или онлайн-приём. Своего врача нет — подойдёт любой терапевт. Растягивать остаток и пропускать приёмы без врача не советуют. Особенно не ждут с инсулином, ингалятором, лекарствами от судорог, для сердца, от давления, для разжижения крови и антидепрессантами. Если без лекарства стало плохо, нужна срочная помощь.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Emergency prescriptions](https://www.nhs.uk/nhs-services/prescriptions/emergency-prescriptions/)
+- NAMI, США: [I've run out of my medication. How can I get emergency medication?](https://helplinefaqs.nami.org/article/69-i-ve-run-out-of-my-medication-how-can-i-get-emergency-medication)
+- Berliner Zeitung, Германия: [Tabletten leer, Praxis zu](https://www.berliner-zeitung.de/article/tabletten-leer-praxis-zu-was-apotheken-an-weihnachten-erstmals-ohne-rezept-herausgeben-duerfen-10726766)
+- NHS Specialist Pharmacy Service, Великобритания: [Advising on missed or delayed doses of medicines](https://sps.nhs.uk/articles/advising-on-missed-or-delayed-doses-of-medicines/)
+- Harvard Health, США: [Stopping a medication](https://www.health.harvard.edu/medications-and-treatments/stopping-a-medication)
+- Asthma + Lung UK, Великобритания: [Reliever inhalers](https://www.asthmaandlung.org.uk/symptoms-tests-treatments/treatments/reliever-inhalers)
+
+## Можно ли резко бросить лекарство или сделать перерыв? · вопрос о здоровье · нужна проверка специалистом
+
+Лекарства, которые принимают постоянно, резко обычно не бросают, даже если стало лучше: болезнь может вернуться, а у части средств, например антидепрессантов, снотворных и некоторых от давления, бывают симптомы отмены. Если хочется прекратить или сделать перерыв, об этом говорят врачу, и дозу снижают постепенно, за недели или месяцы. Если мешают побочные действия, врач может подобрать другое средство. Если приём уже прерван и стало хуже, врачу звонят сразу.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Harvard Health, США: [Stopping a medication](https://www.health.harvard.edu/medications-and-treatments/stopping-a-medication)
+- UPMC, США: [Stopping medications: talk to your doctor](https://www.upmc.com/healthbeat/family-health/stopping-medications-talk-to-doctor)
+- NHS, Великобритания: [Antidepressants](https://www.nhs.uk/medicines/antidepressants/)
+- Royal College of Psychiatrists, Великобритания: [Stopping antidepressants](https://www.rcpsych.ac.uk/docs/default-source/mental-health/treatments-and-wellbeing/print-outs/stopping-antidepressants-information-resource-print-version-18-03-24.pdf)
+
+## Как не забывать пить таблетки? · вопрос о здоровье · нужна проверка специалистом
+
+Таблетки проще не забывать, когда приём связан с тем, что и так делают каждый день: с завтраком или чисткой зубов. Помогают будильник в телефоне, отметка после приёма и таблетница: по ней видно, выпита ли сегодняшняя. Напоминания на телефоне в обзоре 13 исследований помогали, в основном первые месяцы. За новой упаковкой идут заранее, а не когда осталось несколько штук. Если приём всё равно часто срывается, об этом говорят врачу: иногда лекарств можно сделать меньше.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- MedlinePlus (National Library of Medicine), США: [Taking medicine at home - create a routine](https://medlineplus.gov/ency/patientinstructions/000613.htm)
+- Kaiser Permanente, США: [Medication Refill: Care Instructions](https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.medication-refill-care-instructions.abq3268)
+- NHS, Великобритания: [How to order a repeat prescription](https://www.nhs.uk/nhs-services/prescriptions/how-to-order-a-repeat-prescription/)
+Научные источники:
+- Vervloet et al., J Am Med Inform Assoc, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/22534082/)
+
+## Можно ли заменить лекарство аналогом? · вопрос о здоровье · нужна проверка специалистом
+
+Аналог с тем же действующим веществом работает так же, а стоит обычно дешевле: так пишут NHS и американское ведомство FDA. Название вещества есть на упаковке, обычно под торговым названием. Другое вещество, даже «от того же», подбирает врач. Перед заменой спрашивают фармацевта: он сверит вещество, дозу и форму. Если лекарства нет в аптеке, тоже начинают с фармацевта: он подскажет, где оно есть или чем его можно заменить.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Medicines information](https://www.nhs.uk/tests-and-treatments/medicines-information/)
+- FDA, США: [Generic Drug Facts](https://www.fda.gov/drugs/generic-drugs/generic-drug-facts)
+- nidirect (правительство Северной Ирландии), Великобритания: [Medicine shortages](https://www.nidirect.gov.uk/articles/medicine-shortages)
+- FDA, США: [Frequently Asked Questions about Drug Shortages](https://www.fda.gov/drugs/drug-shortages/frequently-asked-questions-about-drug-shortages)
+
+## Можно ли пить просроченное лекарство и как хранить таблетки? · вопрос о здоровье · нужна проверка специалистом
+
+Просроченные лекарства FDA советует не принимать: со временем они могут действовать слабее или измениться. Хранят таблетки в сухом прохладном месте, в своей упаковке и подальше от детей, а ванная подходит хуже: там влажно и жарко. Если таблетка раскрошилась или изменила цвет, её не пьют. Ненужное обычно сдают в аптеку или пункт приёма. Если такого нет, лекарство смешивают с чем-то несъедобным, например с кофейной гущей, и выбрасывают в закрытом пакете.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- FDA, США: [Don't Be Tempted to Use Expired Medicines](https://www.fda.gov/drugs/special-features/dont-be-tempted-use-expired-medicines)
+- MedlinePlus (National Library of Medicine), США: [Storing your medicines](https://medlineplus.gov/ency/patientinstructions/000534.htm)
+- FDA, США: [Where and How to Dispose of Unused Medicines](https://www.fda.gov/consumers/consumer-updates/where-and-how-dispose-unused-medicines)
+
+## Чем запивать таблетки и можно ли их делить? · вопрос о здоровье · нужна проверка специалистом
+
+Таблетки обычно запивают водой, сидя, и хватает половины стакана. Молоко, кофе, чай и сок грейпфрута меняют действие некоторых лекарств, а алкоголь с лекарствами не советуют. Как принимать, до еды или после, написано в инструкции. Делят таблетку, только если это там разрешено: часто на ней есть риска. Капсулы и таблетки медленного действия не делят и не растирают. Если глотать трудно, фармацевт подскажет другую форму, например раствор или капли.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- BASG, Австрия: [Administration of medicines](https://www.basg.gv.at/en/consumers/facts-worth-knowing-about-medicines/administration-of-medicines)
+- FDA, США: [Tablet Splitting](https://www.fda.gov/drugs/ensuring-safe-use-medicine/tablet-splitting)
+- NHS, Royal National Orthopaedic Hospital, Великобритания: [Swallowing tablets](https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/swallowing-tablets)
+- FDA, США: [Grapefruit Juice and Some Drugs Don't Mix](https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix)
+
+## Побочное действие лекарства: что делать? · вопрос о здоровье · нужна проверка специалистом
+
+Побочные действия перечислены в инструкции, и многие слабеют за первые недели. Если они мешают, звонят врачу или фармацевту: иногда помогает другая доза, другое средство или приём вместе с едой. Резко бросать лекарство без врача обычно не советуют. Если отекли лицо, губы или язык либо трудно дышать, сразу звонят 112.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- FDA, США: [Finding and Learning about Side Effects (adverse reactions)](https://www.fda.gov/drugs/find-information-about-drug/finding-and-learning-about-side-effects-adverse-reactions)
+- Harvard Health, США: [Medication side effects: What are your options?](https://www.harvardhealth.org/blog/medication-side-effects-what-are-your-options-202411203082)
+- NHS, Великобритания: [Antidepressants](https://www.nhs.uk/medicines/antidepressants/)
+- NHS, Великобритания: [Anaphylaxis](https://www.nhs.uk/conditions/anaphylaxis/)
+
+## Антидепрессанты: как быстро действуют и бывает ли привыкание? · вопрос о здоровье · нужна проверка специалистом
+
+Антидепрессанты помогают не сразу: первые перемены обычно бывают через одну-две недели, а полное действие может занять до двух месяцев, пишет NHS. Побочные действия в начале часто проходят сами, но если стало хуже, врачу звонят сразу. Такой тяги, как к сигаретам, они не вызывают, но тело привыкает: если бросить резко, бывают головокружение, тошнота, беспокойство. Поэтому их отменяют постепенно и вместе с врачом, обычно не раньше чем через полгода после улучшения. Алкоголь с ними не советуют.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Antidepressants](https://www.nhs.uk/medicines/antidepressants/)
+- NHS, Великобритания: [Treatment - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/treatment/)
+Научные источники:
+- Henssler et al., Lancet Psychiatry, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/38851198/)
+- Kalfas et al., JAMA Psychiatry, 2025. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/40632531/)
+
+## К какому врачу идти и что делать, если своего врача нет? · вопрос о здоровье · нужна проверка специалистом
+
+Когда непонятно, к кому идти, начинают с терапевта, он же семейный врач: он разберётся сам или направит дальше, в том числе с подавленным настроением. Если своего врача нет, подойдёт любой: в ближайшей поликлинике, частной клинике или на онлайн-приёме. Найти его помогают страховая и сайт местной системы здравоохранения. С простым недомоганием и вопросом о лекарстве помогает фармацевт, без записи. Если ждать нельзя, идут к дежурному врачу или в неотложную помощь.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- gesund.bund.de, Германия: [Choosing a doctor and finding an appointment](https://gesund.bund.de/en/arztwahl-und-terminsuche)
+- MedlinePlus (National Library of Medicine), США: [Choosing a primary care provider](https://medlineplus.gov/ency/article/001939.htm)
+- Healthdirect Australia, Австралия: [Talking to your doctor (GP) about mental health](https://www.healthdirect.gov.au/talking-to-your-doctor-gp-about-mental-health)
+- NHS, Великобритания: [Video consultations](https://www.nhs.uk/nhs-services/gps/video-consultations/)
+
+## Когда можно подождать врача, а когда нельзя? · вопрос о здоровье · нужна проверка специалистом
+
+Подождать приёма обычно можно, когда жалоба держится ровно и не мешает обычным делам. Если становится хуже, появилось что-то новое или кончается лекарство, звонят раньше и просят время поближе. Ночью и в выходные помогают дежурные врачи. Сразу звонят 112, если сильно болит в груди, трудно дышать, перекосило лицо или ослабла рука, человек теряет сознание, сильно течёт кровь или есть опасность для себя или других.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [When to call 999](https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/)
+- gesund.bund.de, Германия: [Choosing a doctor and finding an appointment](https://gesund.bund.de/en/arztwahl-und-terminsuche)
+- NHS, Великобритания: [Where to get urgent help for mental health](https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/)
+
+## Как подготовиться к приёму врача и что сказать? · вопрос о здоровье · нужна проверка специалистом
+
+К приёму обычно готовят короткую запись: что беспокоит, когда началось, от чего лучше и хуже. Рядом пишут два-три главных вопроса и все лекарства и добавки. Начинают с самого важного. Если говорить трудно, запись можно просто показать, а прийти вместе с близким человеком. В конце уточняют, что делать дальше и когда прийти снова. С психотерапевтом так же, только ещё пишут, что хотелось бы изменить.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [What to ask your doctor](https://www.nhs.uk/nhs-services/gps/what-to-ask-your-doctor/)
+- gesund.bund.de, Германия: [How to prepare for your visit to the doctor](https://gesund.bund.de/en/preparing-for-a-visit-to-the-doctor)
+- NIMH, США: [Tips for Talking With a Health Care Provider About Your Mental Health](https://www.nimh.nih.gov/sites/default/files/documents/health/publications/tips-for-talking-with-your-health-care-provider/tips-for-talking-with-a-health-care-provider-about-your-mental-health_1.pdf)
+- Healthdirect Australia, Австралия: [Talking to your doctor (GP) about mental health](https://www.healthdirect.gov.au/talking-to-your-doctor-gp-about-mental-health)
+
+## Плохо на душе: к кому обратиться? · вопрос о здоровье · нужна проверка специалистом
+
+Когда тяжело на душе, начать можно с обычного врача, терапевта: он расспросит, проверит, нет ли телесной причины, и подскажет, кто поможет дальше. К психологу или психотерапевту часто записываются и сразу, диагноз для этого не нужен. Если своего врача нет или приём не скоро, можно поговорить с близким или позвонить на бесплатную линию поддержки: по странам они собраны на findahelpline.com. Но если есть опасность для себя или других, помощь нужна сразу.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Healthdirect Australia, Австралия: [Talking to your doctor (GP) about mental health](https://www.healthdirect.gov.au/talking-to-your-doctor-gp-about-mental-health)
+- NHS, Великобритания: [Diagnosis - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/diagnosis/)
+- gesundheitsinformation.de (IQWiG), Германия: [Psychische Probleme: Wo gibt es Hilfe?](https://www.gesundheitsinformation.de/psychische-probleme-wo-gibt-es-hilfe.html)
+- NHS, Великобритания: [How to find local mental health services](https://www.nhs.uk/nhs-services/mental-health-services/how-to-find-local-mental-health-services/)
+- Find A Helpline, международная: [About](https://findahelpline.com/about)
+- NHS, Великобритания: [Where to get urgent help for mental health](https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/)
+
+## Как выбрать психолога или психотерапевта? · нужна проверка специалистом
+
+Психолога или психотерапевта обычно выбирают по образованию, опыту с похожей темой, методу и цене. Всё это можно спросить ещё до первой встречи, а в профессиональном объединении своей страны проверить, состоит ли в нём специалист. Важно и то, спокойно ли с ним говорить: хороший контакт американские психологи (APA) считают очень важным. Если за несколько встреч он не сложился, специалиста меняют, и это нормально.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- American Psychological Association (APA), США: [How do I choose a psychologist?](https://www.apa.org/topics/psychotherapy/choose-therapist)
+- Mind, Великобритания: [How to find therapy or counselling](https://www.mind.org.uk/information-support/drugs-and-treatments/talking-therapy-and-counselling/how-to-find-therapy-or-counselling/)
+- BACP, Великобритания: [How to get therapy](https://www.bacp.co.uk/about-therapy/how-to-get-therapy/)
+
+## Где найти бесплатную или недорогую психологическую помощь? · нужна проверка специалистом
+
+Бесплатную или недорогую помощь обычно ищут так: спрашивают терапевта о направлении и страховую о том, что она оплачивает. Ещё бывают службы при университетах, благотворительные организации и программы поддержки от работодателя. О сниженной цене можно спросить прямо. Поговорить бесплатно и анонимно можно по линии поддержки, по странам они собраны на findahelpline.com.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Mind, Великобритания: [How to find therapy or counselling](https://www.mind.org.uk/information-support/drugs-and-treatments/talking-therapy-and-counselling/how-to-find-therapy-or-counselling/)
+- BACP, Великобритания: [How to get therapy](https://www.bacp.co.uk/about-therapy/how-to-get-therapy/)
+- gesundheitsinformation.de (IQWiG), Германия: [Psychische Probleme: Wo gibt es Hilfe?](https://www.gesundheitsinformation.de/psychische-probleme-wo-gibt-es-hilfe.html)
+- Find A Helpline, международная: [About](https://findahelpline.com/about)
+
+## Как решиться пойти к врачу или психотерапевту? · вопрос о здоровье · нужна проверка специалистом
+
+Решиться проще, когда первый шаг маленький: записаться на одну встречу, а не на лечение. Ждать, пока станет совсем плохо, и знать свой диагноз не нужно. Что сказать, можно записать заранее одной фразой, например «уже месяц тяжело», и показать её врачу. Можно прийти с близким или начать с онлайн-приёма. Рассказывают только то, что хочется. Разговор остаётся между человеком и врачом, кроме случаев, когда есть опасность.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Diagnosis - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/diagnosis/)
+- NIMH, США: [Tips for Talking With a Health Care Provider About Your Mental Health](https://www.nimh.nih.gov/sites/default/files/documents/health/publications/tips-for-talking-with-your-health-care-provider/tips-for-talking-with-a-health-care-provider-about-your-mental-health_1.pdf)
+- NHS, Великобритания: [Mental health assessments](https://www.nhs.uk/mental-health/social-care-and-your-rights/mental-health-assessments/)
+- NHS, Великобритания: [How to find local mental health services](https://www.nhs.uk/nhs-services/mental-health-services/how-to-find-local-mental-health-services/)
+
+## Ставят ли на учёт, если обратиться к психиатру? · нужна проверка специалистом
+
+За сам приход к психиатру на учёт не ставят. В России «учёт» по закону называется диспансерным наблюдением: его назначает комиссия врачей и только при затяжной болезни с тяжёлыми или часто повторяющимися проявлениями. То, что человек обращался, закон считает врачебной тайной. В других странах правила свои, о них можно спросить прямо на приёме.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Закон РФ «О психиатрической помощи» № 3185-1, Россия: [Статья 27. Диспансерное наблюдение](https://www.consultant.ru/document/cons_doc_LAW_4205/64277f3d91ed36a87d7aa95595622f1ee61f2046/)
+- Закон РФ «О психиатрической помощи» № 3185-1, Россия: [Статья 9. Сохранение врачебной тайны при оказании психиатрической помощи](https://www.consultant.ru/document/cons_doc_LAW_4205/365629f3f66ae3b2255d5b00492a74f6b3234944/)
+- Закон РФ «О психиатрической помощи» № 3185-1, Россия: [Статья 4. Добровольность обращения за психиатрической помощью](https://www.consultant.ru/document/cons_doc_LAW_4205/fd6873684a606e408fd2907eaba07c8e6f8cda67/)
+
+## Помогает ли психотерапия онлайн? · нужна проверка специалистом
+
+Психотерапия по видео помогает примерно так же, как личные встречи: к этому пришли две сводки исследований. Нужны тихое место, где не отвлекают, и ровная связь. Она выручает, когда рядом нет специалиста или тяжело выйти из дома. Но если есть опасность для себя или других, нужна помощь на месте, сразу.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Video consultations](https://www.nhs.uk/nhs-services/gps/video-consultations/)
+Научные источники:
+- Fernandez et al., Clin Psychol Psychother, 2021. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/33826190/)
+- Giovanetti et al., Telemed J E Health, 2022. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/35007437/)
+
+## Что помогает, пока ждёшь приёма? · вопрос о здоровье · нужна проверка специалистом
+
+Пока приём не скоро, обычно держатся простого: ложатся и встают в одно время, едят хотя бы понемногу, выходят на улицу, каждый день делают что-то одно посильное или приятное. Помогает рассказать о своём состоянии тому, кому доверяют. Короткие записи о сне и настроении потом пригодятся врачу. Можно попросить позвонить, если освободится время раньше, или найти онлайн-приём. Лекарства продолжают принимать, как назначено. Если становится хуже, врачу звонят, не дожидаясь даты.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Living with - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/living-with/)
+- NHS, Великобритания: [Exercise for depression](https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/exercise-for-depression/)
+- gesundheitsinformation.de (IQWiG), Германия: [Psychische Probleme: Wo gibt es Hilfe?](https://www.gesundheitsinformation.de/psychische-probleme-wo-gibt-es-hilfe.html)
+Научные источники:
+- Uphoff et al., Cochrane Database Syst Rev, 2020. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/32628293/)
+
+## Депрессия: что помогает? · вопрос о здоровье · нужна проверка специалистом
+
+Депрессия лечится: помогают психотерапия, лекарства или то и другое вместе, а при лёгкой часто начинают с самопомощи и движения. С чего начать, решают с врачом, и первым обычно бывает терапевт. Ещё помогают маленькие шаги: вставать в одно время, выходить на улицу, есть хоть понемногу, видеться с людьми, обходиться без алкоголя. По двум большим обзорам, ходьба и другие упражнения уменьшают симптомы. Но если есть опасность для себя или других, помощь нужна сразу.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Treatment - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/treatment/)
+- NHS, Великобритания: [Living with - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/living-with/)
+- gesundheitsinformation.de (IQWiG), Германия: [Wer hilft bei Depressionen?](https://www.gesundheitsinformation.de/wer-hilft-bei-depressionen.html)
+Научные источники:
+- Noetel et al., BMJ, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/38355154/)
+- Clegg et al., Cochrane Database Syst Rev, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/41500513/)
+- Cuijpers et al., World Psychiatry, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/36640411/)
+
+## Сколько длится депрессия и проходит ли сама? · вопрос о здоровье · нужна проверка специалистом
+
+У депрессии нет одного срока. По сводке исследований, без лечения она проходила почти у каждого четвёртого за три месяца и примерно у половины за год, поэтому ждать в одиночку может быть долго. Чем раньше начать лечение, тем раньше станет легче, пишет NHS. Если тяжело больше двух недель, с этим уже идут к врачу. Когда стало лучше, лекарства сразу не бросают: обычно их принимают ещё не меньше полугода, чтобы депрессия не вернулась.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Diagnosis - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/diagnosis/)
+- NHS, Великобритания: [Treatment - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/treatment/)
+- NHS, Великобритания: [Antidepressants](https://www.nhs.uk/medicines/antidepressants/)
+Научные источники:
+- Whiteford et al., Psychol Med, 2013. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/22883473/)
+
+## Есть ли тест на депрессию? · вопрос о здоровье · нужна проверка специалистом
+
+Тест на депрессию есть: врачи часто дают опросник PHQ-9, девять вопросов о последних двух неделях. Это не диагноз, а подсказка. В двух больших сводках исследований он замечал депрессию у 85–88 из 100 человек, у которых она была, и напрасно показывал её у 15 из 100, у кого её не было. Поэтому с высоким результатом идут к врачу, он и ставит диагноз. Если тест ничего не показал, а тяжело уже больше двух недель, с этим тоже идут.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Diagnosis - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/diagnosis/)
+Научные источники:
+- Negeri et al., BMJ, 2021. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/34610915/)
+- Levis et al., BMJ, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/30967483/)
+
+## Как связаны депрессия и сон? · вопрос о здоровье · нужна проверка специалистом
+
+Депрессия и сон влияют друг на друга. При депрессии часто трудно уснуть, человек просыпается слишком рано или, наоборот, спит дольше обычного и не отдыхает. И плохой сон сказывается на настроении: у людей с долгой бессонницей депрессия потом появлялась примерно вдвое чаще. Это работает и в обратную сторону: в сводке 19 опытов, когда налаживали сон, становилось легче и настроение. Поэтому врачу рассказывают и о том, и о другом.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Diagnosis - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/diagnosis/)
+Научные источники:
+- Baglioni C et al. Insomnia as a predictor of depression: a meta-analytic evaluation of longitudinal epidemiological studies. Journal of Affective Disorders, 2011. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/21300408/)
+- Furukawa et al., J Affect Disord, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/39242039/)
+- Hertenstein et al., Sleep Med Rev, 2022. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/35240417/)
+
+## Мало сна, а сил много: что это значит? · вопрос о здоровье · нужна проверка специалистом
+
+После одной короткой ночи иногда бывает подъём: мозг ярче откликается на приятное. Внимание при этом всё равно хуже, поэтому за руль лучше не садиться. Если так несколько дней подряд, спать почти не хочется, сил и идей больше обычного, мысли бегут, с врачом связываются в ближайшие дни, даже когда самочувствие отличное. Те, кто уже лечится или принимает антидепрессанты, звонят своему врачу сразу. Пока помогают тишина, обычный час отбоя, меньше кофе и алкоголя, а крупные решения откладывают.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Cleveland Clinic, США: [Hypomania](https://my.clevelandclinic.org/health/diseases/21774-hypomania)
+- Kaiser Permanente, США: [Bipolar Disorder: Hypomanic Episodes](https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.bipolar-disorder-hypomanic-episodes.aa167947)
+- Mind, Великобритания: [Self-care for hypomania and mania](https://www.mind.org.uk/information-support/types-of-mental-health-problems/hypomania-and-mania/self-care/)
+- Mind, Великобритания: [Causes of hypomania and mania](https://www.mind.org.uk/information-support/types-of-mental-health-problems/hypomania-and-mania/causes/)
+Научные источники:
+- Gujar et al., J Neurosci, 2011. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/21430147/)
+- Lewis et al., Br J Psychiatry, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28684405/)
+- Williamson AM, Feyer AM. Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occupational and Environmental Medicine, 2000. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/10984335/)
+
+## Мысли бегут и скачут: что это и как замедлиться? · вопрос о здоровье · нужна проверка специалистом
+
+Мысли чаще бегут от тревоги и стресса, пишут Harvard и Cleveland Clinic. Обычно помогает не спорить с ними, а сделать несколько медленных выдохов со счётом, выписать всё на бумагу и переключиться на простое дело или короткую прогулку. Экран за полчаса до сна лучше убрать. Если же мысли несутся несколько дней, спать почти не хочется, а сил и идей больше обычного, с врачом связываются в ближайшие дни, даже если настроение отличное.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Harvard Health, США: [Slowing down racing thoughts](https://www.harvardhealth.org/blog/slowing-down-racing-thoughts-202303132901)
+- Cleveland Clinic, США: [How To Stop Your Mind From Racing and Get To Sleep](https://health.clevelandclinic.org/when-youre-trying-to-sleep-but-your-mind-is-racing-give-these-tactics-a-try)
+- NHS, Великобритания: [Bipolar disorder](https://www.nhs.uk/mental-health/conditions/bipolar-disorder/)
+- Cleveland Clinic, США: [Hypomania](https://my.clevelandclinic.org/health/diseases/21774-hypomania)
+
+## Что такое биполярное расстройство, мания и гипомания? · вопрос о здоровье · нужна проверка специалистом
+
+Биполярное расстройство — это болезнь, при которой периоды подавленности сменяются периодами сильного подъёма. Сильный подъём называют манией, более слабый и короткий гипоманией: человек мало спит и не устаёт, много говорит и делает, мысли бегут, бывают необдуманные траты. Обычные хорошие и плохие дни под это не подходят: перемены заметны со стороны и держатся днями или неделями. По одному признаку ничего не понять, диагноз ставит психиатр. Помогают лекарства, психотерапия и ровный режим.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Bipolar disorder](https://www.nhs.uk/mental-health/conditions/bipolar-disorder/)
+- Cleveland Clinic, США: [Hypomania](https://my.clevelandclinic.org/health/diseases/21774-hypomania)
+- HSE (служба здравоохранения Ирландии), Ирландия: [Bipolar disorder](https://www.hse.ie/mental-health/issues/bipolar-disorder/)
+
+## Как понять, что начинается мания, и что делать? · вопрос о здоровье · нужна проверка специалистом
+
+Чаще всего начало мании видно по сну: его становится меньше, а сил больше. Речь и мысли быстрее, дел и трат больше, легко вспылить. Сам человек это замечает не всегда, поэтому просят близких сказать, если что-то изменилось. С врачом связываются в тот же день, со своим или с дежурным, лекарства сами не меняют. Пока меньше дел и встреч, обычный час отбоя, без кофе и алкоголя, а крупные покупки и решения откладывают. Но если есть опасность для себя или других, помощь нужна сразу.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Bipolar disorder](https://www.nhs.uk/mental-health/conditions/bipolar-disorder/)
+- HSE (служба здравоохранения Ирландии), Ирландия: [Bipolar disorder](https://www.hse.ie/mental-health/issues/bipolar-disorder/)
+- Mind, Великобритания: [Self-care for hypomania and mania](https://www.mind.org.uk/information-support/types-of-mental-health-problems/hypomania-and-mania/self-care/)
+- Cleveland Clinic, США: [Hypomania](https://my.clevelandclinic.org/health/diseases/21774-hypomania)
+Научные источники:
+- Jackson et al., J Affect Disord, 2003. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/12738039/)
+
+## Как держать режим и сон при биполярном расстройстве? · вопрос о здоровье · нужна проверка специалистом
+
+При биполярном расстройстве обычно помогает ровный режим: ложиться, вставать и есть в одно время, даже в выходные. NHS советует по возможности обходиться без ночных смен, ночных перелётов, большого количества кофе и алкоголя. Отметки сна и настроения помогают вовремя увидеть перемену, а план на такой случай составляют заранее с врачом и близкими. Если сна стало меньше, а сил больше, врачу звонят сразу. Лекарства сами не отменяют, даже когда всё хорошо.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Bipolar disorder](https://www.nhs.uk/mental-health/conditions/bipolar-disorder/)
+- Mind, Великобритания: [Self-care for hypomania and mania](https://www.mind.org.uk/information-support/types-of-mental-health-problems/hypomania-and-mania/self-care/)
+Научные источники:
+- Lewis et al., Br J Psychiatry, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28684405/)
+
+## Фары слепят и плохо видно в темноте: что помогает?
+
+От слепящих фар обычно помогают простые вещи: чистые стекло и зеркала, ночной режим зеркала, взгляд чуть ниже и к своему краю дороги, пока встречная машина не проехала. После бессонной ночи за руль лучше не садиться: внимание подводит сильнее, чем кажется. Если в темноте видно хуже, чем раньше, проверяют зрение: причиной бывают старый рецепт на очки, сухость глаз или катаракта.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- AAA Club Alliance, США: [Headlight Glare: Tips for Safer Night Driving](https://cluballiance.aaa.com/the-extra-mile/series/the-extra-mile-magazine/headlight-glare-tips-for-safer-night-driving)
+- Northwestern Medicine, США: [Expert Tips for Driving Safely at Night](https://www.nm.org/healthbeat/healthy-tips/expert-tips-for-driving-safely-at-night)
+Научные источники:
+- Williamson AM, Feyer AM. Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occupational and Environmental Medicine, 2000. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/10984335/)
+
+## Почему появляются мешки под глазами и что помогает? · вопрос о здоровье · нужна проверка специалистом
+
+Мешки под глазами чаще всего не болезнь, а отёк или возрастная перемена век. Заметнее они утром, после солёной еды, короткой ночи, при аллергии и у тех, кто курит, а у кого-то это наследственное. Обычно помогают прохладный компресс на несколько минут, меньше соли и сон. К врачу идут, если стало хуже видно, глаза болят или раздражены, болит голова или появилась сыпь.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Mayo Clinic, США: [Bags under eyes](https://www.mayoclinic.org/diseases-conditions/bags-under-eyes/symptoms-causes/syc-20369927)
+- Johns Hopkins Medicine, США: [How to Get Rid of Bags Under Your Eyes](https://www.hopkinsmedicine.org/health/expert-qa/how-to-get-rid-of-bags-under-your-eyes)
+
+## Песок в глазах, сухость и тяжесть: что помогает? · вопрос о здоровье · нужна проверка специалистом
+
+Ощущение песка обычно бывает от сухости глаз: их сушат долгая работа за экраном, линзы, кондиционер, отопление и ночь без сна. NHS советует делать перерывы от экрана, ставить его чуть ниже уровня глаз, увлажнять воздух, мягко мыть веки, а вместо линз на время надевать очки. Увлажняющие капли подскажет фармацевт. Если за несколько недель не прошло, идут к окулисту. Если глаз болит и покраснел, врач нужен срочно, а если изменилось зрение, сразу в неотложную помощь.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Dry eyes](https://www.nhs.uk/conditions/dry-eyes/)
+Научные источники:
+- Lee et al., Invest Ophthalmol Vis Sci, 2014. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/24833736/)
+
+## Сколько длится сонливость после пробуждения?
+
+Сонливость после пробуждения обычно проходит за 15–60 минут, а после короткой ночи или подъёма среди ночи иногда держится пару часов. Это обычное явление, его называют инерцией сна. Быстрее разойтись помогают яркий свет и кофе. Умыться тоже помогает, но слабо и ненадолго: так вышло в небольшом опыте. Дневной сон лучше держать короче получаса. Внимание и реакция в это время хуже, поэтому руль и важные решения обычно оставляют на потом.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Sleep Foundation, США: [Sleep Inertia](https://www.sleepfoundation.org/how-sleep-works/sleep-inertia)
+Научные источники:
+- Hilditch CJ, McHill AW. Sleep inertia: current insights. Nature and Science of Sleep, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/31692489/)
+- Hayashi et al., Clin Neurophysiol, 2003. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/14652086/)
+
+## Сколько магния нужно в день и где он есть? · вопрос о здоровье
+
+Магния взрослым обычно советуют от 270 до 420 мг в день со всей едой: в Великобритании 300 мг мужчинам и 270 женщинам, в США 400–420 и 310–320. Он есть в орехах, семечках, фасоли, цельных крупах и шпинате, и при разной еде его чаще хватает. В добавках немецкий институт BfR советует не больше 250 мг в день: от лишнего бывают понос и тошнота. При болезни почек и вместе с лекарствами магний сначала обсуждают с врачом.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Others: vitamins and minerals](https://www.nhs.uk/conditions/vitamins-and-minerals/others/)
+- NIH Office of Dietary Supplements, США: [Magnesium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/magnesium-consumer/)
+- BfR, Германия: [BfR assesses maximum daily level for magnesium in food supplements](https://www.bfr.bund.de/en/press-release/bfr-assesses-maximum-daily-level-for-magnesium-in-food-supplements/)
+
+## Какой магний лучше: цитрат, глицинат или треонат? · вопрос о здоровье
+
+Одной лучшей формы магния нет. По данным американского института здоровья NIH, легче усваиваются цитрат, лактат, хлорид и аспартат, а оксид хуже. У треоната, который хвалят для сна, опытов мало: в одном было 80 человек, и половина его авторов работает у продавца, а в новом, на 103 людях, вечерняя смесь с ним сон заметно не улучшила. О таурате известно ещё меньше. Обычно важнее доза, как её переносит живот и сочетается ли магний с лекарствами: это подскажет врач или фармацевт.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NIH Office of Dietary Supplements, США: [Magnesium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/magnesium-consumer/)
+Научные источники:
+- NIH Office of Dietary Supplements. Magnesium: Fact Sheet for Health Professionals. 2022. [Ссылка](https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/)
+- Hausenblas et al., Sleep Med X, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/39252819/)
+- Mastrofini et al., J Int Soc Sports Nutr, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/42829807/)
+- Dereli, Magnes Res, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/42439043/)
+
+## С чем нельзя сочетать магний? · вопрос о здоровье
+
+Магний мешает усвоиться некоторым антибиотикам и средствам от остеопороза, поэтому их принимают в разное время, с разницей в несколько часов. О любом постоянном лекарстве спрашивают фармацевта или врача, а при болезни почек это обязательно. Кальций в большинстве исследований магнию не мешал. Большие дозы цинка усвоение магния снижали: в опыте это было 142 мг в день, намного больше обычной добавки.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Linus Pauling Institute, США: [Magnesium](https://lpi.oregonstate.edu/mic/minerals/magnesium)
+Научные источники:
+- NIH Office of Dietary Supplements. Magnesium: Fact Sheet for Health Professionals. 2022. [Ссылка](https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/)
+- Spencer et al., J Am Coll Nutr, 1994. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/7836627/)
+
+## Как быстрее вывести кофеин? · вопрос о здоровье
+
+Кофеин быстрее не вывести: его разбирает печень, в своём темпе. Половина уходит примерно за 4–5 часов, у разных людей от двух до восьми. Вода и лимон этого не ускоряют, но вода, лёгкий перекус, медленное дыхание и спокойная прогулка помогают чувствовать себя лучше. Нового кофе в этот день обычно не пьют. Если болит в груди, сердце бьётся неровно или темнеет в глазах, нужна срочная помощь.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Cleveland Clinic, США: [How To Get Caffeine Out of Your System](https://health.clevelandclinic.org/how-to-get-caffeine-out-of-your-system)
+Научные источники:
+- EFSA NDA Panel. Scientific Opinion on the safety of caffeine. EFSA Journal, 2015. [Ссылка](https://doi.org/10.2903/j.efsa.2015.4102)
+- Grzegorzewski et al., Front Pharmacol, 2022. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/35280254/)
+
+## Отбивает ли кофе аппетит?
+
+Кофе если и отбивает аппетит, то слабо и ненадолго. В опыте с 50 людьми после небольшой дозы кофеина за завтраком съели примерно на десятую часть меньше, а за весь день разницы уже не было. Поэтому еду он не заменяет. Если после утреннего кофе долго не хочется есть, обычно помогает сначала позавтракать, а кофе выпить после.
+
+Проверено: 25.12.2026.
+
+Научные источники:
+- Panek-Shirley et al., J Acad Nutr Diet, 2018. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/30033159/)
+- Schubert et al., Int J Food Sci Nutr, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28446037/)
+
+## Весь день без еды, а есть не хочется: почему? · вопрос о здоровье · нужна проверка специалистом
+
+Голод приходит волнами, обычно к привычному часу еды, и если его переждать, он на время стихает. Поэтому после долгого перерыва есть может и не хотеться. Ещё аппетит сбивают волнение, простуда и некоторые лекарства. Обычно помогает поесть понемногу в привычное время, даже без голода: суп, йогурт, банан, яйцо. Если аппетита нет несколько дней подряд или уходит вес, с этим идут к врачу.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Cleveland Clinic, США: [Loss of Appetite](https://my.clevelandclinic.org/health/symptoms/24228-loss-of-appetite)
+Научные источники:
+- Natalucci et al., Eur J Endocrinol, 2005. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/15941923/)
+- Khaira & Sulastri, Chronobiol Int, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/41622791/)
+
+## Как поесть после долгого перерыва и не переесть?
+
+После долгого перерыва легко съесть больше, чем хочется: сытость приходит минут через двадцать. Обычно помогает начать со стакана воды и обычной тарелки с белком и овощами, есть медленно, а перед добавкой немного подождать. Сладкое оставляют на конец. Если без еды прошло несколько дней, начинают иначе: понемногу и с советом врача.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- British Heart Foundation (BHF), Великобритания: [How to stop overeating](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/how-to-stop-overeating)
+- Cleveland Clinic, США: [How To Stop Overeating](https://health.clevelandclinic.org/how-to-stop-overeating)
+
+## Важен ли порядок еды: сначала овощи? · вопрос о здоровье
+
+Если начать с овощей или белка, а хлеб и кашу съесть в конце, сахар в крови обычно растёт плавнее. Это видно во многих небольших опытах, но авторы сводки 18 исследований считают данные ненадёжными. С калориями проще: большая тарелка салата уменьшала их примерно на 10 %, почти одинаково до основного блюда и вместе с ним. Так что главное, чтобы овощи на тарелке были, а порядок по вкусу. При диабете о порядке еды говорят с врачом.
+
+Проверено: 25.12.2026.
+
+Научные источники:
+- Kampmann-Gongoll et al., Clin Nutr, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/42748597/)
+- Lee et al., Nutr Health, 2021. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/33349136/)
+- Choi et al., Diabetes Obes Metab, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/42608327/)
+- Rolls et al., J Am Diet Assoc, 2004. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/15389416/)
+- Roe et al., Appetite, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/22008705/)
+
+## Вредна ли лапша быстрого приготовления?
+
+Главное в лапше быстрого приготовления — соль: в пачке бывает от трети до почти всей дневной нормы. Белка и клетчатки в ней мало. В корейском наблюдении у женщин, которые ели её дважды в неделю и чаще, чаще встречались лишний вес на животе, высокие сахар и давление, но причину так не доказать. Обычно она выходит сытнее и менее солёной, если положить половину приправы, не допивать бульон и добавить яйцо и овощи.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Keck Medicine of USC, США: [Is Your Ramen Ruining Your Health?](https://www.keckmedicine.org/blog/is-your-ramen-ruining-your-health/)
+- NorthShore, США: [Healthy Ways to Elevate Your Ramen](https://www.northshore.org/healthy-you/healthy-ways-to-elevate-your-ramen)
+- ВОЗ, международная: [Sodium reduction](https://www.who.int/news-room/fact-sheets/detail/sodium-reduction)
+Научные источники:
+- Farrand et al., Nutrients, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28621720/)
+- Shin et al., J Nutr, 2014. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/24966409/)
+
+## Почему не получается уснуть, когда нет сил? · вопрос о здоровье
+
+Тело может быть уставшим, а мозг ещё насторожен, например после напряжённого дня или позднего кофе. И чем больше стараться уснуть, тем труднее это выходит. Обычно помогают 15–20 минут тихих дел при слабом свете, прохладная тёмная комната, телефон и часы подальше. Если сон не идёт минут двадцать, лучше встать и вернуться, когда потянет. Если так часто, об этом говорят врачу: бессонницу хорошо лечат и без таблеток.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Cleveland Clinic, США: [Overtired](https://health.clevelandclinic.org/overtired)
+Научные источники:
+- American Academy of Sleep Medicine. Healthy Sleep Habits. sleepeducation.org, 2020. [Ссылка](https://sleepeducation.org/healthy-sleep/healthy-sleep-habits/)
+
+## Помогает ли музыка успокоиться?
+
+Музыка обычно помогает: в сводке 104 опытов от неё становились ниже и напряжение, и пульс. Правда, сразу после сильного стресса заметной пользы исследователи не нашли. Одного лучшего жанра нет, многое зависит от того, кто её выбирает, поэтому чаще берут спокойную знакомую музыку, которая нравится самому. Перед сном её включают негромко.
+
+Проверено: 25.12.2026.
+
+Научные источники:
+- de Witte et al., Health Psychol Rev, 2020. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/31167611/)
+- Adiasto et al., PLoS One, 2022. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/35714120/)
+
+## Музыка во время работы: помогает или мешает?
+
+Песни со словами обычно мешают, когда нужно читать, писать или запоминать. В опыте со студентами так и вышло, а спокойная музыка без слов не мешала, но и не помогала. В сводке 65 исследований чтению немного мешал любой фон, сильнее всего речь и песни. Поэтому для сложной работы обычно пробуют тишину или музыку без слов и смотрят, с чем дело идёт легче.
+
+Проверено: 25.12.2026.
+
+Научные источники:
+- Souza & Leal Barbosa, J Cogn, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/37152835/)
+- Vasilev et al., Perspect Psychol Sci, 2018. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/29958067/)
+
+## Как остановиться, когда работа затягивает допоздна?
+
+Остановиться легче, когда ясно, что дело не потеряется. Обычно помогает за несколько минут до конца записать, на чём всё остановилось и каким будет первый шаг завтра: в опытах после такого плана незаконченное дело меньше лезло в голову, а со списком дел люди быстрее засыпали. Ещё помогают будильник на конец работы, один и тот же жест в конце дня, например убрать ноутбук, и тихий час перед сном.
+
+Проверено: 25.12.2026.
+
+Научные источники:
+- Masicampo & Baumeister. J Pers Soc Psychol, 2011. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/21688924/)
+- Scullin et al., J Exp Psychol Gen, 2018. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/29058942/)
+- Karabinski et al., J Occup Health Psychol, 2021. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/34096763/)
+
+## Чем напряжение отличается от тревоги? · вопрос о здоровье · нужна проверка специалистом
+
+Напряжение обычно связано с понятной причиной: работа, спор, срок, и слабеет, когда она проходит. Тревога может держаться и без причины, в ожидании плохого. В теле они похожи: сжатые плечи, частый пульс, ощущение моторчика внутри, плохой сон. И там, и там обычно помогают движение, спокойное ровное дыхание, сон и меньше кофе. Если так почти каждый день и справляться трудно, с этим идут к врачу или психологу.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- American Psychological Association (APA), США: [What's the difference between stress and anxiety?](https://www.apa.org/topics/stress/anxiety-difference)
+- NHS, Великобритания: [Breathing exercises for stress](https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/)
+- NHS, Великобритания: [10 stress busters (Tips to reduce stress)](https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/tips-to-reduce-stress/)
+
+## Нужен ли солнцезащитный крем зимой и в пасмурный день?
+
+Крем от солнца нужен по УФ-индексу, его показывает прогноз погоды: ВОЗ советует защищать кожу, когда он 3 и выше. Зимой индекс обычно ниже, и тогда можно обойтись. Но в горах и на снегу крем берут: с высотой лучи сильнее, а снег их отражает. Облака ослабляют ультрафиолет, но не убирают, поэтому летом обгореть можно и в пасмурный день. NHS советует SPF не ниже 30 и обновлять крем каждые два часа.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- ВОЗ, международная: [Ultraviolet radiation](https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation)
+- ВОЗ, международная: [Radiation: The ultraviolet (UV) index](https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index)
+- NHS, Великобритания: [Sunscreen and sun safety](https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/)
+- MedlinePlus Magazine (NIH), США: [Sunscreen in the winter](https://magazine.medlineplus.gov/article/sunscreen-in-the-winter)
+- BfS, Германия: [What is the UV index?](https://www.bfs.de/EN/topics/opt/uv/index/introduction/introduction.html)
+
+## Что значат цифры на тренажёре и как перевести их в килограммы?
+
+Цифры на блоках тренажёра у всех производителей разные: это могут быть килограммы, фунты или просто номера плиток. И даже подписанный вес не равен тому, что чувствуют руки: из-за блоков и рычагов 20 кг на стопке часто ощущаются как 10. Поэтому тренажёры между собой и со штангой не сравнивают, а записывают цифру этого тренажёра и следят, растёт ли она. Фунты в килограммы переводят делением на 2,2. На уличных тренажёрах грузом служит вес тела, и прибавляют повторы и подходы.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Life Fitness, США: [Cybex Bravo & Jungle Gym weight plate stickers](https://support.lifefitness.com/hc/en-us/articles/360036927234-Cybex-Bravo-Jungle-Gym-weight-plate-stickers)
+- REP Fitness, США: [What Do Cable Ratios Mean and Why Is That Important?](https://repfitness.com/blogs/guides/what-do-cable-ratios-mean-and-why-is-that-important)
+- Chartered Society of Physiotherapy, Великобритания: [Strengthening exercises using an outdoor gym](https://www.csp.org.uk/node/1328482)
+
+## Как научиться отжиматься на брусьях?
+
+К брусьям обычно идут через упражнения полегче: отжимания от пола, потом брусья с резинкой или в тренажёре с противовесом, потом медленное опускание вниз. Опускаются примерно до прямого угла в локтях, не глубже, чем удобно плечам. Единой нормы для новичка нет: чаще делают 2–3 подхода по столько раз, чтобы оставалась пара повторов в запасе. Если болит плечо или локоть, упражнение меняют, например на жим. ACE считает брусья подходящими не всем именно из-за нагрузки на плечи.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- E3 Rehab, США: [How to Perform Dips](https://e3rehab.com/how-to-perform-dips/)
+- American Council on Exercise (ACE), США: [Follow-up Q & A: Dangerous Dips](https://www.acefitness.org/certifiednewsarticle/1657/follow-up-q-and-a-dangerous-dips/)
+- Hospital for Special Surgery (HSS), США: [Pain with triceps dips? Here's what your body is trying to tell you](https://news.hss.edu/pain-with-triceps-dips-heres-what-your-body-is-trying-to-tell-you/)
+Научные источники:
+- McKenzie et al., Int J Environ Res Public Health, 2022. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/36293792/)
+
+## Какой пульс бывает на силовой тренировке? · вопрос о здоровье
+
+На силовой тренировке пульс обычно скачет: в подходе поднимается, в отдыхе падает. В опыте с тренированными людьми он был в среднем 113 ударов с отдыхом по три минуты и 129 с отдыхом по полминуты. Так что 110–130 для такой тренировки обычное дело, а у кого-то бывает и больше. Цифра здесь не цель: важнее вес и повторы. Если болит в груди, темнеет в глазах или сердце бьётся неровно, останавливаются и зовут на помощь.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- American Heart Association (AHA), США: [Target Heart Rates Chart](https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates)
+Научные источники:
+- Alcaraz et al., J Strength Cond Res, 2008. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/18438256/)
+
+## Как брать лекарства в поездку? · вопрос о здоровье · нужна проверка специалистом
+
+Лекарства в поездку берут с запасом на случай задержки, в заводских упаковках и в ручной клади: багаж может потеряться. Рядом кладут копию рецепта с международным названием вещества: по нему за границей поймут, что нужно. Какие лекарства можно ввозить, заранее узнают в посольстве, в том числе страны пересадки. Если часовой пояс другой, таблетки принимают через столько же часов, сколько обычно, а не по местным часам. План на долгий перелёт заранее обсуждают с врачом.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- CDC, США: [Traveling Abroad with Medicine](https://wwwnc.cdc.gov/travel/page/travel-abroad-with-medicine)
+
+## Почему в спешке легко споткнуться?
+
+Спешка и отвлечение, например телефон на ходу, стоят в списке причин падений у британской службы безопасности труда HSE. Служба WorkSafe в Квинсленде (Австралия) добавляет занятые руки: на лестнице нечем взяться за перила. Поэтому обычно помогают несколько минут запаса, свободная рука для перил и телефон в кармане. Если уже было падение или беспокоит равновесие, NHS советует показаться врачу.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- Health and Safety Executive (HSE), Великобритания: [People or human factors](https://www.hse.gov.uk/slips/human-factors.htm)
+- WorkSafe Queensland, Австралия: [People and activity](https://worksafe.qld.gov.au/safety-and-prevention/hazards/workplace-hazards/slips-trips-and-falls/people-and-activity)
+- NHS, Великобритания: [Falls](https://www.nhs.uk/conditions/falls/)
+
+## Как понять, что не хватает магния? · вопрос о здоровье
+
+Нехватка магния сначала незаметна, а её признаки, усталость, слабость, тошнота и плохой аппетит, бывают и от многих других причин. У здоровых людей такое случается редко, пишет американский институт здоровья NIH: почки придерживают магний, когда его мало. Чаще его не хватает при болезнях кишечника, диабете 2 типа, долгой привычке к алкоголю и в пожилом возрасте. Обычный анализ крови показывает не всё, потому что почти весь магний хранится в костях и клетках. Поэтому сдавать ли его и что он значит, решают с врачом.
+
+Проверено: 25.12.2026.
+
+Справочники для населения:
+- NIH Office of Dietary Supplements, США: [Magnesium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/magnesium-consumer/)
+- NIH Office of Dietary Supplements, США: [Magnesium: Fact Sheet for Health Professionals](https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/)
