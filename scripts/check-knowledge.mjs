@@ -138,6 +138,11 @@ for (const kind of KINDS) {
   assert.deepEqual(C[kind].filter(s => { const r = K.answer(s, {app: 'day', emergency: '112'}); return !(r && r.text === sos[kind] && !r.sources && !K.find(s) && !K.miss(s, 'day')); }), [], 'тревожная фраза осталась без своего текста помощи: ' + kind);
 }
 assert.deepEqual(C.fine.filter(s => K.trouble(s)), [], 'обычная фраза получила текст помощи');
+// Обычные отметки (marks) стоят рядом друг с другом и рядом с бедой: первое помощи не вызывает, второе её не прячет (25.12.2026).
+// Исключения честные: «съел суп, отравился» отвечает карточка базы, а кровь, которая «остановилась», уже не беда.
+assert.deepEqual(C.marks.flatMap(a => C.marks.filter(b => b !== a).flatMap(b => [a + ', ' + b, a + ' ' + b])).filter(s => K.trouble(s)), [], 'две обычные отметки приняты за беду');
+const calmed = C.marks.filter(m => !/^(?:съел|пробежал|заложен|сердце стучало)/.test(m));
+assert.deepEqual(KINDS.flatMap(k => C[k]).filter((s, i) => i % 4 === 0).flatMap((s, i) => { const m = calmed[i % calmed.length]; return [m + '. ' + s, m + ', ' + s, s.replace(/[.!?…]+$/, '') + ', ' + m]; }).filter(s => !K.trouble(s)), [], 'обычная отметка спрятала беду');
 // Приложение разбирает фразу по кускам: пока идёт разбор, беду решает вся фраза (hear), а не кусок, от которого отрезано слово-исключение.
 const cut = 'завтра меня не будет', full = cut + ' на работе';
 assert.ok(K.trouble(cut) && !K.trouble(full));
