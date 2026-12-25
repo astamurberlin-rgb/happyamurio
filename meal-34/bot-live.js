@@ -41,6 +41,26 @@ var MealBotLive=(function(){
   function agrees(adj,noun){
     return /(?:ая|яя|ую|юю)$/.test(adj)?/[аяьую]$/.test(noun):/(?:ое|ее)$/.test(adj)?/[ое]$/.test(noun):/(?:ые|ие)$/.test(adj)?/[ыиае]$/.test(noun):/(?:ый|ий)$/.test(adj)?/[^аяоеыиую]$/.test(noun):true;
   }
+  /* «острый» о борще, «сладкий» об арбузе: каким он был на вкус, а не вид продукта. Пары «вкус — еда» в словаре (25.12.2026) */
+  function flavour(w,food){ return (data().taste||[]).some(function(p){ return rx('^(?:'+p[0]+')').test(w)&&rx('^(?:'+p[1]+')').test(food) }) }
+  /* «чай с лимоном, сладкий», «хлеб с маслом, чёрный» — это о чае и о хлебе: описание встаёт к ним. Иначе «лимоном сладкий» находило омлет-суфле с лимонным соком, а масло терялось (25.12.2026) */
+  function headed(t){
+    var D=data(), end='(?:ый|ий|ой|ая|яя|ое|ее|ые|ие|ого|его|ую|юю)', by='[а-я]+(?:ом|ем|ой|ей|ью|ами|ями)';
+    return t.replace(rx('([а-я]{3,})( со? '+by+'(?: (?:и )?'+by+')*)((?: \\d+(?:[.,]\\d+)? ?(?:г|гр|грам+[а-я]*|мл))?)(?:\\s*,\\s*|\\s+)([а-я]{2,}'+end+')(?=\\s*(?:[,.;!\\d]|$))','g'),function(all,food,tail,g,w){
+      if(!rx(D.trait).test(w)&&!rx(D.trait_kind).test(w)||rx(D.trait_noun).test(w)||rx(D.adj).test(food)) return all;   // «гречка с грибами, всего 200 г», «чай с лимоном, мороженое» — не описание
+      if(/ой$/.test(w)&&/(?:ой|ей|ью)$/.test(tail)&&!flavour(w,food)) return all;   // «с икрой, красной» — это об икре
+      return (/^(?:кофе|какао)$/.test(food)?/[ыио]й$|ое$|[ео]го$/.test(w):/ой$/.test(w)?agrees('ый',food):/[ео]го$/.test(w)?/[ая]$/.test(food):agrees(w,food))?w+' '+food+tail+g:all;
+    });
+  }
+  /* «арбуз 300 г, сладкий», «съел острый борщ» — пишется сам арбуз и сам борщ, без вопроса, какой он (25.12.2026) */
+  function plain(t){
+    var P=data().taste||[], end='(?:ый|ий|ой|ая|яя|ое|ее|ые|ие|ого|его|ую|юю|ых|их)', how='(?:'+P.map(function(p){ return p[0] }).join('|')+')[а-я]*'+end+'(?![а-я])', said=how+'(?:(?:\\s*,\\s*|\\s+(?:и\\s+)?)'+how+')*',
+        grams='(?: \\d+(?:[.,]\\d+)? ?(?:г|гр|грам+[а-я]*|мл|шт[а-я]*))?', after='(?=\\s*(?:[,.;!\\d]|$)| (?:с|со|плюс) | и (?![а-я]+'+end+'\\s*(?:[,.;!]|$)))';
+    if(!P.length||!rx(data().taste_when).test(t)) return t;
+    function only(food,list){ return list.match(rx(how,'g')).every(function(w){ return flavour(w,food) }) }
+    return t.replace(rx('(^|[\\s,.;])(?:не )?('+said+') (?=([а-я]{2,}))','g'),function(all,b,list,food){ return only(food,list)?b:all })
+            .replace(rx('([а-я]{2,})('+grams+')(?:\\s*,\\s*|\\s+)(?:(?:был[аои]?|не) )*('+said+')'+after,'g'),function(all,food,g,list){ return only(food,list)?food+g:all });
+  }
   /* «морковка такая острая, корейская, тёртая», «каша, гречневая» — один продукт с описанием, а не три */
   function traits(t){
     var D=data(), bits=t.split(/(\s*,\s*)/), out=[bits[0]], adj=rx(D.trait), any=rx(D.adj), noun=rx(D.trait_noun), notAdj=rx(D.adj_noun);
@@ -64,6 +84,8 @@ var MealBotLive=(function(){
     }
     return out.join('');
   }
+  /* «было жирно», «не очень», «понравилось» — о том, какой была еда, а не ещё один продукт (25.12.2026) */
+  function remark(t){ var D=data(); t=nrm(t); return !!D&&(rx(D.tasty).test(t)||rx(D.remark).test(t)) }
   function commas(t){ return t.replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').replace(/([,;:])(?:\s*[,.;:])+/g,'$1').replace(/^[\s,.;:]+|[\s,;:]+$/g,'').trim() }
   /* «два бутерброда, хлеб по 40 грамм и сыр по 15 на каждый» — «хлеб 80 г, сыр 30 г»: вес назван на одну штуку */
   function each(c,numbers){
@@ -115,7 +137,7 @@ var MealBotLive=(function(){
     return s.replace(/(^|\s)не (?:с|со) ([а-я]+)(?=[\s,.;!]|$)(?![\s,]+(?:а|но) )/g,function(x,a,w){ return N.with[w]?a+'без '+N.with[w]:x })
       .replace(/(^|\s)не на (?:(молоке)|воде)(?=[\s,.;!]|$)(?![\s,]+(?:а|но) )/g,function(x,a,milk){ return a+(milk?'на воде':'на молоке') })
       .replace(rx(N.apart,'g'),'$1не $2').replace(rx(N.join,'g'),'$1не$2')
-      .replace(rx('('+W.drink+'[а-я]*(?: [а-я]+(?:ый|ий|ой|ая|ое))*) '+SW,'g'),'$1 без сахара').replace(rx('(^|\\s)'+SW+'(?='+W.drink.replace('(?:^|\\s)','\\s')+')([а-яё ]*)','g'),'$1$2 без сахара');
+      .replace(rx('('+W.drink+'[а-я]*(?: [а-я]+(?:ый|ий|ой|ая|ое))*(?: со? [а-я]+(?:ом|ем|ой|ей|ью))?),? '+SW,'g'),'$1 без сахара').replace(rx('(^|\\s)'+SW+'(?='+W.drink.replace('(?:^|\\s)','\\s')+')([а-яё ]*)','g'),'$1$2 без сахара');
   }
   /* «два бутерброда с сыром: в 8 и в 11» — по одному на час: блюдо дальше разойдётся на хлеб и сыр, и «два» стало бы двойным весом в каждый час (24.12.2026) */
   function perHour(s,numbers){
@@ -138,7 +160,7 @@ var MealBotLive=(function(){
     /* правила про вес: числа словами и цифрами — одно и то же */
     var n=numbers?nrm(numbers(c)):c, w=commas(rules(D.weights,' '+n+' '));
     var l=left(w); if(l!==commas(n)) c=l;
-    c=commas(rules(D.dishes,' '+traits(each(c,numbers))+' '));
+    c=commas(rules(D.dishes,' '+traits(plain(headed(each(c,numbers))))+' '));
     if(c===commas(t)) return s;
     /* «у мамы сахар 14», «сахар перед сном 12» — так говорят о сахаре крови: фраза остаётся как есть, иначе в дневник легло бы 14 г сахара (24.12.2026) */
     if(D.sugar_alone&&rx(D.sugar_alone[0]).test(c)&&rx(D.sugar_alone[1]).test(t)) return s;
@@ -1368,6 +1390,6 @@ var MealBotLive=(function(){
   }
   /* «бородинский», «минеральная», «горький» — какая еда стоит за словом, когда она сама не названа: «хлеб», «вода», «шоколад»; '' — ни за каким */
   function kindHome(w,ml){ var D=data(), H=D&&D.kind_home||{}, of=function(F){ return Object.keys(F||{}).filter(function(k){ return rx(F[k]).test(w) })[0] }; return of(H.foods)||ml&&of(H.poured)||'' }   // ml — вес в миллилитрах: «красное 150 мл» — вино
-  return {data:data,name:name,moment:moment,refines:refines,agree:agree,kindHome:kindHome,notKind:notKind,joined:joined,no:no,without:without,lacks:lacks,fits:fits,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,made:made,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
+  return {data:data,name:name,moment:moment,refines:refines,agree:agree,kindHome:kindHome,notKind:notKind,joined:joined,no:no,without:without,lacks:lacks,remark:remark,fits:fits,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,made:made,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=MealBotLive;
