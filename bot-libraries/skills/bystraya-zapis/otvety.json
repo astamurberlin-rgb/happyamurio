@@ -656,5 +656,6 @@
 "fe15d8eb6f":{"meaning":"другое","kind":"help","commands":[{"op":"none"}],"reply":"Если есть риск для жизни, звони 112","plain_question":""},
 "ff1669310e":{"meaning":"поправка","kind":"food_log","commands":[{"op":"delete","target":"2"}],"reply":"Оставил одну грушу.","plain_question":""},
 "ff1dc34913":{"meaning":"другое","kind":"help","commands":[{"op":"none"}],"reply":"Если есть риск для жизни, звони 112","plain_question":""},
-"ff3820c1bb":{"meaning":"другое","kind":"short_question","commands":[{"op":"none"}],"reply":"","plain_question":"Витамин D утром или вечером?"}
+"ff3820c1bb":{"meaning":"другое","kind":"short_question","commands":[{"op":"none"}],"reply":"","plain_question":"Витамин D утром или вечером?"},
+"fc19b66763":{"meaning":"съел","kind":"food_log","commands":[{"op":"none"}],"reply":"","plain_question":""}
 }
