@@ -1,0 +1,65 @@
+# Бот Day: логику бота стережёт прогон (23.12.2026). Только проверяет: ничего не правит и в репозиторий не пишет.
+# Срабатывает на изменения Day в lab-day и main и в запросах на слияние. Две отдельные проверки:
+#  1. «Наборы и тесты» — все наборы фраз replay.mjs и node --test. Бот ответил не так, как принято, — красная.
+#  2. «Принятые ответы» — называет прежние фразы, у которых в наборе изменился принятый ответ или которые из набора убраны.
+#     Она не красная, а с предупреждением: принятый ответ меняется по решению Астамура, а было ли оно, GitHub не знает.
+#     Список — на странице запуска.
+# main в lab-day вливает сам GitHub (lab-sync.yml), и такое слияние проверок не запускает: его проверит следующий коммит в lab-day.
+# Вручную: node scripts/check-day-bot.mjs и node scripts/check-day-bot.mjs --changed origin/main.
+name: Бот Day — фразы и ответы
+on:
+  push:
+    branches: [main, lab-day]
+    paths:
+      - 'day-*/**'
+      - 'shared/**'
+      - 'scripts/check-day-bot.mjs'
+      - '.github/workflows/check-day-bot.yml'
+  pull_request:
+    paths:
+      - 'day-*/**'
+      - 'shared/**'
+      - 'scripts/check-day-bot.mjs'
+      - '.github/workflows/check-day-bot.yml'
+permissions:
+  contents: read
+jobs:
+  phrases:
+    name: Наборы и тесты
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Europe/Moscow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Все наборы фраз
+        run: node scripts/check-day-bot.mjs
+      - name: Тесты Day
+        if: ${{ !cancelled() }}
+        run: |
+          day=$(node -p "require('./shared/apps.json').day.entry.split('/')[0]")
+          node --test "$day"/tests/*.test.cjs
+  answers:
+    name: Принятые ответы
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Прежние фразы с новым ответом
+        env:
+          # Запрос на слияние — сравнить с веткой, куда вливают; изменение в ветке — с тем, что было в ней до отправки.
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "::notice::Прежнего изменения нет (новая ветка), сравниваем с main"
+            BASE=origin/main
+          fi
+          node scripts/check-day-bot.mjs --changed "$BASE"
