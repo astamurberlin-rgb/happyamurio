@@ -590,9 +590,10 @@ function replaceLast(r){const changes={};for(const k of ['weight','reps','second
 function incomplete(r,ctx){
  if(r.kind!=='record'||r.next||r.sets.length!==1||r.fromLast||!ctx.active)return false;
  const cur=currentExercise(ctx),last=lastDoneSet(cur);if(!cur||!same(cur.id,r.exerciseId)||!last)return false;
- const x=r.sets[0],m=metricsOf(lib(ctx,cur.id)?.profile);
+ const x=r.sets[0],m=metricsOf(lib(ctx,cur.id)?.profile),more=/(?:^|\s)(?:ещ[её]|потом|снова)(?=\s)/i.test(ctx.said||'');
  // прогулка записана без времени, потом «я ходила час пятнадцать» — время к той же прогулке
- if(m.length===2&&m.includes('distance')&&m.includes('seconds')&&!m.some(k=>last[k]>0&&x[k]>0)&&m.some(k=>!(last[k]>0)&&x[k]>0)&&!/(?:^|\s)(?:ещ[её]|потом|снова)(?=\s)/i.test(ctx.said||''))return true;
+ if(m.length===2&&m.includes('distance')&&m.includes('seconds')&&!m.some(k=>last[k]>0&&x[k]>0)&&m.some(k=>!(last[k]>0)&&x[k]>0)&&!more)return true;
+ if(more&&m.some(k=>last[k]>0))return false;   // «бег 5 км», потом «ещё 2 км за 10 минут» — вторая пробежка, а первая стиралась (25.12.2026)
  return m.some(k=>!(last[k]>0)&&x[k]>0)&&m.every(k=>!(last[k]>0)||x[k]>0);
 }
 // «первый», «во втором подходе» → 0, 1…; нет порядкового слова — null
