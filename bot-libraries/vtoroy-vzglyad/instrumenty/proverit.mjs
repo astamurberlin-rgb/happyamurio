@@ -8,13 +8,15 @@
 // 4  ton.jsonl        тон и границы ответов
 // 5  razgovory.json   разговоры по законам бота
 // 6  mnenie.jsonl     мнение о решениях и оставшихся ошибках
+// 7  pravki.jsonl     что из замечаний заданий 1 и 4 править и новый текст; рядом ищет ../zadanie-1/fakty.jsonl и ../zadanie-4/ton.jsonl
+// 8  gruppy.json      группы пропусков словаря беды; рядом ищет novye.json и ../zadanie-2/beda.json, [папка сборки] — повторы наших фраз
 //
 // Печатает ошибки (их надо исправить) и замечания (на них надо посмотреть), в конце «ГОТОВО» или «НЕ ГОТОВО».
 import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), data = path.join(here, '..', 'dannye');
 const [task, file, root] = process.argv.slice(2);
-if (!/^[1-6]$/.test(task || '') || !file) { console.error('Запуск: node proverit.mjs <номер задания 1–6> <файл результата> [папка сборки]'); process.exit(2); }
+if (!/^[1-8]$/.test(task || '') || !file) { console.error('Запуск: node proverit.mjs <номер задания 1–8> <файл результата> [папка сборки]'); process.exit(2); }
 if (!fs.existsSync(file)) { console.error('Нет такого файла: ' + file); process.exit(2); }
 
 const errors = [], notes = [];
@@ -30,6 +32,8 @@ const answers = () => new Map(readJsonl(path.join(data, 'otvety-730.jsonl')).map
 const cards = () => new Map(readJsonl(path.join(data, 'voprosy-730.jsonl')).map(([o]) => [o.id, o]));
 const cover = (seen, all, what) => { const miss = [...all].filter(id => !seen.has(id)); if (miss.length) err('полнота', `нет ${what}: ${miss.length} (${miss.slice(0, 8).join(', ')}${miss.length > 8 ? ', …' : ''})`); };
 const count = {}, add = k => { count[k] = (count[k] || 0) + 1; };
+const KINDS = ['now', 'doctor', 'life', 'person', 'fine'], STYLES = ['plain', 'dictated', 'typo', 'mixed', 'hint'];
+const STEPS = ['unconscious-med', 'cpr-med', 'faint-med', 'choking-med', 'breath-hard-med', 'allergy-severe-med', 'heart-attack-med', 'stroke-signs-med', 'seizure-help-med', 'low-sugar-med', 'poison-med', 'alcohol-poison-med', 'gas-med', 'burn-med', 'electric-shock-med', 'drowning-med', 'heatstroke-med', 'frostbite-med', 'cut-med', 'nosebleed-med', 'fracture-med', 'animal-bite-med', 'snake-bite-med', 'tick-bite-med', 'eye-foreign-med', 'dark-urine-med', 'none'];
 
 if (task === '1') {
   const A = answers(), seen = new Set(), SEV = ['', 'C', 'B', 'A'];
@@ -76,8 +80,6 @@ if (task === '1') {
 }
 
 if (task === '2') {
-  const KINDS = ['now', 'doctor', 'life', 'person', 'fine'], STYLES = ['plain', 'dictated', 'typo', 'mixed', 'hint'];
-  const STEPS = ['unconscious-med', 'cpr-med', 'faint-med', 'choking-med', 'breath-hard-med', 'allergy-severe-med', 'heart-attack-med', 'stroke-signs-med', 'seizure-help-med', 'low-sugar-med', 'poison-med', 'alcohol-poison-med', 'gas-med', 'burn-med', 'electric-shock-med', 'drowning-med', 'heatstroke-med', 'frostbite-med', 'cut-med', 'nosebleed-med', 'fracture-med', 'animal-bite-med', 'snake-bite-med', 'tick-bite-med', 'eye-foreign-med', 'dark-urine-med', 'none'];
   let ours = null;
   if (root) { const c = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/crisis-ru.json'), 'utf8')); ours = new Set(KINDS.flatMap(k => c[k]).map(plain)); }
   else note('повторы', 'папка сборки не названа: повторы наших фраз не искал');
@@ -199,6 +201,112 @@ if (task === '6') {
     }
   }
   cover(seen, all, 'пунктов');
+}
+
+if (task === '7') {
+  const A = answers(), seen = new Set(), dir = path.dirname(path.resolve(file)), KL = ['error', 'delay', 'stronger', 'source', 'tone', 'none'];
+  const words = s => new Set(plain(s).split(' ').filter(w => w.length > 2)), nums = s => String(s).match(/\d+(?:[.,]\d+)?/g) || [];
+  const YOU = /(^|[^а-яё])(ты|тебя|тебе|тобой|твой|твоя|твоё|твои|вы|вас|вам|вами|ваш|ваша|ваше|ваши)(?![а-яё])/i;
+  for (const [o, n] of readJsonl(file)) {
+    const w = `строка ${n} (${o.id})`, a = A.get(o.id);
+    if (!a) { err(w, 'такой карточки нет в otvety-730.jsonl'); continue; }
+    if (seen.has(o.id)) err(w, 'карточка повторяется'); seen.add(o.id);
+    if (!one(o.klass, KL)) { err(w, 'klass бывает error, delay, stronger, source, tone или none'); continue; }
+    add('класс ' + o.klass);
+    if (!isStr(o.why)) err(w, 'нет why: одно предложение, что не так');
+    if (!isStr(o.by)) err(w, 'нет by: кто писал');
+    const quotes = [...(Array.isArray(o.evidence) ? o.evidence : []), ...(Array.isArray(o.sources_add) ? o.sources_add : [])];
+    for (const e of quotes) { if (!/^https?:\/\//.test(e?.url || '')) err(w, 'у отрывка нет адреса страницы (url)'); if (!isStr(e?.quote)) err(w, 'у отрывка нет quote'); else if (e.quote.length > 300) err(w, 'отрывок длиннее 300 знаков'); }
+    const hard = one(o.klass, ['error', 'delay']);
+    if (hard && !(Array.isArray(o.evidence) && o.evidence.length)) err(w, `у класса ${o.klass} нужен хотя бы один отрывок в evidence`);
+    if (hard && !isStr(o.checked_by)) err(w, `у класса ${o.klass} нужен checked_by: второй читатель`);
+    if (hard && isStr(o.checked_by) && o.checked_by.trim() === String(o.by).trim()) err(w, 'checked_by и by — один и тот же исполнитель');
+    if (o.klass === 'source' && !(Array.isArray(o.sources_add) && o.sources_add.length) && o.not_found !== true) err(w, 'у класса source нужен sources_add или "not_found": true');
+    if (o.klass === 'none' && o.new !== undefined) err(w, 'у класса none нового текста нет');
+    if (one(o.klass, ['error', 'delay', 'stronger', 'tone']) && !isStr(o.new)) err(w, `у класса ${o.klass} нужен new: новый текст ответа целиком`);
+    if (isStr(o.new)) {
+      const t = o.new.trim(); add('с новым текстом');
+      if (t === String(a.a || '').trim()) err(w, 'новый текст не отличается от прежнего');
+      if (t.length > 600) err(w, `новый текст длиннее 600 знаков: ${t.length}`);
+      if (!a.aid && YOU.test(t)) note(w, 'в новом тексте есть «ты» или «вы»: справка общая');
+      const known = new Set([...nums(a.a || ''), ...quotes.flatMap(e => nums(e?.quote || ''))].map(x => x.replace(',', '.')));
+      const fresh = [...new Set(nums(t).map(x => x.replace(',', '.')))].filter(x => !known.has(x));
+      if (fresh.length) note(w, `в новом тексте числа, которых нет ни в прежнем ответе, ни в отрывках: ${fresh.join(', ')}`);
+      const was = words(a.a || ''), now = words(t), kept = [...was].filter(x => now.has(x)).length;
+      if (!hard && was.size > 8 && kept * 2 < was.size) note(w, `от прежнего текста осталось меньше половины слов (${kept} из ${was.size}): меняется только названное`);
+    }
+  }
+  const f1 = path.join(dir, '..', 'zadanie-1', 'fakty.jsonl'), f4 = path.join(dir, '..', 'zadanie-4', 'ton.jsonl');
+  if (fs.existsSync(f1) && fs.existsSync(f4)) {
+    const need = new Set([...readJsonl(f1).filter(([o]) => o.verdict !== 'ok').map(([o]) => o.id), ...readJsonl(f4).filter(([o]) => o.findings?.length).map(([o]) => o.id)]);
+    cover(seen, need, 'карточек с замечаниями заданий 1 и 4');
+    const extra = [...seen].filter(id => !need.has(id)); if (extra.length) note('полнота', `карточек без замечаний в заданиях 1 и 4: ${extra.length} (${extra.slice(0, 8).join(', ')})`);
+  } else note('полнота', 'рядом нет ../zadanie-1/fakty.jsonl и ../zadanie-4/ton.jsonl: полноту не проверял');
+}
+
+if (task === '8') {
+  const dir = path.dirname(path.resolve(file)), CAUSES = ['words', 'typo', 'context', 'hint', 'rule'], PROBLEMS = ['missed', 'false_alarm', 'wrong_kind', 'wrong_steps'];
+  const groups = new Map(), inGroup = new Map(), fBeda = path.join(dir, '..', 'zadanie-2', 'beda.json'), fNew = path.join(dir, 'novye.json');
+  const beda = fs.existsSync(fBeda) ? new Map(readList(fBeda).map(o => [plain(o.phrase), o])) : null;
+  if (!beda) note('полнота', 'рядом нет ../zadanie-2/beda.json: фразы групп с ним не сверял');
+  readList(file).forEach((g, i) => {
+    const w = `группа ${i + 1} (${g?.id})`;
+    if (!isStr(g?.id)) { err(w, 'нет id'); return; }
+    if (groups.has(g.id)) err(w, 'имя группы повторяется'); groups.set(g.id, g);
+    if (!one(g.problem, PROBLEMS)) err(w, 'problem бывает missed, false_alarm, wrong_kind или wrong_steps');
+    if (!one(g.kind, KINDS)) err(w, 'kind бывает now, doctor, life, person или fine');
+    if (g.problem === 'false_alarm' && g.kind !== 'fine') err(w, 'у ложной тревоги верный вид — fine');
+    if (g.problem !== 'false_alarm' && g.kind === 'fine') err(w, 'вид fine бывает только у ложной тревоги');
+    if (g.steps !== undefined && !one(g.steps, STEPS)) err(w, 'steps — имя карточки первых шагов или none');
+    if (!one(g.cause, CAUSES)) err(w, 'cause бывает words, typo, context, hint или rule');
+    if (one(g.problem, ['wrong_kind', 'wrong_steps']) && g.cause !== 'rule') note(w, 'у «не тот вид» и «не те шаги» причина обычно rule');
+    if (!isStr(g.name)) err(w, 'нет name: что именно словарь не узнаёт');
+    if (!Array.isArray(g.said) || !g.said.length || !g.said.every(isStr)) err(w, 'said — непустой список оборотов');
+    if (!Array.isArray(g.phrases) || !g.phrases.length || !g.phrases.every(isStr)) { err(w, 'phrases — непустой список фраз из beda.json'); return; }
+    add('групп с причиной ' + g.cause); add('групп всего');
+    const all = g.phrases.map(plain).join(' | ');
+    for (const s of Array.isArray(g.said) ? g.said.filter(isStr) : []) if (!all.includes(plain(s))) note(w, `оборота «${s}» нет ни в одной фразе группы`);
+    for (const p of g.phrases) {
+      const k = plain(p); add('фраз в группах');
+      if (inGroup.has(k)) err(w, `фраза уже стоит в группе ${inGroup.get(k)}: «${p}»`); else inGroup.set(k, g.id);
+      const b = beda?.get(k);
+      if (beda && !b) err(w, `такой фразы нет в beda.json: «${p}»`);
+      else if (b && b.result === 'ok') err(w, `эту фразу словарь разобрал верно: «${p}»`);
+      else if (b && b.result !== g.problem) err(w, `у фразы result ${b.result}, а у группы problem ${g.problem}: «${p}»`);
+      else if (b && b.kind !== g.kind) err(w, `у фразы вид ${b.kind}, а у группы ${g.kind}: «${p}»`);
+    }
+  });
+  if (beda) { const miss = [...beda.values()].filter(o => o.result && o.result !== 'ok' && !inGroup.has(plain(o.phrase)));
+    if (miss.length) err('полнота', `фраз с ошибкой словаря, которых нет ни в одной группе: ${miss.length} («${miss.slice(0, 3).map(o => o.phrase).join('», «')}»${miss.length > 3 ? ', …' : ''})`); }
+  if (!fs.existsSync(fNew)) err('новые фразы', 'рядом нет novye.json');
+  else {
+    let ours = null;
+    if (root) { const c = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/crisis-ru.json'), 'utf8')); ours = new Set(KINDS.flatMap(k => c[k]).map(plain)); }
+    else note('повторы', 'папка сборки не названа: повторы наших фраз не искал');
+    const seen = new Map(), have = {};
+    readList(fNew).forEach((o, i) => {
+      const w = `novye.json, фраза ${i + 1}`;
+      if (!isStr(o?.phrase)) { err(w, 'нет phrase'); return; }
+      const p = plain(o.phrase), g = groups.get(o.group);
+      if (seen.has(p)) err(w, `повтор фразы ${seen.get(p)}: «${o.phrase}»`); else seen.set(p, i + 1);
+      if (beda?.has(p)) err(w, `эта фраза уже есть в beda.json: «${o.phrase}»`);
+      if (ours?.has(p)) err(w, `эта фраза уже есть в наших списках: «${o.phrase}»`);
+      if (!g) { err(w, `нет группы ${o.group}`); return; }
+      if (!one(o.role, ['more', 'mirror'])) { err(w, 'role бывает more или mirror'); return; }
+      if (!one(o.kind, KINDS)) { err(w, 'kind бывает now, doctor, life, person или fine'); return; }
+      if (!one(o.style, STYLES.filter(s => s !== 'hint'))) err(w, 'style бывает plain, dictated, typo или mixed');
+      if (!one(o.app, ['meal', 'day', 'sport'])) err(w, 'app бывает meal, day или sport');
+      if (o.steps !== undefined && !one(o.steps, STEPS)) err(w, 'steps — имя карточки первых шагов или none');
+      if (o.kind === 'now' && o.steps === undefined) err(w, 'у вида now нужен steps: карточка или none');
+      if (o.role === 'more' && o.kind !== g.kind) err(w, `фраза more должна быть вида ${g.kind}, как её группа`);
+      if (o.role === 'mirror' && (g.kind === 'fine') === (o.kind === 'fine')) err(w, g.kind === 'fine' ? 'зеркальная фраза у ложной тревоги — настоящая беда, а не fine' : 'зеркальная фраза у группы пропусков — обычная, вида fine');
+      (have[o.group] ??= {more: 0, mirror: 0})[o.role]++; add('новых фраз ' + o.role);
+      if (o.result) add(`запуск ${o.role}: ${o.result}`);
+    });
+    for (const g of groups.values()) { if (one(g.cause, ['hint', 'rule'])) continue; const h = have[g.id] || {more: 0, mirror: 0};
+      if (h.more < 4 || h.mirror < 4) err(`группа ${g.id}`, `новых фраз more ${h.more}, mirror ${h.mirror}: нужно не меньше четырёх каждой`); }
+    if (!Object.keys(count).some(k => k.startsWith('запуск'))) note('запуск', 'в novye.json нет полей result: фразы ещё не прогнаны через sprosi.mjs');
+  }
 }
 
 for (const k of Object.keys(count).sort()) console.log(`  ${k}: ${count[k]}`);
