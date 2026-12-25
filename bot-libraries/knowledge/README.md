@@ -7845,7 +7845,7 @@ NHS предлагает перекусы без добавленного сах
 
 ## Съедено много бразильских орехов или селена: что делать? · вопрос о здоровье · нужна проверка специалистом
 
-Лишний селен ничем не «нейтрализуют»: по справочнику MSD, помогает получать его меньше. Поэтому бразильские орехи и добавки с селеном на время убирают, а остальная еда остаётся обычной. После большого количества за раз бывают тошнота, рвота или понос. Если его много изо дня в день, появляются запах чеснока изо рта, металлический привкус, ломкие ногти, выпадают волосы. Если что-то из этого есть, орехов съедено очень много или их ел ребёнок, звонят врачу или в центр по отравлениям.
+Лишним считают селен сверх 255 мкг в день вместе с едой, это оценка EFSA: столько бывает уже в трёх-четырёх бразильских орехах. Его ничем не «нейтрализуют»: по справочнику MSD, помогает получать селена меньше. Поэтому бразильские орехи и добавки с селеном на время убирают, а остальная еда остаётся обычной. После большого количества за раз бывают тошнота, рвота или понос. Если его много изо дня в день, появляются запах чеснока изо рта, металлический привкус, ломкие ногти, выпадают волосы. Если что-то из этого есть, орехов съедено очень много или их ел ребёнок, звонят врачу или в центр по отравлениям.
 
 Проверено: 25.12.2026.
 
@@ -7853,6 +7853,8 @@ NHS предлагает перекусы без добавленного сах
 - MSD Manual, международная: [Selenium Excess](https://www.msdmanuals.com/home/disorders-of-nutrition/minerals/selenium-excess)
 - NIH Office of Dietary Supplements, США: [Selenium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/Selenium-Consumer/)
 - Tennessee Poison Center (Vanderbilt University Medical Center), США: [What causes garlic breath (besides garlic bread and arsenic)?](https://www.vumc.org/poison-control/toxicology-question-week/june-5-2017-what-causes-garlic-breath-besides-garlic-bread-and-arsenic)
+Научные источники:
+- EFSA NDA Panel, EFSA J, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/36698500/)
 
 ## Закончились таблетки: что делать? · вопрос о здоровье · нужна проверка специалистом
 
@@ -7863,7 +7865,8 @@ NHS предлагает перекусы без добавленного сах
 Справочники для населения:
 - NHS, Великобритания: [Emergency prescriptions](https://www.nhs.uk/nhs-services/prescriptions/emergency-prescriptions/)
 - NAMI, США: [I've run out of my medication. How can I get emergency medication?](https://helplinefaqs.nami.org/article/69-i-ve-run-out-of-my-medication-how-can-i-get-emergency-medication)
-- Berliner Zeitung, Германия: [Tabletten leer, Praxis zu](https://www.berliner-zeitung.de/article/tabletten-leer-praxis-zu-was-apotheken-an-weihnachten-erstmals-ohne-rezept-herausgeben-duerfen-10726766)
+- MedlinePlus (National Library of Medicine), США: [When you feel like changing your medicine](https://medlineplus.gov/ency/patientinstructions/000616.htm)
+- Министерство здравоохранения Германии (BMG), Германия: [Bundestag beschließt Apothekenreform](https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/bundestag-beschliesst-apothekenreform-pm-22-05-2026)
 - NHS Specialist Pharmacy Service, Великобритания: [Advising on missed or delayed doses of medicines](https://sps.nhs.uk/articles/advising-on-missed-or-delayed-doses-of-medicines/)
 - Harvard Health, США: [Stopping a medication](https://www.health.harvard.edu/medications-and-treatments/stopping-a-medication)
 - Asthma + Lung UK, Великобритания: [Reliever inhalers](https://www.asthmaandlung.org.uk/symptoms-tests-treatments/treatments/reliever-inhalers)
@@ -8465,7 +8468,7 @@ NHS предлагает перекусы без добавленного сах
 - WorkSafe Queensland, Австралия: [People and activity](https://worksafe.qld.gov.au/safety-and-prevention/hazards/workplace-hazards/slips-trips-and-falls/people-and-activity)
 - NHS, Великобритания: [Falls](https://www.nhs.uk/conditions/falls/)
 
-## Как понять, что не хватает магния? · вопрос о здоровье
+## Какие признаки у нехватки магния? · вопрос о здоровье
 
 Нехватка магния сначала незаметна, а её признаки, усталость, слабость, тошнота и плохой аппетит, бывают и от многих других причин. У здоровых людей такое случается редко, пишет американский институт здоровья NIH: почки придерживают магний, когда его мало. Чаще его не хватает при болезнях кишечника, диабете 2 типа, долгой привычке к алкоголю и в пожилом возрасте. Обычный анализ крови показывает не всё, потому что почти весь магний хранится в костях и клетках. Поэтому сдавать ли его и что он значит, решают с врачом.
 
