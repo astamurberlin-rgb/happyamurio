@@ -15,6 +15,9 @@ test('вопрос без знака вопроса', () => assert.deepEqual(D.q
 test('рассказ — не вопрос', () => assert.deepEqual(D.story.filter(said => L.asks(said)), []));
 test('«да» и «нет» на вопрос с кнопками', () => assert.deepEqual(wrong(D.yesNo, x => L.yesNo(x.said, x.names, x.prompt)), []));
 test('время нажатия счётчика', () => assert.deepEqual(wrong(D.tapTime, x => L.tapTime(x.said, x.now)?.time), []));
+// Слово дня в тестах одно: «вчера». В своей части фразы оно спорит с «час назад», в чужой — у каждой части свой день.
+const inDay = x => ({before, here}) => !x.day || !before.includes(x.day) ? '' : here.includes(x.day) ? 'сегодня ' : L.FIRST;
+test('«10 минут назад», «только что» — время на часах', () => assert.deepEqual(wrong(D.ago, x => L.ago(x.said, x.now || '19:30', inDay(x))), []));
 test('время по порядку рассказа', () => assert.deepEqual(wrong(D.inOrder, x => L.inOrder(x.parts, x.now, x.after)), []));
 test('оговорка в числе', () => assert.deepEqual(wrong(D.amend, x => L.amend(x.said)), []));
 test('план, «обычно» и чужое — не отметка за сегодня', () => assert.deepEqual(wrong(D.aside, x => L.aside(x.said)), []));

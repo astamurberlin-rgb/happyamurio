@@ -437,6 +437,58 @@
     return m[2] && !m[3] && many.test(m[1]) ? m[1].replace(many, m[2]) : null;
   }
 
+  /* ═════ «10 минут назад», «только что» ═════
+     Это время: сейчас минус названное. Слова оставались в названии («Не нашёл подходящий тег»), запись рядом с ними пропадала молча,
+     а «закончил работать полчаса назад» прибавляло полчаса работы. Дальше «в 19:20» понимают те же правила, что и время на часах,
+     в дневник идут слова человека (25.12.2026).
+     now — «ЧЧ:ММ». day({before — начало фразы, here — начало её части, word — «час назад», part — часть фразы без этих слов, said — с ними, many — «назад» названо не один раз}):
+     '' — день и так сегодняшний, «сегодня » — слово нужно, null — часть не трогать, FIRST — другой день назван раньше, в своей части:
+     «вчера работал 8 часов, сейчас выпил кофе» — это «выпил кофе, вчера работал 8 часов», у каждой части свой день. */
+  const OF_MANY = {полутора:1.5, двух:2, трех:3, четырех:4, пяти:5, шести:6, семи:7, восьми:8, девяти:9, десяти:10, пятнадцати:15, двадцати:20, тридцати:30, сорока:40, пару:2, пара:2};
+  const SPAN_N = '(?:\\d{1,3}(?:[.,]\\d)?|' + words({...NUMS, ...OF_MANY}).replace(/е/g, '[её]') + ')', SPAN_NN = SPAN_N + '(?:\\s*[-–—]\\s*' + SPAN_N + ')?';
+  const SPAN_H = 'час(?:а|ов|ика?|иков)?', SPAN_M = 'мин(?:ут(?:[аыу]|к[уаи]|очк[уаи]|ок)?)?';
+  const SPAN = 'полчас(?:а|ика)|час[-–](?:два|полтора|другой)|несколько\\s+час(?:ов|иков)|(?:' + SPAN_NN + '\\s+(?:с\\s+половиной\\s+)?)?' + SPAN_H + '(?:\\s+(?:с\\s+половиной|(?:и\\s+)?' + SPAN_NN + '(?:\\s+' + SPAN_M + ')?))?|(?:(?:' + SPAN_NN + '|несколько)\\s+)?' + SPAN_M + '(?:\\s+' + SPAN_NN + ')?';
+  const AGO = new RegExp('(?<![а-яё\\d])(?:(?:где-то|примерно|приблизительно|буквально|может(?:\\s+быть)?|наверное?|почти|уже|вот|ровно|всего|как\\s+раз|с|около|порядка|(?:чуть\\s+|немного\\s+)?(?:больше|меньше|более|менее)(?:\\s+чем)?)\\s+)*(' + SPAN + ')\\s+(?:тому\\s+)?назад(?![а-яё])', 'giu');
+  const JUST = /(?<![а-яё])(?:(?:вот|буквально|прямо|совсем|как\s+раз)\s+)*(?:только(?:\s+|-)что|только-только)(?![а-яё])/iu, NOW_SAID = /(?<![а-яё])(?:сейчас|щас)(?![а-яё])/iu;
+  // «Верни то, что я только что удалил», «я же только что сказал» — о разговоре с ботом, а не о деле.
+  const OF_TALK = /(?<![а-яё])(?:ты|вы|бот)\s+(?:(?:же|уже|это)\s+)*только(?:\s+|-)что|(?<![а-яё])[а-яё]*(?:сказал|говорил|писал|диктовал|метил|спросил|спрашивал|ответил|добавил|удалил|ст[её]р|убрал|создал|исправил|поправил|изменил|поменял|назвал|внес|вв[её]л|перен[её]с|отменил)(?:а|и)?(?![а-яё])/iu;
+  const NOT_DEED = /^(?:(?:а|и|ну|так)[\s,]+)*(?:что|сколько|когда|где|кто|как(?:ой|ая|ое|ие)?|почему|зачем|покажи|найди|прочитай|расскажи|удали|сотри|убери|верни|отмени|добавь|прибавь|отметь|поставь)(?![а-яё])/iu;
+  const FIRST = '\u0001', CLAUSE = /\s*[,;.!]+(?=\s|$)\s*(?:(?:а|и|но|потом)\s+)?|(?:^|\s+)(?:а|но)\s+|\s+и\s+(?=\u0001)/u;
+  const NO_MARK = /^(?:(?:я|мы)\s+)?(?:(?:(?:за|о)кончил|начал)[аи]?|с|со|из)(?![а-яё])[^,;.!?]*$/iu;   // «только что закончил работать»: записывать нечего, вопрос о дневнике
+  const UP_OR_DOWN = /(?<![а-яё])(?:проснул(?:ся|ась)|встал[аи]?|поднял(?:ся|ась)|л[её]г|легла|уснул[аи]?|заснул[аи]?)(?=\s*(?:$|[,;.!…]|(?:и|а|но)\s))/iu;
+  function spanOf(text) {
+    let t = low(text).replace(new RegExp('(' + SPAN_N + ')\\s*[-–—]\\s*' + SPAN_N, 'u'), '$1');   // «минут 10–15»
+    if (/^несколько/u.test(t)) return /мин/u.test(t) ? 5 : 0;   // «несколько часов назад» — времени нет
+    if (/^час[-–]/u.test(t)) return 60;
+    t = t.replace(new RegExp('(?<![а-я])(?:' + words(OF_MANY) + ')(?![а-я])', 'gu'), w => OF_MANY[w]).replace(/минут(?:ок|(?:к|очк)[уаи])/u, 'минут')
+      .replace(new RegExp('^(часа|часов|мин(?:ут)?) (' + SPAN_N + ')( с половиной)?$', 'u'), '$2$3 $1');   // «минут десять», «часа два»
+    return /^мин/u.test(t) ? 1 : minutesOf(t);
+  }
+  function ago(raw, now, day = () => '') {
+    let text = String(raw == null ? '' : raw);
+    if (!/назад|только|сейчас|щас/iu.test(text) || /\?\s*$/u.test(text) || asks(text) || NOT_DEED.test(text)) return text;
+    const many = (text.match(AGO) || []).length > 1, on = (all, at, t) => {
+      const before = t.slice(0, at), left = /\sи\s+$/iu.test(before) ? '' : before.split(CLAUSE).at(-1), right = t.slice(at + all.length).split(CLAUSE)[0];
+      return {before, here:left, word:all, part:left + ' ' + right, said:left + all + right, many};
+    };
+    text = text.replace(AGO, (all, span, at, t) => {
+      const min = spanOf(span), left = mins(now) - min, clock = left => 'в ' + two(Math.floor(left / 60)) + ':' + two(left % 60);
+      if (!min || left < -1440) return all;
+      const said = day(on(all, at, t));
+      return said === null ? all : left < 0 ? 'вчера ' + clock(left + 1440) : said + clock(left);
+    });
+    if (!OF_TALK.test(text)) text = text.replace(JUST, (all, at, t) => {
+      const place = on(all, at, t), said = NO_MARK.test((place.before + ' ' + t.slice(at + all.length)).trim()) ? null : day(place);
+      return said === null ? all : said + (UP_OR_DOWN.test(place.part) ? 'в ' + now : '');
+    });
+    text = text.replace(NOW_SAID, (all, at, t) => day(on(all, at, t)) || all);
+    if (text.includes(FIRST)) {
+      const parts = text.split(CLAUSE).filter(p => p.trim()), at = parts.findIndex(p => p.includes(FIRST));   // «вчера гулял, час назад выпил кофе, тревога слегка»: тревога тоже сегодня
+      text = [...parts.slice(at), ...parts.slice(0, at)].join(', ').replaceAll(FIRST, '');
+    }
+    return text === String(raw) ? text : text.replace(/^[\s,]+|(?<=[а-яё])\s*,\s*$/giu, '').replace(/\s+(?=[,.!]|$)|(?<=\s)\s+/gu, '');
+  }
+
   /* ═════ Не сегодняшнее и не своё ═════
      «Планирую работать 8 часов», «в прошлом году работал по 12», «каждый день работаю 8 часов» прибавлялись к сегодняшнему счётчику,
      «раньше тревога была 5» и «у мамы тревога 5» спрашивали сегодняшнюю оценку (проверка карты ситуаций, 23.12.2026).
@@ -1596,6 +1648,6 @@
     return !!f && (done === 'later' ? done : done !== false);
   }
 
-  root.DayLive = {lastNight, riseSaid, unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, aside, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, openDay, run, SAY};
+  root.DayLive = {lastNight, riseSaid, unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, ago, FIRST, aside, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, openDay, run, SAY};
   if (typeof module !== 'undefined') module.exports = root.DayLive;
 })(globalThis);
