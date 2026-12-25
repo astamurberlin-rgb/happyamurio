@@ -1126,10 +1126,12 @@
   }
   function search(raw, text = norm(raw), list = tokens(text), whole = '') {
     const own = stems(raw), I = index(), said = tokens(whole), sides = health(raw) ? [] : effect(text), barred = new Set(whole ? D().E.filter(e => e.not && group(e.not, whole, said)) : []);
+    const allergic = allergicAsk(whole || text);
     let best = null, top = -1;
     for (const e of D().E) {
       if (!e.need.length) continue;
       if (barred.has(e) || e.not && group(e.not, text, list)) continue; // тревога и боль в сердце: про дыхание тут не отвечаем
+      if (allergic && ofKids(e)) continue;
       // Только при всех воротах (24.12.2026): по части ворот «сколько калорий сжигает скакалка» попадало в расход во сне, а «отмени последний подход?» — в тошноту.
       if (!e.need.every(g => group(g, text, list))) continue;
       if (!sides.every(words => about(e, words))) continue;
@@ -1196,9 +1198,14 @@
   // Норма и совет в карточке — для здорового взрослого. В вопросе болезнь, лекарство, беременность, кормление или ребёнок, и карточка
   // при этих словах молчит (они в её `not`) — ответ «к врачу», даже если карточку выбрал Haiku: он видит только её название (23.12.2026).
   const HEALTH = /^(?:ILL(?:_[A-Z]+)?|DRUGS|KID_ASK|PREG|NURSING)$/;
+  // «У ребёнка аллергия на арахис, можно миндаль», «что нельзя есть ребёнку при аллергии на орехи»: аллергия уже есть, а карточки о детях говорят, когда вводить
+  // арахис и с какого возраста давать орехи. На такой вопрос они молчат, ответ — «к врачу», как у взрослых. «Можно ли предотвратить аллергию» — прежняя карточка (25.12.2026).
+  const ALLERGIC = / (?:аллергия|аллергией|при аллергии|аллергик\S*|непереносимость\S*|при непереносимости) /u, MAY_EAT = / (?:можно|нельзя|заменить|вместо|кормить|приготовить|дать|давать|какие продукты|что есть) /u;
+  const ofKids = e => e.need.some(n => n.split('|').some(g => /^KIDS?(?:_ASK)?$/.test(g)));
+  const allergicAsk = text => ALLERGIC.test(text) && MAY_EAT.test(text);
   function adultOnly(id, raw) {
     const e = D().E.find(x => x.id === id), no = e && e.not ? e.not.split('|') : [], text = spoken(raw), list = tokens(text);
-    return no.some(g => HEALTH.test(g) && group(g, text, list));
+    return !!e && ofKids(e) && allergicAsk(text) || no.some(g => HEALTH.test(g) && group(g, text, list));
   }
   // Вопрос с болезнью, лекарством, беременностью или кормлением: справки на него нет — отправляем к врачу, а не «пока не знаю» (24.12.2026).
   // «Сколько хранится сахар в крови» — не о болезни, тут остаётся «пока не знаю» (Астамур, 21.12.2026).
