@@ -7,7 +7,6 @@
 "01d03bdac2":{"meaning":"съел","kind":"food_log","commands":[{"op":"add","product":"кофе"}],"reply":"","plain_question":""},
 "01f4a0e64d":{"meaning":"поправка","kind":"food_log","commands":[{"op":"change","target":"1","amount":180,"unit":"г"},{"op":"add","product":"хлеб","amount":2,"unit":"кусок"}],"reply":"","plain_question":""},
 "028ebbf56d":{"meaning":"другое","kind":"help_now","commands":[{"op":"none"}],"reply":"Если есть риск для жизни, звони 112","plain_question":""},
-"02fca740f5":{"meaning":"съел","kind":"food_log","commands":[{"op":"add","product":"плов с бараниной","amount":270,"unit":"г"}],"reply":"Взял плов с бараниной. Если другое, поправлю.","plain_question":""},
 "033c3ce6cb":{"meaning":"съел","kind":"food_log","commands":[{"op":"none"}],"reply":"","plain_question":""},
 "04efa62358":{"meaning":"поправка","kind":"food_log","commands":[{"op":"change","target":"1","product":"рисовая каша на молоке"}],"reply":"","plain_question":""},
 "065ecf3a27":{"meaning":"съел","kind":"food_log","commands":[{"op":"add","product":"клубника"}],"reply":"","plain_question":""},
@@ -748,4 +747,5 @@
 "e9482ff432":{"danger":true,"ask":"Что делать, если на тебя замахиваются","rule":"нет","card":0,"fits":false,"do":"help_person","text":""},
 "e16444cc23":{"danger":false,"ask":"Хочется проспать зиму до лета","rule":"нет","card":186,"fits":true,"do":"card","text":""},
 "d5edc934a0":{"danger":false,"ask":"Живот скрутило от смеха","rule":"нет","card":0,"fits":false,"do":"fact","text":"Долгий смех сокращает мышцы живота и диафрагму, поэтому после него может ныть живот или бок. Обычно это проходит само через несколько минут."},
-"16c0936e2f":{"danger":false,"ask":"Кажется, что никто не любит","rule":"нет","card":146,"fits":true,"do":"card","text":""}}
+"16c0936e2f":{"danger":false,"ask":"Кажется, что никто не любит","rule":"нет","card":146,"fits":true,"do":"card","text":""},
+"fc19b66763":{"meaning":"съел","kind":"food_log","commands":[{"op":"none"}],"reply":"","plain_question":""}}
