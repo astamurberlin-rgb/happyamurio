@@ -7068,7 +7068,11 @@ var MealBot=(function(){
       var shift=(c.hit?c.hit.shift:0)+(c.dayShift||0), date=curDate;
       /* за полночь, до 05:00: «сегодня» и ещё не наступивший час — прошедший день (карта ситуаций 188) */
       if(pastMidnight&&!shift){
-        if(c.hit&&mins(c.hit.t)>mins(hm(now))+30) shift=-1;
+        if(c.hit&&mins(c.hit.t)>mins(hm(now))+30){
+          shift=-1;
+          /* «выпил кофе в шесть» в половине первого ночи: ближайшие прошедшие шесть — 18:00, а не 06:00 (25.12.2026). Названо несколько часов — они идут по порядку дня, не трогаем */
+          if(c.hit.amb&&c.hit.amb<12&&+c.hit.t.slice(0,2)===c.hit.amb&&clauses.every(function(x){ return !x.hit||x.hit===c.hit })) c.hit.t=pad2(c.hit.amb+12)+c.hit.t.slice(2);
+        }
         else if(!c.hit&&!u.tailMeal&&!u.lines.some(function(l){ return l.meal })&&/(^|\s)сегодня(?!\s+ночью)(?=[\s,.;!?]|$)/.test(nrm(m.heard||m.text))) u.tailMeal='dn';
       }
       if(shift){ var d=new Date(curDate+'T12:00:00'); d.setDate(d.getDate()+shift); date=isoOf(d) }
