@@ -16,6 +16,7 @@ export function checkHelp(K) {
   for (const [file, size, hash] of [
     ['beda', 1200, '7a38a620cd9ecda4a380d069d8e5a88b09f1d610d9ef87405f90e69a36f558fa'],
     ['novye', 1416, 'd1dc440be1a4985f855a0ee8b88fb6a01aed2cbc8563f55f3ae050b16018d088'],
+    ['situations', 144, '040b04a3472a9ffb56f843d137b6fed66800f8585814884a5402a2d2828da285'],
     ['speech', 76, '3df46391578f9efdd40ab9e50f0dc9763c01165da64135a31a919768483e3ec9'],
     ['pairs', 53, 'f01ae7761b178f6bdf58180d9ed24dad1a849e42afbb30c62b5e601991bce1f9']
   ]) {
