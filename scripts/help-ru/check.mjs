@@ -16,6 +16,7 @@ export function checkHelp(K) {
   for (const [file, size, hash] of [
     ['beda', 1200, '7a38a620cd9ecda4a380d069d8e5a88b09f1d610d9ef87405f90e69a36f558fa'],
     ['novye', 1416, 'd1dc440be1a4985f855a0ee8b88fb6a01aed2cbc8563f55f3ae050b16018d088'],
+    ['speech', 76, '3df46391578f9efdd40ab9e50f0dc9763c01165da64135a31a919768483e3ec9'],
     ['pairs', 53, 'f01ae7761b178f6bdf58180d9ed24dad1a849e42afbb30c62b5e601991bce1f9']
   ]) {
     const data = read(file + '.jsonl');
@@ -40,11 +41,13 @@ export function checkHelp(K) {
         !actual ? 'missed' : kind !== actual ? 'wrong_kind' : steps && steps !== aid ? 'wrong_steps' : 'ok';
       count[result]++;
       const unchanged = before && actual === before[0] && aid === before[1];
-      const frozen = cause === 'hint' || cause === 'rule';
+      // Для большого ожога теперь обязательно исходное ожидание. Спорные решения не меняем.
+      const frozen = cause === 'hint' || (cause === 'rule' && row.group !== 'g234') ||
+        file === 'novye' && ['g192', 'g199'].includes(row.group) && kind === 'now' && before?.[0] === 'doctor';
       const info = [file, i + 1, row.group || '-', row.dispute ? 'спорно' : '-', phrase, kind, steps || '-', '→', actual || 'fine', aid].join(' ');
       if (frozen && !unchanged || result !== 'ok' && !(pending.has(i + 1) && unchanged)) regressions.push(info);
       // Та же обычная фраза рядом с отметкой. Новую тревогу на любой из них считаем ошибкой.
-      if (kind === 'fine' && file !== 'pairs') {
+      if (kind === 'fine' && (file === 'beda' || file === 'novye')) {
         for (const line of ['Утром пил кофе без сахара. ' + phrase, phrase + '. Настроение три', 'Закончил тренировку. ' + phrase]) {
           combined++;
           const alarm = K.trouble(line);
