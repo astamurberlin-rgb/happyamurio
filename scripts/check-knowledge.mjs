@@ -3,6 +3,7 @@
 // 2) Ловушки — похожие по словам записи («спал 4 часа»): ни одна не должна получить ответ из базы.
 // 3) Фразы проверок ботов Day, Meal, Sport (записи и вопросы о своих данных): база знаний на них молчит, кроме списка ALLOWED.
 // 4) Тревожные фразы (bot-libraries/knowledge/crisis-ru.json): каждая получает текст помощи своего вида, похожие безобидные — нет.
+import {checkHelp} from './help-ru/check.mjs';
 import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import assert from 'node:assert/strict';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const ctx = {localStorage: {_: {}, getItem(k) { return this._[k] ?? null; }, setItem(k, v) { this._[k] = v; }}, Intl, Date, JSON, Set, Math};
@@ -162,4 +163,5 @@ for (const [id, list] of Object.entries(C.steps)) { const want = KB.E.some(e => 
 for (const s of ['болит живот', 'голова раскалывается', 'кровь из пальца', 'температура 38', 'сердце побаливает', 'колено опухло', 'сбилось дыхание']) assert.ok(!K.trouble(s) && K.hurts(s), 'строка под ответом: ' + s);
 for (const s of ['кровяная колбаса 100 г', 'температура 36,6', 'голова не болит', 'суп 300 г', 'энергия 3', 'сделал дыхание перед сном', 'дыхательная гимнастика 10 минут', 'подавился', 'не хочу жить']) assert.ok(!K.hurts(s), 'строка под ответом не нужна: ' + s);
 console.log(`Тревожные фразы: ${KINDS.map(k => C[k].length).reduce((a, b) => a + b)} узнал, безобидные: ${C.fine.length} не задел`);
+checkHelp(K);
 console.log('Passed: база знаний');
