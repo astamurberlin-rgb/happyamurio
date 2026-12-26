@@ -64,6 +64,9 @@ with sync_playwright() as p:
     check("свайп влево — время, а не выбор", not picking())
     hold()
     check("подержал сообщение — выбор, строка ввода спрятана", picking() and not typing())
+    check("«Готово» и «Очистить переписку» — не под перепиской, чёрточки под ними нет", page.evaluate(
+        """()=>{const q=s=>document.querySelector(s),h=q('#chatSelHead').getBoundingClientRect(),g=q('.screen[data-screen="chat"]>.grip');return h.height>0
+          &&q('#mlChat').getBoundingClientRect().top>=h.bottom-1&&(getComputedStyle(g).visibility==='hidden'||getComputedStyle(g).display==='none')}"""))
     page.screenshot(path=os.path.join(OUT, "meal_chat-1-vybor.png"))
     tap(-1)
     check("снял последнюю галочку — чат обычный", not picking() and typing() and end())

@@ -123,7 +123,7 @@ with sync_playwright() as p:
     KEEP = page.evaluate("()=>JSON.stringify({r:DB.mealRules||null,s:DB.foodSources||null,x:DB.sections||null,t:DB.taps||[],c:DB.recipes||[]})")
     bad = []
     for s in S:
-        page.clock.set_fixed_time(datetime.datetime.fromisoformat(s["clock"]))
+        moment = datetime.datetime.fromisoformat(s["clock"]); page.clock.set_fixed_time(moment)
         page.evaluate(RESET)
         # Ответ о весе проверяется с неизвестной мерой; остальные сценарии сохраняют прежнюю среду.
         own_units = page.evaluate("()=>JSON.stringify(DB.units||{})") if s.get("fresh_units") else None
@@ -139,6 +139,8 @@ with sync_playwright() as p:
         for step_index, m in enumerate(s["msgs"]):
             if s.get("read_only") and step_index == len(s["msgs"]) - 1:
                 before_question = page.evaluate(RECS)
+            if isinstance(m, dict) and "wait" in m:   # пауза между сообщениями, минуты: «названо дважды — съедено дважды»
+                moment += datetime.timedelta(minutes=m["wait"]); page.clock.set_fixed_time(moment); continue
             if isinstance(m, dict):
                 r = page.evaluate(TAP, [m["tap"], m.get("rendered", False)])
                 if r.get("missing"): continue

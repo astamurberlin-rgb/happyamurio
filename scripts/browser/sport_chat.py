@@ -66,6 +66,9 @@ with sync_playwright() as p:
     check("свайп влево — время, а не выбор", not picking())
     hold()
     check("подержал сообщение — выбор, строка ввода спрятана", picking() and not typing())
+    check("«Готово» и «Очистить переписку» — не под перепиской, чёрточки под ними нет", page.evaluate(
+        """()=>{const q=s=>document.querySelector(s),h=q('#sport-chat .hcsHead').getBoundingClientRect(),g=q('#sport-chat>.grip');return h.height>0
+          &&q('#sport-chat .sc-thread').getBoundingClientRect().top>=h.bottom-1&&(getComputedStyle(g).visibility==='hidden'||getComputedStyle(g).display==='none')}"""))
     tap(-1)
     check("снял последнюю галочку — чат обычный", not picking() and typing() and end())
     hold()
@@ -85,6 +88,17 @@ with sync_playwright() as p:
     page.wait_for_timeout(200)
     check("«Снять выбор» — чат обычный", not picking() and typing())
     check("переписка цела", texts() == before)
+
+    # Вопрос без знака вопроса: есть справка — отвечает она; названа болезнь — к врачу; рассказ о дне по-прежнему отсылаем в Day (24.12.2026)
+    def ask(text):
+        page.fill(".sc-compose textarea", text)
+        page.click(".sc-compose [type=submit]")
+        page.wait_for_timeout(600)
+        return texts()[-1]
+
+    check("«норма сна для взрослого» — справка", "7 часов" in ask("норма сна для взрослого"))
+    check("«при диабете» — к врачу, а не норма для здоровых", "к врачу" in ask("можно ли тренироваться каждый день при диабете"))
+    check("«настроение отличное» — это в Day", "Amurio Day" in ask("настроение отличное"))
     ctx.close()
     b.close()
 
