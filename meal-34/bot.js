@@ -4396,7 +4396,7 @@ var MealBot=(function(){
      и проверка звала бы ту же карточку по кругу (25.12.2026) */
   function knowCase(raw){
     var B=window.HappyKnowledge, e=B&&B.forCase&&B.forCase(WHOLE||raw);
-    return e&&e.id!=='ill-doctor-med'?knowHTML(window.HappyKnow&&HappyKnow.card(e.id,'meal'),true):'';
+    return e&&e.id!=='ill-doctor-med'?knowHTML(window.HappyKnow&&HappyKnow.card(e.id,'meal','',{raw:WHOLE||raw}),true):'';
   }
   function adviceAsk(raw,haiku){
     var o=nrm(raw).trim().replace(/[!.,…\s]+$/,''), q=/\?$/.test(o); o=o.replace(/\?+$/,'').trim();
