@@ -6810,7 +6810,8 @@ function jEvents(d){
     var c=(e.cp||{})[s.k]||{}, st=secTime(d,s.k), pills=[], isMeal=MEAL_SECS.indexOf(s.k)>=0, mm=isMeal?mealOf(d,s.k):{};
     dayScales(s.k,c).forEach(function(m){ if(typeof c[m.k]==='number') pills.push(m.t+' — '+jWord(markM(m,d),c[m.k])) });
     /* 57.6: у шкал и тегов своё время (at, tagAt), прежние значения шкал — в log. Отметки одного времени — одна
-       строка; строка с первой отметкой стоит в начале раздела, поздние — в своё время. */
+       строка; строка с первой отметкой стоит в начале раздела, поздние — в своё время. Начало раздела — подъём из
+       трекера, а отметка раньше него (28.12.2026): она остаётся в своём времени, а не уезжает к подъёму. */
     var t0=c.time||'', groups={}, order=[];
     function put(t,kind,text,x){ t=t||t0; if(!groups[t]){ groups[t]={s:[],g:[],n:[],x:[]}; order.push(t) } groups[t][kind].push(text); if(kind==='s') groups[t].x.push(x||null) }
     pills=[];
@@ -6827,7 +6828,8 @@ function jEvents(d){
       var a=mealMin(mealRecordTime(mm)), b=mealMin(t);
       if(isMeal&&a!=null&&b!=null&&b>=a) sub='через '+durRu(b-a)+' после еды';
       if(window.DayObs) sub=DayObs.also(sub,d,s.k,g.x);   // «· Без кислот» — в какое наблюдение попали отметки
-      add(gi===0?(st?st.t:t):t,{dot:si===0?'#7CE3C9':'#FFD166',title:title,sub:sub,pills:ps,dels:g.x.map(function(x){ return x&&Object.assign({d:d},x) })});   // v46: отметку шкалы можно удалить
+      var own=st&&st.src==='tracker'&&t&&hmMin(t)<hmMin(st.t);
+      add(gi===0&&st&&!own?st.t:t,{dot:si===0?'#7CE3C9':'#FFD166',title:title,sub:sub,pills:ps,dels:g.x.map(function(x){ return x&&Object.assign({d:d},x) })});   // v46: отметку шкалы можно удалить
     });
   });
   var nw=(e.now||[]).slice().sort(function(x,y){ return hmMin(x.t)-hmMin(y.t) }), grp=null;

@@ -77,10 +77,13 @@ test('средний подъём за период и таблица счита
 
 const morning=sleep=>({sleep,cp:{wake:{time:'09:05',tags:{'Лекарство':true,'Умывание':true},tagAt:{'Лекарство':'09:05','Умывание':'09:14'}}},taps:{shot:[{t:'09:10',n:1}]}});
 const feed=c=>plain(c.jEvents(D)).map(x=>[x.t,x.title,...(x.pills||[])]);
-test('лента дня: «Подъём» и начало «Утра» — тот же час',()=>{
- const c=page({[D]:morning(health(FULL,'00:30','09:40',{up:'09:05'}))});
- assert.deepEqual(feed(c),[['09:05','Подъём'],['09:05','Утро','Лекарство'],['09:10','Шот кофе'],['09:14','Утро','Умывание']]);
- assert.equal(plain(c.jEvents(D))[0].sub,'сон 8 ч 5 мин · отбой 00:30');assert.deepEqual(plain(c.secTime(D,'wake')),{t:'09:05',src:'tracker'});
+test('лента дня: отметка стоит в своём времени, а не уезжает к подъёму позже неё',()=>{
+ assert.deepEqual(feed(page({[D]:morning(health(FULL))})),[['09:05','Утро','Лекарство'],['09:10','Шот кофе'],['09:14','Утро','Умывание'],['09:40','Подъём']],'до ответа человека');
+ assert.deepEqual(feed(page({[D]:morning(health(FULL,'00:30','09:40',{up:'09:05'}))})),[['09:05','Подъём'],['09:05','Утро','Лекарство'],['09:10','Шот кофе'],['09:14','Утро','Умывание']],'после ответа');
+ const c=page({[D]:morning(health(FULL,'00:30','09:40',{up:'09:05'}))});assert.equal(plain(c.jEvents(D))[0].sub,'сон 8 ч 5 мин · отбой 00:30');
+ assert.deepEqual(plain(c.secTime(D,'wake')),{t:'09:05',src:'tracker'});
+ // Прежнее правило цело: первая отметка позже подъёма стоит в начале «Утра».
+ const late=morning(health(FULL,'00:30','08:00'));assert.deepEqual(feed(page({[D]:late}))[1],['08:00','Утро','Лекарство']);
 });
 
 test('время первого раздела в настроении дня — тот же подъём',()=>{
