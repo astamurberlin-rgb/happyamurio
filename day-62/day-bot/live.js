@@ -490,6 +490,108 @@
     return text === String(raw) ? text : text.replace(/^[\s,]+|(?<=[а-яё])\s*,\s*$/giu, '').replace(/\s+(?=[,.!]|$)|(?<=\s)\s+/gu, '');
   }
 
+  /* ═════ Дело другими словами ═════
+     «Пью кофе», «выпил две таблетки», «выпил кофе с таблеткой», «забыл принять таблетку», «ложусь спать» не узнавали своей отметки и уходили в дневник,
+     а «иду работать» рядом с делом предлагалось новой отметкой (диктовки, 28.12.2026).
+     plainly возвращает {text, pills}: ту же фразу словами, которые правила уже знают, и названо ли, сколько таблеток, — тег этого не хранит.
+     own(часть) — есть ли у человека такая отметка, place(часть) — назван ли его раздел, now — «ЧЧ:ММ», today — пишем за сегодня. Менять нечего — text прежний. */
+  const PIECES = /(\s*[;.!…]+(?=\s|$)\s*|\s*,(?!\d)\s*(?:(?:а|и|но|потом|затем)\s+)?|\s+(?:и|а|но)\s+)/iu;
+  const TOOK = '(?:выпил|принял|пил|принимал|проглотил)[аи]?', PILL = '(?:таблетк[ауи]|таблеток|таблеточк[ауи]|пол-?таблетки|лекарств[оа]|препарат)';
+  const PILL_ONE = /^(?:1|один|одну|одна|сво[юеи]|мо[юеи]|последн(?:юю|яя|ее)|перв(?:ую|ое)|очередн(?:ую|ое)|эт[уои]|нужн(?:ую|ое))$/u;
+  const PILL_MANY = /^(?:[2-4]|дв[ае]|три|четыре|пару|полторы|половин(?:у|к[уи])|четверть|обе|еще|втор(?:ую|ое)|треть(?:ю|е)|четверт(?:ую|ое))$/u;
+  const PILL_BESIDE = /^(?:я|уже|только|вот|ну|наконец|сегодня|вчера|позавчера|утром|днем|вечером|ночью|сразу|сейчас|за|после|до|перед|в|на|завтрак(?:а|ом)?|обед(?:а|ом)?|ужин(?:а|ом)?)$/u;
+  const BY_MEAL = /(?<=^|\s)(?:(?:сразу\s+)?(?:после|до|перед|во\s+время|с)\s+ед(?:ы|ой)|натощак|на\s+(?:голодный|пустой|полный|сытый)\s+желудок)(?=\s|$)/giu;
+  const BY_BED = /(?<=^|\s)(?:перед\s+(?:самым\s+)?сном|до\s+сна|на\s+ночь)(?=\s|$)/giu;
+  const CLOCK_AT = /(?<=^|\s)(?:(?:где-то|примерно)\s+)?(?:в|во|около|к)\s+\d{1,2}(?:[:.]\d\d)?(?:\s+(?:час(?:а|ов)?|утра|дня|вечера|ночи))?(?=\s|$)/giu;
+  const SIP = '(?:кофе|капучино|латте|эспрессо|американо|раф|какао|матч[ау]|цикорий|ча[йя]|чаек|чайку|сок|компот|морс|кефир|молоко|кол[ау]|квас|лимонад|кисель|энергетик|смузи)';
+  const SIP_WITH = {кофе:'кофе', капучино:'капучино', латте:'латте', какао:'какао', чаем:'чай', соком:'сок', компотом:'компот', морсом:'морс', кефиром:'кефир', молоком:'молоко', водой:null, водичкой:null};
+  const TOOK_IN = new RegExp('(?:^|\\s)' + TOOK + '(?=\\s|$)', 'iu');
+  const DRANK_WITH_PILL = new RegExp('^(.*?(?:^|\\s))(' + TOOK + ')\\s+(\\S+(?:\\s+\\S+){0,2}?)\\s+с\\s+(?:таблетк(?:ой|ами)|таблеточк(?:ой|ами)|лекарств(?:ом|ами))(?=\\s|$)(.*)$', 'iu');
+  const PILL_WITH_DRINK = new RegExp('^(.*?' + TOOK + '.*?\\s' + PILL + ')\\s+(?:и\\s+)?(?:со?|запи(?:л|ла|л[аи]?\\s+его))\\s+(?:стаканом\\s+|чашкой\\s+)?(' + words(SIP_WITH) + ')$', 'iu');
+  const WASHED = new RegExp('^((?:\\S+\\s+)??)запил[аи]?\\s+((?:\\S+\\s+)??' + PILL + ')\\s+(' + words(SIP_WITH) + ')$', 'iu'), WASHED_AFTER = new RegExp('^(?:(?:и|потом|сразу)\\s+)*запил[аи]?\\s+(?:(?:ее|его|их)\\s+)?(' + words(SIP_WITH) + ')$', 'iu');
+  // «Пью кофе каждый день», «пью кофе третий год» — привычка, а не чашка.
+  const DRINKING = /^((?:(?:я|сейчас|щас|а|ну|вот|уже|опять|снова|сижу)\s+)*)(?:пью|попиваю|допиваю)\s+(.+)$/iu;
+  const HABIT = /(?:^| )(?:кажд\S+|обычно|всегда|часто|реже|редко|чаще|много|мало|больше|меньше|иногда|только|без|не|по|раза?|день|дня|дней|недел\S*|месяц\S*|год\S*|лет|если|когда|чтобы|потому|вместо|или)(?: |$)/u;
+  const SIPS = new RegExp('^(?:(?:перв(?:ый|ую)|втор(?:ой|ую)|трет(?:ий|ью)|четверт(?:ый|ую)|еще|один|одну|сво[йю]|утренн(?:ий|юю)|вечерн(?:ий|юю)|горяч(?:ий|ее)|зелен(?:ый|ого)|черн(?:ый|ого)|чашк[уи]|чашечк[уи]|кружк[уи]|стакан|стаканчик) )*' + SIP + '(?= |$)', 'u');
+  const FORGOT = /^((?:(?:я|сегодня|вчера|утром|днем|днём|вечером|опять|снова|совсем|чуть|ой|блин)\s+)*)забыл[аи]?\s+([а-яё]{2,}ть(?:ся)?)(?:\s+(.+))?$/iu, OF_NOTES = /^(?:отме|запис|запиш|сказ|напис|добав|внес|указ|постав|продикт|упомян|зафикс|включ|выключ|спрос|узна|купить|сообщ)/u;
+  const LACKS = {тревоги:'тревога', тревожности:'тревожность', сонливости:'сонливость'}, NONE_OF = new RegExp('^(?:(?:сегодня|сейчас|вообще|совсем|больше) )*(?:(' + words(LACKS) + ')(?: (?:совсем|вообще|больше|сегодня))* нет|нет (?:совсем )?(' + words(LACKS) + '))$', 'u');
+  const THERE_IS = /^(?:есть ((?!(?:хочу|хочется|буду|надо|нужно|пора|не)(?: |$))[а-я-]+(?: [а-я-]+)?)|((?!(?:хочу|хочется|буду|надо|нужно|пора|не|иду|пошел|пошла|сел[аи]?|начал[аи]?|силы|время)(?: |$))[а-я-]+(?: [а-я-]+)?) есть)$/u;
+  const GOING = /^(?:(?:а|и|я|потом|сейчас|щас|теперь|уже|скоро) )*(?:иду|сажусь|еду|начинаю|пойду|поеду|сяду|выхожу|бегу|приступаю|отправляюсь)(?: \S+){1,4}$/u;
+  // «Ложусь спать», «всё, я спать», «лёг» без часа поздно вечером или ночью — отбой сейчас. Днём это сон среди дня, о нём прежние правила.
+  const TO_BED = /^(?:(?:все|ну|ладно|так|а|и|я|уже|наконец|теперь|сейчас|щас|ок|окей|короче|вот|пора) )*(?:(?:ложусь|лег|легла|лягу|укладываюсь|улегся|улеглась)(?: (?:уже|сейчас|спать|в (?:кровать|постель)))*|(?:(?:иду|пошел|пошла|пойду|ушел|ушла|отправляюсь) )?(?:уже )?(?:спать|в (?:кровать|постель)|на боковую)|отбой)$/u;
+  const IS_LATE = now => now >= '19:00' || now < '05:00';
+  // Лекарство рядом со словами, которые его не называют: «две таблетки», «последнюю», «после еды». Названо другое («от головы», «все») — null.
+  function pillOnly(part, now, place) {
+    let q = ' ' + part.trim() + ' ', many = false, took = 0, pills = 0;
+    q = q.replace(BY_MEAL, ' ');
+    if ((now >= '17:00' || now < '05:00') && !place(part)) q = q.replace(BY_BED, ' ');
+    const clocks = [], out = [];
+    q = q.replace(CLOCK_AT, m => { clocks.push(m.trim()); return ' \u0002 '; });
+    for (const w of q.trim().split(/\s+/)) {
+      const x = low(w).replace(/[^а-я\d-]/gu, '');
+      if (w === '\u0002') out.push(clocks.shift());
+      else if (new RegExp('^' + TOOK + '$', 'u').test(x)) { took++; out.push(w); }
+      else if (new RegExp('^' + PILL + '$', 'u').test(x)) { pills++; if (/^пол/u.test(x)) many = true; out.push(/^(?:таблеточк|пол)/u.test(x) ? 'таблетку' : x === 'таблеток' ? 'таблетки' : w); }
+      else if (PILL_MANY.test(x)) many = true;
+      else if (PILL_BESIDE.test(x)) out.push(w);
+      else if (!PILL_ONE.test(x)) return null;
+    }
+    return took < 2 && pills === 1 ? {text:out.join(' '), took:took === 1, many} : null;
+  }
+  function plainly(raw, {now, own, place = () => false, today = true}) {
+    const text = String(raw == null ? '' : raw), same = {text, pills:false};
+    if (!/[а-яё]/iu.test(text) || /\?/u.test(text) || asks(text) || NOT_DEED.test(text)) return same;
+    const cut = text.split(PIECES), list = [];
+    for (let i = 0; i < cut.length; i += 2) if (cut[i].trim()) list.push({sep:i ? cut[i - 1] : '', part:cut[i], tail:cut[i + 1] || ''});
+    if (!list.length || list.length > 12) return same;
+    const alone = list.length === 1, q = list.map(x => flat(x.part)), asleep = q.some(x => new RegExp('(?:^| )' + UP_DOWN + E, 'u').test(x) && !TO_BED.test(x));
+    const mine = list.map(x => own(x.part));
+    let took = false, pills = false, dosed = false;
+    const verb = part => (/(?:^|\s)((?:выпил|принял)[аи]?)(?=\s|$)/iu.exec(part) || [])[1] || 'выпил';
+    list.forEach((x, i) => {
+      const part = x.part.trim(), before = took;
+      let m;
+      took = false;
+      if (today && IS_LATE(now) && TO_BED.test(q[i]) && !mine[i]) { if (!asleep) x.to = 'лёг в ' + now; else if (!alone) x.to = ''; return; }
+      const pill = pillOnly(part, now, place);
+      if (pill) {
+        took = dosed = true;
+        x.to = pill.took ? pill.text : before || !alone && list.some((y, n) => n !== i && mine[n]) ? 'выпил ' + pill.text.replace(/^таблетка$/iu, 'таблетку') : null;
+        if (x.to && pill.many) pills = true;
+        return;
+      }
+      if ((m = DRANK_WITH_PILL.exec(part))) { took = dosed = true; const cup = m[2] + ' ' + m[3]; x.to = m[1] + (own(cup) ? cup + ', ' + m[2] : m[2]) + ' таблетку' + m[4]; return; }
+      if ((m = PILL_WITH_DRINK.exec(part)) || (m = WASHED.exec(part))) {
+        const cup = SIP_WITH[low(m[m.length - 1])], dose = pillOnly(m.length > 3 ? m[1] + 'выпил ' + m[2] : m[1], now, place);
+        if (dose) { took = dosed = true; if (dose.many) pills = true; x.to = dose.text + (cup && own('выпил ' + cup) ? ', выпил ' + cup : ''); return; }
+      }
+      if (dosed && (m = WASHED_AFTER.exec(part))) { const cup = SIP_WITH[low(m[1])]; x.to = cup && own('выпил ' + cup) ? 'выпил ' + cup : ''; return; }
+      if ((m = FORGOT.exec(part)) && !OF_NOTES.test(low(m[2]))) {
+        const dose = /^(?:выпить|принять|попить|пить|принимать)$/iu.test(m[2]) && m[3] && pillOnly(m[3], now, place), not = m[1] + didIt(low(m[2])) + (m[3] ? ' ' + m[3] : '');
+        if (dose && !dose.took) x.to = m[1] + 'забыл ' + (/^прин/iu.test(m[2]) ? 'принять ' : 'выпить ') + dose.text;
+        else if (own(not)) x.to = m[1] + 'не ' + not.slice(m[1].length);
+        return;
+      }
+      if ((m = DRINKING.exec(part)) && !HABIT.test(low(m[2]))) {
+        const dose = pillOnly(m[2], now, place), nowSaid = /(?:сейчас|щас)/iu.test(m[1]);
+        if (SIPS.test(low(m[2]))) { x.to = m[1] + 'выпил ' + m[2]; x.fresh = took = true; }
+        else if (dose && !dose.took && (nowSaid || /^таблетк[ау]$/iu.test(dose.text))) { x.to = m[1] + 'выпил ' + dose.text; x.fresh = took = dosed = true; if (dose.many) pills = true; }
+        return;
+      }
+      took = TOOK_IN.test(part);
+      if (alone) return;
+      if ((m = NONE_OF.exec(q[i]))) x.to = LACKS[m[1] || m[2]] + ' нет';
+      else if ((m = THERE_IS.exec(q[i]))) x.to = m[1] || m[2];
+      else if (!mine[i] && GOING.test(q[i]) && list.some((y, n) => n !== i && (mine[n] || y.to))) x.to = '';
+    });
+    // «Пью кофе и не могу уснуть» — жалоба, а не чашка: рядом должны стоять другие дела человека.
+    if (!alone && list.some((x, i) => !x.fresh && x.to == null && !mine[i])) for (const x of list) if (x.fresh) x.to = null;
+    if (!list.some(x => x.to != null && x.to !== x.part.trim())) return same;
+    const left = list.filter(x => x.to !== '');
+    if (!left.length) return same;
+    return {text:left.map((x, i) => (i ? x.sep || ', ' : '') + (x.to ?? x.part)).join('') + (left.at(-1) === list.at(-1) ? list.at(-1).tail : ''), pills:pills && list.some(x => x.to)};
+  }
+
   /* ═════ Не сегодняшнее и не своё ═════
      «Планирую работать 8 часов», «в прошлом году работал по 12», «каждый день работаю 8 часов» прибавлялись к сегодняшнему счётчику,
      «раньше тревога была 5» и «у мамы тревога 5» спрашивали сегодняшнюю оценку (проверка карты ситуаций, 23.12.2026).
@@ -1142,7 +1244,7 @@
     practice:'Готовых практик у меня нет. В «Осознанности» можно завести свою и поставить её в расписание. Сделаешь, скажи: «запиши практику: дыхание 5 минут».', open:'Открыть «Осознанность»',
     steps:'Шагов в Day нет: с телефона они сюда не приходят.',
     weight:'Вес из чата пока не пишу. Добавь его в «Замерах тела».', body:'Открыть замеры тела',
-    minutes:'Минуты тег «%s» не хранит, отметил только сам факт.',
+    minutes:'Минуты тег «%s» не хранит, отметил только сам факт.', tablets:'Сколько таблеток, тег не хранит.',
     later:'«%s» скажи ещё раз после ответа.',
     simpler:'Скажи, что объяснить проще: повтори вопрос другими словами.', short:'Коротко: ',
     low:'Записать это в дневник? Ещё могу рассказать, что помогает при плохом настроении.', lowYes:'В дневник', lowTip:'Что помогает', lowNo:'Не надо',
@@ -1157,6 +1259,7 @@
     ownNone:'Не нашёл «%s» среди твоих шкал, тегов и счётчиков.', cook:'Еда, продукты и рецепты в Meal.', train:'Тренировки и упражнения в Sport.', howDel:'Назови отметку, например «удали отметку %s», или скажи «удали последнюю запись».', howFix:'Скажи, что поменять, например «%s не %a, а %b».',
     tracker:'Данные из %s.', byHand:'Записано с твоих слов.', has:'%n Твои слова записать в заметку дня?', toNote:'В заметку дня', keepNight:'Хорошо, оставил как есть.',
     bed:'Отбой %b. Скажи, во сколько был подъём, и запишу сон.', rise:'Подъём %r. Какая оценка у шкалы «%s»? Время поставлю вместе с ней.',
+    goodNight:'Спокойной ночи!', bedNow:' Утром скажи, например, «лёг в %b, встал в 8», и запишу сон.',
     noLast:'Записей пока нет.', noLastNight:'Прошлым вечером и ночью записей нет.', last:'Последняя запись: %d, %t, %e.',
     sportOff:'Расписание приходит из Happy Sport, а связи с ним сейчас нет. Проверь её в настройках.', sportNone:'В плане на ближайшие две недели тренировок нет. План ведёт Sport.',
     next:'Следующая тренировка: %p.', week:'На %w запланировано %n:', weekNone:'На %w тренировок в плане нет.', plans:'%d в плане:', wasOn:'Отметки за %d', plansNone:'%d в плане ничего нет. Day видит расписание тренировок и практик, других планов у него нет.',
@@ -1253,8 +1356,10 @@
       // a.on — прошлый день, названный в фразе: подъём того дня, а отбой — ночь после него. a.page — чат открыт со страницы прошлого дня.
       if (a.on && a.on !== isoAdd(today, -1)) return false;
       // Подъём позже, чем сейчас («встал в восемь», а на часах час ночи), — это прошлое утро.
-      const date = a.page || (a.on ? (a.bed ? today : a.on) : null) || (a.day === 'yesterday' || (a.rise && a.rise > nowHM() && !(a.fix && nowHM() >= '05:00')) || (!a.rise && a.bed < (nowHM() < '05:00' ? '19:00' : '12:00') && a.bed > nowHM()) ? isoAdd(today, -1) : today);
-      let said = memo.night && memo.night.date === date ? memo.night : {};
+      // «Лёг в 23:30», «ложусь спать» вечером — уже следующая ночь, она стоит за завтрашним числом: утром «встал в 8» найдёт этот отбой (28.12.2026).
+      const eve = a.bed && !a.rise && !a.on && !a.page && a.day !== 'yesterday' && a.bed >= '19:00' && a.bed <= nowHM();
+      const date = a.page || (eve ? isoAdd(today, 1) : null) || (a.on ? (a.bed ? today : a.on) : null) || (a.day === 'yesterday' || (a.rise && a.rise > nowHM() && !(a.fix && nowHM() >= '05:00')) || (!a.rise && a.bed < (nowHM() < '05:00' ? '19:00' : '12:00') && a.bed > nowHM()) ? isoAdd(today, -1) : today);
+      let said = memo.night && (memo.night.date === date || memo.night.eve === date) ? memo.night : {};   // «лёг в 23:30» — «встал в 8» в тот же вечер: речь о прошлой ночи
       // Утром «встал в семь», а вечером «лёг в одиннадцать» — это уже следующая ночь.
       if (a.bed && !a.rise && !said.bed && a.bed >= '19:00' && a.bed <= nowHM()) said = {};
       // «Проснулся в четыре» после «встал в восемь» — ночью или после дневного сна: записанный подъём им не заменяем. Поправка — «нет, встал в девять», близкий час или более позднее утро («проснулся в четыре» — «встал в восемь»).
@@ -1282,7 +1387,7 @@
       if (both?.nap) { delete memo.night; return RUN.nap({from:both.bed, to:both.rise, rest:a.rest, day:date !== today && !a.page}, api); }
       if (both) ({bed, rise} = both);
       if (!bed && c && !tracked && c.b) bed = c.b;   // «встал в восемь», а ночь со слов уже записана: отбой в ней прежний
-      memo.night = {date, bed, rise, hours:bed && rise ? {bed:{t:bed, sure:true}, rise:{t:rise, sure:true}} : hours};
+      memo.night = {date, bed, rise, hours:bed && rise ? {bed:{t:bed, sure:true}, rise:{t:rise, sure:true}} : hours, ...(eve ? {eve:today} : {})};
       if (tracked) {
         if (!a.rise || !globalThis.DayNight) { known(); return; }
         // Подъём назван, а ночь уже есть в трекере: ставим сразу, отбой остаётся по трекеру. Не вышло — бот уже попросил другое время.
@@ -1293,6 +1398,13 @@
       if (bed && rise) {
         // Прошлая ночь тоже сразу: дата стоит в ответе, рядом «Отменить» (Астамур, 24.12.2026).
         if (saveNight(api, date, lasting(bed, rise) || 1440, bed, rise)) { if (a.fix) restOf(api, a, raw, null); else afterSleep(api, date, ctx, a, raw); }
+        return;
+      }
+      // «Ложусь спать»: сначала остальное из фразы, потом «Спокойной ночи!». Кому сон приносит трекер, тому слова о нём не нужны.
+      if (a.bed === nowHM() && (eve || a.bed < '05:00')) {
+        const worn = [today, isoAdd(today, -1)].some(d => { const n = night(d); return n && !byHand(n); });
+        restOf(api, {...a, rest:(a.rest || '').split(', ').filter(x => !/^(?:(?:ну|вот|ладно|всем|и|все) )*(?:все|ладно|хорошо|пока|до завтра|(?:спокойной|доброй) ночи)$/u.test(flat(x))).join(', ')}, raw, null);
+        setTimeout(() => api.bubble(SAY.goodNight + (worn ? '' : fill(SAY.bedNow, {b:bed}))), 0);
         return;
       }
       if (a.bed) { api.bubble(fill(SAY.bed, {b:(a.about ? 'около ' : '') + bed})); Object.assign(memo.night, {asked:api.phrase(), turn:api.turn()}); restOf(api, a, raw, null); return; }
@@ -1687,6 +1799,6 @@
     return !!f && (done === 'later' ? done : done !== false);
   }
 
-  root.DayLive = {lastNight, riseSaid, unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, ago, FIRST, aside, other, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, openDay, run, SAY};
+  root.DayLive = {lastNight, riseSaid, unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, ago, FIRST, plainly, aside, other, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, openDay, run, SAY};
   if (typeof module !== 'undefined') module.exports = root.DayLive;
 })(globalThis);

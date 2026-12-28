@@ -25,6 +25,10 @@ test('записано не то: «ой, это был чай»', () => assert.
 test('слова вокруг отметки: «опять», «думаю», «с собакой»', () => assert.deepEqual(wrong(D.around, x => L.around(x.said)), []));
 test('«обычно 2, сегодня 4» — сегодня 4', () => assert.deepEqual(wrong(D.nowIs, x => L.nowIs(x.said)), []));
 test('число рядом с названием шкалы не теряется', () => assert.deepEqual(wrong(D.numbered, x => L.numbered(x.said, x.names)), []));
+// Свои отметки человека в этих фразах: кофе, прогулка и тревожность.
+const OWN = /(?:выпил|пью|допиваю|не пил) (?:второй )?кофе|(?:по)?гулял|тревог/u;
+test('дело другими словами: «пью кофе», «выпил две таблетки», «ложусь спать»', () => assert.deepEqual(
+  wrong(D.plainly.map(x => ({...x, expect:{text:x.expect, pills:!!x.pills}})), x => L.plainly(x.said, {now:x.now || '14:00', own:part => OWN.test(part.toLowerCase())})), []));
 test('своё после чужого и сделанное после плана', () => assert.deepEqual(wrong(D.afterAway, x => L.afterAway(x.said, x.was)), []));
 test('«в семь» на вопрос о подъёме', () => assert.deepEqual(wrong(D.riseSaid, x => L.riseSaid(x.said, x.last)), []));
 // Все часы суток парами: голые («семь»), точные («14», «07:00») и со словом («2 часа дня»). Бот вправе промолчать, но названный час не меняет, ночь длиннее
