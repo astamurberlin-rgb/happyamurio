@@ -66,6 +66,9 @@ with sync_playwright() as p:
     check("свайп влево — время, а не выбор", not picking())
     hold()
     check("подержал сообщение — выбор, строка ввода спрятана", picking() and not typing())
+    check("«Готово» и «Очистить переписку» — не под перепиской, чёрточки под ними нет", page.evaluate(
+        """()=>{const q=s=>document.querySelector(s),h=q('#sport-chat .hcsHead').getBoundingClientRect(),g=q('#sport-chat>.grip');return h.height>0
+          &&q('#sport-chat .sc-thread').getBoundingClientRect().top>=h.bottom-1&&(getComputedStyle(g).visibility==='hidden'||getComputedStyle(g).display==='none')}"""))
     tap(-1)
     check("снял последнюю галочку — чат обычный", not picking() and typing() and end())
     hold()
@@ -78,6 +81,7 @@ with sync_playwright() as p:
     drag(300, -150)
     check("свайп влево выбор не закрывает", picking())
     page.click("[data-hcs=done]")
+    page.wait_for_timeout(200)
     check("«Готово» — чат обычный", not picking() and typing() and end())
     hold()
     page.click("[data-hcs=all]")
@@ -85,6 +89,25 @@ with sync_playwright() as p:
     page.wait_for_timeout(200)
     check("«Снять выбор» — чат обычный", not picking() and typing())
     check("переписка цела", texts() == before)
+
+    # Вопрос без знака вопроса: есть справка — отвечает она; названа болезнь — к врачу; рассказ о дне по-прежнему отсылаем в Day (24.12.2026)
+    def ask(text):
+        page.fill(".sc-compose textarea", text)
+        page.click(".sc-compose [type=submit]")
+        page.wait_for_timeout(600)
+        return texts()[-1]
+
+    check("«норма сна для взрослого» — справка", "7 часов" in ask("норма сна для взрослого"))
+    check("«при диабете» — к врачу, а не норма для здоровых", "к врачу" in ask("можно ли тренироваться каждый день при диабете"))
+    check("«настроение отличное» — это в Day", "Amurio Day" in ask("настроение отличное"))
+    # Вопрос записан в базе слово в слово — сначала её ответ; о давлении справка есть, а решает врач; подход из той же фразы не теряется (24.12.2026)
+    check("«чем лечить кашель» — справка", "NHS" in ask("чем лечить кашель"))
+    check("«при высоком давлении можно приседать?» — справка, решает врач", "решает врач" in ask("при высоком давлении можно приседать?"))
+    # Рассказ, записанный в базе, — тоже ей: команды ловили в нём бег и час отдыха; головокружение — «остановись и отдохни» (24.12.2026)
+    check("«болит голень после бега» — справка, а не «Бег: уже сделал?»", "перегрузк" in ask("болит голень после бега") and "уже сделал" not in texts()[-1])
+    check("«каждый час делать паузу это правильно» — справка, а не час отдыха", "ерерыв" in ask("каждый час делать паузу это правильно") and "Записано" not in texts()[-1])
+    check("«кружится голова после еды» — «Остановись и отдохни»", "Остановись" in ask("кружится голова после еды"))
+    check("подход записан, справка следом", "решает врач" in ask("жим 80 на 8, давление 150, можно ещё подход?") and any("80 кг × 8" in t for t in texts()[-3:]))
     ctx.close()
     b.close()
 

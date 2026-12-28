@@ -598,7 +598,7 @@ input.dp-nmi:focus{outline:none}   /* 01.12.2026, правило «Назван�
 #dayPeriods.dp-now .dp-row,#dayPeriods.dp-now .dp-trk,#dayPeriods.dp-now .dp-row::before,#dayPeriods.dp-now .dp-shd,#dayPeriods.dp-now .dp-pk{transition:none!important}
 /* новая строка появляется, удалённая тает */
 #dayPeriods .dp-row.dp-born{animation:dpBorn .34s ease-out}
-@keyframes dpBorn{from{opacity:0;transform:translateY(8px)}}
+@keyframes dpBorn{from{opacity:.02;transform:translateY(8px)}}   /* не 0: из невидимой строки общий модуль клавиатуры забирает курсор, а он уже стоит в названии */
 #dayPeriods .dp-row.dp-leave{overflow:hidden;opacity:0;margin-top:0!important;margin-bottom:0!important;transition:opacity .22s ease-out,margin .3s ease-out}
 @media (prefers-reduced-motion:reduce){#dayPeriods .dp-row,#dayPeriods .dp-row::before,#dayPeriods .dp-shd,#dayPeriods .dp-pk,#dayPeriods .dp-trk,.dp-body>#dayPeriod,.dp-body>.dp-still{transition:none!important;animation:none!important}}
 /* v62.8 (Астамур 01.12.2026, набросок «до полуночи / после полуночи»): у последнего раздела на 24:00 стоит упор — ручка конца в него

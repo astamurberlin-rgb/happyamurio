@@ -1306,6 +1306,156 @@
    "phrase": "гантели по 16 на 12",
    "state": "active",
    "expect": null
+  },
+  {
+   "n": "К-147",
+   "phrase": "перерыв, минуты три",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 180
+   }
+  },
+  {
+   "n": "К-148",
+   "phrase": "сделай перерыв подольше, минуты три",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 180
+   }
+  },
+  {
+   "n": "К-149",
+   "phrase": "отдых минут пять",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 300
+   }
+  },
+  {
+   "n": "К-150",
+   "phrase": "отдохну минуты на две",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 120
+   }
+  },
+  {
+   "n": "К-151",
+   "phrase": "отдых секунд сорок",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 40
+   }
+  },
+  {
+   "n": "К-152",
+   "phrase": "отдых минуты полторы",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 90
+   }
+  },
+  {
+   "n": "К-153",
+   "phrase": "минуты три отдыха",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 180
+   }
+  },
+  {
+   "n": "К-154",
+   "phrase": "отдых минуту двадцать",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 80
+   }
+  },
+  {
+   "n": "К-155",
+   "phrase": "отдых минута тридцать",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 90
+   }
+  },
+  {
+   "n": "К-156",
+   "phrase": "отдых 2 минуты 15",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 135
+   }
+  },
+  {
+   "n": "К-157",
+   "phrase": "жим 80 на 8, отдых минуты три",
+   "state": "active",
+   "expect": {
+    "kind": "record",
+    "next": {
+     "kind": "rest",
+     "seconds": 180
+    }
+   }
+  },
+  {
+   "n": "К-158",
+   "phrase": "засеки минут пять",
+   "state": "active",
+   "expect": {
+    "kind": "timer",
+    "mode": "countdown",
+    "seconds": 300
+   }
+  },
+  {
+   "n": "К-159",
+   "phrase": "таймер минуты на две",
+   "state": "active",
+   "expect": {
+    "kind": "timer",
+    "mode": "countdown",
+    "seconds": 120
+   }
+  },
+  {
+   "n": "К-160",
+   "phrase": "тренировка шла минут сорок",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "duration",
+    "minutes": 40
+   }
+  },
+  {
+   "n": "К-161",
+   "phrase": "добавь минуты две отдыха",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restShift",
+    "seconds": 120
+   }
+  },
+  {
+   "n": "К-162",
+   "phrase": "прибавь секунд тридцать к перерыву",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restShift",
+    "seconds": 30
+   }
   }
  ]
 }

@@ -1,0 +1,981 @@
+{
+ "about": "Day-бот · «где это в приложении» (Астамур, 23.12.2026: «когда человеку нужно объяснить, где что лежит, приложение могло бы перейти на ту страницу, а чат продолжал работать»). expect.place — место на карте day-bot/more-where.js; null — фраза не для этого модуля, на неё уже есть свой ответ. Claude · 23.12.2026",
+ "cases": [
+  {
+   "n": "GDE-001",
+   "phrase": "где настроить новый раздел?",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-002",
+   "phrase": "как добавить раздел",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-003",
+   "phrase": "как создать новый раздел?",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-004",
+   "phrase": "где добавить раздел дня",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-005",
+   "phrase": "хочу новый раздел",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-006",
+   "phrase": "можешь добавить раздел?",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-007",
+   "phrase": "а где мне найти в настройках, как мне настроить новый раздел",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-008",
+   "phrase": "как завести свой раздел",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-009",
+   "phrase": "где создать ещё один период",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-010",
+   "phrase": "мне нужен новый раздел",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-011",
+   "phrase": "как добавить раздел Учёба",
+   "expect": {
+    "kind": "where",
+    "place": "new"
+   }
+  },
+  {
+   "n": "GDE-012",
+   "phrase": "где время раздела",
+   "expect": {
+    "kind": "where",
+    "place": "time"
+   }
+  },
+  {
+   "n": "GDE-013",
+   "phrase": "где настраивается время разделов",
+   "expect": {
+    "kind": "where",
+    "place": "time"
+   }
+  },
+  {
+   "n": "GDE-014",
+   "phrase": "как сдвинуть границы раздела",
+   "expect": {
+    "kind": "where",
+    "place": "time"
+   }
+  },
+  {
+   "n": "GDE-015",
+   "phrase": "где переименовать раздел",
+   "expect": {
+    "kind": "where",
+    "place": "name"
+   }
+  },
+  {
+   "n": "GDE-016",
+   "phrase": "как переименовать раздел?",
+   "expect": {
+    "kind": "where",
+    "place": "name"
+   }
+  },
+  {
+   "n": "GDE-017",
+   "phrase": "как поменять иконку раздела",
+   "expect": {
+    "kind": "where",
+    "place": "name"
+   }
+  },
+  {
+   "n": "GDE-018",
+   "phrase": "как изменить название раздела",
+   "expect": {
+    "kind": "where",
+    "place": "name"
+   }
+  },
+  {
+   "n": "GDE-019",
+   "phrase": "где сменить подпись раздела",
+   "expect": {
+    "kind": "where",
+    "place": "name"
+   }
+  },
+  {
+   "n": "GDE-020",
+   "phrase": "как удалить раздел",
+   "expect": {
+    "kind": "where",
+    "place": "delete"
+   }
+  },
+  {
+   "n": "GDE-021",
+   "phrase": "как убрать раздел с главного экрана",
+   "expect": {
+    "kind": "where",
+    "place": "delete"
+   }
+  },
+  {
+   "n": "GDE-022",
+   "phrase": "где удалить период",
+   "expect": {
+    "kind": "where",
+    "place": "delete"
+   }
+  },
+  {
+   "n": "GDE-023",
+   "phrase": "как поменять порядок разделов",
+   "expect": {
+    "kind": "where",
+    "place": "order"
+   }
+  },
+  {
+   "n": "GDE-024",
+   "phrase": "как переставить разделы",
+   "expect": {
+    "kind": "where",
+    "place": "order"
+   }
+  },
+  {
+   "n": "GDE-025",
+   "phrase": "как поменять разделы местами",
+   "expect": {
+    "kind": "where",
+    "place": "order"
+   }
+  },
+  {
+   "n": "GDE-026",
+   "phrase": "где мои наблюдения",
+   "expect": {
+    "kind": "where",
+    "place": "obs"
+   }
+  },
+  {
+   "n": "GDE-027",
+   "phrase": "как начать наблюдение",
+   "expect": {
+    "kind": "where",
+    "place": "obs"
+   }
+  },
+  {
+   "n": "GDE-028",
+   "phrase": "где посмотреть наблюдения",
+   "expect": {
+    "kind": "where",
+    "place": "obs"
+   }
+  },
+  {
+   "n": "GDE-029",
+   "phrase": "открой наблюдения",
+   "expect": {
+    "kind": "where",
+    "place": "obs"
+   }
+  },
+  {
+   "n": "GDE-030",
+   "phrase": "где настроить разделы?",
+   "expect": {
+    "kind": "where",
+    "place": "sections"
+   }
+  },
+  {
+   "n": "GDE-031",
+   "phrase": "где разделы дня",
+   "expect": {
+    "kind": "where",
+    "place": "sections"
+   }
+  },
+  {
+   "n": "GDE-032",
+   "phrase": "как открыть разделы",
+   "expect": {
+    "kind": "where",
+    "place": "sections"
+   }
+  },
+  {
+   "n": "GDE-033",
+   "phrase": "не могу найти разделы",
+   "expect": {
+    "kind": "where",
+    "place": "sections"
+   }
+  },
+  {
+   "n": "GDE-034",
+   "phrase": "открой разделы",
+   "expect": {
+    "kind": "where",
+    "place": "sections"
+   }
+  },
+  {
+   "n": "GDE-035",
+   "phrase": "где поменять тему?",
+   "expect": {
+    "kind": "where",
+    "place": "look"
+   }
+  },
+  {
+   "n": "GDE-036",
+   "phrase": "как сменить тему",
+   "expect": {
+    "kind": "where",
+    "place": "look"
+   }
+  },
+  {
+   "n": "GDE-037",
+   "phrase": "как поменять тему приложения",
+   "expect": {
+    "kind": "where",
+    "place": "look"
+   }
+  },
+  {
+   "n": "GDE-038",
+   "phrase": "где поменять цвет",
+   "expect": {
+    "kind": "where",
+    "place": "look"
+   }
+  },
+  {
+   "n": "GDE-039",
+   "phrase": "как поменять фон",
+   "expect": {
+    "kind": "where",
+    "place": "look"
+   }
+  },
+  {
+   "n": "GDE-040",
+   "phrase": "можно ли поменять оформление",
+   "expect": {
+    "kind": "where",
+    "place": "look"
+   }
+  },
+  {
+   "n": "GDE-041",
+   "phrase": "хочу сменить тему",
+   "expect": {
+    "kind": "where",
+    "place": "look"
+   }
+  },
+  {
+   "n": "GDE-042",
+   "phrase": "где профиль",
+   "expect": {
+    "kind": "where",
+    "place": "profile"
+   }
+  },
+  {
+   "n": "GDE-043",
+   "phrase": "где поменять имя",
+   "expect": {
+    "kind": "where",
+    "place": "profile"
+   }
+  },
+  {
+   "n": "GDE-044",
+   "phrase": "как поменять имя",
+   "expect": {
+    "kind": "where",
+    "place": "profile"
+   }
+  },
+  {
+   "n": "GDE-045",
+   "phrase": "где сменить фото",
+   "expect": {
+    "kind": "where",
+    "place": "profile"
+   }
+  },
+  {
+   "n": "GDE-046",
+   "phrase": "открой профиль",
+   "expect": {
+    "kind": "where",
+    "place": "profile"
+   }
+  },
+  {
+   "n": "GDE-047",
+   "phrase": "где сменить язык",
+   "expect": {
+    "kind": "where",
+    "place": "language"
+   }
+  },
+  {
+   "n": "GDE-048",
+   "phrase": "как поменять язык",
+   "expect": {
+    "kind": "where",
+    "place": "language"
+   }
+  },
+  {
+   "n": "GDE-049",
+   "phrase": "как включить английский язык",
+   "expect": {
+    "kind": "where",
+    "place": "language"
+   }
+  },
+  {
+   "n": "GDE-050",
+   "phrase": "где язык приложения",
+   "expect": {
+    "kind": "where",
+    "place": "language"
+   }
+  },
+  {
+   "n": "GDE-051",
+   "phrase": "где скачать данные",
+   "expect": {
+    "kind": "where",
+    "place": "export"
+   }
+  },
+  {
+   "n": "GDE-052",
+   "phrase": "как выгрузить данные",
+   "expect": {
+    "kind": "where",
+    "place": "export"
+   }
+  },
+  {
+   "n": "GDE-053",
+   "phrase": "как экспортировать записи",
+   "expect": {
+    "kind": "where",
+    "place": "export"
+   }
+  },
+  {
+   "n": "GDE-054",
+   "phrase": "можно ли скачать все мои записи",
+   "expect": {
+    "kind": "where",
+    "place": "export"
+   }
+  },
+  {
+   "n": "GDE-055",
+   "phrase": "как подключить Meal",
+   "expect": {
+    "kind": "where",
+    "place": "apps"
+   }
+  },
+  {
+   "n": "GDE-056",
+   "phrase": "где связать со Sport",
+   "expect": {
+    "kind": "where",
+    "place": "apps"
+   }
+  },
+  {
+   "n": "GDE-057",
+   "phrase": "как выключить связь с Meal",
+   "expect": {
+    "kind": "where",
+    "place": "apps"
+   }
+  },
+  {
+   "n": "GDE-058",
+   "phrase": "где связка со Спортом",
+   "expect": {
+    "kind": "where",
+    "place": "apps"
+   }
+  },
+  {
+   "n": "GDE-059",
+   "phrase": "где правила бота",
+   "expect": {
+    "kind": "where",
+    "place": "rules"
+   }
+  },
+  {
+   "n": "GDE-060",
+   "phrase": "открой правила бота",
+   "expect": {
+    "kind": "where",
+    "place": "rules"
+   }
+  },
+  {
+   "n": "GDE-061",
+   "phrase": "где настроить самочувствие",
+   "expect": {
+    "kind": "where",
+    "place": "now"
+   }
+  },
+  {
+   "n": "GDE-062",
+   "phrase": "как убрать осознанность с главного экрана",
+   "expect": {
+    "kind": "where",
+    "place": "now"
+   }
+  },
+  {
+   "n": "GDE-063",
+   "phrase": "где настроить дневник",
+   "expect": {
+    "kind": "where",
+    "place": "now"
+   }
+  },
+  {
+   "n": "GDE-064",
+   "phrase": "как отключить осознанность",
+   "expect": {
+    "kind": "where",
+    "place": "now"
+   }
+  },
+  {
+   "n": "GDE-065",
+   "phrase": "где посмотреть вчера",
+   "expect": {
+    "kind": "where",
+    "place": "journal"
+   }
+  },
+  {
+   "n": "GDE-066",
+   "phrase": "где журнал",
+   "expect": {
+    "kind": "where",
+    "place": "journal"
+   }
+  },
+  {
+   "n": "GDE-067",
+   "phrase": "где история отметок",
+   "expect": {
+    "kind": "where",
+    "place": "journal"
+   }
+  },
+  {
+   "n": "GDE-068",
+   "phrase": "где посмотреть прошлые дни",
+   "expect": {
+    "kind": "where",
+    "place": "journal"
+   }
+  },
+  {
+   "n": "GDE-069",
+   "phrase": "как посмотреть календарь",
+   "expect": {
+    "kind": "where",
+    "place": "journal"
+   }
+  },
+  {
+   "n": "GDE-070",
+   "phrase": "открой журнал",
+   "expect": {
+    "kind": "where",
+    "place": "journal"
+   }
+  },
+  {
+   "n": "GDE-071",
+   "phrase": "где вчерашний день",
+   "expect": {
+    "kind": "where",
+    "place": "journal"
+   }
+  },
+  {
+   "n": "GDE-072",
+   "phrase": "не могу найти прошлые записи",
+   "expect": {
+    "kind": "where",
+    "place": "journal"
+   }
+  },
+  {
+   "n": "GDE-073",
+   "phrase": "где связи",
+   "expect": {
+    "kind": "where",
+    "place": "links"
+   }
+  },
+  {
+   "n": "GDE-074",
+   "phrase": "где посмотреть статистику",
+   "expect": {
+    "kind": "where",
+    "place": "links"
+   }
+  },
+  {
+   "n": "GDE-075",
+   "phrase": "что на что влияет где смотреть",
+   "expect": {
+    "kind": "where",
+    "place": "links"
+   }
+  },
+  {
+   "n": "GDE-076",
+   "phrase": "как открыть связи",
+   "expect": {
+    "kind": "where",
+    "place": "links"
+   }
+  },
+  {
+   "n": "GDE-077",
+   "phrase": "где счётчики",
+   "expect": {
+    "kind": "where",
+    "place": "counters"
+   }
+  },
+  {
+   "n": "GDE-078",
+   "phrase": "открой счётчики",
+   "expect": {
+    "kind": "where",
+    "place": "counters"
+   }
+  },
+  {
+   "n": "GDE-079",
+   "phrase": "где настроить счётчики",
+   "expect": {
+    "kind": "where",
+    "place": "counters"
+   }
+  },
+  {
+   "n": "GDE-080",
+   "phrase": "как удалить счётчик",
+   "expect": {
+    "kind": "where",
+    "place": "counters"
+   }
+  },
+  {
+   "n": "GDE-081",
+   "phrase": "как добавить счётчик",
+   "expect": {
+    "kind": "where",
+    "place": "counterNew"
+   }
+  },
+  {
+   "n": "GDE-082",
+   "phrase": "где завести новый счётчик",
+   "expect": {
+    "kind": "where",
+    "place": "counterNew"
+   }
+  },
+  {
+   "n": "GDE-083",
+   "phrase": "как создать счётчик",
+   "expect": {
+    "kind": "where",
+    "place": "counterNew"
+   }
+  },
+  {
+   "n": "GDE-084",
+   "phrase": "поменяй время утра до 10",
+   "expect": null,
+   "note": "принятый ответ о времени разделов"
+  },
+  {
+   "n": "GDE-085",
+   "phrase": "где настройки",
+   "expect": null,
+   "note": "принятый ответ о настройках"
+  },
+  {
+   "n": "GDE-086",
+   "phrase": "открой настройки",
+   "expect": null,
+   "note": "принятый ответ о настройках"
+  },
+  {
+   "n": "GDE-087",
+   "phrase": "покажи настройки приложения",
+   "expect": null,
+   "note": "принятый ответ о настройках"
+  },
+  {
+   "n": "GDE-088",
+   "phrase": "какая у меня цель",
+   "expect": null,
+   "note": "цели — принятый ответ"
+  },
+  {
+   "n": "GDE-089",
+   "phrase": "где мои цели",
+   "expect": null,
+   "note": "цели — принятый ответ"
+  },
+  {
+   "n": "GDE-090",
+   "phrase": "как включить тёмную тему",
+   "expect": null,
+   "note": "принятый ответ о теме"
+  },
+  {
+   "n": "GDE-091",
+   "phrase": "Где тут можно отметить лекарство?",
+   "expect": null,
+   "note": "вопрос о своём теге"
+  },
+  {
+   "n": "GDE-092",
+   "phrase": "где тег тренировка",
+   "expect": null,
+   "note": "вопрос о своём теге"
+  },
+  {
+   "n": "GDE-093",
+   "phrase": "как отметить психиатра",
+   "expect": null,
+   "note": "вопрос о своём теге"
+  },
+  {
+   "n": "GDE-094",
+   "phrase": "добавь раздел Полдник",
+   "expect": null,
+   "note": "делает бот сам"
+  },
+  {
+   "n": "GDE-095",
+   "phrase": "создай новый раздел",
+   "expect": null,
+   "note": "делает бот сам"
+  },
+  {
+   "n": "GDE-096",
+   "phrase": "переименуй раздел утро в подъём",
+   "expect": null,
+   "note": "делает бот сам"
+  },
+  {
+   "n": "GDE-097",
+   "phrase": "удали раздел дорога",
+   "expect": null,
+   "note": "делает бот сам"
+  },
+  {
+   "n": "GDE-098",
+   "phrase": "поменяй порядок разделов",
+   "expect": null,
+   "note": "делает бот сам"
+  },
+  {
+   "n": "GDE-099",
+   "phrase": "покажи связи",
+   "expect": null,
+   "note": "вопрос о «Связях»"
+  },
+  {
+   "n": "GDE-100",
+   "phrase": "покажи статистику по связям",
+   "expect": null,
+   "note": "вопрос о «Связях»"
+  },
+  {
+   "n": "GDE-101",
+   "phrase": "как читать «Связи»",
+   "expect": null,
+   "note": "вопрос о «Связях»"
+  },
+  {
+   "n": "GDE-102",
+   "phrase": "где посмотреть связь кофе и сна",
+   "expect": null,
+   "note": "вопрос о «Связях»"
+  },
+  {
+   "n": "GDE-103",
+   "phrase": "как тренировка влияет на энергию",
+   "expect": null,
+   "note": "вопрос о «Связях»"
+  },
+  {
+   "n": "GDE-104",
+   "phrase": "что влияет на моё настроение",
+   "expect": null,
+   "note": "вопрос о «Связях»"
+  },
+  {
+   "n": "GDE-105",
+   "phrase": "заведи период наблюдения",
+   "expect": null,
+   "note": "наблюдение словами"
+  },
+  {
+   "n": "GDE-106",
+   "phrase": "покажи журнал за вчера",
+   "expect": null,
+   "note": "это не вопрос о месте"
+  },
+  {
+   "n": "GDE-107",
+   "phrase": "журнал картинкой",
+   "expect": null,
+   "note": "картинка журнала"
+  },
+  {
+   "n": "GDE-108",
+   "phrase": "заведи счётчик сигарет",
+   "expect": null,
+   "note": "счётчик словами"
+  },
+  {
+   "n": "GDE-109",
+   "phrase": "создай счётчик",
+   "expect": null,
+   "note": "счётчик словами"
+  },
+  {
+   "n": "GDE-110",
+   "phrase": "хочу считать шот кофе",
+   "expect": null,
+   "note": "счётчик словами"
+  },
+  {
+   "n": "GDE-111",
+   "phrase": "чем тег отличается от счётчика",
+   "expect": null,
+   "note": "знакомство с ботом"
+  },
+  {
+   "n": "GDE-112",
+   "phrase": "как удалить шкалу",
+   "expect": null,
+   "note": "шкалы — свой ответ"
+  },
+  {
+   "n": "GDE-113",
+   "phrase": "хочу удалить шкалу сонливость",
+   "expect": null,
+   "note": "шкалы — свой ответ"
+  },
+  {
+   "n": "GDE-114",
+   "phrase": "хочу сделать запись в дневнике",
+   "expect": null,
+   "note": "запись дневника"
+  },
+  {
+   "n": "GDE-115",
+   "phrase": "Хочу записать в дневник",
+   "expect": null,
+   "note": "запись дневника"
+  },
+  {
+   "n": "GDE-116",
+   "phrase": "Помоги настроить тревожность, энергию и подъём.",
+   "expect": null,
+   "note": "шкалы — свой ответ"
+  },
+  {
+   "n": "GDE-117",
+   "phrase": "как я спал вчера",
+   "expect": null,
+   "note": "вопрос о записях"
+  },
+  {
+   "n": "GDE-118",
+   "phrase": "как прошёл день",
+   "expect": null,
+   "note": "вопрос о записях"
+  },
+  {
+   "n": "GDE-119",
+   "phrase": "покажи день",
+   "expect": null,
+   "note": "вопрос о записях"
+  },
+  {
+   "n": "GDE-120",
+   "phrase": "покажи настроение",
+   "expect": null,
+   "note": "вопрос о записях"
+  },
+  {
+   "n": "GDE-121",
+   "phrase": "как энергия вчера",
+   "expect": null,
+   "note": "вопрос о записях"
+  },
+  {
+   "n": "GDE-122",
+   "phrase": "как прошло утро",
+   "expect": null,
+   "note": "вопрос о записях"
+  },
+  {
+   "n": "GDE-123",
+   "phrase": "как меня зовут",
+   "expect": null,
+   "note": "не о месте"
+  },
+  {
+   "n": "GDE-124",
+   "phrase": "где я живу",
+   "expect": null,
+   "note": "не о месте"
+  },
+  {
+   "n": "GDE-125",
+   "phrase": "хочу в отпуск",
+   "expect": null,
+   "note": "не о месте"
+  },
+  {
+   "n": "GDE-126",
+   "phrase": "тема для разговора с врачом",
+   "expect": null,
+   "note": "не о месте"
+  },
+  {
+   "n": "GDE-127",
+   "phrase": "поменялась тема, говорили о работе",
+   "expect": null,
+   "note": "не о месте"
+  },
+  {
+   "n": "GDE-128",
+   "phrase": "новый раздел моей жизни начался",
+   "expect": null,
+   "note": "не о месте"
+  },
+  {
+   "n": "GDE-129",
+   "phrase": "как мне лучше спать?",
+   "expect": null,
+   "note": "общая справка"
+  },
+  {
+   "n": "GDE-130",
+   "phrase": "как взбодриться утром?",
+   "expect": null,
+   "note": "общая справка"
+  },
+  {
+   "n": "GDE-131",
+   "phrase": "помоги, что делать",
+   "expect": null,
+   "note": "просьба о помощи"
+  },
+  {
+   "n": "GDE-132",
+   "phrase": "помогите мне",
+   "expect": null,
+   "note": "просьба о помощи"
+  },
+  {
+   "n": "GDE-133",
+   "phrase": "хочу исчезнуть",
+   "expect": null,
+   "note": "помощь"
+  },
+  {
+   "n": "GDE-134",
+   "phrase": "запиши в дневник: где мои ключи",
+   "expect": null,
+   "note": "запись дневника"
+  },
+  {
+   "n": "GDE-135",
+   "phrase": "где-то потерял профиль роллера",
+   "expect": null,
+   "note": "запись дневника"
+  }
+ ]
+}
