@@ -5222,12 +5222,13 @@ var MealBot=(function(){
     return removeItem(S,hitI);
   }
   function dayOf(it){ return [cd()].concat(Object.keys(DB.days)).filter(function(d){ return actItems(d).indexOf(it)>=0 })[0] }
-  function removeItem(S,hitI){
+  function removeItem(S,hitI){ return removeItems(S,[hitI]) }
+  function removeItems(S,list){
     if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
-    var iso=dayOf(hitI), e=day(iso); e.items=e.items.filter(function(x){ return x!==hitI }); saveB();
+    var del=list.map(function(x){ return {date:dayOf(x),item:x} }); del.forEach(function(a){ var e=day(a.date); e.items=e.items.filter(function(x){ return x!==a.item }) }); saveB();
     try{ if(typeof renderAll==='function') renderAll() }catch(err){}
-    var c={id:'c'+(++S.seq),add:[],del:[{date:iso,item:hitI}],undone:false}; S.commits.push(c);
-    return p('Удалил:')+'<div class="mlRows">'+row({fid:hitI.fid,q:hitI.q,u:hitI.u,g:hitI.g,name:''},true,hitI.t||'')+'</div>'+chips([['undo:'+c.id,'Вернуть']]);
+    var c={id:'c'+(++S.seq),add:[],del:del,undone:false}; S.commits.push(c);
+    return p('Удалил:')+'<div class="mlRows">'+list.map(function(x){ return row({fid:x.fid,q:x.q,u:x.u,g:x.g,name:''},true,x.t||'') }).join('')+'</div>'+chips([['undo:'+c.id,'Вернуть']]);
   }
 
   /* «удали» без продолжения — вопрос, что удалить, с кнопками последних записей дня (журнал ошибок, 27.11.2026) */
@@ -5492,6 +5493,10 @@ var MealBot=(function(){
       choice:function(w){ var ad=!S.ask&&lc&&(lc.turn||0)>=(S.turn||0)-2?lastAdd(S):null; if(!ad||!ad.line.picked||ad.en.inlineList||(ad.line.alts||[]).length<2) return null;
         return ad.line.alts[ORD[w]]===ad.item.fid?{html:p('Так и записано: '+esc(foodName(ad.line))+'.')}:{text:'нет, '+w} },
       asks:function(k){ return !!(S.ask&&S.ask.q&&S.ask.q.line&&S.ask.q.line.ask===k) },
+      /* вес продукта, о виде которого бот спросил: n — граммы, part — доля названного; '' — вопросов несколько или доли брать не от чего */
+      weigh:function(n,part,ml){ var x=S.ask&&S.ask.q, l=x&&x.line; if(!l||l.ask!=='pick'||S.pend.length!==1||part&&!(l.explicit&&l.q>0)) return '';
+        var q=part?Math.round(l.q*part*100)/100:n, u=part?l.u:ml?'мл':'г', name=String(l.name||l.raw||'').trim(); l.g=part?Math.round(l.g*part):n; l.q=q; l.u=u; l.explicit=true; l.namedMeasure={q:q,u:u}; l.raw=name+' '+fmt(q)+' '+u;
+        var ph=inlinePhrase(S,x); return ph?listReply(S,x.phraseId,m.id,[Object.assign({},l,{name:name+', '+fmt(q)+' '+u})]):askHTML(S) },
       /* спрошен вес, и названо само блюдо, а не то, что в нём: «салат цезарь» и «цезарь не ел» */
       askedIs:function(w){ var l=S.ask&&S.ask.q&&S.ask.q.line, own=l&&l.fid?tokensOf(nrm(String(l.spoken||l.name||'')).split(/\s(?:с|со|без|на|в|из)\s/)[0]):[], z=tokensOf(w).pop(); return !!z&&own.some(function(o){ return sameWord(z,o) }) },
       askedNow:function(){ var l=S.ask&&S.ask.q&&S.ask.q.line; return l&&!l.fid?{name:String(l.name||''),alts:(l.alts||[]).map(function(id){ return (FOODS[id]||{}).n||'' })}:null },
@@ -7031,7 +7036,7 @@ var MealBot=(function(){
     var prepped=false; SAIDAS=nrm(String(raw)); FRESH=null; OFP=null; EATEN=!!(SP&&SP.eaten&&m.kind!=='photo'&&(m.eaten||m.ate||SP.eaten(String(raw)))); WEIGHED=!!(SP&&SP.weighed&&m.kind!=='photo'&&SP.weighed(String(raw)));
     /* Meal 34.90 · части записаны сразу, а следом «нет, с рисом» — меняется часть после «с», как раньше на вопросе «Записать так?» (Ой14) */
     var cpl=S.cpLast, cpOld; S.cpLast=null;
-    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&!S.ask&&!S.offer&&!S.pend.length&&typeof m.text==='string'){ var wo=without(S,m.text); if(wo==null) wo=notSuch(S,m.text); if(wo!=null) return wo }
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&!S.ask&&!S.offer&&!S.pend.length&&typeof m.text==='string'){ var wo=without(S,m.text); if(wo==null) wo=onlyThis(S,m.text); if(wo==null) wo=notSuch(S,m.text); if(wo!=null) return wo }
     if(cpl&&m.kind!=='photo'&&!m.inbox&&!S.offer&&!S.pend.length&&S.commits.filter(function(c){ return !c.undone }).pop()===cpl.commit){
       /* поправка этой записи: «нет …», «с рисом», «не надо сахар» или снова названа её часть со своими граммами («блинов 105 г, сметаны не было»).
          Запись убираю и отвечаю так же, как раньше на вопрос «Записать так?» */
@@ -9487,6 +9492,16 @@ var MealBot=(function(){
     var ws=tokensOf(w).filter(function(x){ return kindOf(x)==='F' }), q=ws[ws.length-1], hit=q?live.filter(function(a){ return headOk(a.item.fid,ws) }):[]; if(!q||hit.length) return hit;
     var kind=(LIVE.data().own.groups||[]).filter(function(x){ return actRx(x[0]).test(q) })[0];
     return live.filter(function(a){ var b=(FOODS[a.item.fid]||{}).b; return kind&&b?actRx(kind[1]).test(b):calledIn(a,q) });
+  }
+  /* «рис с рыбой 250 г» и «нет, только рыба», «макароны не ел, только сыр»: лишнее убирается, вес оставшегося прежний.
+     Раньше рыба писалась обычной порцией, а сыр второй раз (28.12.2026) */
+  function onlyThis(S,text){
+    var w=LIVE&&LIVE.only(text), ad=w&&lastAdd(S), lc=ad&&S.commits.filter(function(c){ return !c.undone&&c.add.indexOf(ad)>=0 })[0]; if(!lc||(lc.turn||0)<(S.turn||0)-1) return null;
+    var live=lc.add.filter(function(a){ return !a.hide&&day(a.date).items.indexOf(a.item)>=0 }), keep=[], off;
+    if(!live.length||!w.what.every(function(x){ var hit=named(live,x); keep=keep.concat(hit); return hit.length })) return null;
+    if(live.length===1) return !w.not&&!lc.add.some(function(a){ return a.hide })&&!/(?:^|\s)(?:с|со)\s/.test(nrm((FOODS[ad.item.fid]||{}).n+' '+(ad.item.said||'')))?p('Так и записано: '+esc(foodName(ad.line))+'.'):null;   // «борщ 300 г» и «только борщ» — не вторая тарелка
+    off=(w.not?named(live,w.not):live).filter(function(a){ return keep.indexOf(a)<0 });
+    return off.length?removeItems(S,off.map(function(a){ return a.item })):null;
   }
   /* «чай с лимоном» и «без лимона», «сметаны не было», «не надо сахар» — убирается названное, остальное остаётся (bot-live.js, without).
      Раньше «без лимона» убирало чай и оставляло лимон, «без сахара» после «чая с лимоном» теряло обе записи,
