@@ -2326,9 +2326,13 @@
       const parts = said.map((p, i) => timed[i] !== p && (countPart(day + timed[i], date, sections)?.kind === 'tap' || i && /^(?:потом |еще )*в \d\d:\d\d$/u.test(timed[i])) ? timed[i] : p);
       // «Прилёг в два, проспал до трёх, выпил кофе»: две первые части — один дневной сон, а не подъём в три.
       for (let i = 0; i + 1 < parts.length; i++) if (DayLive.first(parts[i] + ', ' + parts[i + 1])?.kind === 'nap') parts.splice(i, 2, parts[i] + ', ' + parts[i + 1]);
-      let away = null;
+      let away = null, theirs = null;   // theirs — часть, где назван другой человек
       for (const part of parts) {
+        const before = away;
         away = DayLive.aside(part, away);
+        if (away === 'other') theirs ||= part;
+        else if (!away && before === 'other' && DayLive.sameOther(theirs, part)) away = 'other';
+        else theirs = null;
         const found = away ? [{kind:'text', away}] : (!countPart(day + part, date, sections) && cut(part.split(/\s+/u))) || [read(part) || {kind:'text'}];
         plan.push(...found);
         last = found.at(-1).kind === 'text' ? '' : found.at(-1).name && isCount(found.at(-1)) ? found.at(-1).name : last;
@@ -3836,6 +3840,9 @@
     const T = DayScaleWords.text, spoken = DaySpeech.clean(DaySpeech.repairDictation(answer.replace(DayScaleWords.mixed.notMarked, ''), DayScaleWords)).replace(/[.!]+$/u, '').trim().replace(/ (?:сегодня|пока|еще)$/u, '');
     if (/ а /u.test(' ' + spoken + ' ') || answer.includes('?')) return false;
     const sections = DayChatMarks.sections(date);
+    // «Не выспался, выпил кофе», «не завтракал, кофе» (28.12.2026): «не» — о первом деле, а кофе был. «Не пил, не ел», «не пил ни чай, ни кофе» — прежнее правило.
+    const [head, ...later] = answer.split(/\s*[,;]\s*/u).filter(Boolean);
+    if (later.length && T.notFirst.test(DaySpeech.clean(head)) && !later.some(p => /(?:^| )(?:не|ни)(?: |$)/u.test(DaySpeech.clean(p)))) return false;
     const find = spoken => {
       const m = T.notDone.exec(spoken), tail = !m && T.notDoneTail.exec(spoken);
       if (!m && !tail) return null;

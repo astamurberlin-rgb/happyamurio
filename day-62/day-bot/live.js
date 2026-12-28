@@ -533,6 +533,14 @@
     });
     return {parts, theirs};
   }
+  /* «Жена проснулась в 5, выпила кофе», «муж встал в семь и выпил кофе» (28.12.2026): дальше речь о том же взрослом, пока глагол стоит в том же роде
+     и не названо «я». Ребёнок и кошка кофе не пьют — после них дело самого человека. */
+  const KIDS = /(?:^| )(?:сын\S*|доч\S*|ребенок|малыш|вну(?:к|чка)|племянни\S+|кот|кошка|котенок|собака|пес|щенок)(?: |$)/u, SHE = /(?:ла|лась)$/u;
+  const didVerb = q => new RegExp('(?:^| )(' + DID_IT + ')', 'u').exec(q)?.[1];
+  function sameOther(first, next) {
+    const a = flat(first), b = flat(next), was = didVerb(a), now = didVerb(b);
+    return !!was && !!now && !KIDS.test(a) && !ME_TOO.test(b) && SHE.test(was) === SHE.test(now) && /л[аи]?(?:с[ья])?$/u.test(now);
+  }
   const DID_ANY = new RegExp('(?:^| )' + DID_IT, 'u'), DO_ANY = /(?:^| )[а-я]{2,}(?:ть|ться|ти|тись|чь|чься)(?= |$)/u;
   function aside(raw, before = null) {
     const q = flat(raw);
@@ -1673,6 +1681,6 @@
     return !!f && (done === 'later' ? done : done !== false);
   }
 
-  root.DayLive = {lastNight, riseSaid, unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, ago, FIRST, aside, other, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, openDay, run, SAY};
+  root.DayLive = {lastNight, riseSaid, unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, ago, FIRST, aside, sameOther, other, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, openDay, run, SAY};
   if (typeof module !== 'undefined') module.exports = root.DayLive;
 })(globalThis);
