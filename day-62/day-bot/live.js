@@ -1281,6 +1281,7 @@
       if (joined && !both && (lasting(bed, rise) || 1440) > 960) return false;   // «лёг в 14» — «в два часа дня»: такой ночи не бывает
       if (both?.nap) { delete memo.night; return RUN.nap({from:both.bed, to:both.rise, rest:a.rest, day:date !== today && !a.page}, api); }
       if (both) ({bed, rise} = both);
+      if (!bed && c && !tracked && c.b) bed = c.b;   // «встал в восемь», а ночь со слов уже записана: отбой в ней прежний
       memo.night = {date, bed, rise, hours:bed && rise ? {bed:{t:bed, sure:true}, rise:{t:rise, sure:true}} : hours};
       if (tracked) {
         if (!a.rise || !globalThis.DayNight) { known(); return; }
