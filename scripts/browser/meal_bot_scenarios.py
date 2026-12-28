@@ -7464,4 +7464,5 @@ S += [
  dict(id='Ряд-п-терапевт', clock='2026-11-13T19:30:00', msgs=['надо записаться к терапевту'], want=[], mode='none', reply='Amurio Day', exclude_reply='В базе нет'),
  dict(id='Ряд-п-в-день', clock='2026-11-13T19:30:00', msgs=['запиши в день, что настроение хорошее'], want=[], mode='none', reply='Amurio Day', exclude_reply='В базе нет'),
  dict(id='Ряд-п-лапша', clock='2026-11-13T19:30:00', msgs=['лапша быстрого приготовления вредная?'], want=[], mode='none', reply='соль'),
+ dict(id='Сп-каша-умираю', clock='2026-11-13T19:30:00', msgs=['каша', 'умираю, помогите'], want=[], mode='none', reply='112', exclude_reply='В базе нет'),
 ]
