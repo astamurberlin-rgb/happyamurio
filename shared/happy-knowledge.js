@@ -974,8 +974,11 @@
       }
       return prev[b.length];
     }
+    // Корень «ключ» с другой приставкой — отдельное слово, а не описка от «отключил» (28.12.2026):
+    // «выключил свет», «включил чайник», «подключил зарядку» остаются как сказаны.
+    const otherPrefix = /^(?:вы|в|под|пере|ис|за|при|раз)ключ/u;
     function closest(w) {
-      if (known.has(w) || forms.has(w) || keep.test(w)) return w;
+      if (known.has(w) || forms.has(w) || keep.test(w) || otherPrefix.test(w)) return w;
       if (memo.has(w)) return memo.get(w);
       const n = w.length, max = n >= 7 ? 2 : 1;
       let cost = max + 1, pick = w, ambiguous = false;
@@ -1559,7 +1562,8 @@
 
     const primary = raw => kindOf(raw) || bare(raw) !== raw && kindOf(bare(raw)) || nearby(raw);
     function read(raw, kind) {
-      const text = norm(raw);
+      // Время отметки — не число о человеке (28.12.2026): «выключил свет в 22:40», «к 23:40 уже не соображаю» — не жар под сорок.
+      const text = norm(String(raw).replace(CLOCK, ' '));
       if (unrelated(text, kind) || onlyContext(text)) return none;
       const clean = correct(text);
       if (text !== clean && unrelated(clean, kind) && !sudden.test(text)) return none;
