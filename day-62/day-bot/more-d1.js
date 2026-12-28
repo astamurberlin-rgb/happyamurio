@@ -176,6 +176,10 @@
     if (m) return {kind:'d1_section_time', section: m[1], time:null, clear:true};
     m = q.match(/^(?:поставь|измени|поменяй|поправь|исправь|установи|запиши)\s+время\s+(.+)$/) || q.match(/^время\s+(.+)$/);
     if (m) { const c = readClock(m[1]); return c ? target(c.cut, c.value) : null; }
+    // «Последний раз пил кофе в 15:00», «в 19:20 был кофе» — то же, что «кофе был в …» (29.12.2026).
+    m = q.match(/^(?:я\s+)?последний\s+раз\s+(?:я\s+)?(?:вы)?(?:пил|курил)[аи]?\s+(.+?)\s+(в\s+\S+(?:\s+(?:утра|дня|вечера|ночи))?)$/);
+    if (m) { const c = readClock(m[2]); return c && !c.cut ? target('последний ' + m[1], c.value) : null; }
+    q = q.replace(/^(в\s+\d{1,2}:\d\d)\s+(был[аио]?)\s+(.+)$/, '$3 $2 $1');
     m = q.match(/^(?:а\s+)?(.+?)\s+(?:был[аио]?|начал(?:ся|ась|ось))\s+(.+)$/);
     if (m && !/[:,]/.test(m[1])) {
       const c = readClock(m[2].replace(/(?:^|\s)сегодня(?=\s|$)/g, ' ').trim());
@@ -399,6 +403,22 @@
       };
       choose(api, 'У какого счётчика поправить время?', counters, c => c.t, c => {
         const list = tapsOf(c), order = list.map((x, i) => ({x, i})).sort((p, q) => (p.x.t || '99').localeCompare(q.x.t || '99') || p.i - q.i).map(o => o.x);
+        /* «Кофе был в 15:00», «последний кофе был три часа назад» — ещё одно нажатие, прежние стоят на месте. Есть нажатие в пределах часа, без времени
+           или только что записанное — вопрос, оно ли это. «Последний» сразу после «выпил кофе» — время этого нажатия (координатор, 29.12.2026). */
+        if ((a.nth == null || a.nth === 'last') && api.justTap) {
+          const just = api.justTap(c, date), mine = just && order.find(x => just.includes(x.counterEventId || x.id)), mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+          if (mine && a.nth === 'last') return set(c, mine);
+          if (list.length === 1 && !list[0].t) return set(c, list[0]);   // единственное нажатие без времени — ему его и ставят
+          const gap = x => x.t ? Math.abs(mins(x.t) - mins(a.time)) : 0, same = order.find(x => x.t === a.time);
+          const near = same || mine || order.filter(x => gap(x) <= 60).sort((p, q) => gap(p) - gap(q))[0];
+          const add = () => api.submit((date === shift(todayISO(), -1) && api.day() !== date ? 'вчера ' : '') + c.t + ' в ' + a.time);
+          if (!near) return add();
+          if (same) return set(c, same);
+          const g = guard();
+          api.ask('«' + c.t + '» уже стоит ' + (near.t ? 'в ' + near.t : 'без времени') + '. Это та же запись?', [
+            {name:'Да, исправить на ' + a.time, run:g(() => set(c, near))}, {name:'Нет, добавить ещё', run:g(add)}, {name:'Отмена', run:() => api.bubble('Хорошо, ничего не меняю.')}]);
+          return;
+        }
         if (!list.length) { api.bubble(cap(dayWord(date)) + ' «' + c.t + '» без нажатий. Менять нечего.'); return; }
         const rec = a.nth === 'last' ? order.filter(x => x.t).pop() || order[order.length - 1] : a.nth ? order[a.nth - 1] : null;
         if (rec) set(c, rec);

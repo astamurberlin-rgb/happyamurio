@@ -1457,8 +1457,10 @@
       // «Ложусь спать»: сначала остальное из фразы, потом «Спокойной ночи!». Кому сон приносит трекер, тому слова о нём не нужны.
       if (a.bed === nowHM() && (eve || a.bed < '05:00')) {
         const worn = [today, isoAdd(today, -1)].some(d => { const n = night(d); return n && !byHand(n); });
-        restOf(api, {...a, rest:(a.rest || '').split(', ').filter(x => !/^(?:(?:ну|вот|ладно|всем|и|все) )*(?:все|ладно|хорошо|пока|до завтра|(?:спокойной|доброй) ночи)$/u.test(flat(x))).join(', ')}, raw, null);
-        setTimeout(() => api.bubble(SAY.goodNight + (worn ? '' : fill(SAY.bedNow, {b:bed}))), 0);
+        const left = (a.rest || '').split(', ').filter(x => !/^(?:(?:ну|вот|ладно|всем|и|все) )*(?:все|ладно|хорошо|пока|до завтра|(?:спокойной|доброй) ночи)$/u.test(flat(x))).join(', ');
+        const bye = () => api.bubble(SAY.goodNight + (worn ? '' : fill(SAY.bedNow, {b:bed})));
+        restOf(api, {...a, rest:left}, raw, null);
+        if (left) setTimeout(bye, 0); else bye();
         return;
       }
       if (a.bed) { api.bubble(fill(SAY.bed, {b:(a.about ? 'около ' : '') + bed})); Object.assign(memo.night, {asked:api.phrase(), turn:api.turn()}); restOf(api, a, raw, null); return; }
