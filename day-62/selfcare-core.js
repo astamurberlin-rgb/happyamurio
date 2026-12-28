@@ -71,7 +71,8 @@ function score(values){
    выключение трекера (sleep.w) — его забывают выключить. Фазы (sleep.seg) не меняются: сон, пробуждения и бодрствование
    считаются до подъёма, полоса на графике — вся. Минуты — от полуночи дня подъёма, вечер накануне отрицательный; отсчёт
    от конца ночи, чтобы перевод часов её не сдвинул. Трекер отдал только часы или ночь записана словами — один кусок сна.
-   late — между подъёмом и выключением трекера 15 минут и больше: об этом пишет вторая строка под сном. */
+   own — подъём только по трекеру. late — нужна вторая строка под сном: слова человека расходятся с трекером или трекер выключен
+   позже подъёма, от 15 минут. */
 function minOf(t){const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(t||'');return m?m[1]*60+ +m[2]:null;}
 function hmOf(x){x=((Math.round(x)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');}
 function asleep(rows,from,to){return rows.reduce((n,r)=>r.k==='A'?n:n+Math.max(0,Math.min(to,r.to)-Math.max(from,r.from)),0);}
@@ -89,7 +90,7 @@ function night(sl){
  const said=up!==null,wake=said?up:end,cut=rows.filter(r=>r.from<wake).map(r=>({k:r.k,from:r.from,to:Math.min(r.to,wake)}));
  const sum=k=>cut.reduce((n,r)=>r.k===k?n+r.to-r.from:n,0),a=cut.findIndex(r=>r.k!=='A'),z=cut.map(r=>r.k!=='A').lastIndexOf(true);
  const R=sum('R'),C=sum('C'),D=sum('D');
- return {phases,rows,start,first,end,off,wake,said,w:said||deep.length?hmOf(wake):raw,late:Math.abs(off-wake)>=15,
+ return {phases,rows,start,first,end,off,wake,said,w:said||deep.length?hmOf(wake):raw,own:deep.length?hmOf(end):raw,late:Math.abs((said?end:off)-wake)>=15,
   asl:phases?R+C+D:finite(sl.min)?Math.max(0,sl.min-asleep(rows,wake,end)):0,A:sum('A'),R,C,D,
   wk:cut.filter((r,i)=>r.k==='A'&&i>a&&i<z&&r.to-r.from>=5).length,bed:off-start,till:wake-start};
 }

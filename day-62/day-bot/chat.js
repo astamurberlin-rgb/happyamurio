@@ -5836,9 +5836,30 @@
     if (number || bare || moved) { bubble(W.none); return true; }
     return false;
   }
-  let parsing = false;   // фразу уже разбираем: дальше submit зовёт сам себя для её частей
+  /* Запись раньше конца сна (more-night.js, Астамур 28.12.2026): до фразы помним, какие дела уже есть, а когда она вся записана — смотрим,
+     не попало ли новое внутрь сна. Части фразы и счётчик, который пишется позже, — внутри того же круга: спрашиваем один раз, последними. */
+  const NIGHT_API = {...LIVE_API, live:(action, answer) => liveSay(action, answer),
+    // «Что ещё отметим?» рядом с вопросом о ночи — второй вопрос подряд: убираем.
+    quiet() { if (!pending?.idle) return; pending.box.dcOptions?.remove(); pending.box.remove(); pending = null; }};
+  const nightFree = () => !pending || !!(pending.idle || pending.hello);
+  let nightWas = null;
+  function nightLook(text) {
+    const was = nightWas;
+    savingDone.then(() => {
+      if (nightWas !== was) return;
+      if (savingQuantity && was.session === chatSession) { nightLook(text); return; }
+      nightWas = null;
+      if (was.session === chatSession) DayNight.after(was.acts, NIGHT_API, {text, busy:!nightFree() || DayScaleWords.inDistress(text)});
+    });
+  }
   // from: shown — слова человека уже в чате, quote — сообщение, на которое он отвечает, ask — вопрос, чью кнопку нажал.
   function submit(text, chosen = null, again = false, from = null) {
+    if (!globalThis.DayNight || nightWas?.session === chatSession) return submitWhole(text, chosen, again, from);
+    nightWas = {session:chatSession, acts:DayNight.before()};
+    try { return submitWhole(text, chosen, again, from); } finally { nightLook(chosen ? '' : text); }
+  }
+  let parsing = false;   // фразу уже разбираем: дальше submit зовёт сам себя для её частей
+  function submitWhole(text, chosen, again, from) {
     if (parsing || chosen || again || from) return take(text, chosen, again, from);
     // Беду решает вся фраза, а не кусок, который submit передаёт сам себе (shared/happy-knowledge.js: hear).
     const last = thread.lastElementChild, B = globalThis.HappyKnowledge, run = () => take(text, null, false, null);
@@ -5938,6 +5959,9 @@
     // again — та же фраза ещё раз, мимо блокнотов («Нет, это отметка»).
     if (!again && !shown) showPhrase(answer, quote);
     if (chosen && prior?.after && !shown) said.dcDay = dayOf(prior.after);   // нажатая кнопка — о дне вопроса
+    if (fromPerson && !trouble && globalThis.DayNight) {
+      try { if (DayNight.reply(answer, prior, NIGHT_API, quote)) return; } catch (e) { bubble(e.message); return; }
+    }
     if (quote && !asked && !DayScaleWords.inDistress(answer)) {
       try { if (aboutMessage(quote, answer)) return; } catch (e) { bubble(e.message + ' Ничего не изменил.'); return; }
     }
@@ -6003,6 +6027,7 @@
     // «Как добавить раздел», «где сменить язык» — вопрос о месте в приложении: дорогу показывает more-where.js, живая речь его не перехватывает (23.12.2026).
     const place = (globalThis.DayBotMore || []).some(m => m.early === 'app' && m.match(answer));
     if (fromPerson && !prior?.textReply && !place) {
+      try { if (globalThis.DayNight && !DayChatText.isCommand(answer) && !WRITES.test(answer) && DayNight.hears(answer, NIGHT_API)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && (!medicalAsk(answer) && sickAsk(answer) || baseFirst(answer))) return; } catch (e) { bubble(e.message); return; }
       try { if (neighbourAsk(answer, true) || liveSay(DayLive.first(answer), answer, prior) || neighbourAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
@@ -6229,9 +6254,10 @@
         for(const x of G.examples)button(box,x.endsWith(': ')?x+'…':x,()=>{if(x.endsWith(': '))DayChatText.handle('Хочу записать в дневник',ask,bubble,null,null,button,home);else submit(x);});
       }}
     ]);
+    pending.hello=true;   // приветствие ответа не ждёт
   }
   function reset(){
-    setQuote(null);said=null;noted=null;lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;lastFact=null;lastJournal=null;delete liveMemo.night;delete liveMemo.own;delete liveMemo.day;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';fitField();send.disabled=true;clear.hidden=true;
+    setQuote(null);said=null;noted=null;lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;lastFact=null;lastJournal=null;delete liveMemo.night;delete liveMemo.own;delete liveMemo.day;globalThis.DayNight?.reset();chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';fitField();send.disabled=true;clear.hidden=true;
   }
   function clearChat(){
     const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSaved=lastSaved,previousSession=chatSession,previousLinks=[linksCtx,linksNow];
@@ -6307,6 +6333,7 @@
       if(thread.childElementCount&&who!==chatOwner)reset();
       chatOwner=who;
       if(!thread.childElementCount)greet();
+      if(inChat&&globalThis.DayNight)DayNight.after(null,NIGHT_API,{busy:!nightFree()});   // ночь пришла из трекера, пока чат был закрыт
       if(inChat)thread.scrollTop=thread.scrollHeight;
     }else if((previous==='day-chat'||previous==='day-chat-rules')&&!(window.DayChatLow&&DayChatLow.on())){   // чат остался внизу над страницей — разговор и раздел прежние
       // Ушёл из чата и вернулся — переписка на месте, пока открыта страница; стирает её «Очистить» (09.12.2026).

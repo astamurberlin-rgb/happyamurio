@@ -67,6 +67,7 @@ class Element {
   getAttribute(k){return this.attrs?.[k]??null}
   get childElementCount(){return this.nodes.length}
   append(...nodes){for(const n of nodes)if(n&&typeof n==='object')n.parent=this;this.nodes.push(...nodes)}
+  remove(){const p=this.parent;if(p)p.nodes.splice(p.nodes.indexOf(this),1);}
   after(n){const p=this.parent;n.parent=p;p.nodes.splice(p.nodes.indexOf(this)+1,0,n)}
   replaceChildren(...nodes){this.nodes=nodes;this.own=''}
   click(){return this.onclick?.()}
@@ -109,11 +110,11 @@ function linksDiary(isoOf){
   }
   return days;
 }
-async function trial([id,phrase,profile='base',choice], sequence=null, base=0, talk=null){
+async function trial([id,phrase,profile='base',choice], sequence=null, base=0, talk=null, nightly=null){
   const dom=new Element('section','dc-screen'), thread=new Element('div','dc-thread'),form=new Element('form'),field=new Element('textarea'),send=new Element('button');
   send.type='submit';form.append(field,send);
   dom.append(thread,form,new Element('button','dc-clear'),new Element('button','dc-rules'));
-  const fakeDocument={querySelector:s=>s==='#day-chat'?dom:null,getElementById:()=>null,createElement:t=>new Element(t),addEventListener(){}};   // строка «Правила бота» в настройках (chat.js, 21.12.2026) — в прогоне её нет
+  const fakeDocument={querySelector:s=>s==='#day-chat'?dom:null,getElementById:()=>null,createElement:t=>new Element(t),addEventListener(){},body:{scrollTo(){}}};   // строка «Правила бота» в настройках (chat.js, 21.12.2026) — в прогоне её нет
   const statePath=path.join(dir,id+'.records.json');
   const docs={};
   fs.writeFileSync(statePath,'{}');
@@ -164,6 +165,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0, t
     // Список с незнакомой частью (Астамур «Да» 19.12.2026): придуманные теги в двух разделах.
     lena:{tags:{wake:['Умывание','Витамин D','Зарядка'],eve:['Магний','Чтение перед сном']}},
     nina:{tags:{wake:['Вода','Стакан воды','Медитация','Витамин D']},taps:[{k:'water',t:'Вода',step:1}]},
+    gleb:{tags:{wake:['Лекарство','Умывание']}},   // набор --night
     // Личные слова (21.12.2026), набор --mywords: лекарства утром и вечером, сейчас вечер.
     meds:{tags:{wake:['Ламотриджин','Витамин D','Зарядка'],eve:['Кветиапин','Магний']},times:{wake:[0,600],am:[600,720],pm:[720,780],dn:[780,800],eve:[800,1440]}}
   }[profile];
@@ -218,6 +220,15 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0, t
     c.DB.mealLink={days:{'2026-11-29':eaten(1100,450,650),'2026-11-27':eaten(1300,500,800)},secs:[{k:'am',t:'Завтрак'},{k:'pm',t:'Обед'}]};
     js('var DayFeed={own:()=>true};function jEvents(){return []}');
   }
+  /* Набор --night (28.12.2026): лента дня — настоящая, бот берёт дела из неё. Ночи придуманные, лежат в night.json. */
+  if(nightly){
+    const ui=read('selfcare-ui.js'),part=name=>{const at=ui.indexOf('function '+name+'(');assert(at>=0,name);const line=ui.slice(at,ui.indexOf('\n',at));return line.trimEnd().endsWith('}')?line:ui.slice(at,ui.indexOf('\n}',at)+2);};
+    js(html.slice(html.indexOf("var ST={A:{t:'Бодрствование'"),html.indexOf('var ST_ORD=')));
+    for(const name of ['ruPlural','durTxt','hmMin','firstSec','secStartOf','secTime','dayScales','pastOf','markM','valTxt','jCnt','mealOf','mealRecordTime','mealJournalEntries','mealExtras','woName','woSrcTxt','secTxt','slWords','jEvents'])js(fromHtml(name));
+    js('var SelfCare=(()=>{const C=HappyCare,data=()=>C.init(DB,todayISO()),num=v=>String(v),activityPageEnabled=()=>false;'+['checkinDetails','checkinText','journalEvents'].map(part).join('\n')+'\nreturn {data,journalEvents,checkinTime:()=>null,checkinSection:()=>data().checkinSection}})()');
+    for(const [when,name] of Object.entries(nightly.days||{}))js('day')(isoDay(when)).sleep=structuredClone(nightly.nights[name]||name);
+    js('saveNow()');
+  }
   for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'live','chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
   const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));};
   // Подсказки ответа — строка после облачка (21.12.2026): её кнопки — кнопки этого облачка; ушедшая строка (hidden) не считается.
@@ -248,6 +259,45 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0, t
     }
     for(const e of result.selfCare?.entries||[]){events.push([e.date||e.d,'Дневник',e.text]);for(const a of e.additions||[])events.push([a.date,'Дневник · дописано',a.text]);}
     return events;
+  }
+  // Дни разговоров о ночи: «сегодня», «вчера», «3 дня назад».
+  function isoDay(when){return js('isoOf')(new DemoDate(DemoDate.now()-(when==='сегодня'?0:when==='вчера'?1:parseInt(when))*864e5));}
+  /* Набор --night (night.json): {at} — который час, {came} — ночь пришла из трекера, {open} — открыл чат, {say}, {to} и {press} — как в --reply.
+     bot — что есть в ответе, not — чего в нём нет, night — подъём и пометка о вопросе в сохранённых данных. */
+  if(nightly){
+    const said=()=>thread.children.filter(n=>n.className.includes('dc-msg')&&!n.className.includes('dc-mine'));
+    for(const [i,step] of talk.entries()){
+      if(step.at){const [h,m]=step.at.split(':').map(Number);offset=((h-14)*60+m)*60000;}
+      const where=id+' · шаг '+(i+1)+' · '+(step.say||step.press||(step.came?'пришла ночь':step.open?'открыл чат':'')),shown=new Set(step.press==='Отменить'?[]:said());
+      if(step.came){for(const [when,name] of Object.entries(step.came)){const e=js('day')(isoDay(when)),was=e.sleep;e.sleep=structuredClone(nightly.nights[name]||name);js('slWords')(e,was);}js('saveNow()');continue;}
+      // Дела мимо чата: чашка на главном экране, завтрак из Meal, тренировка из Sport.
+      if(step.shot||step.meal||step.sport){
+        for(const [when,t] of Object.entries(step.shot||{})){const e=js('day')(isoDay(when));((e.taps||={}).coffee||=[]).push({t,n:1,id:'s'+t});}
+        for(const [when,t] of Object.entries(step.meal||{}))c.DB.mealLink={days:{[isoDay(when)]:{k:300,p:10,f:10,c:40,food:true,sec:{am:{food:true,t0:t,k:300}}}},secs:[{k:'am',t:'Завтрак'}]};
+        for(const [when,t] of Object.entries(step.sport||{}))js('day')(isoDay(when)).wo=[{s:t,t:'Бег',min:30}];
+        js('saveNow()');continue;
+      }
+      if(!step.open&&!step.clear&&!step.press&&!step.say)continue;
+      if(step.to){const box=thread.children.filter(n=>n.className.includes('dc-msg')&&n.textContent.includes(step.to)).at(-1);assert(box,where+': нет сообщения «'+step.to+'»');c.DayScaleChat.quote(box);}
+      if(step.open){c.DayScaleChat.navigate('day-chat');await new Promise(r=>setImmediate(r));}
+      if(step.clear)c.DayScaleChat.clear();
+      if(step.press)await press(step.press);
+      if(step.say)await respond(step.say);
+      const rows=JSON.parse(fs.readFileSync(statePath,'utf8')),db=c.DayDocs.build(Object.fromEntries(Object.entries(rows).map(([name,box])=>[name,Object.entries(box).map(([id,value])=>({id,value}))])),{}).db;
+      const reply=said().filter(n=>!shown.has(n)).map(n=>n.textContent),sleep=db.days[isoDay(step.day||'сегодня')]?.sleep,n=c.HappyCare.night(sleep);
+      const night=(n?n.w:'нет')+(sleep?.up?' '+(sleep.up===n.w?'слова':'?'+sleep.up):'')+(sleep?.ask?' '+sleep.ask:''),pills=thread.querySelectorAll('[data-choice]').filter(live).map(b=>b.textContent);
+      const saved=persisted().filter(e=>e[0]===isoDay(step.day||'сегодня')).map(e=>e.slice(1).join(' · ')).sort();
+      if(process.env.DAY_BOT_DUMP){console.log(where+'\n   бот: '+JSON.stringify(reply)+'\n   ночь: '+night+'   кнопки: '+JSON.stringify(pills)+'\n   записи: '+JSON.stringify(saved));continue;}
+      const all=reply.join('\n');
+      for(const t of [].concat(step.bot||[]))assert(all.includes(t),where+': ждали «'+t+'», а бот: '+JSON.stringify(reply));
+      for(const t of [].concat(step.not||[]))assert(!all.includes(t),where+': лишнее «'+t+'», бот: '+JSON.stringify(reply));
+      if(step.night!==undefined)assert.equal(night,step.night,where+' · ночь; бот: '+JSON.stringify(reply));
+      if(step.pills)assert.deepEqual(pills,step.pills,where);
+      if(step.saved)assert.deepEqual(saved,[...step.saved].sort(),where);
+      if(step.silent)assert.deepEqual(reply,[],where+': бот должен молчать');
+      if(step.count!==undefined)assert.equal(reply.length,step.count,where+': облачков '+JSON.stringify(reply));
+    }
+    return;
   }
   /* Ответ на сообщение (Астамур 24.12.2026), набор --reply (reply.json). Шаг: {say} — фраза, {to} — цитата: последнее сообщение
      с этими словами, {press} — кнопка; bot — что должно быть в ответе бота, saved — записи после шага, pills — живые кнопки в переписке. */
@@ -356,6 +406,18 @@ try{
     const talks=JSON.parse(fs.readFileSync(path.join(here,'reply.json'),'utf8'));
     for(const [name,{who,talk}] of Object.entries(talks)){offset=0;await trial([name,null,who||'base'],null,0,talk);}
     if(!process.env.DAY_BOT_DUMP)console.log(`Ответ на сообщение: ${Object.keys(talks).length} разговоров`);
+  }else if(process.argv.includes('--night')){
+    const {nights,talks,...lists}=JSON.parse(fs.readFileSync(path.join(here,'night.json'),'utf8')),only=process.argv[process.argv.indexOf('--night')+1];
+    // answers — ответы на вопрос бота, says — поправки без вопроса, quiet — ночь не трогаем: [фраза, ночь после неё, ещё проверки].
+    for(const [set,{days,first,list}] of Object.entries(lists))for(const [say,night,more] of list)talks[set+' «'+say+'»']={days,talk:[...first,{say,night,...more}]};
+    const bad=[];let steps=0;
+    for(const [name,{days,talk}] of Object.entries(talks)){
+      if(only&&!name.includes(only))continue;
+      offset=(10*60+5-14*60)*60000;steps+=talk.length;
+      try{await trial([name.replaceAll('/','-'),null,'gleb'],null,0,talk,{nights,days});}catch(e){if(e.code!=='ERR_ASSERTION')throw e;bad.push(e.message);}
+    }
+    assert(!bad.length,'не сошлось '+bad.length+'\n'+bad.join('\n'));
+    if(!process.env.DAY_BOT_DUMP)console.log(`Записи раньше конца сна: ${Object.keys(talks).length} разговоров, ${steps} шагов`);
   }else if(sequential){
     const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n').filter(line=>!line.startsWith('= '));
     const lines=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');

@@ -1191,16 +1191,18 @@
   const lastWorkout = () => { for (let i = 0, d = todayISO(); i < 60; i++, d = isoAdd(d, -1)) { const w = HappyCare.activity(care(), d).workouts.at(-1); if (w) return {...w, date:d}; } return null; };
 
   /* Сон словами — day.sleep с src:'manual': Журнал пишет «записан вручную», его же читают выгрузка и вопрос «сколько я спал».
-     Ночь из Apple Health словами не переписываем: слова человека — в заметку дня, если он скажет. */
+     Ночь из Apple Health словами не переписываем, кроме подъёма: слова человека о нём главнее трекера (Астамур 28.12.2026) и живут рядом
+     с его данными — more-night.js. Остальное сказанное о такой ночи — в заметку дня, если он скажет. */
   const night = date => { const c = slOf(date); return c && c.asl ? c : null; };
   const byHand = c => c.man && !c.summaryOnly;
-  const nightText = (date, c) => 'Ночь на ' + ruDate(date) + ': ' + (c.b && c.w ? 'отбой ' + c.b + ', подъём ' + c.w + ', ' : '') + 'сон ' + durRu(c.asl) + '. ' + (byHand(c) ? SAY.byHand : fill(SAY.tracker, {s:c.src}));
+  const nightText = (date, c) => 'Ночь на ' + ruDate(date) + ': ' + (c.b && c.w ? 'отбой ' + c.b + ', подъём ' + c.w + (c.said && c.w !== c.own ? ' с твоих слов (по трекеру ' + c.own + ')' : '') + ', ' : '') + 'сон ' + durRu(c.asl) + '. '
+    + (c.late && !c.said ? 'Трекер выключен в ' + c.off + '. ' : '') + (byHand(c) ? SAY.byHand : fill(SAY.tracker, {s:c.src}));
   function saveNight(api, date, min, bed, rise) {
     const stop = DayChatMarks.available(date);
     if (stop) { api.bubble(stop + ' Фраза осталась в чате.'); return false; }
     const entry = day(date), had = 'sleep' in entry, old = entry.sleep;
     const put = e => { if (had) e.sleep = old; else delete e.sleep; };
-    entry.sleep = {src:'manual', min, ...(bed && rise ? {b:bed, w:rise} : {})};
+    entry.sleep = {src:'manual', min, ...(bed && rise ? {b:bed, w:rise} : {}), ...(old?.ask ? {ask:old.ask} : {})};   // ask — об этой ночи уже спрашивали (more-night.js)
     const mark = JSON.stringify(entry.sleep);
     if (!saveNow()) { put(entry); throw Error('Не удалось сохранить.'); }
     renderDay(); api.forget();   // «отмени последнее» теперь о сне, а не о прежней отметке
@@ -1251,14 +1253,24 @@
       // a.on — прошлый день, названный в фразе: подъём того дня, а отбой — ночь после него. a.page — чат открыт со страницы прошлого дня.
       if (a.on && a.on !== isoAdd(today, -1)) return false;
       // Подъём позже, чем сейчас («встал в восемь», а на часах час ночи), — это прошлое утро.
-      const date = a.page || (a.on ? (a.bed ? today : a.on) : null) || (a.day === 'yesterday' || (a.rise && a.rise > nowHM()) || (!a.rise && a.bed < (nowHM() < '05:00' ? '19:00' : '12:00') && a.bed > nowHM()) ? isoAdd(today, -1) : today);
+      const date = a.page || (a.on ? (a.bed ? today : a.on) : null) || (a.day === 'yesterday' || (a.rise && a.rise > nowHM() && !(a.fix && nowHM() >= '05:00')) || (!a.rise && a.bed < (nowHM() < '05:00' ? '19:00' : '12:00') && a.bed > nowHM()) ? isoAdd(today, -1) : today);
       let said = memo.night && memo.night.date === date ? memo.night : {};
       // Утром «встал в семь», а вечером «лёг в одиннадцать» — это уже следующая ночь.
       if (a.bed && !a.rise && !said.bed && a.bed >= '19:00' && a.bed <= nowHM()) said = {};
       // «Проснулся в четыре» после «встал в восемь» — ночью или после дневного сна: записанный подъём им не заменяем. Поправка — «нет, встал в девять», близкий час или более позднее утро («проснулся в четыре» — «встал в восемь»).
       const m = wakeScale(), section = DB.sections.find(s => m && s.scales?.includes(m.k)) || DB.sections[0], filled = section && ((DB.days[date] || {}).cp || {})[section.k];
-      const was = a.rise && !a.bed && !(said.bed && !said.rise) && (night(date)?.w || (filled?.tm === 'm' && filled.time));
-      if (was && (/(?:^|[\s,])(?:снова|опять|ещ[её] раз)(?=[\s,])/iu.test(raw) || (Math.abs(mins(a.rise) - mins(was)) > 180 && !(a.rise > was && a.rise < '12:00') && !/(?:^|[\s,])(?:нет|ой|точнее|вернее|то есть|не так|на самом деле|ошиб(?:ся|лась))(?=[\s,])/iu.test(raw)))) return false;
+      const c = night(date), tracked = c && !byHand(c);
+      if (tracked && globalThis.DayNight) a = {...a, rest:DayNight.besides(a.rest)};
+      const was = a.rise && !a.bed && !a.fix && (tracked ? c.w : !(said.bed && !said.rise) && (c?.w || (filled?.tm === 'm' && filled.time)));
+      const far = was && Math.abs(mins(a.rise) - mins(was)) > 180 && !(a.rise > was && a.rise < '12:00') && !/(?:^|[\s,])(?:нет|ой|точнее|вернее|то есть|не так|неправда|не ?верно|на самом деле|ошиб(?:ся|лась))(?=[\s,])/iu.test(raw);
+      // Ночь уже есть в записях, а дальше сказано ещё что-то: «лёг в час, встал в восемь, выпил кофе» — это не теряем.
+      const known = () => { if (!a.rest && !a.part) { trackerNight(api, date, c, raw); return; } api.bubble(nightText(date, c)); restOf(api, a, raw, null); };
+      if (far && tracked && a.rise < was && globalThis.DayNight) {
+        // Час далеко от трекера: человек мог лечь снова. Бот спросит, как было, когда запишет остальное (more-night.js, 28.12.2026).
+        if (DayNight.unsure(date, a.rise, raw)) restOf(api, a, raw, null); else known();
+        return;
+      }
+      if (far || was && !tracked && /(?:^|[\s,])(?:снова|опять|ещ[её] раз)(?=[\s,])/iu.test(raw)) return false;
       // «Лёг в десять» — «встал в два»: четыре часа сна, а не шестнадцать; «лёг в пять» — «встал в час»: восемь, а не двадцать.
       const early = a.noon && !a.bed && said.bed && two(+a.rise.slice(0, 2) - 12) + a.rise.slice(2), long = early ? lasting(said.bed, early) : 0;
       if (long >= 180 && long <= 960) a = {...a, rise:early};
@@ -1269,19 +1281,20 @@
       if (joined && !both && (lasting(bed, rise) || 1440) > 960) return false;   // «лёг в 14» — «в два часа дня»: такой ночи не бывает
       if (both?.nap) { delete memo.night; return RUN.nap({from:both.bed, to:both.rise, rest:a.rest, day:date !== today && !a.page}, api); }
       if (both) ({bed, rise} = both);
-      const c = night(date);
       memo.night = {date, bed, rise, hours:bed && rise ? {bed:{t:bed, sure:true}, rise:{t:rise, sure:true}} : hours};
-      // Ночь уже есть в записях, а дальше сказано ещё что-то: «лёг в час, встал в восемь, выпил кофе» — это не теряем.
-      const known = () => { if (!a.rest && !a.part) { trackerNight(api, date, c, raw); return; } api.bubble(nightText(date, c)); restOf(api, a, raw, null); };
-      if (c && !byHand(c) && a.bed) { known(); return; }
+      if (tracked) {
+        if (!a.rise || !globalThis.DayNight) { known(); return; }
+        // Подъём назван, а ночь уже есть в трекере: ставим сразу, отбой остаётся по трекеру. Не вышло — бот уже попросил другое время.
+        const set = a.rise === c.w ? !!api.bubble(nightText(date, c)) : DayNight.said(api, date, a.rise, a.bed);
+        if (a.fix || !set) restOf(api, a, raw, null); else afterSleep(api, date, ctx, a, raw);
+        return;
+      }
       if (bed && rise) {
-        if (c && !byHand(c)) { known(); return; }
         // Прошлая ночь тоже сразу: дата стоит в ответе, рядом «Отменить» (Астамур, 24.12.2026).
-        if (saveNight(api, date, lasting(bed, rise) || 1440, bed, rise)) afterSleep(api, date, ctx, a, raw);
+        if (saveNight(api, date, lasting(bed, rise) || 1440, bed, rise)) { if (a.fix) restOf(api, a, raw, null); else afterSleep(api, date, ctx, a, raw); }
         return;
       }
       if (a.bed) { api.bubble(fill(SAY.bed, {b:(a.about ? 'около ' : '') + bed})); Object.assign(memo.night, {asked:api.phrase(), turn:api.turn()}); restOf(api, a, raw, null); return; }
-      if (date !== today && c && !byHand(c)) { known(); return; }   // «вчера встал в семь», а ночь уже есть в записях
       // Сказан только подъём: это время раздела «Утро» — того, где стоит шкала «Подъём».
       if (!section || date !== today || !api.sectionTime) return false;
       if (filled || !m) { if (api.sectionTime(section, rise) === false) return false; afterSleep(api, date, ctx, a, raw); return; }

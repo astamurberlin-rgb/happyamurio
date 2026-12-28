@@ -3957,17 +3957,17 @@ function slSeg(sl){
   return String(sl.seg).split(',').map(function(t){ return {x:t.charAt(0),s:+t.slice(1)} }).filter(function(o){ return ST[o.x]&&o.s>0 });
 }
 /* asl — сон, мин (без бодрствования); wk — пробуждения от 5 минут между засыпанием и последним сном; оба — до подъёма.
-   w — подъём, off — когда выключен трекер, late — разница видна или подъём со слов (said): HappyCare.night.
+   w — подъём, own — он же только по трекеру, off — когда трекер выключен, late — разница видна, said — подъём со слов: HappyCare.night.
    bed — вся полоса трекера, её рисуют дорожки; till — от отбоя до подъёма */
 function slCalc(sl){
   if(!sl) return null;
   var sg=slSeg(sl), n=HappyCare.night(sl);
-  if(!sg.length) return sl.min?{asl:n?n.asl:sl.min,man:true,summaryOnly:!!sl.summaryOnly,src:sl.from||'вручную',b:sl.b,w:n?n.w:sl.w,off:sl.w,late:!!n&&n.late,said:!!n&&n.said,naps:sl.naps||null}:null;
-  return {asl:n.asl, A:n.A, R:n.R, C:n.C, D:n.D, bed:n.bed, till:n.till, wk:n.wk, b:sl.b, w:n.w, off:sl.w, late:n.late, said:n.said, sg:sg,
+  if(!sg.length) return sl.min?{asl:n?n.asl:sl.min,man:true,summaryOnly:!!sl.summaryOnly,src:sl.from||'вручную',b:sl.b,w:n?n.w:sl.w,own:n?n.own:sl.w,off:sl.w,late:!!n&&n.late,said:!!n&&n.said,naps:sl.naps||null}:null;
+  return {asl:n.asl, A:n.A, R:n.R, C:n.C, D:n.D, bed:n.bed, till:n.till, wk:n.wk, b:sl.b, w:n.w, own:n.own, off:sl.w, late:n.late, said:n.said, sg:sg,
           src:sl.from||'Apple Health', naps:sl.naps||null};
 }
 /* Вторая строка под сном: почему подъём не тот час, что в трекере. У сна без стадий часов на экране нет — назвать и подъём */
-function slLate(c){ return !c.late?'':c.said?'подъём '+(c.man?c.w+' ':'')+'с твоих слов, по трекеру '+c.off:'трекер выключен в '+c.off }
+function slLate(c){ return !c.late?'':c.said?'подъём '+(c.man?c.w+' ':'')+'с твоих слов, по трекеру '+c.own:'трекер выключен в '+c.off }
 function slOf(d){ return slCalc((DB.days[d]||{}).sleep) }
 /* медиана сна за 28 ночей до даты; меньше 7 ночей — «обычно» не говорим */
 function slUsual(a){
@@ -6471,6 +6471,7 @@ function renderAll(){
 <script src="./day-bot/more-d4.js?v=62.24"></script>
 <script src="./day-bot/more-obs.js?v=62.40"></script>
 <script src="./day-bot/more-words.js?v=62.40"></script>
+<script src="./day-bot/more-night.js?v=62.40"></script>
 <script src="./day-bot/live.js?v=62.40"></script>
 <script src="./day-bot/more-where.js?v=62.40"></script>
 <script src="./shared/happy-chat-select.js?v=62.40"></script><script src="./day-bot/chat.js?v=62.40"></script>

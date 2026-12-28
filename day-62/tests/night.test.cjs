@@ -1,7 +1,8 @@
 'use strict';
 /* Подъём из трекера сна (Астамур 28.12.2026): трекер забывают выключить, поэтому подъём — сначала слова человека, потом
    конец последней фазы сна, потом выключение трекера. Проверяется расчёт (HappyCare.night), карточка сна, средний подъём,
-   лента дня, таблица, загрузка новой ночи поверх сказанных слов. Код страницы — настоящий, ночи и дела придуманные. */
+   лента дня, таблица, загрузка новой ночи поверх сказанных слов и правило «запись раньше конца сна» (night-cases.json).
+   Код страницы — настоящий, ночи и дела придуманные. Разговоры с ботом — day-bot/night.json. */
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const C=require('../selfcare-core.js');
@@ -63,9 +64,21 @@ test('карточка сна: подъём, вторая строка, вся �
  assert.deepEqual(t.slice(-4),['00:30','05:05','09:40','глубокий 2 ч 10 мин · базовый 3 ч 20 мин · быстрый 2 ч 10 мин · бодрствование 30 мин · пробуждений от 5 мин: 1']);
  c=page({[D]:{sleep:health(FULL,'00:30','09:40',{up:'09:05'})}});t=text(c.sleepDayHTML(D).h);
  assert.deepEqual(t.slice(0,3),['8 ч 5 мин','отбой 00:30 · подъём 09:05','подъём с твоих слов, по трекеру 09:40']);assert.equal(t.at(-2),'09:40');
+ c=page({[D]:{sleep:health(TAIL,'00:30','09:40',{up:'08:20'})}});assert.deepEqual(text(c.sleepDayHTML(D).h).slice(0,3),['7 ч 20 мин','отбой 00:30 · подъём 08:20','подъём с твоих слов, по трекеру 08:40'],'рядом — подъём трекера, а не выключение');
+ c=page({[D]:{sleep:health(TAIL,'00:30','09:40',{up:'08:40'})}});assert.ok(!/трекер/.test(c.sleepDayHTML(D).h),'слова совпали с трекером — сказать нечего');
  c=page({[D]:{sleep:health(FULL)}});assert.deepEqual(text(c.sleepDayHTML(D).h).slice(0,2),['8 ч 40 мин','отбой 00:30 · подъём 09:40']);assert.ok(!/трекер/.test(c.sleepDayHTML(D).h));
  c=page({[D]:{sleep:{src:'health',from:'Sleep Cycle',min:520,summaryOnly:true,b:'00:30',w:'09:40',up:'09:05'}}});
  assert.deepEqual(text(c.sleepDayHTML(D).h),['8 ч 5 мин','сон из Sleep Cycle · без последовательности стадий','подъём 09:05 с твоих слов, по трекеру 09:40']);
+});
+
+test('запись раньше конца сна: когда бот спрашивает и какой подъём тогда ставит',()=>{
+ globalThis.HappyCare=C;
+ const {check}=require('../day-bot/more-night.js'),{nights,cases}=JSON.parse(fs.readFileSync(path.join(__dirname,'night-cases.json'),'utf8'));
+ for(const c of cases){
+  const sl=nights[c.night],where=[c.n,c.night,...c.acts].join(' · '),got=check(C.night(sl),c.acts.map(a=>({at:a[0]==='-'?C.minOf(a.slice(1,6))-1440:C.minOf(a.slice(0,5)),name:a.split(' ')[1]})));
+  assert.deepEqual([got&&!got.again?C.hmOf(got.at):'',!!got&&got.again],[c.up||'',!!c.again],where);
+  if(c.asl)assert.equal(C.night({...sl,up:c.up}).asl,c.asl,where);
+ }
 });
 
 test('средний подъём за период и таблица считают тот же подъём',()=>{
