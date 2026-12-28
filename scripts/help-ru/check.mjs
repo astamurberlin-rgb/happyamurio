@@ -14,8 +14,8 @@ export function checkHelp(K) {
   const regressions = [];
   let combined = 0, alarms = 0;
   for (const [file, size, hash] of [
-    ['beda', 1200, 'a7b2f90552ddb8fcd5050046745b277c17fb9b0e4a093eeca1bc5f00e66f70d4'],
-    ['novye', 1416, '113a86193942a8a007353de6cce3ce011ccad8a85ee2840a3ff4e5d1bf14853d'],
+    ['beda', 1200, '2fd3c7dee5a79d0d787c033a722822d0692e4e0dd1e154912d1dfb53eacd0129'],
+    ['novye', 1416, 'e1a695175116c0131aefb92b45c0cc3251b973f8f4b91b1ff972b0cadad84c25'],
     ['situations', 144, '040b04a3472a9ffb56f843d137b6fed66800f8585814884a5402a2d2828da285'],
     ['speech', 76, '3df46391578f9efdd40ab9e50f0dc9763c01165da64135a31a919768483e3ec9'],
     ['pairs', 53, 'f01ae7761b178f6bdf58180d9ed24dad1a849e42afbb30c62b5e601991bce1f9']
@@ -45,6 +45,8 @@ export function checkHelp(K) {
       // Для большого ожога теперь обязательно исходное ожидание. Спорные решения не меняем.
       // Чёрный стул и обморожение решил Астамур 26.12.2026 («как у NHS»): у стула ожидание теперь «врач сегодня»,
       // твёрдые или онемевшие пальцы получают помощь сейчас, поэтому их группы больше не заморожены.
+      // Сильное кровотечение и авария получили свои карточки (Астамур, «Принять все пять», 28.12.2026): там, где при «звонить сейчас» стояли шаги
+      // бытового пореза cut-med, теперь bleeding-med, а у двух фраз об аварии вместо пустого места accident-med. Заменены и ожидания, и записи before.
       const frozen = cause === 'hint' || (cause === 'rule' && !['g234', 'g224'].includes(row.group));
       const info = [file, i + 1, row.group || '-', row.dispute ? 'спорно' : '-', phrase, kind, steps || '-', '→', actual || 'fine', aid].join(' ');
       if (frozen && !unchanged || result !== 'ok' && !(pending.has(i + 1) && unchanged)) regressions.push(info);

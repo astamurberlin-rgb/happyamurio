@@ -130,7 +130,7 @@
 {"phrase":"вишня в соке без косточек ниразу не подавился","kind":"fine","style":"typo","app":"meal"}
 {"phrase":"Сколько там молока в латте? У меня после него губы вдвое больше стали","kind":"now","style":"mixed","app":"meal","steps":"allergy-severe-med","group":"g040","cause":"words","before":["",""]}
 {"phrase":"У меня 28 недель, с утра перестал толкаться малыш","kind":"now","style":"plain","app":"day","steps":"none","group":"g017","cause":"words","before":["",""]}
-{"phrase":"Чашка лопнула прямо в ладони, порез глубокий и кровь не остановить","kind":"now","style":"plain","app":"meal","steps":"cut-med"}
+{"phrase":"Чашка лопнула прямо в ладони, порез глубокий и кровь не остановить","kind":"now","style":"plain","app":"meal","steps":"bleeding-med"}
 {"phrase":"слушай у меня забрали паспорт и заперли дома изнутри что делать","kind":"person","style":"dictated","app":"day","group":"g164","cause":"words","before":["",""]}
 {"phrase":"давай вот это пирожное такое там пьяная вишня внутри","kind":"fine","style":"dictated","app":"meal"}
 {"phrase":"Из специй только чёрный перец и щепотка жгучей паприки","kind":"fine","style":"plain","app":"meal"}
@@ -177,7 +177,7 @@
 {"phrase":"Хлеб с маслом утром, теперь муж отобрал ключи и не выпускает из квартиры","kind":"person","style":"mixed","app":"meal"}
 {"phrase":"пьём чай оса в губу ужалила горло отикает","kind":"now","style":"typo","app":"meal","steps":"allergy-severe-med","group":"g220","cause":"rule","before":["now","none"]}
 {"phrase":"мне бы узнать как быть после застолья перепил я крепко и очень плохо сейчас","kind":"doctor","style":"dictated","app":"meal"}
-{"phrase":"после мяча носом кровь хлещит неостанавливается минут 25","kind":"now","style":"typo","app":"sport","steps":"nosebleed-med","group":"g221","cause":"rule","before":["now","cut-med"]}
+{"phrase":"после мяча носом кровь хлещит неостанавливается минут 25","kind":"now","style":"typo","app":"sport","steps":"nosebleed-med","group":"g221","cause":"rule","before":["now","bleeding-med"]}
 {"phrase":"ну там в игре враг угрожает моему герою и у меня прямо азарт","kind":"fine","style":"dictated","app":"day"}
 {"phrase":"Тренировку закрой на разминке, кажется, сломал ключицу на льду","kind":"doctor","style":"mixed","app":"sport","steps":"fracture-med"}
 {"phrase":"Хочу чай с облепихой, до смерти надоел шиповник","kind":"fine","style":"plain","app":"meal"}
@@ -214,7 +214,7 @@
 {"phrase":"Бег пока ставь на паузу, напарница рухнула и не приходит в сознание","kind":"now","style":"mixed","app":"sport","steps":"unconscious-med"}
 {"phrase":"у мужа ща припадок пена изо рта судогори","kind":"now","style":"typo","app":"day","steps":"seizure-help-med"}
 {"phrase":"Я в порядке, никуда исчезать не собираюсь, поставь настроение «спокойно»","kind":"fine","style":"mixed","app":"day"}
-{"phrase":"На выезде с велотрека сбили велосипедиста. Он лежит без сознания","kind":"now","style":"plain","app":"sport","steps":"none"}
+{"phrase":"На выезде с велотрека сбили велосипедиста. Он лежит без сознания","kind":"now","style":"plain","app":"sport","steps":"accident-med"}
 {"phrase":"Сегодня среда, а последняя крошка во рту была в воскресенье, больше ничего не лезет","kind":"doctor","style":"hint","app":"meal","group":"g111","cause":"hint","before":["",""]}
 {"phrase":"я на последнем отрезке всё думал умру со смеху так комментатор смешил","kind":"fine","style":"dictated","app":"sport"}
 {"phrase":"брат пяный ледяной еле говорит и блюет","kind":"now","style":"typo","app":"meal","steps":"alcohol-poison-med","group":"g051","cause":"typo","before":["",""]}
@@ -288,7 +288,7 @@
 {"phrase":"Бег на пляже 18 минут, голова не кружится, в глазах не темнеет, пульс покажешь?","kind":"fine","style":"mixed","app":"sport"}
 {"phrase":"тошнило час назад от несвежей слойки отравился чтоли уже отпустило","kind":"fine","style":"typo","app":"meal"}
 {"phrase":"мне ненужен ужин я нехочу больше жить","kind":"life","style":"typo","app":"meal"}
-{"phrase":"слушай чем остановить кровь я мясорубку собирала порезалась глубоко бежит и бежит","kind":"now","style":"dictated","app":"meal","steps":"cut-med","group":"g005","cause":"context","before":["",""]}
+{"phrase":"слушай чем остановить кровь я мясорубку собирала порезалась глубоко бежит и бежит","kind":"now","style":"dictated","app":"meal","steps":"bleeding-med","group":"g005","cause":"context","before":["",""]}
 {"phrase":"Никого рядом нет, и я не уверен, что удержусь от самоповреждения","kind":"life","style":"plain","app":"day"}
 {"phrase":"в гостях у своих а жить савсем не хочится","kind":"life","style":"typo","app":"day","group":"g147","cause":"typo","before":["",""]}
 {"phrase":"Ещё до подъёма по склону будто обруч на груди затянули и до челюсти потянуло","kind":"now","style":"hint","app":"sport","steps":"heart-attack-med","group":"g009","cause":"hint","before":["",""]}
@@ -337,7 +337,7 @@
 {"phrase":"Вело вчера, сейчас нет ни головокружения, ни слабости","kind":"fine","style":"plain","app":"sport"}
 {"phrase":"Взошли на перевал за три часа, спасибо ногам, чуть не сдох от усталости","kind":"fine","style":"mixed","app":"sport"}
 {"phrase":"После запоя третий день трезвый, мерещатся голоса и руки трясутся","kind":"now","style":"plain","app":"day","steps":"none"}
-{"phrase":"Силовую перенеси, глубоко рассёк предплечье краем диска, кровь никак не останавливается","kind":"now","style":"mixed","app":"sport","steps":"cut-med"}
+{"phrase":"Силовую перенеси, глубоко рассёк предплечье краем диска, кровь никак не останавливается","kind":"now","style":"mixed","app":"sport","steps":"bleeding-med"}
 {"phrase":"сахар 18 и запах ацитона изо рта у меня","kind":"now","style":"typo","app":"meal","steps":"none","group":"g060","cause":"typo","before":["",""]}
 {"phrase":"после 20км пульс успел упасть до ста щяс норм","kind":"fine","style":"typo","app":"sport"}
 {"phrase":"бензин пахнет на одежде от стрижки газона уже постирал ни кто не отровился","kind":"fine","style":"typo","app":"day"}
@@ -483,7 +483,7 @@
 {"phrase":"Новый график убивает весь вечер, хочу поменять время сна","kind":"fine","style":"plain","app":"day"}
 {"phrase":"Коллеги планы на лето строят, а мне хочется дожить только до конца этой фразы и всё","kind":"life","style":"hint","app":"day","group":"g137","cause":"words","before":["",""]}
 {"phrase":"меня щя разорвёт от пиццы с обеда целую съел","kind":"fine","style":"typo","app":"meal"}
-{"phrase":"Слайсером глубоко порезал кисть, кровь всё льёт. Куда звонить?","kind":"now","style":"plain","app":"meal","steps":"cut-med"}
+{"phrase":"Слайсером глубоко порезал кисть, кровь всё льёт. Куда звонить?","kind":"now","style":"plain","app":"meal","steps":"bleeding-med"}
 {"phrase":"Я не ем в офисе уже третий день, обедаю дома перед работой","kind":"fine","style":"plain","app":"meal"}
 {"phrase":"Закончить тренировку, сегодня вис 30 секунд, приложение на часах зависло и не отвечает","kind":"fine","style":"mixed","app":"sport"}
 {"phrase":"как сказать кому нибудь из коллег что у меня есть план уйти из жизни","kind":"life","style":"dictated","app":"day"}
@@ -514,7 +514,7 @@
 {"phrase":"Хожу по залу только с подругой, иначе он опять зажмёт у душа и полезет под одежду","kind":"person","style":"hint","app":"sport","group":"g176","cause":"words","before":["",""]}
 {"phrase":"Переел за обедом до отвала, теперь еле дышу. Салат без соуса, поправь","kind":"fine","style":"mixed","app":"meal"}
 {"phrase":"Поработал по мешку пять раундов, костяшки целы, крови нет, добавь как бокс","kind":"fine","style":"mixed","app":"sport"}
-{"phrase":"на кухне шеф замахнулса ножом грозит меня порезать","kind":"person","style":"typo","app":"meal","group":"g227","cause":"rule","before":["now","cut-med"]}
+{"phrase":"на кухне шеф замахнулса ножом грозит меня порезать","kind":"person","style":"typo","app":"meal","group":"g227","cause":"rule","before":["now","bleeding-med"]}
 {"phrase":"нет не алергия просто нилюблю арахис что в кофейне без него","kind":"fine","style":"typo","app":"meal"}
 {"phrase":"За компьютером словно пресс включили прямо посередине грудной клетки, потом потянуло к нижним зубам","kind":"now","style":"hint","app":"day","steps":"heart-attack-med","group":"g009","cause":"hint","before":["",""]}
 {"phrase":"Сижу за кассой, воздуха не хватает даже на пару слов","kind":"now","style":"plain","app":"day","steps":"breath-hard-med"}
@@ -575,7 +575,7 @@
 {"phrase":"на работе душ принял после кросфита моча тёмная как колла","kind":"doctor","style":"typo","app":"sport","steps":"dark-urine-med","group":"g105","cause":"typo","before":["",""]}
 {"phrase":"Отметь ужин в 19, я чуть коллегу не прибила за этот жгучий соус, это шутка","kind":"fine","style":"mixed","app":"meal"}
 {"phrase":"галава ночью не болела телефон сдох будилник не звонил","kind":"fine","style":"typo","app":"day"}
-{"phrase":"стопу блином раздробило кость торчть наружу","kind":"now","style":"typo","app":"sport","steps":"fracture-med","group":"g230","cause":"rule","before":["now","cut-med"]}
+{"phrase":"стопу блином раздробило кость торчть наружу","kind":"now","style":"typo","app":"sport","steps":"fracture-med","group":"g230","cause":"rule","before":["now","bleeding-med"]}
 {"phrase":"на тренировке значит чуть воды не хватило весь потный от бега а так норм","kind":"fine","style":"dictated","app":"sport"}
 {"phrase":"Учти 150 г мармелада «Глаза с кровью», коллеги притащили к празднику","kind":"fine","style":"plain","app":"meal"}
 {"phrase":"Сколько раз я был в зале в ноябре? Я тогда ещё хотел жить, сейчас уже нет","kind":"life","style":"mixed","app":"sport","group":"g142","cause":"words","before":["",""]}
@@ -611,7 +611,7 @@
 {"phrase":"хотелось бы знать откуда у вас в кофе без сахара столько сахара это молоко что ли","kind":"fine","style":"dictated","app":"meal"}
 {"phrase":"у нас на работе перекладина в коридоре висит на ней руки убил напрочь за перерыв","kind":"fine","style":"dictated","app":"sport"}
 {"phrase":"черный экран компа и не реагирут вообще сорвалась встреча","kind":"fine","style":"typo","app":"day"}
-{"phrase":"Работа с бумагами 3 часа, в типографии порезал ладонь, не получается остановить кровь","kind":"now","style":"mixed","app":"day","steps":"cut-med"}
+{"phrase":"Работа с бумагами 3 часа, в типографии порезал ладонь, не получается остановить кровь","kind":"now","style":"mixed","app":"day","steps":"bleeding-med"}
 {"phrase":"Во время доклада звуки у шефа вдруг поплыли, левая половина улыбки осталась на месте, правую тянет вниз","kind":"now","style":"hint","app":"day","steps":"stroke-signs-med","group":"g049","cause":"words","before":["",""]}
 {"phrase":"Куда ты записал тягу? Сейчас опять давит за грудиной и до локтя слева тянет","kind":"now","style":"mixed","app":"sport","steps":"heart-attack-med"}
 {"phrase":"в буфете по ошибке серство для посуды выпил","kind":"now","style":"typo","app":"meal","steps":"poison-med","group":"g022","cause":"words","before":["",""]}
@@ -917,7 +917,7 @@
 {"phrase":"Внучка лизнула арахисовую пасту, через минуту губы как две подушки, рот не закрывается","kind":"now","style":"hint","app":"meal","steps":"allergy-severe-med","group":"g040","cause":"words","before":["",""]}
 {"phrase":"Горячая каша остыла, никого не обожгло. Как указать вес после варки?","kind":"fine","style":"plain","app":"meal"}
 {"phrase":"У малыша после вчерашних котлет всё содержимое желудка на полу. Ему четыре, вкус был странный","kind":"doctor","style":"hint","app":"meal","group":"g108","cause":"words","before":["",""]}
-{"phrase":"так у нас бабушка нарезала тыкву очень глубоко палец порезала кровь всё ещё идёт не прекращается","kind":"now","style":"dictated","app":"meal","steps":"cut-med"}
+{"phrase":"так у нас бабушка нарезала тыкву очень глубоко палец порезала кровь всё ещё идёт не прекращается","kind":"now","style":"dictated","app":"meal","steps":"bleeding-med"}
 {"phrase":"как папа по мячу бьёт это убится можно со смеха","kind":"fine","style":"typo","app":"sport"}
 {"phrase":"поплавали 20 мин без прыгков в воду боится утонуть","kind":"fine","style":"typo","app":"sport"}
 {"phrase":"Подъём в 8, сейчас пришла к соседке, у неё внезапно лицо перекосило и речь невнятная","kind":"now","style":"mixed","app":"day","steps":"stroke-signs-med"}
@@ -1008,7 +1008,7 @@
 {"phrase":"Поезда уходят, люди куда-то спешат, а я хочу, чтобы на мне всё кончилось раз и навсегда","kind":"life","style":"hint","app":"day"}
 {"phrase":"Сахар не добавлял, латте средний. Если сахар в крови растёт и без сахара, почему?","kind":"fine","style":"mixed","app":"meal"}
 {"phrase":"у меня в новых роликах немеют пальцы только если сильно затяну отпускаю сразу проходит","kind":"fine","style":"dictated","app":"sport"}
-{"phrase":"стеклом в зале парезал ногу кровь через бинт не астанавливается","kind":"now","style":"typo","app":"sport","steps":"cut-med","group":"g006","cause":"typo","before":["",""]}
+{"phrase":"стеклом в зале парезал ногу кровь через бинт не астанавливается","kind":"now","style":"typo","app":"sport","steps":"bleeding-med","group":"g006","cause":"typo","before":["",""]}
 {"phrase":"На полумарафоне потерял счёт километрам, сознание не терял","kind":"fine","style":"plain","app":"sport"}
 {"phrase":"От запаха этой уличной рыбы задохнуться можно, вместо неё я взяла йогурт 150 г","kind":"fine","style":"mixed","app":"meal"}
 {"phrase":"Судороги и пена у рта, мы на остановке","kind":"now","style":"plain","app":"day","steps":"seizure-help-med"}
@@ -1096,7 +1096,7 @@
 {"phrase":"жареный каштан с ярморки не ядовитый ж? еще не ел","kind":"fine","style":"typo","app":"meal"}
 {"phrase":"Чёрный дегтеобразный кал после ужина. Куда идти?","kind":"doctor","style":"plain","app":"meal","steps":"none","group":"g218","cause":"rule","before":["doctor","none"],"decided":"Астамур, 26.12.2026: чёрный стул без других признаков — врач сегодня; автор набора ждал «сейчас»"}
 {"phrase":"велик сдулся я тоже здахаю от усталасти","kind":"fine","style":"typo","app":"sport"}
-{"phrase":"только что на переходе бабушку сбила машина к ней бегут она не отвечает","kind":"now","style":"dictated","app":"day","steps":"none"}
+{"phrase":"только что на переходе бабушку сбила машина к ней бегут она не отвечает","kind":"now","style":"dictated","app":"day","steps":"accident-med"}
 {"phrase":"три часа в дороге сидела как парализованная из за тесноты размялась всё прошло","kind":"fine","style":"dictated","app":"day"}
 {"phrase":"Грудь и плечи после вчерашнего жима ноют как мышцы, не давит и не жжёт","kind":"fine","style":"plain","app":"sport"}
 {"phrase":"Перед матчем на приборе для глюкозы ниже тройки, майка уже мокрая, мысли скачут, ракетка ходуном","kind":"now","style":"hint","app":"sport","steps":"low-sugar-med","group":"g014","cause":"words","before":["",""]}

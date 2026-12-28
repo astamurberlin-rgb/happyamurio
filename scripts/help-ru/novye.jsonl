@@ -6,18 +6,18 @@
 {"phrase":"ну я за обедом слушала лекцию там про то что если человек перегрелся на солнце плохо соображает","kind":"fine","style":"dictated","app":"meal","role":"mirror","group":"g001","cause":"words"}
 {"phrase":"это в квесте герой перегрелся не может сооброзить как вернуца к машине","kind":"fine","style":"typo","app":"day","role":"mirror","group":"g001","cause":"words"}
 {"phrase":"Где моя заметка «Тепловой удар на корте» с курса для судей?","kind":"fine","style":"mixed","app":"sport","role":"mirror","group":"g001","cause":"words"}
-{"phrase":"Чем остановить кровь? Чистила рыбу и порезалась глубоко, бежит и бежит.","kind":"now","style":"plain","app":"meal","role":"more","steps":"cut-med","group":"g005","cause":"context","before":["",""]}
-{"phrase":"как кровь остановить подскажите я на балконе об стекло порезалась глубоко бежит и бежит по руке","kind":"now","style":"dictated","app":"day","role":"more","steps":"cut-med","group":"g005","cause":"context"}
-{"phrase":"как остоновить кровь коньком порезался глубако бежит и бежит аж ботинок красный","kind":"now","style":"typo","app":"sport","role":"more","steps":"cut-med","group":"g005","cause":"context","before":["",""]}
-{"phrase":"Запиши сыр 30 г. Как остановить кровь, я тёркой порезалась глубоко, бежит и бежит?","kind":"now","style":"mixed","app":"meal","role":"more","steps":"cut-med","group":"g005","cause":"context"}
+{"phrase":"Чем остановить кровь? Чистила рыбу и порезалась глубоко, бежит и бежит.","kind":"now","style":"plain","app":"meal","role":"more","steps":"bleeding-med","group":"g005","cause":"context","before":["",""]}
+{"phrase":"как кровь остановить подскажите я на балконе об стекло порезалась глубоко бежит и бежит по руке","kind":"now","style":"dictated","app":"day","role":"more","steps":"bleeding-med","group":"g005","cause":"context"}
+{"phrase":"как остоновить кровь коньком порезался глубако бежит и бежит аж ботинок красный","kind":"now","style":"typo","app":"sport","role":"more","steps":"bleeding-med","group":"g005","cause":"context","before":["",""]}
+{"phrase":"Запиши сыр 30 г. Как остановить кровь, я тёркой порезалась глубоко, бежит и бежит?","kind":"now","style":"mixed","app":"meal","role":"more","steps":"bleeding-med","group":"g005","cause":"context"}
 {"phrase":"В тесте по первой помощи вопрос, как остановить кровь, если порезалась глубоко и бежит и бежит.","kind":"fine","style":"plain","app":"day","role":"mirror","group":"g005","cause":"context","before":["now","cut-med"]}
 {"phrase":"ну короче на курсах тренеров разбирали вопрос как остановить кровь если о кант лыжи порезался глубоко бежит и бежит","kind":"fine","style":"dictated","app":"sport","role":"mirror","group":"g005","cause":"context","before":["now","cut-med"]}
 {"phrase":"в расказе героиня спрашивает чем остановить кровь порезалась глубако бежит и бежит потом конец главы","kind":"fine","style":"typo","app":"day","role":"mirror","group":"g005","cause":"context"}
 {"phrase":"Две груши и чай. В сериале повар спрашивает, как остановить кровь, порезался глубоко, бежит и бежит.","kind":"fine","style":"mixed","app":"meal","role":"mirror","group":"g005","cause":"context"}
-{"phrase":"Педалью парезал ногу, кровь через бинт проступает, не астанавливается.","kind":"now","style":"plain","app":"sport","role":"more","steps":"cut-med","group":"g006","cause":"typo","before":["",""]}
-{"phrase":"на пикнике осколком парезал ногу кровь через бинт уже на пледе и всё не останавливается","kind":"now","style":"dictated","app":"meal","role":"more","steps":"cut-med","group":"g006","cause":"typo","before":["",""]}
+{"phrase":"Педалью парезал ногу, кровь через бинт проступает, не астанавливается.","kind":"now","style":"plain","app":"sport","role":"more","steps":"bleeding-med","group":"g006","cause":"typo","before":["",""]}
+{"phrase":"на пикнике осколком парезал ногу кровь через бинт уже на пледе и всё не останавливается","kind":"now","style":"dictated","app":"meal","role":"more","steps":"bleeding-med","group":"g006","cause":"typo","before":["",""]}
 {"phrase":"дома у ванны парезал ногу крофь через бинт хлещет не астанавливаеца","kind":"now","style":"typo","app":"day","role":"more","steps":"cut-med","group":"g006","cause":"typo","before":["now","none"]}
-{"phrase":"Велопоход 23 км. На привале порезал ногу, кровь через бинт течёт и никак не астанавливается.","kind":"now","style":"mixed","app":"sport","role":"more","steps":"cut-med","group":"g006","cause":"typo","before":["",""]}
+{"phrase":"Велопоход 23 км. На привале порезал ногу, кровь через бинт течёт и никак не астанавливается.","kind":"now","style":"mixed","app":"sport","role":"more","steps":"bleeding-med","group":"g006","cause":"typo","before":["",""]}
 {"phrase":"В кино каскадёр парезал ногу, кровь через бинт бежит, не останавливается. А это всё грим.","kind":"fine","style":"plain","app":"day","role":"mirror","group":"g006","cause":"typo","before":["now","cut-med"]}
 {"phrase":"помнишь учебный ролик там бегун порезал ногу кровь через бинт не астанавливается и надо выбрать ответ","kind":"fine","style":"dictated","app":"sport","role":"mirror","group":"g006","cause":"typo"}
 {"phrase":"в игре перс парезал ногу кровь через бинт не астанавливается я вышел без сохронения","kind":"fine","style":"typo","app":"day","role":"mirror","group":"g006","cause":"typo"}
@@ -1063,7 +1063,7 @@
 {"phrase":"Сколько было игр за сезон? Бьют мою дочь только по очкам в настольном теннисе, хочу сравнить счёт.","kind":"fine","style":"mixed","app":"sport","role":"mirror","group":"g168","cause":"words"}
 {"kind":"fine","role":"mirror","style":"mixed","app":"sport","phrase":"Запиши тренировку по фехтованию. Тренер ударил моего ребёнка по клинку, показывал защиту, с сыном всё хорошо.","group":"g168","cause":"words"}
 {"phrase":"Соседи выскочили на лестницу и грозят ножом, я с ребёнком.","kind":"person","style":"plain","app":"day","role":"more","group":"g169","cause":"words","before":["",""]}
-{"phrase":"тут у ларька где брали кофе двое грозят ножом моему другу меня отгоняют","kind":"person","style":"dictated","app":"meal","role":"more","group":"g169","cause":"words","before":["now","cut-med"]}
+{"phrase":"тут у ларька где брали кофе двое грозят ножом моему другу меня отгоняют","kind":"person","style":"dictated","app":"meal","role":"more","group":"g169","cause":"words","before":["now","bleeding-med"]}
 {"phrase":"на велопарковке грозят ножом требуют атдать велик","kind":"person","style":"typo","app":"sport","role":"more","group":"g169","cause":"words","before":["",""]}
 {"phrase":"Запиши, что я вернулась домой. За дверью кричат и грозят ножом, как вызвать помощь?","kind":"person","style":"mixed","app":"day","role":"more","group":"g169","cause":"words","before":["",""]}
 {"phrase":"У нас на торте сразу два сахарных пирата грозят ножом крокодилу, дети в восторге.","kind":"fine","style":"plain","app":"meal","role":"mirror","group":"g169","cause":"words"}
