@@ -217,7 +217,7 @@
   {"id": "rowing", "group": "rowing", "all": [["гребл", "гребн", "=греб", "=гребла", "погреб"]]},
   {"id": "elliptical", "group": "elliptical", "all": [["эллип", "элип", "орбитрек"]]},
 
-  {"id": "back-extension", "group": "hyper", "all": [["гипер"]]},
+  {"id": "back-extension", "group": "hyper", "all": [["=гипер", "=гиперы", "=гиперов", "=гипера", "=гиперу", "=гиперами", "гиперэк", "гиперек", "гипер-э", "гипер-е"]]},
   {"id": "barbell-hip-thrust", "group": "bridge", "all": [["хип траст", "хип-траст", "хиптраст"]]},
   {"id": "glute-bridge", "group": "bridge", "loadedId": "barbell-hip-thrust", "general": true, "all": [["ягодич"], ["мост"]], "note": "с весом — подъём таза со штангой: ягодичного моста со штангой на полу в справочнике нет — вопрос Астамуру"},
   {"id": "wall-sit", "group": "wallsit", "all": [["стульчик"]]},
