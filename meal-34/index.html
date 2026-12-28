@@ -4267,10 +4267,20 @@ function chatRestore(){
   CH.meal.msgs.unshift({id:'past',who:'bot',kind:'past',html:c.html.join('')});
 }
 var chatBottomFrame;
+/* Длинный ответ помощи открывается с первой строки (28.12.2026, «да» Астамура, как в Day и Sport): если облачко помощи выше
+   видимой части переписки, наверху остаётся «Позвони 112», остальное листается вниз. Помещается — как раньше, конец переписки. */
+function helpStart(s){
+  var rows=s.querySelectorAll('.mlMsg'), row=rows[rows.length-1];
+  if(!row||!row.classList.contains('bot')||!row.querySelector('[data-help]')) return false;
+  var cs=getComputedStyle(s), top=parseFloat(cs.paddingTop)||0, room=s.clientHeight-top-(parseFloat(cs.paddingBottom)||0);
+  if(!(room>0)||!(row.offsetHeight>room)) return false;
+  s.scrollTop+=row.getBoundingClientRect().top-s.getBoundingClientRect().top-top;
+  return true;
+}
 function toBottom(){
   var s=document.getElementById('mlChat');
   cancelAnimationFrame(chatBottomFrame);
-  chatBottomFrame=requestAnimationFrame(function(){s.scrollTop=s.scrollHeight});
+  chatBottomFrame=requestAnimationFrame(function(){ if(!helpStart(s)) s.scrollTop=s.scrollHeight });
 }
 document.getElementById('mlChat').addEventListener('scroll',function(){
   var held=parseFloat(this.style.getPropertyValue('--chat-held-offset'));
