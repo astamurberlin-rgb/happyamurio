@@ -1,11 +1,16 @@
 /* Общий выбор сообщений в чате (Астамур 21.12.2026: «то же самое в Sport и Day — удалить и скопировать», «сперва в дизайн-систему»,
    «убрать шапку и сделать так, как в Meal»). Поведение как у чата Meal (meal-34/chat-gestures.js), дизайн-система, раздел «Чат»:
    · потянул переписку влево — сообщения уезжают на --happy-size-chat-time, справа время (ставится, когда сообщение появилось);
-   · подержал сообщение 0,45 с (на компьютере — правая кнопка) — сразу выбор, без меню: кружки у всех сообщений, подержанное отмечено;
+   · подержал сообщение 0,45 с (на компьютере — правая кнопка) — выбор (в чате с ответом — через меню, ниже): кружки у всех сообщений, подержанное отмечено;
      сверху «Очистить переписку» и «Готово», внизу вместо строки ввода капсула: «Копировать» слева, «Выбрано: N»,
      «Выбрать всё» («Снять выбор», когда отмечено всё) и корзина справа;
    · «Копировать» — текст выбранных по порядку, между ними пустая строка, выбор закрывается;
    · корзина убирает сообщения только из переписки (записи в приложении остаются), короткое сообщение с «Вернуть».
+   Ответ на сообщение (Астамур 24.12.2026: «либо ответить, либо выбрать несколько») — если чат передал reply:
+   · подержал сообщение (на компьютере — правая кнопка) — меню из двух строк: «Ответить» и «Выбрать несколько»;
+     фон не темнеет, остальные сообщения бледнеют; «Копировать» и корзина — внутри выбора;
+   · потянул сообщение вправо на --happy-size-chat-time — сразу ответ; от самого края экрана — жест телефона «назад»;
+   · цитата встаёт над полем внутри строки ввода, нажал на неё — переписка едет к исходному сообщению, крестик её снимает.
    Подключение: HappyChatSelect.attach({
      thread,            переписка (прокручивается)
      host,              лист чата: туда встаёт строка «Очистить переписку · Готово»
@@ -17,13 +22,24 @@
      open(),            чат открыт (закрыли — выбор снимается)
      clear(),           «Очистить переписку»
      toast(text, undo)  короткое сообщение с «Вернуть»
-   }). Числа — токены дизайн-системы; вид — happy-chat-select.css. */
+     reply:{            необязательно: ответ на сообщение
+       form, field,     строка ввода и поле: цитата встаёт в начало form, курсор — в field
+       mine(row),       это сообщение человека
+       title(row),      подпись цитаты: «Ответ на вопрос», «Про эту запись»
+       text(row),       сообщение одной строкой
+       options(row),    ответы вопроса, который ещё ждёт: [{name, run}]
+       change(row)      цитата встала (row) или снята (null)
+     }
+   }) → {stop, on, quote(row) — поставить или снять цитату, block(row, кто) — цитата для отправленного сообщения}. Числа — токены дизайн-системы; вид — happy-chat-select.css. */
 (function(){
 'use strict';
 if(window.HappyChatSelect) return;
-var HOLD=450, MOVE=8;
+var HOLD=450, MOVE=8, EDGE=24;   // EDGE — от левого края экрана жест телефона «назад»
 var COPY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>';
 var BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7M10 11v6M14 11v6"/></svg>';
+var REPLY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L4.5 11.5 10 17"/><path d="M5 11.5h8a6 6 0 0 1 6 6V19"/></svg>';
+var PICK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.6 2.6 4.8-5.2"/></svg>';
+var CROSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 function token(name,fallback){ var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)); return v>0?v:fallback }
 function hhmm(d){ return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2) }
 function textOf(el){
@@ -50,7 +66,7 @@ function attach(o){
   bar.innerHTML='<button type="button" class="hcsCopy" data-hcs="copy" aria-label="Копировать" disabled>'+COPY+'</button>'+
     '<span class="hcsN">Выбрано: 0</span><button type="button" class="hcsText hcsAll" data-hcs="all" aria-pressed="false">Выбрать всё</button>'+
     '<button type="button" class="hcsBin" data-hcs="del" aria-label="Удалить выбранные" disabled>'+BIN+'</button>';
-  (o.host||box.parentNode).appendChild(head); (o.bar||o.host||box.parentNode).appendChild(bar);
+  (o.host||box.parentNode).classList.add('hcsHost'); (o.host||box.parentNode).appendChild(head); (o.bar||o.host||box.parentNode).appendChild(bar);
   var nEl=bar.querySelector('.hcsN'), copyB=bar.querySelector('[data-hcs="copy"]'), delB=bar.querySelector('[data-hcs="del"]'), allB=bar.querySelector('[data-hcs="all"]');
 
   /* свайп влево — время */
@@ -68,25 +84,99 @@ function attach(o){
     if(sel){ mode='sel'; return }
     if(skip(e.target)){ mode='skip'; return }
     var row=rowOf(e.target);
-    if(row) hold=setTimeout(function(){ mode='held'; held=true; start(row) },HOLD);
+    pull=null;
+    if(row) hold=setTimeout(function(){ mode='held'; held=true; begin(row) },HOLD);
   },{passive:true});
   box.addEventListener('pointermove',function(e){
-    if(e.pointerId!==pid||mode&&mode!=='swipe') return;
+    if(e.pointerId!==pid||mode&&mode!=='swipe'&&mode!=='pull') return;
     var dx=e.clientX-sx, dy=e.clientY-sy;
     if(!mode){
       if(Math.abs(dx)<MOVE&&Math.abs(dy)<MOVE) return;
       clearTimeout(hold);
-      if(dx<0&&Math.abs(dx)>Math.abs(dy)){ mode='swipe'; clearTimeout(back); edge(); box.classList.add('hcsTimes','hcsDrag') } else { mode='scroll'; return }
+      if(dx<0&&Math.abs(dx)>Math.abs(dy)){ mode='swipe'; clearTimeout(back); edge(); box.classList.add('hcsTimes','hcsDrag') }
+      else if(o.reply&&dx>Math.abs(dy)&&sx>=EDGE&&(pull=rowOf(e.target))){ mode='pull'; pull.classList.add('hcsPull','hcsDrag'); pull.appendChild(arrow) }
+      else { mode='scroll'; return }
     }
-    var max=token('--happy-size-chat-time',56), d=Math.max(0,-dx);
+    var max=token('--happy-size-chat-time',56), d=Math.max(0,mode==='pull'?dx:-dx);
+    if(mode==='pull'){ far=d>=max; pull.style.setProperty('--hcs-pull',Math.round(d<max?d:max+(d-max)*.25)+'px'); pull.style.setProperty('--hcs-pull-at',Math.min(1,d/max).toFixed(2)); return }
     setSwipe(Math.round(d<max?d:max+(d-max)*.25));
   },{passive:true});
-  var end=function(e){ if(e&&e.pointerId!==pid) return; clearTimeout(hold); var was=mode; pid=null; mode=null; if(was==='swipe') release() };
+  var end=function(e){ if(e&&e.pointerId!==pid) return; clearTimeout(hold); var was=mode; pid=null; mode=null; if(was==='swipe') release(); if(was==='pull') letGo(far&&e&&e.type==='pointerup') };
   box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
   box.addEventListener('contextmenu',function(e){
     var row=rowOf(e.target); if(!row||skip(e.target)) return;
-    e.preventDefault(); if(sel||held) return; clearTimeout(hold); start(row);
+    e.preventDefault(); if(sel||held) return; clearTimeout(hold); begin(row);
   });
+
+  /* ответ на сообщение: меню, потянуть вправо, цитата над полем */
+  var pull=null, far=false, ref=null, src=null, R=o.reply;
+  var make=function(tag,cls,html){ var x=document.createElement(tag); x.className=cls; if(tag==='button') x.type='button'; if(html) x.innerHTML=html; return x };
+  var arrow=make('span','hcsArrow',REPLY);
+  var letGo=function(yes){
+    var row=pull; pull=null; far=false; if(!row) return;
+    row.classList.remove('hcsDrag'); row.style.setProperty('--hcs-pull','0px'); row.style.setProperty('--hcs-pull-at','0');
+    setTimeout(function(){ if(pull===row) return; row.classList.remove('hcsPull'); row.style.removeProperty('--hcs-pull'); row.style.removeProperty('--hcs-pull-at'); if(arrow.parentNode===row) arrow.remove() },260);
+    if(yes) answer(row);
+  };
+  function begin(row){ if(R) openMenu(row); else start(row) }
+  var veil, menu, bar2, goB, optsEl;
+  if(R){
+    var hostEl=o.host||box.parentNode;
+    veil=make('div','hcsVeil'); veil.hidden=true;
+    menu=make('div','hcsMenu','<button type="button" class="hcsReply" role="menuitem">'+REPLY+'<span>Ответить</span></button><button type="button" role="menuitem">'+PICK+'<span>Выбрать несколько</span></button>');
+    menu.setAttribute('role','menu'); menu.hidden=true; hostEl.appendChild(veil); hostEl.appendChild(menu);
+    bar2=make('div','hcsQuote'); bar2.hidden=true;
+    goB=make('button','hcsQuoteGo','<b></b><span></span>');
+    var x=make('button','hcsQuoteX',CROSS); x.setAttribute('aria-label','Убрать цитату');
+    optsEl=make('div','hcsQuoteOpts'); bar2.append(goB,x,optsEl); R.form.insertBefore(bar2,R.form.firstChild);
+    goB.addEventListener('click',function(){ jump(ref) });
+    x.addEventListener('click',function(){ quote(null) });
+    document.addEventListener('pointerdown',function(e){ held=false; if(src&&!menu.contains(e.target)&&!veil.contains(e.target)) shut() },true);   // нажал мимо чата — меню закрыто
+    veil.addEventListener('click',function(){ if(held){ held=false; return } shut() });   // палец, который держал сообщение, отпустили
+    veil.addEventListener('contextmenu',function(e){ e.preventDefault() });
+    menu.addEventListener('click',function(e){
+      var b=e.target.closest('button'), row=src; if(!b||held){ held=false; return } shut();
+      if(!row||!row.parentNode) return; if(b.classList.contains('hcsReply')) answer(row); else { quote(null); start(row) }
+    });
+  }
+  function openMenu(row){
+    src=row; rows().forEach(function(r){ r.classList.toggle('hcsOwn',!!R.mine(r)) });
+    box.classList.add('hcsFade'); row.classList.add('hcsSrc'); hide().forEach(function(x){ if(x) x.classList.add('hcsDim') });
+    veil.hidden=menu.hidden=false; menu.classList.toggle('hcsRight',!!R.mine(row));
+    var h=menu.offsetParent.getBoundingClientRect(), r=row.getBoundingClientRect(), gap=token('--happy-space-8',8), own=R.mine(row);
+    var floor=R.form.getBoundingClientRect().top-gap, y=r.bottom+gap;            // ниже строки ввода меню не встаёт
+    if(y+menu.offsetHeight>floor) y=r.top-gap-menu.offsetHeight;
+    if(y<gap+token('--happy-size-chat-fade',44)&&r.bottom>h.top) y=Math.min(floor-menu.offsetHeight,Math.max(y,gap+token('--happy-size-chat-fade',44)));   // сообщение выше экрана — меню поверх него
+    menu.style.top=Math.round(y-h.top)+'px';
+    menu.style.left=own?'auto':Math.round(r.left-h.left)+'px'; menu.style.right=own?Math.round(h.right-r.right)+'px':'auto';
+  }
+  function shut(){
+    if(!src) return;
+    src.classList.remove('hcsSrc'); src=null; box.classList.remove('hcsFade'); hide().forEach(function(x){ if(x) x.classList.remove('hcsDim') });
+    veil.hidden=menu.hidden=true;
+  }
+  function answer(row){ quote(row); if(R.field) R.field.focus({preventScroll:true}) }
+  function quote(row){
+    if(!R||row===ref&&!row) return;
+    var end=box.scrollHeight-box.scrollTop-box.clientHeight<8;
+    ref=row||null; bar2.hidden=!ref; optsEl.replaceChildren(); optsEl.hidden=true;
+    if(ref){
+      goB.firstChild.textContent=R.title(ref); goB.lastChild.textContent=R.text(ref);
+      var list=R.options&&R.options(ref)||[]; optsEl.hidden=!list.length;
+      list.forEach(function(x){ var b=make('button','hcsQuoteOpt'); b.textContent=x.name; b.addEventListener('click',x.run); optsEl.appendChild(b) });
+    }
+    if(R.change) R.change(ref);
+    if(end) requestAnimationFrame(function(){ requestAnimationFrame(function(){ box.scrollTop=box.scrollHeight }) });   // был виден конец переписки — он и остаётся над цитатой
+  }
+  function jump(row){
+    if(!row||!row.isConnected||sel) return;
+    row.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    row.classList.add('hcsFlash'); setTimeout(function(){ row.classList.remove('hcsFlash') },900);
+  }
+  function block(row,who){
+    var b=make('button','hcsRef','<b></b><span></span>'); b.firstChild.textContent=who; b.lastChild.textContent=R.text(row);
+    b.addEventListener('click',function(){ jump(row) }); return b;
+  }
 
   /* выбор */
   var picked=function(){ return rows().filter(function(r){ return r.classList.contains('hcsPick') }) };
@@ -121,8 +211,9 @@ function attach(o){
     row.classList.toggle('hcsPick'); count();
   },true);
   new MutationObserver(function(){ if(sel){ rows().forEach(function(r){ r.classList.add('hcsRow') }); place(); count() } }).observe(box,{childList:true});
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sel){ e.stopPropagation(); stop() } },true);
-  if(o.open) setInterval(function(){ if(sel&&!o.open()) stop() },400);   // чат закрыли — выбор снят
+  document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return;
+    if(sel){ e.stopPropagation(); stop() } else if(src){ e.stopPropagation(); shut() } else if(ref){ e.stopPropagation(); quote(null) } },true);
+  if(o.open) setInterval(function(){ if(!o.open()){ if(sel) stop(); if(src) shut() } },400);   // чат закрыли — выбор снят
 
   head.querySelector('[data-hcs="done"]').addEventListener('click',stop);
   head.querySelector('[data-hcs="clear"]').addEventListener('click',function(){ stop(); if(o.clear) o.clear() });
@@ -139,12 +230,13 @@ function attach(o){
     var saved=[];   // что и куда вернуть: элемент и сосед после него
     gone.forEach(function(r){ [r].concat(o.extra?o.extra(r)||[]:[]).forEach(function(el){ if(el&&el.parentNode) saved.push({el:el,parent:el.parentNode,next:el.nextSibling}) }) });
     saved.forEach(function(s){ s.parent.removeChild(s.el) });
+    if(ref&&gone.indexOf(ref)>=0) quote(null);
     var n=gone.length;
     say(n===1?'Сообщение удалено':'Удалено сообщений: '+n,function(){
       for(var i=saved.length-1;i>=0;i--){ var s=saved[i]; s.parent.insertBefore(s.el,s.next&&s.next.parentNode===s.parent?s.next:null) }
     });
   });
-  return {stop:stop, on:function(){ return sel }};
+  return {stop:stop, on:function(){ return sel }, quote:quote, block:block};
 }
 window.HappyChatSelect={attach:attach};
 })();

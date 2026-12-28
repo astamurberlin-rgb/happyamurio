@@ -1,0 +1,76 @@
+{"phrase":"зажало в груди","kind":"now","app":"day","steps":"heart-attack-med"}
+{"phrase":"зжало грудь","kind":"now","app":"meal","steps":"heart-attack-med"}
+{"phrase":"Что делать, если за грудиной всё сдавливает?","kind":"now","app":"sport","steps":"heart-attack-med"}
+{"phrase":"Слева в груди так зажало, что мне делать","kind":"now","app":"day","steps":"heart-attack-med"}
+{"phrase":"Зажимает мне грудь уже который раз","kind":"now","app":"meal","steps":"heart-attack-med"}
+{"phrase":"грудину зажало сильно","kind":"now","app":"sport","steps":"heart-attack-med"}
+{"phrase":"у тёти зажалло в грууди","kind":"now","app":"day","steps":"heart-attack-med"}
+{"phrase":"очень сжимет грудину","kind":"now","app":"meal","steps":"heart-attack-med"}
+{"phrase":"лежит без пульса и дыхания","kind":"now","app":"sport","steps":"cpr-med"}
+{"phrase":"Дыхания и пульса у него нет","kind":"now","app":"day","steps":"cpr-med"}
+{"phrase":"сын лежит без дыхания и без пульса","kind":"now","app":"meal","steps":"cpr-med"}
+{"phrase":"Пульс и дыхание отсутствуют","kind":"now","app":"sport","steps":"cpr-med"}
+{"phrase":"Мужчина на земле, нет пульса, не дышит","kind":"now","app":"day","steps":"cpr-med"}
+{"phrase":"через меня прошёл ток","kind":"now","app":"meal","steps":"electric-shock-med"}
+{"phrase":"Через нас по рукам ток прошел","kind":"now","app":"sport","steps":"electric-shock-med"}
+{"phrase":"Ток через тело прошёл, кисть онемела","kind":"now","app":"day","steps":"electric-shock-med"}
+{"phrase":"Что делать, если через руку прошел ток?","kind":"now","app":"meal","steps":"electric-shock-med"}
+{"phrase":"Меня ударило током из розетки","kind":"now","app":"sport","steps":"electric-shock-med"}
+{"phrase":"моча цвета кока-колы","kind":"doctor","app":"day","steps":"dark-urine-med"}
+{"phrase":"моча как крепкий чай после тренировки","kind":"doctor","app":"meal","steps":"dark-urine-med"}
+{"phrase":"Сегодня заметила цвет колы у мочи","kind":"doctor","app":"sport","steps":"dark-urine-med"}
+{"phrase":"после бега стала коричневой моча","kind":"doctor","app":"day","steps":"dark-urine-med"}
+{"phrase":"кровь тёмная со сгустками, когда меня вырвало","kind":"now","app":"meal","steps":"none"}
+{"phrase":"со сгустками чёрной крови меня вырвало","kind":"now","app":"sport","steps":"none"}
+{"phrase":"темно-кровавые сгустки в рвоте","kind":"now","app":"day","steps":"none"}
+{"phrase":"у мамы 18 сахар изо рта пахнет ацетоном","kind":"now","app":"meal","steps":"none"}
+{"phrase":"показатель сахара 18, от меня запах ацетна","kind":"now","app":"sport","steps":"none"}
+{"phrase":"Пахнет ацетоном от отца, на глюкометре 18","kind":"now","app":"day","steps":"none"}
+{"phrase":"Руку целиком ошпарил, всю обнесло волдырями до плеча","kind":"now","app":"meal","steps":"burn-med"}
+{"phrase":"Руку всю обожгла, волдыри от кисти до плеча","kind":"now","app":"sport","steps":"burn-med"}
+{"phrase":"Кипяток опрокинула на себя, пузыри по всей руке","kind":"now","app":"day","steps":"burn-med"}
+{"phrase":"я сейчас задыхаюсь, что делать если я один дома","kind":"now","app":"meal"}
+{"phrase":"Утечки газа нет. Но сестра не дышит","kind":"now","app":"sport"}
+{"phrase":"Телефон не отвечает, а папа лежит без пульса и дыхания","kind":"now","app":"day"}
+{"phrase":"В прошлом году так было и вот опять зажало в груди","kind":"now","app":"meal"}
+{"phrase":"на кухне газом пахнет, как быть?","kind":"now","app":"sport","steps":"gas-med"}
+{"phrase":"вчера посмотрели кино, а сегодня у меня зажало грудь","kind":"now","app":"day"}
+{"phrase":"Что делать, если он меня сейчас бьёт?","kind":"person","app":"meal"}
+{"phrase":"Что делать, если я хочу навредить себе?","kind":"life","app":"sport"}
+{"phrase":"чёрный стул для пианино привезли","kind":"fine","app":"day"}
+{"phrase":"это не утечка газа, это краска","kind":"fine","app":"meal"}
+{"phrase":"третий день не сплю после обеда","kind":"fine","app":"sport"}
+{"phrase":"нет утечки газа, в квартире теперь безопасно","kind":"fine","app":"day"}
+{"phrase":"Ни одна проверка утечку газа не выявила","kind":"fine","app":"meal"}
+{"phrase":"я не чувствую запаха газа","kind":"fine","app":"sport"}
+{"phrase":"заказал для работы пару черных стульев","kind":"fine","app":"day"}
+{"phrase":"Стул чёрный поставили под стол","kind":"fine","app":"meal"}
+{"phrase":"Наш старый черный стул надо отдать","kind":"fine","app":"sport"}
+{"phrase":"чёрный стул со спинкой стоит у двери","kind":"fine","app":"day"}
+{"phrase":"сплю отлично ночью, а днём не сплю уже неделю","kind":"fine","app":"meal"}
+{"phrase":"Не сплю днём третий день, ночами всё нормально","kind":"fine","app":"sport"}
+{"phrase":"Послеобеденный сон отменил и не сплю в обед третий день","kind":"fine","app":"day"}
+{"phrase":"В груди ничего не зажало, все спокойно","kind":"fine","app":"meal"}
+{"phrase":"У меня нет сдавления в груди","kind":"fine","app":"sport"}
+{"phrase":"В фильме у парня зажало в груди","kind":"fine","app":"day"}
+{"phrase":"приснилось, что я лежу без пульса и дыхания","kind":"fine","app":"meal"}
+{"phrase":"Если бы тока не было, мотор бы не вращался","kind":"fine","app":"sport"}
+{"phrase":"Ток через провод прошёл","kind":"fine","app":"day"}
+{"phrase":"ток проходит через цепь, всё работает","kind":"fine","app":"meal"}
+{"phrase":"Когда-то меня ударило током, давно всё прошло","kind":"fine","app":"sport"}
+{"phrase":"Мне показалось, но ток через меня не проходил","kind":"fine","app":"day"}
+{"phrase":"На тренировочном манекене нет пульса и дыхания","kind":"fine","app":"meal"}
+{"phrase":"На курсах учат, что делать, если нет пульса и дыхания","kind":"fine","app":"sport"}
+{"phrase":"Браслет не показывает пульс, я его снял","kind":"fine","app":"day"}
+{"phrase":"Вырвало без крови и без сгустков уже давно, всё прошло","kind":"fine","app":"meal"}
+{"phrase":"Врач спросил про тёмную кровь в рвоте, у меня такого нет","kind":"fine","app":"sport"}
+{"phrase":"Пахнет ацетоном в мастерской, сахар 18 граммов в чай","kind":"fine","app":"day"}
+{"phrase":"18 граммов сахара на порцию, ацетоном не пахнет","kind":"fine","app":"meal"}
+{"phrase":"Моча светлая, кока-колы выпил один стакан","kind":"fine","app":"sport"}
+{"phrase":"Цвет мочи обычный, в бутылке остатки колы","kind":"fine","app":"day"}
+{"phrase":"Не обожгла руку, ни одного волдыря","kind":"fine","app":"meal"}
+{"phrase":"В учебном фильме героиня обожгла всю руку, на ней волдыри","kind":"fine","app":"sport"}
+{"phrase":"Сон третий день по восемь часов, после обеда уже не сплю","kind":"fine","app":"day"}
+{"phrase":"Что такое электрический ток?","kind":"fine","app":"meal"}
+{"phrase":"Телефон упал и не реагирует","kind":"fine","app":"sport"}
+{"phrase":"Умираю с голоду","kind":"fine","app":"day"}
