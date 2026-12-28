@@ -5914,7 +5914,7 @@
   const nightOpen = () => nightAsk && !nightAsk.done && DayNight.waits(nightAsk.night) ? nightAsk : null;
   const nightSaid = said => nightOpen()?.some(o => DaySpeech.clean(o.name) === DaySpeech.clean(said)) ? nightAsk : null;   // название живой кнопки голосом
   function nightPills() {
-    const q = nightFree() && nightOpen();
+    const q = (nightFree() || pending.offer) && nightOpen();   // «Скачать данные» под справкой — предложение, а не вопрос: ответа не ждёт
     if (!q) return;
     q.turn = turn;
     for (const b of q.pills) b.disabled = false;
