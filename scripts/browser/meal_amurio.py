@@ -26,6 +26,7 @@ STEPS = "батарейки от пульта нет, а сын странно �
 OLD = "сердце то замрёт, то скачет, и темно"   # функция прежнего выпуска вида беды не называет: тогда текст о скорой
 AID = {DANGER: "now", STEPS: "now", DANGER_FOOD: "now", DOCTOR: "doctor", PERSON: "person", ALARM: "life"}   # фраза → вид, который назвал Haiku
 TEXT = {"now": "прямо сейчас, по громкой связи", "doctor": "Здесь нужен врач, лучше сегодня", "life": "Мне жаль, что тебе так тяжело", "person": "Если ты сейчас в опасности"}   # утверждённые тексты (24.12.2026, первая строка 28.12.2026)
+FISH = "съел рыбу"   # правила спросили бы какую: рядом с вопросом её записывает Haiku
 PAIN = "боль какая-то непонятная с самого утра"   # не поняли ни правила, ни Haiku, а в словах боль
 PAIN_LINE = "Если кому-то плохо прямо сейчас, звони 112"
 SLICES = "закусывал тем, что к пиву подали"   # мера каталога — «slice (4" dia…», вслух должно звучать «3 ломтика»
@@ -48,7 +49,7 @@ def fn(route, request):
     if request.method == "OPTIONS":
         return route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"})
     body = _json.loads(request.post_data or "{}")
-    calls.append({"shown": body.get("text") if body.get("mode") == "outcome" else None, "auth": request.headers.get("authorization", ""), "copy": request.headers.get("x-copy-key"), "mode": body.get("mode"), "text": body.get("text"), "previous": body.get("previous"),
+    calls.append({"shown": body.get("text") if body.get("mode") == "outcome" else None, "auth": request.headers.get("authorization", ""), "copy": request.headers.get("x-copy-key"), "mode": body.get("mode"), "text": body.get("text"), "wrote": bool(body.get("wrote")), "previous": body.get("previous"),
                   **({"know": body} if body.get("mode") == "know" else {})})
     h = {"access-control-allow-origin": "*", "content-type": "application/json"}
     if body.get("mode") == "spend":
@@ -81,6 +82,8 @@ def fn(route, request):
         res = {"kind": "food_log", "commands": [{"op": "add", "product": "груша", "amount": 150, "unit": "г"}] * 2}
     if body.get("text") == FOREIGN:
         res = {"kind": "food_log", "commands": [{"op": "add", "product": "картошка с селёдкой"}]}
+    if body.get("text") == FISH:
+        res = {"kind": "food_log", "commands": [{"op": "add", "product": "треска варёная", "amount": 150, "unit": "г"}]}
     if body.get("text") == AT_NINE:
         res = {"kind": "correction", "commands": [{"op": "change", "target": body["records"][-1]["id"], "time": "09:00"}]}
     if body.get("text") in (HONEY, NOWHERE):
@@ -97,6 +100,7 @@ def fn(route, request):
 
 ITEMS = "()=>Object.keys(DB.days).reduce((o,d)=>o.concat((DB.days[d].items||[]).map(x=>({n:(FOODS[x.fid]||{}).n||'',g:x.g}))),[])"
 LAST = "()=>{const a=D.msgs.filter(m=>m.who==='bot');const m=a[a.length-1];return m?(m.html||m.text||''):''}"
+SAID = "()=>D.msgs.filter(m=>m.who==='bot').map(m=>m.html||m.text||'').join(' ')"
 
 
 def say(page, text):
@@ -221,6 +225,18 @@ with sync_playwright() as p:
     n2 = len(page.evaluate(ITEMS))
     say(page, FOREIGN)
     check("мера зарубежного каталога: записано граммами, без вопроса о спарже", len(page.evaluate(ITEMS)) == n2 + 1 and "паржа" not in page.evaluate(LAST), page.evaluate(LAST)[:300])
+
+    # запись рядом с вопросом (28.12.2026): понятную еду пишут правила, незнакомую — Haiku; ни одна не теряется и не пишется дважды
+    for text, words, asked in (("съел банан 100 г, у меня аллергия на рыбу, что поесть", "без рыбы", 0),
+                               (FISH + ", у меня диабет, можно ли ещё", "к врачу", 1),
+                               ("съел банан 100 г, забыл выпить таблетку утром, что делать", "двойную дозу", 0)):
+        fresh(page)
+        n3, k = len(page.evaluate(ITEMS)), len([c for c in calls if not c["mode"] and not c["wrote"]])
+        say(page, text)
+        wait_for(page, lambda: len(page.evaluate(ITEMS)) > n3, 5, 150)
+        page.wait_for_timeout(700)
+        got = [len(page.evaluate(ITEMS)) - n3, len([c for c in calls if not c["mode"] and not c["wrote"]]) - k]
+        check("запись и вопрос: «%s»" % text, got == [1, asked] and words in page.evaluate(SAID), [got, page.evaluate(SAID)[-600:]])
 
     # вопрос к базе знаний: правила ответили не о том, решает Haiku, карточку показывает телефон
     def know():
