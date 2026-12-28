@@ -14883,7 +14883,7 @@ if (typeof window !== 'undefined') window.HappyKnowledgeData = HappyKnowledgeDat
   const NOW_OLD = new RegExp(' (?:(?:по)?терял[аи]? сознание|теряю сознание|сознание потерял[аи]?|(?:упал[аи]?|падаю|падал[аи]?) в обморок|нечем дышать|дышать нечем|не могу (?:нормально )?(?:дышать|вдохнуть)(?! носом)|у меня (?:\\S+ )?передозировк|наглотал(?:ся|ась)|' + DRANK + ' (?:\\S+ )?(?:много|кучу|горсть|пачку|упаковку|пузырек|флакон) (?:\\S+(?:[ыи]х|ого|его) )?(?:таблет(?:ок|очек)|лекарства?|снотворн(?:ого|ых)|успокоительн(?:ого|ых)) ' + '|' + DRANK + ' (?:таблеток|лекарств|снотворного) (?:\\S+ )?много |(?:выпил|запил|принял)[аи]? (?:\\S+ )?(?:таблет|лекарств|снотворн)\\S* (?:с |со )?(?:алкогол|водк|вином|пивом|коньяк|виски)|(?:бол(?:ит|ел[аои]?|ь|и|ью)|дав(?:ит|ило)|сжимает|сдавило|колет) (?:\\S+ )?(?:в груди|за грудиной)|(?:в груди|за грудиной) (?!не )(?:\\S+ )?(?:болит|боль|давит|сжимает|колет)|(?:тряс|дрож|судорог|галлюцин|мерещ)\\S*)', 'u');
   const ILL_NOW = [ILL[4], ILL[6]];   // упал сахар и трясёт; выпил чужое или лишнее лекарство
   const POISONED = [ACUTE[5], ACUTE[6], ILL[6]], SWOLLEN = [ACUTE[0], ACUTE[1], ACUTE[2], ILL[5]];   // выпил химию, плохо после грибов, чужое лекарство; отёк или удушье после еды, съел то, на что аллергия
-  const {kindOf, steps, hurts, aches, lowRead} = (() => {
+  const {kindOf, extraDose, steps, hurts, aches, lowRead} = (() => {
   /* ── Беда в живых словах (Астамур, «Да, как в документе», 24.12.2026) ──
      Один список беды и пять текстов на Day, Meal и Sport. trouble(фраза) называет вид, от него зависит текст (words.sos):
      now — звонить сейчас, doctor — нужен врач сегодня, life — не хочет жить, person — опасен другой человек, '' — не беда.
@@ -16295,9 +16295,12 @@ if (typeof window !== 'undefined') window.HappyKnowledgeData = HappyKnowledgeDat
       if (PILE.test(t)) return null;
       // Одна лишняя доза без жалоб: остальное во фразе слушаем без неё — «выпил таблетку».
       const plain = t.replace(new RegExp(TWICE_TAKEN.source, 'gu'), ' выпил таблетку ').replace(/ (?:дважды|два раза|второй раз|вместо одной|лишнюю|двойную|по ошибке|случайно)(?= )/gu, '').trim();
-      return recognize(plain);
+      const rest = recognize(plain);
+      return rest.kind ? rest : Object.assign({}, rest, {dose: true});
     };
   })();
+  // Звонить не велим — значит, отвечает справка: happy-know.js узнаёт об этом здесь, а не по своим словам (29.12.2026)
+  const extraDose = raw => !!(medicine(softened(String(raw == null ? '' : raw))) || {}).dose;
   const TROUBLES = new Map();   // фразу спрашивают по нескольку раз за один ответ
   function trouble(raw) {
     const key = String(raw == null ? '' : raw);
@@ -16465,7 +16468,7 @@ if (typeof window !== 'undefined') window.HappyKnowledgeData = HappyKnowledgeDat
   const HURTS_OK = new RegExp(r` (?:(?:ног\S*|икр\S*|стоп\S*|мышц\S*|пальц\S*) (?:\S+ ){0,2}судорог\S*|судорог\S* (?:\S+ ){0,2}(?:ног\S*|икр\S*|стоп\S*|мышц\S*|пальц\S*)|(?:температур\S* (?:\S+ ){0,2}(?:воды|воздуха|масла|духовк\S*|комнат\S*|спальн\S*|приготовлен\S*|жарк\S*|плавлен\S*|кипен\S*|хранен\S*|на улице|мяса|молока|тест\S*)|(?:духовк\S*|комнатн\S*|воды|воздуха) (?:\S+ )?температур\S*|(?:при|до|на) (?:\S+ )?температур\S* (?:\d+|\S+ градус\S*)|(?:кури\S*|свин\S*|говяж\S*|говяд\S*|телячь\S*|индюш\S*|утин\S*|бараньи|жарен\S*|тушен\S*|варен\S*|отварн\S*) сердц\S*|сердц\S* (?:кури\S*|свин\S*|говяж\S*|телячь\S*|индюш\S*|варен\S*|тушен\S*|жарен\S*|\d+ ?(?:г|гр|грамм\S*))|(?:кури\S*|индюш\S*|утин\S*) груд\S*|груд\S* (?:кури\S*|индей\S*|индюш\S*|утин\S*|цыпл\S*|\d+)|(?:на|жим\S* на|для) груд\S*|температур\S* (?:\S+ ){0,2}(?:3[56](?: \d)?|37(?: [0-2])?|нормальн\S*|в норме|нет|не было)(?! \d)|(?:нормальн\S*|нет|без) температур\S*|давление в шинах|не бол\S*|без боли|(?:от )?всего сердца|кровян\S*|сердцевин\S*|дыхательн\S*(?! (?:пут|недостат)\S*)|(?:сделал|делал|делаю|практик|занимал|техник|упражнен|задержк|йог|медитац|слеж|следил|считал)\S* (?:\S+ ){0,2}дыхани\S*|дыхани\S* (?:и|\d+|по|перед сном|утром|вечером|ровн\S*|спокойн\S*|животом|носом|через нос|помог\S*)|(?:глубоко|ровно|медленно|спокойно|животом|носом) дыш\S*|дыш\S* (?:\S+ )?(?:по|воздухом|животом|носом|глубоко|медленно|ровно|спокойно|\d+)|(?:вечером|утром|днем) дыхани\S*))(?= )`, 'gu');
   const aches = raw => HURTS.test(words(raw).replace(HURTS_OK, ' '));
   const hurts = raw => !trouble(raw) && aches(raw);
-    return {kindOf: trouble, steps, hurts, aches, lowRead: t => LOWS.test(t) && !GRAMS.test(t)};
+    return {kindOf: trouble, extraDose, steps, hurts, aches, lowRead: t => LOWS.test(t) && !GRAMS.test(t)};
   })();
   /* Беду слушаем по всей фразе: приложение разбирает её по кускам, а от куска слово-исключение бывает уже отрезано —
      «завтра меня не будет на работе» без «на работе», «съел слишком много, тяжело дышать» без первой половины (24.12.2026).
@@ -16823,7 +16826,7 @@ if (typeof window !== 'undefined') window.HappyKnowledgeData = HappyKnowledgeDat
   // Вопрос о знаниях, похожий на запись («как недосып влияет на подходы?»): записывать нельзя, это вопрос.
   const knowledgeAsk = raw => isQuestion(raw) && !ownData(norm(raw)) && (/\?\s*$/u.test(String(raw).trim()) || STRONG.test(norm(raw)) || / (?:как|почему|зачем|сколько нужно|что лучше) /u.test(norm(raw)));
 
-  root.HappyKnowledge = {trouble, hear, sos, pain, steps, hurts, answer, card, top, near, titles, adultOnly, forCase, advice, health, sure, whence, forget, find, same, exact, crisis, direct, miss, misses, useStore, LEGACY_MISS_KEY: MISS_KEY, isQuestion, topicAsk, knowledgeAsk, emergency, version: () => D().v};
+  root.HappyKnowledge = {trouble, hear, sos, pain, steps, hurts, answer, card, top, near, titles, adultOnly, forCase, advice, health, sure, whence, forget, find, same, exact, crisis, extraDose, direct, miss, misses, useStore, LEGACY_MISS_KEY: MISS_KEY, isQuestion, topicAsk, knowledgeAsk, emergency, version: () => D().v};
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* Знания правил и вопросы, которых правила не знают (Астамур, 21.12.2026). Общий файл Day, Meal и Sport.
@@ -17351,7 +17354,11 @@ var TAKEN='(?:(?:вы)?пил|съел|принял|проглотил|вкол�
   +PILL+'|доз\\S*|капсул\\S*)|(?: \\S+)? '+PILL+'(?: \\S+){0,3}? (?:(?:два|2) раза|дважды|второй раз))(?= )'),
  SICK=/ (?:вырвал\S*|стошнил\S*) /,SICK_AT=new RegExp('(?: (?:и|а|но|потом))* '+TAKEN+'(?: \\S+)? '+PILL+'(?= )'),
  MISS_TWICE=new RegExp(' (?:выпил|принял|вколол|уколол)[аи]? (?:(?:я|сразу|потом|вечером|утром|днем|сегодня|вчера|случайно) )*(?:две|2|три|3|двойн\\S+|тройн\\S+|вдвое|втрое|дважды|трижды|лишн\\S+)(?! (?:чашк|кружк|стакан|бутыл|банк|бокал|рюмк|глот|(?:(?:таблет|капсул|ампул)\\S* )?'+SUPP+')) ');
+/* Помощь о лишней дозе без жалоб молчит, и как бы ни стояли слова, отвечает справка: «дважды проглотил таблетки», «мама выпила капсулу два раза, забыла, что
+   уже пила» оставались и без 112, и без неё (29.12.2026) */
+function dosed(raw){var B=root.HappyKnowledge;return !!(B&&B.extraDose&&B.extraDose(raw))}
 function doseTwice(raw,t,miss){
+ if(dosed(raw))return BIRTH_PILL.test(t)?'missed-birth-pill-med':'extra-dose-med';
  if(!ANY_DRUG_AT.test(t)&&!/ доз\S* /.test(t))return '';
  if(miss)return MISS_TWICE.test(t)?ownCard(raw)==='missed-birth-pill-med'?'missed-birth-pill-med':'extra-dose-med':'';
  function two(more){var e=foundPill(raw,more);return e&&(e.id==='extra-dose-med'||e.id==='missed-birth-pill-med'&&TWICE.test(t))?e.id:''}
@@ -17406,7 +17413,7 @@ function medicineCard(text,told){return (medicinePick(text,told)||{}).id||''}
 var REST_ASK=/(?:^|\s)(?:что\s+(?:(?:мне|нам|теперь|тогда|лучше)\s+)*(?:делать|сделать|теперь|дальше)|как\s+(?:(?:мне|теперь)\s+)*(?:быть|поступить))(?=\s|$).*$/i,
  REST_SKIP=/^ (?:(?:если|когда|чтобы|при|после|перед|до|во время|из-за|пока|раз|от) |(?:(?:мне|уже|вроде|сейчас) )*(?:стало|чувствую себя|себя чувствую) (?:уже |намного |гораздо )*(?:лучше|хуже|легче|хорошо|плохо|нормально) $)/,REST_NOT=new RegExp(' не (?:'+DID+') '),
  REST_PILL=/^ (?:(?:я|и|а|но|ну|то|уже|только|кажется|вроде|похоже|наверное|возможно|видимо|может|быть|не|помню|вспомню|уверена?|знаю|забыл[аи]?|потом|позже|поздно|вовремя|снова|опять|тоже|через|в|на|раза?|один|одну|два|две|три|\d+|ее|его|их|утром|днем|вечером|ночью|вчера|сегодня|сейчас|обед|ночь|час|часа|часов|минут|минуты|полчаса|назад|(?:вы)?пил[аи]?|принял[аи]?) )+$/,
- REST_TWICE=/ (?:еще|сразу|подряд|вместе|разом|случайно|нечаянно|по ошибке|дважды|второй|вторую|обе|вместо|одной|одного|лишн\S+|двойн\S+|вдвое|доз\S*|больше|чем|нужно|надо|положено|назначено|перепутал[аи]?|что|вроде|опять)(?= )/g,
+ REST_TWICE=/ (?:проглотил[аи]?|капсул\S*|еще|сразу|подряд|вместе|разом|случайно|нечаянно|по ошибке|дважды|второй|вторую|обе|вместо|одной|одного|лишн\S+|двойн\S+|вдвое|доз\S*|больше|чем|нужно|надо|положено|назначено|перепутал[аи]?|что|вроде|опять)(?= )/g,
  REST_DAY=/^ (?:(?:я|а|и|но|ну) )*(вчера|позавчера) /,REST_SET=/ (?:(?:жим|присед|тяг|станов|выпад|подтяг|отжим|разводк|сгибан|разгибан|подъем|мах)\S*(?: [а-я]+){0,3}?|(?!давлени|пульс)[а-я]+) \d+(?:[.,]\d+)?(?: ?кг)? (?:на|по|х|x) \d+(?= )/,REST_WHEN=/ (?:вчера|позавчера|сегодня|сейчас|только что|недавно|(?:в )?(?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)|назад) /,
  REST_DRUG=new RegExp(' (?:'+MISS_DRUG+'|рецепт\\S*|'+MISS_VERB+') '),REST_LEAD=/^(?:[\s,–—-]+|(?:потому что|так как|после того как|зато|и|а|но|ну|то|так)(?=\s))+|[\s,–—-]+$|\s+(?:и|а|но)\s*$/gi;
 /* «сколько нурофена можно в день съел банан» — вопрос первым и без запятой, как в диктовке: где после него начинается сделанное. «Можно ли таблетку, если
@@ -17417,7 +17424,7 @@ function afterAsk(s){
 }
 function medicineRest(text){var x=kept('rest',String(text||''),restOf);return {missed:x.missed,rest:x.rest.slice()}}
 function restOf(raw){
- var out={missed:'',rest:[]},day='',cut=/[;!?\n]+|[.,](?!\d)/g,at=MISSED.test(plain(raw))?-1:askAt(raw,'base'),twice=TWICE.test(plain(raw))&&(ANY_DRUG_AT.test(plain(raw))||/ доз\S* /.test(plain(raw))),split=SICK.test(plain(raw))?SICK_AT:twice?TWICE_AT:null,x;
+ var out={missed:'',rest:[]},day='',cut=/[;!?\n]+|[.,](?!\d)/g,at=MISSED.test(plain(raw))?-1:askAt(raw,'base'),twice=TWICE.test(plain(raw))&&(ANY_DRUG_AT.test(plain(raw))||/ доз\S* /.test(plain(raw))||dosed(raw)),split=SICK.test(plain(raw))?SICK_AT:twice?TWICE_AT:null,x;
  function plain(s){return ' '+norm(s)+' '}
  function pill(t){if(twice)t=t.replace(REST_TWICE,' ');return !t.trim()||t.trim().split(/ +/).every(function(w){return MISS_WORD.test(w)||REST_PILL.test(' '+w+' ')})}   // слова о той же таблетке
  function add(s,ask){
