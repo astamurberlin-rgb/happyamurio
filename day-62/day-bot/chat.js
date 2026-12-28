@@ -99,7 +99,7 @@
     if (label !== String(value)) return n(value) + ' · ' + label;
     return metric.lo >= 0 ? n(value) + ' из ' + metric.hi : n(value) + ' (от ' + n(metric.lo) + ' до ' + metric.hi + ')';
   }
-  let savedTurn = -1, seenSaved = null;
+  let savedTurn = -1, seenSaved = null, tapSame = null;   // tapSame — «нет, кофе в 8»: время этой записи, а не новая чашка
   function commit(context, rows) {
     const {date, section} = context;
     const momentWas = context.moment, receipt = DayChatMarks.save(date, section, rows, context.moment);
@@ -538,7 +538,7 @@
         if (!active()) return;
         const reference = {key:counter.k,name:counter.t,date:day,owner};
         lastCounter = reference;
-        lastSaved = {kind:'tap', date:day, counter:{...counter}, count, said:count, total:receipt.total, ids:receipt.ids, at:receipt.at};
+        lastSaved = {kind:'tap', date:day, counter:{...counter}, count, said:count, total:receipt.total, ids:receipt.ids, at:receipt.at, named:!!result.at};
         const box = bubble('Сохранено · ' + ruDate(day));
         const line = document.createElement('strong');
         line.textContent = counter.t + ' +' + count + (result.at ? ' (' + result.at + ')' : '') + ' · стало ' + receipt.total;
@@ -1537,7 +1537,7 @@
     if (form !== 'swap' && (HOUR_SAID.test(now) || /(?:час|мин)[а-яё]* назад(?![а-яё])/u.test(now) || /(?<![а-яё])время(?![а-яё])/u.test(head) && !/экран/u.test(head))) {
       // «Выпил кофе», потом «нет, кофе в 8» — время этой же чашки. «Нет, в 8» без названия — вопрос о дневнике, как и раньше.
       const hour = form === 'lead' && fresh(lastSaved) && lastSaved.kind === 'tap' && turn - savedTurn <= 1 && lastSaved.date === todayISO() && /^(.*?)(?:^|\s)(в \S+(?: [0-5]\d)?(?: (?:утра|дня|вечера|ночи))?)$/u.exec(now);
-      if (hour && nameScore(hour[1], lastSaved.counter.t)) { submit('последний ' + lastSaved.counter.t + ' был ' + hour[2].replace(/^(в \d{1,2}) (?=[0-5]\d)/u, '$1:'), null, true); return true; }
+      if (hour && nameScore(hour[1], lastSaved.counter.t)) { tapSame = lastSaved; submit('последний ' + lastSaved.counter.t + ' был ' + hour[2].replace(/^(в \d{1,2}) (?=[0-5]\d)/u, '$1:'), null, true); return true; }
       return false;
     }
     const amount = text => {
@@ -3043,9 +3043,9 @@
   function dayNow({before, here, word, part, said, many}) {
     const now = /^(?:сейчас|щас)$/iu.test(word), own = ownMark(part);
     if (/назад$/iu.test(word)) {
-      // «Последний раз пил кофе час назад», «кофе был час назад»: чашка могла уже стоять. Новую не ставим, прежнюю не двигаем; после «выпил кофе» — поправка.
+      // «Последний раз пил кофе час назад», «кофе был час назад»: чашка могла уже стоять. Одна такая фраза идёт к вопросу о времени чашки (more-d1.js), рядом с другим делом — как раньше.
       const last = /(?<![а-яё])последн/iu.test(part), was = /(?<![а-яё])был[аои]?(?![а-яё])/iu.test(part);
-      if (!many && last !== was && (last || !(fresh(lastSaved) && lastSaved.kind === 'tap')) && DayChatMarks.counters().some(c => nameScore(part, c.t) > 0)) return null;
+      if (!many && last !== was && before.trim() && DaySpeech.clean(before + word) !== DaySpeech.clean(said) && (last || !(fresh(lastSaved) && lastSaved.kind === 'tap')) && DayChatMarks.counters().some(c => nameScore(part, c.t) > 0)) return null;
       // «Вернулся с прогулки час назад»: тег без минут прежний разбор ставит сам.
       const short = !own && shorter(said), found = short && ownFind(short);
       if (found && DayQuantity.missingActivity(found.text, DB.counters || [], DB.sections)) return null;
@@ -5676,7 +5676,10 @@
   }
 
   /* MORE_API — функции чата для модулей day-bot/more-*.js (19.12.2026). Модули дописывают сюда строки вида MORE_API.имя = выражение; */
-  const MORE_API = {bubble, ask, button, undoButton, submit: raw => submit(raw, null, true), own(box, key) { box.dcOwn = turn; box.dcKey = key; return box; },
+  const MORE_API = {bubble, ask, button, undoButton, submit: raw => submit(raw, null, true),
+    // Нажатие, записанное прошлой фразой без названного времени: «кофе был час назад» может быть о нём (29.12.2026).
+    justTap(counter, date) { const item = lastSaved, same = tapSame === item; tapSame = null; return item?.kind === 'tap' && item.counter.k === counter.k && item.date === date && (same || !item.named && turn - savedTurn <= 1) && fresh(item) ? item.ids : null; },
+    own(box, key) { box.dcOwn = turn; box.dcKey = key; return box; },
     // День, в который пишет чат: страница, с которой он открыт, а «сегодня» словом — сегодня.
     day:(said = '') => DaySpeech.dateHints(said, DayScaleWords).includes('today') ? todayISO() : home?.date || todayISO(),
     // дорога (guide.js) идёт дальше без слов человека: прежний вопрос закрыт, его пилюли гаснут
