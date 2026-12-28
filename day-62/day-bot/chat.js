@@ -1733,9 +1733,11 @@
     if (!K || K.personal(original) || DayScaleWords.inDistress(original)) return false;
     // «Хочу убрать кофеин во второй половине дня» — решение человека, а не вопрос: справку на него не читаем (карта ситуаций 167).
     if (!/\?/u.test(original) && DayScaleWords.know.plan.test(DaySpeech.clean(original))) return false;
-    const k = K.answer(original, 'day', knowLang());
+    const k = K.answer(original, 'day', knowLang()), was = lastFact;
     if (!k) return false;
-    return sayFact(k);
+    sayFact(k);
+    if (was && globalThis.HappyKnowledge?.whence?.(original)) lastFact = {...was, turn};   // «откуда это?», потом «объясни проще» — о самой справке, а не о списке источников
+    return true;
   }
   function sayFact(k) {
     lastFact = {turn, text:factText(k), sources:factSources(k).trim()};
