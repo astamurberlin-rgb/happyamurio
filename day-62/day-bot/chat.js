@@ -5879,19 +5879,31 @@
     return false;
   }
   /* Запись раньше конца сна (more-night.js, Астамур 28.12.2026): до фразы помним, какие дела уже есть, а когда она вся записана — смотрим,
-     не попало ли новое внутрь сна. Части фразы и счётчик, который пишется позже, — внутри того же круга: спрашиваем один раз, последними. */
+     не попало ли новое внутрь сна. Части фразы и счётчик, который пишется позже, — внутри того же круга: спрашиваем один раз, последними.
+     Запись вопроса не ждёт, и вопрос её тоже: человек отмечает дальше, а кнопки под «Как было?» живые, пока он не ответил. */
+  let nightAsk = null, nightWas = null;
   const NIGHT_API = {...LIVE_API, live:(action, answer) => liveSay(action, answer),
+    ask(prompt, options) { const box = ask(prompt, options); nightAsk = options; return box; },
     // «Что ещё отметим?» рядом с вопросом о ночи — второй вопрос подряд: убираем.
     quiet() { if (!pending?.idle) return; pending.box.dcOptions?.remove(); pending.box.remove(); pending = null; }};
   const nightFree = () => !pending || !!(pending.idle || pending.hello);
-  let nightWas = null;
+  const nightOpen = () => nightAsk && !nightAsk.done && DayNight.waits(nightAsk.night) ? nightAsk : null;
+  const nightSaid = said => nightOpen()?.some(o => DaySpeech.clean(o.name) === DaySpeech.clean(said)) ? nightAsk : null;   // название живой кнопки голосом
+  function nightPills() {
+    const q = nightFree() && nightOpen();
+    if (!q) return;
+    q.turn = turn;
+    for (const b of q.pills) b.disabled = false;
+  }
   function nightLook(text) {
     const was = nightWas;
     savingDone.then(() => {
       if (nightWas !== was) return;
       if (savingQuantity && was.session === chatSession) { nightLook(text); return; }
       nightWas = null;
-      if (was.session === chatSession) DayNight.after(was.acts, NIGHT_API, {text, busy:!nightFree() || DayScaleWords.inDistress(text)});
+      if (was.session !== chatSession) return;
+      DayNight.after(was.acts, NIGHT_API, {text, busy:!nightFree() || DayScaleWords.inDistress(text)});
+      nightPills();
     });
   }
   // from: shown — слова человека уже в чате, quote — сообщение, на которое он отвечает, ask — вопрос, чью кнопку нажал.
@@ -5916,7 +5928,7 @@
     const fromPerson = !chosen && !again && liveOn();
     const quote = again ? null : from?.quote || (from ? null : quoted), told = {shown:true, quote}, waiting = again ? null : pending;
     const calm = !DayScaleWords.inDistress(answer);
-    const asked = from?.ask || (quote && calm ? openAsk(quote) : null);
+    const asked = from?.ask || (quote ? calm ? openAsk(quote) : null : fromPerson ? nightSaid(answer) : null);
     const prior = again ? null : quote ? asked : asked || pending;
     let shown = !!from?.shown;
     const heardNo = phraseNo, newPhrase = fromPerson && !shown;

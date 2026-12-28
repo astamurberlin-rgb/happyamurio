@@ -6,7 +6,7 @@
    said — время назвал сам человек.
      check(ночь, дела) — само правило, чистая функция: tests/night.test.cjs, придуманные ночи tests/night-cases.json;
      match(фраза) — поправка подъёма словами: tests/day-bot/phrases-more-night.json;
-     before, after — чат зовёт до фразы и после неё, hears — фраза о трекере без вопроса, reply — ответ на вопрос;
+     before, after — чат зовёт до фразы и после неё, waits — вопрос задан и ждёт, hears — фраза о трекере без вопроса, reply — ответ на вопрос;
      said, unsure — «встал в девять», когда ночь есть в трекере (live.js): ставим сразу или спрашиваем, если час далеко.
    Разговоры целиком: tests/day-bot/night.json (replay.mjs --night). — Claude · 28.12.2026 */
 (function () {
@@ -102,6 +102,8 @@
     if (!o || o.sl.up || o.sl.ask || DayChatMarks.available(date)) return null;
     return o.sl.tz != null && o.sl.tz !== -new Date(date + 'T' + o.n.w + ':00').getTimezoneOffset() ? null : o;
   }
+  // Спросили, а ответа ещё нет.
+  const waits = date => { const s = DB.days[date]?.sleep; return s?.ask === 'open' && !s.up; };
   // Два последних ответа подряд — «Трекер остался включён»: дальше бот ставит подъём сам.
   function habit(date) {
     let off = 0;
@@ -219,29 +221,31 @@
   let late = false;   // был открыт другой вопрос бота: спросим, когда освободится
   function before() {
     const was = {};
-    try { for (const d of days()) { const o = open(d); if (o) was[d] = {seen:looked.has(nightKey(o)), keys:new Set(actsOf(d).map(a => a.key))}; } } catch (e) { /* фраза важнее */ }
+    try { for (const d of days()) { const o = open(d) || waits(d) && nightOf(d); if (o) was[d] = {seen:looked.has(nightKey(o)), keys:new Set(actsOf(d).map(a => a.key))}; } } catch (e) { /* фраза важнее */ }
     return was;
+  }
+  // «Лекарство в 9:05», сказанное в десять: час помним за новым тегом. «Лекарство, в 9:05 кофе» — час взял счётчик, тегу он не принадлежит.
+  function hearHour(was, text) {
+    const clock = text && DayLive.tapTime(DayLive.lead(text), nowHM());
+    if (clock) for (const [date, {keys}] of Object.entries(was)) {
+      const at = minOf(clock.time), mine = actsOf(date).filter(a => !keys.has(a.key));
+      if (!mine.some(a => a.at === at)) for (const a of mine) if (a.tag) heard.set(a.date + '|' + a.tag, at);
+    }
   }
   const SLEPT_ON = /(?:^| )(?:(?:опять|снова|обратно|потом|дальше|еще(?: раз| немного| чуть)?) (?:я )?(?:уснул|заснул|лег|легла|поспал|спал|доспал|проспал)[а-я]*|(?:уснул|заснул|лег|легла)[а-я]* (?:опять|снова|обратно|дальше)|доспал[а-я]*)(?= |$)/;
   function after(was, api, {text = '', busy = false} = {}) {
+    if (was) hearHour(was, text);
     if (busy || was && wait?.phrase === api.phrase()) { late = true; return false; }   // бот уже спросил о другом или этой же фразе ответил «напиши время»
     const all = late || !was, far = named && open(named.date);
     late = false;
     if (far) { api.quiet(); return ask(api, far, null); }
     const nights = days().map(open).filter(Boolean), wrote = o => actsOf(o.date).some(a => !was[o.date]?.keys.has(a.key));
     if (was && !nights.some(wrote) && DayLive.first(text)?.kind !== 'sleep_ask' && match(text)?.kind !== 'night_ask') { late = all; return false; }
-    const clock = text && DayLive.tapTime(DayLive.lead(text), nowHM()), slept = SLEPT_ON.test(flat(text));
+    const slept = SLEPT_ON.test(flat(text));
     for (const o of nights) looked.add(nightKey(o));   // об обеих ночах сразу не спрашиваем: вторая подождёт, пока чат откроют снова
     for (const o of nights) {
       const date = o.date, old = !all && was[date]?.seen ? was[date].keys : null;
-      let acts = actsOf(date);
-      if (clock && old) {
-        const at = minOf(clock.time), mine = acts.filter(a => !old.has(a.key));
-        // «Лекарство, в 9:05 кофе»: час взял счётчик, тегу он не принадлежит.
-        if (!mine.some(a => a.at === at)) for (const a of mine) if (a.tag) heard.set(a.date + '|' + a.tag, at);
-        if (mine.length) acts = actsOf(date);
-      }
-      const fresh = a => !old || !old.has(a.key), got = check(o.n, acts);
+      const fresh = a => !old || !old.has(a.key), got = check(o.n, actsOf(date));
       if (!got || !(got.again ? got.odd : got.list).some(fresh)) continue;
       if (slept) { if (!got.again) put(date, {...o.sl, ask:'more'}); return false; }   // «выпил кофе и опять уснул»: уже сказано, как было
       if (got.again && (!old || o.manual || !o.n.phases)) continue;
@@ -439,7 +443,7 @@
   }
   const reset = () => { wait = named = null; late = false; heard.clear(); };
 
-  const M = {check, match, before, after, reply, hears, said, unsure, besides, reset};
+  const M = {check, match, before, after, waits, reply, hears, said, unsure, besides, reset};
   globalThis.DayNight = M;
   if (typeof module !== 'undefined') module.exports = M;
 })();
