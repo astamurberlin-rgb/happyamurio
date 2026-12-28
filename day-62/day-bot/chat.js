@@ -1405,6 +1405,33 @@
     const day = item.date === MORE_API.day() ? '' : item.date === todayISO() ? 'сегодня ' : ruDate(item.date) + ' ';
     return {phrase:day + (kind === 'tags' ? 'отметь ' + X.now : kind === 'time' && minutes ? X.now + ' ' + durRu(minutes) : [drankIn(before), X.now, mine && count > 1 ? count : ''].filter(Boolean).join(' '))};
   }
+  const TOOK = /^(?:(?:вы|по)?пил[аи]?|приня(?:л|ла|ли)|принимал[аи]?)$/u;
+  /* «Выпил таблетку» — «ой, ещё не выпил», «поправка: не выпил, она кончилась», «нет, таблетку не пил»: запись снимаем (диктовки, 28.12.2026).
+     Вещь не названа, а во фразе было две записи («выпил кофе и таблетку») — о какой речь, неясно: остаётся прежний вопрос.
+     Причина о лекарстве — в заметку дня, как у «пропустил таблетку»; своё дело после запятой записываем. */
+  function takeBack(answer) {
+    const whole = saidWhole || answer, back = DayLive.takeBack(whole.replace(DayScaleWords.mixed.notMarked, ''));
+    if (!back || !lastSaved || turn - savedTurn > 1 || lastOwn()) return false;
+    const deed = back.verb + (back.thing ? ' ' + back.thing : ''), day = dayIn(whole).iso, pills = item => item.kind === 'tags' && !!doseTag([{tags:[item.rows[0].tag]}]);
+    const fits = item => {
+      const name = item.counter?.t || (item.rows?.length === 1 ? item.rows[0].tag : '');
+      if (!name || !['tap', 'time', 'tags'].includes(item.kind) || !fresh(item) || day && day !== item.date) return false;
+      if (TOOK.test(back.verb) && (back.thing ? pills(item) && !!DayTagSpeech.doseKey(back.thing) : pills(item) || DayLive.drink(DaySpeech.clean(name).replace(/^(?:шот|чашка|стакан|кружка) /u, '')))) return true;
+      return nameScore(back.thing || back.verb, name) > 0 || item.kind === 'tags' && (DayTagSpeech.parse(deed, DB.sections, DayChatMarks.current())?.groups || []).some(g => (g.choices || []).some(r => r.tag === name));
+    };
+    // «Выпил таблетку, погулял» — «ой, не гулял»: две галочки записаны вместе, снимаем одну.
+    const all = [...new Set([...itemsOf(saidBefore()).map(current), lastSaved])].filter(i => i.kind !== 'text' && stateOf(i) === 'ok');
+    const found = all.flatMap(i => i.kind === 'tags' && i.rows.length > 1 ? i.rows.map(r => ({...i, rows:[r]})) : [i]).filter(fits);
+    if (found.length !== 1) return false;
+    const item = found[0], pill = pills(item), next = () => {
+      if (!back.why) return;
+      if (readable(back.why)) submit(back.why, null, true);
+      else if (!pill || !skipTag('пропустил таблетку', undefined, whole)) submit(whole, null, true);
+    };
+    if (item === lastSaved) return LIVE_API.undoLast(null, next);
+    lastSaved = noted = item; removeLast(item); next();
+    return true;
+  }
   function thingFix(answer) {
     const own = lastOwn(), fix = own ? turn - own.dcOwn <= 1 && otherThing({kind:'own'}, answer, '') : fresh(lastSaved) && turn - savedTurn <= 1 && otherThing(lastSaved, answer, LIVE_API.said());
     return fix ? LIVE_API.undoLast(null, () => { if (fix.someone) bubble(DayLive.SAY.someone); else if (fix.phrase) submit(fix.phrase, null, true); }) : false;
@@ -3932,6 +3959,12 @@
   function skipTag(answer, clock = new Date(), said = null) {
     const S = DayScaleWords.skip, clean = DaySpeech.clean;
     if (answer.includes('?')) return false;
+    // «Не выпил таблетку, она кончилась»: названа причина — это тот же пропуск, слова идут в заметку (28.12.2026). Своё дело после запятой — не причина.
+    const back = liveOn() && DayLive.takeBack(answer.replace(DayScaleWords.mixed.notMarked, ''));
+    if (back && back.why && TOOK.test(back.verb) && DayTagSpeech.doseKey(back.thing) && !readable(back.why)) {
+      const day = DaySpeech.dateHints(answer, DayScaleWords)[0];
+      return skipTag((day === 'yesterday' ? 'вчера ' : '') + 'пропустил ' + back.thing, clock, said || saidWhole || answer);
+    }
     const spoken = clean(DaySpeech.repairDictation(answer.replace(DayScaleWords.mixed.notMarked, ''), DayScaleWords)).replace(/[.!]+$/u, '').trim();
     if (!S.verb.test(spoken) || / а /u.test(' ' + spoken + ' ') || /(?:^| )не пропустил/u.test(spoken)) return false;
     if (DayScaleWords.tagAsk.doubt.test(spoken) || DayScaleWords.text.tomorrow.some(w => DaySpeech.has(spoken, w))) return false;
@@ -6140,7 +6173,7 @@
     }
     if (fromPerson) { try { if (noPlace(answer, prior, quote)) return; } catch (e) { bubble(e.message); return; } }
     if (fromPerson && !quote) {
-      try { if ((!prior || prior.idle) && (levelFix(answer) || countFix(answer) || dayMove(answer) || thingFix(answer)) || !prior?.textReply && talkFix(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if ((!prior || prior.idle) && (levelFix(answer) || countFix(answer) || dayMove(answer) || takeBack(answer) || thingFix(answer)) || !prior?.textReply && talkFix(answer)) return; } catch (e) { bubble(e.message); return; }
     }
     // «Да» и «нет» словами на вопрос с кнопками (карта ситуаций 194 и 196, 23.12.2026).
     if (fromPerson && Array.isArray(prior) && !prior.links && (!prior.reply && !prior.flow || prior.some(o => o.name === 'Да'))) {
