@@ -5602,6 +5602,11 @@ var MealBot=(function(){
   }
   function ateAsk(m){
     var K=window.HappyKnow, B=window.HappyKnowledge, C=window.HappyMealSpeechData, x=K&&K.beside&&(K.beside(m.heard||m.text,limits)||banAsk(m)), it=x&&OF_IT.exec(plainWords(x.bare||x.ask));   // «это вредно» из разбора еды уже убрано, вопрос — в том, как сказано
+    /* «Съел банан, у меня диабет, пропустил таблетку, что делать» — о таблетке, а не о банане: выходила справка о фруктах, а запись терялась. Ответ — как без
+       еды, «к врачу», и в запись таблетка не идёт. В Day и Sport так и есть (28.12.2026) */
+    var missed=function(t){ return K.missed&&K.missed(t+', '+x.bare) }, pill=x&&x.about&&x.bare&&missed(x.did);
+    if(pill&&pill.missed) x=Object.assign({},x,{did:pill.rest.join(', ')||x.did,ask:x.about+', '+pill.missed+', '+x.bare,bare:pill.missed+', '+x.bare,pill:true});
+    else if(x&&x.about&&x.bare&&x.about.split(',').some(missed)) x=Object.assign({},x,{pill:true});   // «у меня диабет, пропустил инсулин»: пропуск уже рядом с болезнью
     if(!x||WHOLE&&!x.about&&!x.sick&&(!it||!substanceOf(it[1])||B.health(x.did))) return null;   // «каждый день ем сало, сколько в нём холестерина» — вопрос о составе, а не о болезни
     var did=nrm(x.did).replace(/(\d):(?=\d)/g,'$1 ').trim();
     var eats=EATS.test(' '+did+' '), now=/\d/.test(did)&&(eats||/ на (?:завтрак|обед|ужин|перекус) /.test(' '+did+' '))&&!actRx(C.intake_story.guard).test(did);   // «ужинаю рыбой 150 г» — ест сейчас: сказано сколько
@@ -5687,7 +5692,7 @@ var MealBot=(function(){
       /* Справка обо всём названном — «выпил вина, пью антидепрессанты», «выпил молока, можно ли антибиотик» — раньше ответа на один вопрос с условием:
          в нём про вино уже ни слова. Просьба подобрать и вопрос о замене — не о съеденном: они спрашиваются сами. Общее «к врачу» — последним */
       var swap=/(?:^| )(?:замен|подмен|вместо)/.test(ask), common, own;
-      k=ill?K.besideFind(raw,q,pick):null; common=k&&k.topic==='kb:ill-doctor-med';
+      k=ill&&!x.pill?K.besideFind(raw,q,pick):null; common=k&&k.topic==='kb:ill-doctor-med';
       own=k&&!common&&(!swap||/замен/i.test(k.lines.join(' ')));
       h=ill&&OF_ATE.test(' '+ask+' ')||own&&!swap&&!WHAT_EAT.test(' '+ask+' ')?'':alone();
       if(own&&(!h||swap&&h===toDoctor())) h=knowHTML(x.habit?k:K.noted(k));

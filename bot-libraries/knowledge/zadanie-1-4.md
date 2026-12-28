@@ -212,7 +212,7 @@ node scripts/check-shared.mjs
 | Команда | Должно быть |
 | --- | --- |
 | `node scripts/check-knowledge.mjs` (больше минуты) | `Passed: база знаний`, чужая карточка 0, о беде 2 135 узнаёт, 2 594 обычных не трогает |
-| `node scripts/check-know.mjs` | 705 из 705 |
+| `node scripts/check-know.mjs` | 716 из 716 |
 | `node scripts/check-journal.mjs` | 16 проверок |
 | `node bot-libraries/knowledge/haiku/check-server.mjs` | 23 из 23 |
 | `node bot-libraries/skills/bystraya-zapis/check-server.mjs` | 12 из 12 |
