@@ -90,9 +90,10 @@ assert.deepEqual(aside, [], 'база отвечает на вопросы о г
   assert.ok(K.card('crisis', {emergency: '112'}).text.includes('112'), 'текст помощи по решению Haiku');
   K.card('water-daily', {app: 'meal'}); assert.equal(K.answer('откуда это?', {app: 'meal'})?.kind, 'source'); K.forget(); assert.equal(K.answer('откуда это?', {app: 'meal'}), null);
 }
-// Каждый ответ: текст, источники, ворота; источник существует.
+// Каждый ответ: текст, источники, ворота; источник существует. «Не дышит» длиннее остальных: его первое предложение Астамур принял 28.12.2026 («Принять все пять»).
+const LONG = {'cpr-med': 800};
 for (const e of KB.E) {
-  assert.ok(e.urgent || (e.a && e.a.length < 700), 'ответ ' + e.id);
+  assert.ok(e.urgent || (e.a && e.a.length < (LONG[e.id] || 700)), 'ответ ' + e.id);
   assert.ok(e.need.length, 'ворота ' + e.id);
   assert.match(e.checked || '', /^\d{4}-\d\d-\d\d$/, 'дата проверки у ' + e.id);
   for (const s of e.s) assert.ok(KB.S[s], 'источник ' + s + ' у ' + e.id);
@@ -153,7 +154,7 @@ assert.equal(K.hear('папа упал и не отвечает', () => K.troubl
 assert.throws(() => K.hear(full, () => { throw Error('сбой разбора'); })); assert.ok(K.trouble(cut), 'после сбоя осталась прежняя фраза');
 // Первые шаги под текстом помощи — из карточек первой помощи. Нет карточки о такой беде — только текст.
 for (const [s, id] of [['подавился, не могу откашляться', 'choking-med'], ['он не дышит', 'cpr-med'], ['ударило током', 'electric-shock-med'], ['выпил уксус вместо воды', 'poison-med'], ['судороги у ребёнка', 'seizure-help-med'],
-  ['съел орех, губы опухли', 'allergy-severe-med'], ['упал сахар, руки трясутся', 'low-sugar-med'], ['обварился кипятком, вся рука', 'burn-med'], ['порезался, кровь хлещет', 'cut-med'], ['у бабушки перекосило лицо, речь невнятная', 'stroke-signs-med'],
+  ['съел орех, губы опухли', 'allergy-severe-med'], ['упал сахар, руки трясутся', 'low-sugar-med'], ['обварился кипятком, вся рука', 'burn-med'], ['порезался, кровь хлещет', 'bleeding-med'], ['авария на трассе, человек зажат в машине, в крови', 'accident-med'], ['у бабушки перекосило лицо, речь невнятная', 'stroke-signs-med'],
   ['сильно давит в груди', 'heart-attack-med'], ['упала в обморок', 'faint-med'], ['муж меня бьёт', undefined], ['не хочу жить', undefined], ['мне очень плохо', undefined]])
   assert.equal(K.answer(s, {app: 'sport', emergency: '112'}).steps?.id, id, 'первые шаги: ' + s);
 // Кто не просыпается и не отвечает, того кладут на бок, а не на спину, как при обмороке; при запахе газа выходят, а не ждут рвоты. Список шагов — там же,
