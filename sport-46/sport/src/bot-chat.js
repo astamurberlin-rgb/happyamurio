@@ -284,6 +284,7 @@
   turn++;lockChoices();bubble(shown,true);
   // беда — раньше любых подходов, вопросов и «остановись и отдохни», по всей фразе: текст по её виду с номером и первые шаги (карта ситуаций 219)
   const help=helpText(text);if(help){showStart(bubble(help));return;}
+  if(pillSaid(text))return;
   const K=window.HappyKnow;let x=K?.beside?.(text);if(!x?.about&&!x?.sick&&K?.medical?.(text))x=null;   // жалоба или анализ — вопрос рядом с подходом не разбираем
   let two=BOT.factAsk?.(text,context(),x);   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
   if(two?.know!=null&&window.HappyKnowledge?.hurts?.(two.fact)&&!besideCard(text,two,x))two=BOT.factAsk(text,context());   // болит, а справки об этом нет: ответ прежний
@@ -313,6 +314,19 @@
   const s=window.HappyKnow?.pain?.(text);if(!s)return;
   for(let b=thread.lastElementChild;b&&b!==from;b=b.previousElementSibling)if(b.classList.contains('sc-msg')&&LOST.test(b.textContent)){b.append('\n'+s);thread.scrollTop=thread.scrollHeight;return;}
  }
+ /* О лекарстве, которое человек уже пьёт, — справка базы раньше своих команд: «пропустил таблетку, что делать» было пропущенным занятием,
+    «таблетки, которые пью каждый день» — планом недели. Подход, прогулка, замер и команда из той же фразы — как сказанные отдельно: сначала
+    записать, потом ответить, а если Sport сам о них спрашивает, его вопрос последний. Чего он не пишет — названо (Астамур, «Показывать справку», 25.12.2026) */
+ function pillSaid(text){
+  const ctx=context();let k=null;
+  try{k=!ctx.pending&&!BOT.ownShow(BOT.parse(text,ctx),text,state.active)&&window.HappyKnow?.medicine?.(text,'sport','',true);}catch{}
+  if(!k)return false;
+  const mine=k.rest.filter(x=>BOT.ownFact(x,ctx)),own=mine.join(', '),last=own&&BOT.ownFact(own,ctx)==='last',note=BOT.notOwn(k.told?k.missed:'',k.rest.filter(x=>!mine.includes(x)));
+  if(own&&!last)hear(own);
+  asked=null;fact(k);if(note)bubble(note);
+  if(last)hear(own);
+  return true;
+ }
  function hear(text){
   const ctx=context();let action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons&&!action.said)action.said=text;   // said — кусок длинной диктовки
@@ -328,6 +342,8 @@
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
   if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(action.asked||text);if(j){asked={text:action.asked||text,action:{kind:'journal'}};const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
   // знание правил («как недосып влияет на тренировку») и вопрос, которого правила не знают: ответ, а не запись (21.12.2026, shared/happy-know.js)
+  // «мне 14, пропустил таблетку, что делать» — к врачу, а не «в справочнике нет упражнения»
+  if(action.kind==='notFound'&&!ctx.pending&&window.HappyKnow?.medical?.(text)&&know(text,false))return;
   // названа болезнь, лекарство или беременность — базу спрашиваем словами человека: «можно ли тренироваться каждый день при диабете» короче без диабета, но это уже норма для здорового (24.12.2026)
   const sick=!!window.HappyKnowledge?.health?.(text);
   if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(!sick&&action.query||text,action.kind!=='help',action.question||sick&&window.HappyKnowledge.isQuestion(text)))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js); query — тот же вопрос словами базы (bot/commands-s15.js)

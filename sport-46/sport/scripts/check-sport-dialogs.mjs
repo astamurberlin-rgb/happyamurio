@@ -525,6 +525,14 @@ for(const [said,did,ask,want] of [['обычно жму лёжа 60 на 10, с�
  ['обычно отдыхаю минуту между подходами, это мало','отдыхаю минуту между подходами','это мало',{know:SETS,name:''}]]){
  const got=bot.factAsk(said,none,{did,ask,habit:true});if(['know','name'].some(k=>got?.[k]!==want[k])){bad++;console.log('ОШИБКА: '+said+'\n  ждали: '+JSON.stringify(want)+'\n  вышло: '+JSON.stringify(got));}
 }
+// Рядом со справкой о лекарстве: что Sport пишет сам, о чём ещё спросит (last), а о чём скажет «Не записал» и в каком это приложении (25.12.2026)
+for(const [said,want] of [['жим лёжа 60 на 10','own'],['гулял с палками 5 км','own'],['жим лёжа 60','last'],['выпил кофе',''],['тревога сильная',''],['закончил тренировку','own']]){
+ const got=bot.ownFact(said,none);if(got!==want){bad++;console.log('ОШИБКА: '+said+' → '+(got||'не Sport')+', ждали '+(want||'не Sport'));}
+}
+for(const [missed,rest,want] of [['пропустил таблетку',['выпил кофе','съел две котлеты'],'Не записал: «пропустил таблетку» (это в Amurio Day), «выпил кофе» (это в Amurio Meal), «съел две котлеты» (это в Amurio Meal).'],
+ ['',['работал 3 часа','сделал зарядку'],'Не записал: «работал 3 часа» (это в Amurio Day), «сделал зарядку».'],['',['кажется','с чего начать','купил новые'],'']]){
+ const got=bot.notOwn(missed,rest);if(got!==want){bad++;console.log('ОШИБКА: «Не записал»\n  ждали: '+want+'\n  вышло: '+got);}
+}
 // Болезнь рядом с подходом и вопросом (x.about): вопрос понят так же, а ответ ищут вместе с ней — «к врачу», а не норма для здоровых (25.12.2026)
 for(const [said,about,bare,want] of [['жим 60 на 10, у меня гипертония, сколько отдыхать','у меня гипертония','сколько отдыхать',{know:'у меня гипертония, '+SETS,name:'жим'}],['у меня диабет, пробежал 5 км, можно ли каждый день','у меня диабет','можно ли каждый день',{know:'у меня диабет, '+DAYS,name:'бег'}]]){
  const did=said.includes('жим')?'жим 60 на 10':'пробежал 5 км',got=bot.factAsk(said,none,{did,ask:about+', '+bare,bare,about});if(['know','name'].some(k=>got?.[k]!==want[k])){bad++;console.log('ОШИБКА: '+said+'\n  ждали: '+JSON.stringify(want)+'\n  вышло: '+JSON.stringify(got));}

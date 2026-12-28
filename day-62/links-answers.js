@@ -39,6 +39,7 @@ var TEXT={
   exportBtn:'Скачать данные',
   norm:'Нормы я не знаю: я не врач и сравниваю только твои дни между собой.',
   medNo:'Про лекарства и лечение не подскажу: я не врач. По записям об этом судить нельзя. Менять приём можно только с врачом. Могу помочь выгрузить записи, чтобы показать их врачу.',
+  medCard:'Менять приём можно только с врачом. Могу помочь выгрузить записи, чтобы показать их врачу.',   // под справкой базы «лекарства резко не бросают»
   helps:'Что помогает, а что мешает, сказать не могу: чужая оценка подходит не всем и не всегда. Могу показать, что совпадало с твоими шкалами. Какую взять?',
   which:'О какой шкале рассказать?',
   /* сравнивать нечего: ответ бота */
@@ -899,7 +900,7 @@ function make(env){
   }
 
   /* отказ про лекарство или лечение: слова про врача и предложение выгрузить записи для него */
-  function sayMed(){return refuse([TEXT.medNo],[],null)}
+  function sayMed(q){return refuse([q&&q.card?TEXT.medCard:TEXT.medNo],[],null)}
   /* «стоит ли мне бросить кофе», «надо ли больше гулять»: совета нет, записи предлагаем показать («да» — кнопка отметки или шкалы),
      рядом кнопка выгрузки. Отметка о лекарстве или лечении — только отказ и слова про врача */
   function sayAdvise(q,period){
@@ -1189,7 +1190,7 @@ function make(env){
       case 'freq': return sayFreq(q.fid,per);
       case 'top': return sayTop(per);
       case 'how': return reply([TEXT.howBot],[openBtn(ctx)],ctx);
-      case 'med': return sayMed();
+      case 'med': return sayMed(q);
       case 'helps': return choice([TEXT.helps],scaleAll(per));
       case 'advise': return sayAdvise(q,per);
       case 'choose': return sayChoose(q,per);

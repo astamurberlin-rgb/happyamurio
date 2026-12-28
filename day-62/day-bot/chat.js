@@ -1757,6 +1757,7 @@
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(original, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
     linksCtx = null;
     if (DayScaleWords.advise.form.test(spoken) || DayLive.first(original)?.kind === 'fact') sayAdvice(k, original, spoken); else sayFact(k);
+    besidePill(K.missed?.(original));   // «пропустил таблетку, что делать» — справка и сам пропуск
     return true;
   }
   /* Слова без вопроса, записанные в базе слово в слово: «туман в голове после ковида», «закончились таблетки». Справку на них дают и Meal, и Sport, а Day
@@ -1810,6 +1811,28 @@
     ownLanguage(bubble([said.title].concat(said.lines).join('\n')), original);
     return true;
   }
+  /* О лекарстве, которое человек пьёт, — справка базы, а не «Про лекарства не подскажу» (Астамур, «Показывать справку», 25.12.2026): «пропустил таблетку,
+     это опасно?», «стоит ли мне бросить таблетки». Какие справки о лекарстве есть, знает shared/happy-know.js; нет такой — прежние ответы. */
+  function medicineRule(original) {
+    if (!ownRu || DayChatText.isCommand(original) || DayScaleWords.inDistress(original)) return false;
+    const k = window.HappyKnow?.medicine?.(original, 'day', 'ru');
+    if (!k) return false;
+    const read = k.topic === 'kb:med-stop-med' && linksRead(original);
+    linksCtx = null;
+    sayFact(k);
+    besidePill(k);
+    // под «стоит ли мне бросить таблетки» остаётся предложение выгрузить записи для врача (Астамур, 22.12.2026)
+    if (read && read.q.ask === 'med') { linksNow = read.layer; linksSay({ask:'med', card:true}); }
+    return true;
+  }
+  /* Сам пропуск и сделанное в той же фразе («выпил кофе, пропустил таблетку, что делать?») пишутся, как сказанные отдельно; делит фразу shared/happy-know.js */
+  function besidePill(k) {
+    if (!k) return;
+    if (k.missed) skipTag(k.missed, undefined, k.missed);
+    // «жим 60 на 10», «банан 100 г» без глагола — тоже сделанное: Day скажет, куда это записать
+    const did = k.rest.filter(x => { const c = DaySpeech.clean(x); return SICK_DID.test(c) || DID_LEVEL.test(c) || /\d\s*(?:на\s*\d|(?:к?г|гр|грамм\S*|мл|л|км)(?![а-яё]))/iu.test(x); }).join(', ');
+    if (did) submit(did, null, false, SHOWN);
+  }
   /* Вопрос с названной болезнью, беременностью или лечением: «у меня больное сердце, сколько спать», «я беременна, можно ли кофе», «во сколько ложиться
      при гипертонии». Совет для здоровых здесь не подходит (карта ситуаций 218, 24.12.2026): отвечает справка именно об этом или «к врачу».
      Рассказ («у меня диабет, сахар 7»), вопрос о своих записях и о приложении идут прежним путём. Сделанное в той же фразе
@@ -1835,7 +1858,8 @@
     linksCtx = null;
     if (k) { lastFact = {turn, text:factText(k), sources:factSources(k).trim()}; bubble([k.title].concat(k.lines).join('\n') + factSources(k)); }
     else { B.miss(original, 'day'); bubble(K.SAY.ru.doctor); }
-    if (did) submit(did, null, false, SHOWN);
+    const pill = k && K.missed?.(original);   // «пропустил таблетку от давления, что делать» — справка и сам пропуск
+    if (pill) besidePill(pill); else if (did) submit(did, null, false, SHOWN);
     return true;
   }
   /* Сделанное и вопрос рядом: «я выпил две чашки кофе, как уснуть», «спал 5 часов, как взбодриться», «тревога 4, как мне успокоиться». Отвечала либо
@@ -6091,7 +6115,7 @@
       try { if (!prior?.reply && (!medicalAsk(answer) && sickAsk(answer) || baseFirst(answer))) return; } catch (e) { bubble(e.message); return; }
       try { if (neighbourAsk(answer, true) || liveSay(DayLive.first(answer), answer, prior) || neighbourAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
-      try { if ((!prior?.reply || prior.idle) && didAsk(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if ((!prior?.reply || prior.idle) && (medicineRule(answer) || didAsk(answer))) return; } catch (e) { bubble(e.message); return; }
       const about = pastDayAsk(answer);
       if (about) {
         try { if (liveSay(DayLive.first(about), about)) { if (liveMemo.own) liveMemo.own.late = true; return; } } catch (e) { bubble(e.message); return; }
