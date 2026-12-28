@@ -212,7 +212,7 @@ node scripts/check-shared.mjs
 | Команда | Должно быть |
 | --- | --- |
 | `node scripts/check-knowledge.mjs` (больше минуты) | `Passed: база знаний`, чужая карточка 0, о беде 2 135 узнаёт, 2 579 обычных не трогает |
-| `node scripts/check-know.mjs` | 573 из 573 |
+| `node scripts/check-know.mjs` | 705 из 705 |
 | `node scripts/check-journal.mjs` | 16 проверок |
 | `node bot-libraries/knowledge/haiku/check-server.mjs` | 23 из 23 |
 | `node bot-libraries/skills/bystraya-zapis/check-server.mjs` | 12 из 12 |
@@ -220,7 +220,7 @@ node scripts/check-shared.mjs
 | `node meal-34/checks/check-bot-more.mjs` | 591 из 591 |
 | `node meal-34/checks/check-bot-live.mjs` | 917 из 917 |
 | `node --test day-62/tests/*.test.cjs` | 184 без ошибок |
-| `node day-62/tests/day-bot/replay.mjs --offtopic`, `--live`, `--help` и остальные наборы, всего 38 | 46 из 46, 340 из 340, 135 из 135, в остальных тоже без ошибок |
+| `node day-62/tests/day-bot/replay.mjs --offtopic`, `--live`, `--help` и остальные наборы, всего 38 | 46 из 46, 344 из 344, 135 из 135, в остальных тоже без ошибок |
 | `node sport-46/sport/scripts/check-sport-bot.mjs`, `check-sport-commands.mjs`, `check-sport-dialogs.mjs` | ошибок 0; команд 1 517, бесед 432 |
 | `node scripts/check-shared.mjs` | 0 ошибок, 4 известных расхождения |
 | `bash scripts/browser/run.sh day_chat day_links day_guide day_sections day_keyboard sport_chat`, `TZ=Europe/Moscow bash scripts/browser/run.sh meal_amurio` | везде PASS |
