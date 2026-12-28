@@ -1809,6 +1809,9 @@
     if (read && read.q.ask === 'med') return false;   // «стоит ли мне бросить таблетки» — прежний ответ о записях и враче
     linksCtx = null;
     ownLanguage(bubble([said.title].concat(said.lines).join('\n')), original);
+    // «Выпил кофе, у меня диабет, пропустил таблетку, что делать» — вопрос к врачу, а кофе записываем (28.12.2026)
+    const x = K.beside?.(original), did = x && !x.habit ? x.did.split(/[;!?\n]+|[.,](?!\d)/).map(p => p.trim()).filter(p => SICK_DID.test(DaySpeech.clean(p)) && ownMark(p)).join(', ') : '';
+    if (did) submit(did, null, false, SHOWN);
     return true;
   }
   /* О лекарстве, которое человек пьёт, — справка базы, а не «Про лекарства не подскажу» (Астамур, «Показывать справку», 25.12.2026): «пропустил таблетку,
@@ -1833,6 +1836,14 @@
     const did = k.rest.filter(x => { const c = DaySpeech.clean(x); return SICK_DID.test(c) || DID_LEVEL.test(c) || /\d\s*(?:на\s*\d|(?:к?г|гр|грамм\S*|мл|л|км)(?![а-яё]))/iu.test(x); }).join(', ');
     if (did) submit(did, null, false, SHOWN);
   }
+  /* «Выпил кофе пропустил таблетку» без запятой, как в диктовке: Day искал один тег на всю фразу, и кофе терялся. Пропуск — отдельная её часть (28.12.2026) */
+  function pillApart(original) {
+    const k = ownRu && !/[,.;!?\n]/u.test(original) && window.HappyKnow?.missed?.(original, true);
+    const at = k?.missed ? original.toLowerCase().indexOf(k.missed.toLowerCase()) : -1;
+    if (at < 0) return original;
+    const end = at + k.missed.length, before = original.slice(0, at).replace(/\s+(?:и|а|но)\s*$/iu, ''), after = original.slice(end).replace(/^\s*(?:и|а|но)\s+/iu, '');
+    return k.rest.length || ownMark(before.trim()) ? [before, original.slice(at, end), after].map(x => x.trim()).filter(Boolean).join(', ') : original;
+  }
   /* Вопрос с названной болезнью, беременностью или лечением: «у меня больное сердце, сколько спать», «я беременна, можно ли кофе», «во сколько ложиться
      при гипертонии». Совет для здоровых здесь не подходит (карта ситуаций 218, 24.12.2026): отвечает справка именно об этом или «к врачу».
      Рассказ («у меня диабет, сахар 7»), вопрос о своих записях и о приложении идут прежним путём. Сделанное в той же фразе
@@ -1854,12 +1865,13 @@
     if (!ask) return false;
     const did = original.split(/[;!?\n]+|[.,](?!\d)/).map(x => x.trim()).filter(x => { const c = DaySpeech.clean(x); return c && !B.health(x) && !SICK_ASK.test(c) && !SICK_IF.test(c) && SICK_DID.test(c); }).join(', ');
     if (!did && SICK_DID.test(spoken) && /\d/.test(spoken)) return false;   // «у меня мигрень спал 5 часов что делать» одной фразой: сделанное отделить нельзя, разберёт прежний путь
-    const k = K.answer(original, 'day', 'ru') || baseCard?.();   // «с какими лекарствами нельзя магний» без «?» записано в базе
+    // «Выпил кофе, сколько нурофена можно в день» — справка о таблетке и сам кофе. «С какими лекарствами нельзя магний» без «?» записано в базе
+    const pill = K.medicine?.(original, 'day', 'ru'), k = pill || K.answer(original, 'day', 'ru') || baseCard?.();
     linksCtx = null;
     if (k) { lastFact = {turn, text:factText(k), sources:factSources(k).trim()}; bubble([k.title].concat(k.lines).join('\n') + factSources(k)); }
     else { B.miss(original, 'day'); bubble(K.SAY.ru.doctor); }
-    const pill = k && K.missed?.(original);   // «пропустил таблетку от давления, что делать» — справка и сам пропуск
-    if (pill) besidePill(pill); else if (did) submit(did, null, false, SHOWN);
+    const skip = pill || k && K.missed?.(original);   // «пропустил таблетку от давления, что делать» — справка и сам пропуск
+    if (skip) besidePill(skip); else if (did) submit(did, null, false, SHOWN);
     return true;
   }
   /* Сделанное и вопрос рядом: «я выпил две чашки кофе, как уснуть», «спал 5 часов, как взбодриться», «тревога 4, как мне успокоиться». Отвечала либо
@@ -6147,6 +6159,7 @@
         submit(about, null, true); return;
       }
       const plain = linksCtx ? answer : DayLive.plainAsk(answer); if (plain !== answer) { submit(plain, null, true); return; }
+      const apart = prior?.reply ? answer : pillApart(answer); if (apart !== answer) { submit(apart, null, true); return; }
     }
     if (!chosen) {
       // Вопрос о «Связях» раньше остальных правил; когда бот ждёт от человека текст (запись дневника), вопросом его слова не считаем.
