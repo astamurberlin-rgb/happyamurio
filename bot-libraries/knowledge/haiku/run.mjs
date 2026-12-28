@@ -58,7 +58,7 @@ if (cmd === 'server') {
   const one = async (x) => {
     const r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json', 'x-trial-key': pass }, body: JSON.stringify(x.body) });
     const j = await r.json().catch(() => ({}));
-    out.push({ n: x.n, ...(j.result || { error: j.error || r.status }), cost: j.cost_usd, ms: j.ms_model });
+    out.push({ n: x.n, ...(j.result || { error: j.error || r.status }), cost: j.cost_usd, ms: j.ms_model, out: j.usage?.output_tokens });   // out — сколько Haiku написала вместе с размышлением
   };
   await one(queue.shift());   // первый вопрос кладёт инструкцию в кэш, остальные берут её оттуда
   await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await one(queue.shift()); }));

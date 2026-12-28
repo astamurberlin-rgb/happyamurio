@@ -25,6 +25,12 @@ for(const x of D.sorts){ const r=L.sorts(x.said,()=>''); check('сорта',x.sa
 for(const x of D.agree) check('вид второй фразой',x.said,L.agree(...x.said.split(' ')),x.expect);
 /* описание без продукта: «жареное» — «Что жареное?», а не первый жареный продукт в базе */
 for(const x of D.bare) check('без продукта',x.said,L.bare(x.said)&&L.bare(x.said).ask,x.expect);
+/* ребёнок до трёх лет: взрослая подборка блюд ему не подходит; «сыну год назад запретили орехи» и «сыну год, что мне поесть» — не о нём.
+   rest — что остаётся от вопроса, чем кормить: осталась еда — это ещё и запись */
+const kid=vm.runInContext('HappyMealSpeechData.dish_advice.small_child',c);
+for(const x of D.small.yes) check('малыш',x,!!L.small(x,kid),true);
+for(const x of D.small.no) check('не малыш',x,!!L.small(x,kid),false);
+for(const x of D.small.rest) check('чем кормить',x.said,L.small(x.said,kid).rest,x.expect);
 for(const x of D.later) check('вес позже',x.said,L.unweighed(L.clean(x.said,numbers,19)),x.expect);
 for(const x of D.mix) check('поправка и новое',x.said,L.mix(numbers(x.said)),x.expect);
 for(const x of D.story){ const r=L.story(plain(x.said),world(x));
