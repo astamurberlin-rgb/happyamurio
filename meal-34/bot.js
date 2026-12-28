@@ -832,17 +832,32 @@ var MealBot=(function(){
      и «яблоко и яблоко 150 г»: «названо дважды — съедено дважды» (Астамур, 23.12.2026) */
   function weighedLater(lines,text){
     var D=LIVE&&LIVE.data(), apart=D&&D.again_apart&&actRx(D.again_apart); if(!apart||lines.length<2) return;
-    var ts=nrm(text).replace(/[.,;:!?…]+(?!\d)/g,' | ').split(/\s+/).filter(Boolean), at=0;
+    var ts=nrm(text).replace(/[.,;:!?…]+(?!\d)/g,' | ').split(/\s+/).filter(Boolean), ss=nrm(SAIDAS||text).replace(/[.,;:!?…]+(?!\d)/g,' | ').split(/\s+/).filter(Boolean), at=0;
     /* «с индейкой» и «индейки» — одно слово, хотя «-ой» похоже на прилагательное; «куриной» и «курицы» — разные */
     function instr(a,b){ return /ой$/.test(a)&&a.slice(0,-2)===b.replace(/[аыуие]$/,'') }
     function same(a,b){ return sim(a,b)>=1.8&&(onlyAdj(a)===onlyAdj(b)||instr(a,b)||instr(b,a)) }
     function inside(a,b){ return a.every(function(x){ return b.some(function(y){ return same(x,y) }) }) }
     function foods(s){ return tokensOf(s).filter(function(w){ return kindOf(w)==='F' }) }
+    function saidAt(w){ return ss.map(function(x,i){ return same(w,x)?i:-1 }).filter(function(i){ return i>=0 }) }
     /* «яблоко зелёное… яблоко красное 150 г» — два разных: признаки берутся из сказанного, в разборе цвета уже нет */
     function other(w){
-      var ss=nrm(SAIDAS||text).replace(/[.,;:!?…]+(?!\d)/g,' | ').split(/\s+/).filter(Boolean), at=ss.map(function(x,i){ return same(w,x)?i:-1 }).filter(function(i){ return i>=0 }); if(at.length<2) return false;
+      var at=saidAt(w); if(at.length<2) return false;
       function traits(p){ var o=[], k; for(k=p+1;ss[k]&&onlyAdj(ss[k]);k++) o.push(ss[k]); for(k=p-1;k>=0&&onlyAdj(ss[k]);k--) o.push(ss[k]); return o.filter(function(x){ return !SIZE.test(x) }) }
       var x=traits(at[0]), y=traits(at[at.length-1]); return x.length>0&&y.length>0&&!inside(x,y)&&!inside(y,x);
+    }
+    /* «чай без сахара, чай с сахаром 200 мл», «молоко 2,5, молоко 3,2 200 мл» — разные; «съел яблоко, выпил чай, съел яблоко 150 г» — два: у каждого свой глагол
+       («ел суп, съел супа 300 г» — один и тот же суп). Первая запись терялась (29.12.2026) */
+    function differ(a,b){
+      function without(l){ var x=/\sбез\s(.*)$/.exec(String(l.raw||'')); return x?foods(x[1].split(/\s(?:с|со|из|в|во|на|под)\s/)[0]):[] }
+      function clash(x,y){ var no=without(x.l); return !without(y.l).length&&y.tail.some(function(w){ return no.some(function(z){ return same(z,w) }) }) }
+      var at=saidAt(a.main[a.main.length-1]), p=at[0], q=at[at.length-1], ate=/^(?:(?:съ|по|до)?ел|(?:вы|по|до)?пил)[аи]?$/;
+      return clash(a,b)||clash(b,a)||!!a.l.fat&&!!b.l.fat&&a.l.fat!==b.l.fat||at.length>1&&ss[p]===ss[q]&&ate.test(ss[p-1]||'')&&ate.test(ss[q-1]||'');
+    }
+    /* «сыр, бутерброд с сыром 100 г»: второй сыр — часть бутерброда, а хлеб там не назван вовсе, его посчитал бот */
+    function inDish(b,a){
+      var w=b.main[b.main.length-1], at=saidAt(w), k=at[at.length-1]; if(!at.length) return false;
+      while(k&&(ss[k-1]==='и'||onlyAdj(ss[k-1])||kindOf(ss[k-1])==='F')) k--;
+      return /^со?$/.test(ss[k-1]||'')||at.length<2&&same(w,a.main[a.main.length-1]);
     }
     function byBot(l){ return !l.count&&!l.range&&!l.inc&&!l.split&&!l.fromDish&&!l.waste&&(!l.explicit||!!l.usual||!!l.sameAs||!!(l.comp&&l.comp.ok&&l.approx)) }
     /* «сметана… сметаны 30»: 30 читалось как жирность, а сметана уже названа — это граммы */
@@ -864,7 +879,7 @@ var MealBot=(function(){
       while(to<next&&ts[to]!=='|') to++;
       if(/^(?:и|да)$/.test(ts[from-1]||'')&&gone.indexOf(F[j-1].l)<0) return;   // «груша и яблоко 150 г» — ещё одно яблоко; «риса 150 и рыбы 120» — уточнение
       var near=F.slice(0,j).filter(function(a,i){
-        return a.at>=0&&gone.indexOf(a.l)<0&&byBot(a.l)&&!sized(a)&&(!a.l.meal||!l.meal||a.l.meal===l.meal)&&(i<j-1||ts.slice(a.at,from).indexOf('|')>=0)&&!other(a.main[a.main.length-1])&&!apart.test(' '+ts.slice(a.at+1,to).join(' ')+' ') });
+        return a.at>=0&&gone.indexOf(a.l)<0&&byBot(a.l)&&!sized(a)&&(!a.l.meal||!l.meal||a.l.meal===l.meal)&&(i<j-1||ts.slice(a.at,from).indexOf('|')>=0)&&!other(a.main[a.main.length-1])&&!differ(a,b)&&!inDish(b,a)&&!apart.test(' '+ts.slice(a.at+1,to).join(' ')+' ') });
       var eq=near.filter(function(a){ return (inside(a.main,b.main)&&inside(b.main,a.main)||a.main.length===1&&b.main.length===1&&!!l.fid&&a.l.fid===l.fid)&&inside(b.tail,a.tail) }).pop(),   // «чай… чая две чашки»: короткое слово узнаётся по продукту
           whole=eq?[]:near.filter(function(a){ return inside(b.main,a.full)&&inside(b.tail,a.tail) }),   // «куриная грудка… грудка 150», «курица… мясо 150»
           kind=eq||whole.length?[]:near.filter(function(a){ return !a.l.comp&&!a.tail.length&&inside(a.main,b.main)&&a.main.every(function(w){ return GENERIC.test(w)||KINDHEAD.test(w) }) }),   // «рыба… рыба хек 150»
