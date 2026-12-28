@@ -17181,6 +17181,9 @@ var MISS_ALIEN=/ (?:красоты|ботокс\S*|филлер\S*|привив\
 /* лекарства нет с собой: «забыл таблетки дома», «уехал без таблеток» — это не пропуск */
 var MED_AWAY='(?:дома|на (?:работе|даче)|в (?:отеле|гостинице|поезде|самолете|машине|офисе|другой сумке)|у (?:мамы|родителей|друзей|друга|подруги))',
  MED_LEFT=new RegExp(' (?:(?:забыл|оставил)[аи]? (?:(?:свои|мои|все) )?'+PILL+' '+MED_AWAY+'|'+PILL+' (?:(?:забыл|оставил)[аи]? '+MED_AWAY+'|остал(?:ись|ось|ся|ась) '+MED_AWAY+')|(?:у|при|вы)ехал[аи]? без (?:(?:своих|моих) )?'+PILL+')(?= )'),
+/* «осталось две таблетки, рецепта нет», «рецепт на таблетки закончился» — лекарство вот-вот закончится (28.12.2026) */
+ MED_LOW=new RegExp(' остал(?:ись|ось|ся|ась) (?:(?:всего|только|последн\\S+|одна|две|три|четыре|пять|пара|мало|немного|\\d+) )*'+PILL+'(?= )| '+PILL+' (?:почти |скоро |уже )?(?:остал|закончил|кончил)(?:ись|ось|ся|ась) | рецепт\\S* (?:на|от) (?:\\S+ )?'+PILL+'(?= )'),
+ MED_LOW_ASK=/ (?:рецепт\S* (?:\S+ ){0,3}?(?:нет|закончил\S*|кончил\S*|просроч\S*|потерял\S*|истек\S*)|(?:нет|без) рецепта|потерял[аи]? рецепт|где (?:\S+ )?(?:купить|взять|достать)) /,
 /* и ещё три вопроса, на которые карточка есть, а слов для неё в базе нет */
  MED_MORE=[
   [new RegExp(' (?:можно|обязательно|надо|нужно|стоит)(?: ли)? (?:(?:мне|уже|тогда|теперь|больше) )*(?:не (?:пить|допивать|принимать)|допивать) (?:(?:эт|сво|мо|вечерн|утренн|курс)\\S* |больше |дальше |сегодня )*'+PILL+' '),'med-stop-med'],
@@ -17316,6 +17319,7 @@ function medicinePick(text,told){
     не пьют, как начать снова, решает врач */
  if(miss&&!/ если /.test(t)||doubt&&!ACHING.test(t))return (gap||doubt)&&besideIll(t)&&swallowed(raw)?null:{id:'missed-pill-med',sure:true};
  if(left)return leftAsk(raw,t,told)&&!besideIll(t)?{id:'med-ran-out-med',sure:true}:null;
+ if(!miss&&lowPill(t)&&!ACHING.test(t)&&leftAsk(raw,t,told))return {id:'med-ran-out-med',sure:true};
  e=MED_MORE.filter(function(x){return x[0].test(t)})[0];if(e&&!miss&&!besideIll(t))return {id:e[1],sure:true};
  e=(foundPill(raw)||{}).id||'';
  if(!e&&!miss&&(e=unasked(raw,t,told)))return {id:e,sure:true};
@@ -17325,7 +17329,8 @@ function medicinePick(text,told){
  return swallowed(raw)?null:{id:e,sure:!!(B.sure&&(B.sure(raw)||B.sure(besideDone(raw))))};
 }
 /* о пропуске, «забыл дома» и «можно не допивать» карточку называют правила, а не поиск по базе */
-function medicineSaid(t){return MISSED.test(t)||MED_LEFT.test(t)||MED_MORE.some(function(x){return x[0].test(t)})}
+function lowPill(t){return MED_LOW.test(t)&&(MED_LOW_ASK.test(t)||MISS_DO.test(t))}
+function medicineSaid(t){return MISSED.test(t)||MED_LEFT.test(t)||lowPill(t)||MED_MORE.some(function(x){return x[0].test(t)})}
 function medicineCard(text,told){return (medicinePick(text,told)||{}).id||''}
 /* Что ещё сказано в той же фразе: missed — сам пропуск («пропустил таблетку»), rest — сделанное рядом («выпил кофе», «погулял час»). Приложение пишет
    это, как сказанное отдельно, и само решает, его ли это запись. Вопрос, «если …», условие и слова о той же таблетке («выпил через три часа»,
@@ -17429,7 +17434,12 @@ function medicine(text,app,forced,told){
 }
 /* Пропуск в вопросе, на который приложение уже ответило само: missed и rest без справки и без записи в журнал вопросов. told — и в словах без вопроса:
    «выпил кофе пропустил таблетку» */
-function missed(text,told){return medicineCard(text,told)==='missed-pill-med'?medicineRest(text):null}
+/* «съел банан, у меня гастрит, забыл таблетки дома»: и забытое дома — не часть съеденного (28.12.2026) */
+function missed(text,told){
+ var id=medicineCard(text,told),x=id==='missed-pill-med'||id==='med-ran-out-med'?medicineRest(text):null,left=x&&!x.missed&&MED_LEFT.exec(' '+norm(text)+' ');
+ if(left)x.missed=left[0].trim();
+ return id==='missed-pill-med'||left?x:null;
+}
 /* part — вопрос лишь часть фразы, и справку о лекарстве приложение на неё не дало: рядом болит, назван ребёнок. Тогда «к врачу», как раньше */
 function medical(text,part){
  var raw=String(text||'').trim(),t=(' '+norm(raw)+' ').replace(HEAT,' градусы '),B=root.HappyKnowledge;
@@ -17482,7 +17492,7 @@ function gap(text,app,show,forced){
  });
  return {lines:[W.wait],wait:true};
 }
-var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,pain:pain,medical:medical,medicine:medicine,missed:missed,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,beside:beside,terms:terms,besideAsk:besideAsk,besideFind:besideFind,noted:noted,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
+var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,sure:sure,first:first,card:card,pain:pain,medical:medical,medicine:medicine,drug:function(t){return ANY_DRUG_AT.test(' '+norm(t)+' ')&&!SUPP_AT.test(' '+norm(t)+' ')},missed:missed,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,goal:goal,ours:ours,beside:beside,terms:terms,besideAsk:besideAsk,besideFind:besideFind,noted:noted,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
 if(typeof module==='object'&&module.exports)module.exports=api;
 root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);
