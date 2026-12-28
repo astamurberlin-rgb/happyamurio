@@ -231,13 +231,15 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0, t
     js('saveNow()');
   }
   for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'live','chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
-  const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));};
+  // Часть ответов бот показывает через setTimeout(…, 0) («Ложусь спать, выпил кофе», вопрос о подъёме): один setImmediate мог сработать раньше, и ответ выходил пустым (29.12.2026).
+  const settled=async()=>{await new Promise(r=>setImmediate(r));await new Promise(r=>setTimeout(r,0));await new Promise(r=>setImmediate(r));};
+  const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await settled();};
   // Подсказки ответа — строка после облачка (21.12.2026): её кнопки — кнопки этого облачка; ушедшая строка (hidden) не считается.
   const live=b=>!b.disabled&&!b.parent?.hidden;
   const grab=()=>thread.children.filter(n=>!n.className.includes('dc-mine')&&!n.className.includes('dc-options')).map(n=>({
     text:[n.own,...n.nodes.filter(x=>x.tag==='strong').map(x=>x.textContent)].join(' / '),
     buttons:[...n.querySelectorAll('button'),...(n.dcOptions?n.dcOptions.querySelectorAll('button'):[])].filter(live).map(b=>b.textContent)}));
-  const press=async(label)=>{let b=thread.querySelectorAll('button').filter(b=>b.textContent===label&&live(b)).at(-1);assert(b,label+' '+id);await b.onclick();await new Promise(r=>setImmediate(r));};
+  const press=async(label)=>{let b=thread.querySelectorAll('button').filter(b=>b.textContent===label&&live(b)).at(-1);assert(b,label+' '+id);await b.onclick();await settled();};
   function persisted(){
     const deep=JSON.parse(fs.readFileSync(statePath,'utf8'));
     const rows=Object.fromEntries(Object.entries(deep).map(([name,box])=>[name,Object.entries(box).map(([id,value])=>({id,value}))]));
