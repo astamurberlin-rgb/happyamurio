@@ -5691,7 +5691,7 @@ var MealBot=(function(){
     var S=state(chat);
     if(!m.dry) forgetGone(S);
     /* слова о беде — раньше всего остального, даже посреди вопроса о еде */
-    var help=inDanger(m)?healthReply(chat,S,m):null;
+    var help=inDanger(m)?healthReply(chat,S,m):medReply(chat,S,m);
     if(help!=null) return help;
     var plain=liveText(m,S);
     if(plain!==m){
@@ -5910,6 +5910,19 @@ var MealBot=(function(){
       /* сколько принимать добавки или лекарства, решает врач: «сколько железа принимать при анемии», «сколько капать витамина D грудничку» */
       return (says('dose_request')||says('personal_dose')&&says('dose_action'))&&(says('supplement_context')||says('minor_dose'))?own:knowCase(m.text)||own }
     return own;
+  }
+  /* О лекарстве, которое человек пьёт, — справка базы, а не одно «к врачу» (Астамур, «Показывать справку», 25.12.2026): «пропустил таблетку», «забыл выпить
+     лекарство, можно сейчас?», «осталось две таблетки, рецепта нет». Еда и добавка из той же фразы записываются, как сказанные отдельно: «выпил кофе, пропустил
+     таблетку» теряло кофе. С Haiku правила отвечают, только если еду понимают без вопросов, — иначе всю фразу берёт она */
+  function medReply(chat,S,m){
+    var K=window.HappyKnow, raw=m.heard||m.text, k=!m.dry&&m.kind!=='photo'&&typeof raw==='string'&&K&&K.medicine?K.medicine(raw,'meal','',true):null, rest, t;
+    if(!k||m.haiku&&!k.sure) return null;
+    rest=k.rest.some(function(x){ var f; return spoken(function(){ return liveFood(x.replace(/^(?:поставь|добавь|внеси)\s+/i,''),true) })||(f=supFind(x))&&(f.variant||f.template) })?k.rest.join(', '):'';
+    if(rest&&m.serviceOnly&&(!(t=probe({kind:'text',text:rest})).clean||!t.n)) return '';
+    S.final=m.id;
+    if(rest) return besideSaved(S,knowHTML(k,true))+replyPart(chat,Object.assign({},m,{text:rest,heard:null,sorts:null,serviceOnly:false,haiku:false,part:true}));
+    S.turn=(S.turn||0)+1; S.q=null;
+    return knowHTML(k,true);
   }
   /* data-help на первой строке — метка ответа помощи: по ней переписка открывает длинный ответ с начала (index.html, helpStart; 28.12.2026) */
   /* текст помощи с номером и первые шаги. Шаги есть только по-русски, поэтому не переводятся; stepsFirst — они выше номера (запах газа) */
