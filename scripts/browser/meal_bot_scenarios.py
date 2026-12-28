@@ -5873,6 +5873,7 @@ S += [
     dict(id='Кс-мое-управление-словами', clock=D, mode='none', want=[], msgs=['запомни зонтик это укроп','забудь все мои слова про еду'], reply='Открыть настройки', want_state="()=>MealBotWords.list().some(e=>e.word==='зонтик')", read_only=True, fresh_catalog=True),
 
     dict(id='Кс-мое-бад-отрицание', clock=D, mode='none', want=[], msgs=['не выпил магний B6'], setup=OWN_MAGNESIUM, reply='Приём БАДа не записал', want_state='()=>HappySupplements.getEntries().length===window.__myIntakes', fresh_catalog=True),
+    dict(id='Кс-мое-бад-рядом-с-отрицанием', clock=D, mode='none', want=[], msgs=['выпил таблетку магния B6, омегу не выпил'], setup=OWN_MAGNESIUM, reply='Приём БАДа не записал', want_state='()=>HappySupplements.getEntries().length===window.__myIntakes+1', fresh_catalog=True),
     dict(id='Кс-мое-бад-другой-человек', clock=D, mode='none', want=[], msgs=['он выпил таблетку магния B6'], setup=OWN_MAGNESIUM, reply='Приём БАДа не записал', want_state='()=>HappySupplements.getEntries().length===window.__myIntakes', fresh_catalog=True),
     dict(id='Кс-мое-бад-вопрос', clock=D, mode='none', want=[], msgs=['я выпил таблетку магния B6?'], setup=OWN_MAGNESIUM, reply='Приём БАДа не записал', want_state='()=>HappySupplements.getEntries().length===window.__myIntakes', fresh_catalog=True),
     dict(id='Кс-мое-вопрос-с-личным-названием', clock=D, mode='none', want=[], msgs=['Д3 Солнце одна капсула куда её вносить'], setup=NAMED_CAPSULES, reply='Приём БАДа не записал', want_state='()=>HappySupplements.getEntries().length===window.__myIntakes', fresh_catalog=True),
@@ -7194,7 +7195,7 @@ S += [
  dict(id='Дв-шаурма-калории', clock=D, msgs=['съел шаурму, сколько в ней калорий'], want=[], mode='none', reply='в базе нет', exclude_reply='норма 2000'),
  # привычка рядом с вопросом — не съеденное сейчас: только ответ; сказано, сколько ест, или «съел» — запись и ответ
  dict(id='Дв-привычка-яйца', clock=D, msgs=['я на завтрак ем яйца, можно мне их каждый день'], want=[], mode='none', reply='одно яйцо в день'),
- dict(id='Дв-привычка-орехи', clock=D, msgs=['ем 100 г орехов каждый день, это много'], want=[], mode='none', reply='около 30 г в день'),
+ dict(id='Дв-привычка-орехи', clock=D, msgs=['ем 100 г орехов каждый день, это много'], want=[], mode='none', reply='около 30 г орехов в день'),
  dict(id='Дв-привычка-завтракаю', clock=D, msgs=['обычно завтракаю двумя яйцами, это нормально'], want=[], mode='none', reply='одно яйцо в день'),
  dict(id='Дв-привычка-сделано', clock=D, msgs=['на завтрак съел два яйца, можно ли их каждый день'], want=[('яйцо', None), ('яйцо', None)], mode='rec', reply='одно яйцо в день'),
  dict(id='Дв-привычка-состав', clock=D, msgs=['обычно ем гречку 200 г, сколько в ней белка'], want=[], mode='none', reply='200 г:', exclude_reply='на кг'),
@@ -7384,6 +7385,10 @@ S += [
  dict(id='Сп-забыл-дома', clock='2026-11-13T19:30:00', msgs=['забыл таблетки дома, что делать'], want=[], mode='none', reply='Когда закончилось лекарство', exclude_reply='двойную дозу'),
  dict(id='Сп-не-допивать', clock='2026-11-13T19:30:00', msgs=['можно не допивать антибиотик?'], want=[], mode='none', reply='резко обычно не бросают', exclude_reply='Этот вопрос'),
  dict(id='Сп-чем-запивать', clock='2026-11-13T19:30:00', msgs=['выпил кофе 200 мл, чем запивать таблетки'], want=[('кофе', 200)], mode='rec', reply='обычно запивают водой'),
+ dict(id='Сп-бросить-рядом', clock='2026-11-13T19:30:00', msgs=['выпил кофе 200 мл, можно ли бросить таблетки'], want=[('кофе', 200)], mode='rec', reply='резко обычно не бросают', exclude_reply='Этот вопрос'),
+ dict(id='Сп-без-запятой', clock='2026-11-13T19:30:00', msgs=['выпил кофе 200 мл болит голова чем запивать таблетки'], want=[('кофе', 200)], mode='rec', reply='обычно запивают водой'),
+ dict(id='Сп-ребёнок-рядом', clock='2026-11-13T19:30:00', msgs=['выпил кофе 200 мл, можно ли бросить таблетки ребёнку'], want=[('кофе', 200)], mode='rec', reply='к врачу', exclude_reply='не бросают'),
+ dict(id='Сп-привычка', clock='2026-11-13T19:30:00', msgs=['каждый день пью кофе 200 мл, чем запивать таблетки'], want=[], mode='none', reply='обычно запивают водой'),
  dict(id='Сп-при-диабете', clock='2026-11-13T19:30:00', msgs=['у меня диабет, пропустил таблетку, что делать'], want=[], mode='none', reply='к врачу', exclude_reply='двойную дозу'),
  dict(id='Сп-ребёнок', clock='2026-11-13T19:30:00', msgs=['сын забыл выпить лекарство, что делать'], want=[], mode='none', reply='к врачу', exclude_reply='двойную дозу'),
  dict(id='Сп-две-сразу', clock='2026-11-13T19:30:00', msgs=['забыл таблетку, выпил сразу две, что делать'], want=[], mode='none', reply='к врачу', exclude_reply='двойную дозу'),

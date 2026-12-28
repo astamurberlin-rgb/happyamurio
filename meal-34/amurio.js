@@ -1379,9 +1379,12 @@ function rulesTurn(chat,m,ctx,svc){
  var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
   var f=findItem(id);if(f)NOTE.push('Записал: '+nameAmount(f.item)+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
  Object.keys(after).forEach(function(id){if(!before[id])sayTold(chat,id)});
+ /* «съел банан, забыл выпить таблетку, что делать»: справка о лекарстве записывает еду сама, второй шаг записал бы её ещё раз (28.12.2026) */
+ var wrote=!!m.next&&Object.keys(after).some(function(id){return !before[id]});
+ if(wrote)m=Object.assign({},m,{next:null});
  if(asks&&judged(chat,m,h,was,Object.keys(before).sort().join()===Object.keys(after).sort().join())){knowTurn(chat,m,ctx,m.text,null,h);return true}
  prev=alarm(m.text)?null:{ms:Date.parse(t+'Z'),text:m.text};
- var later=!!ate&&S.askHaiku===m.id,said=ate&&ate.ask&&!later?spoken(h):'',
+ var later=!!ate&&S.askHaiku===m.id,said=ate&&ate.ask&&!later||wrote?spoken(h):'',
   slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'',saved:m.saved,whole:!!said,next:later?function(){knowTurn(chat,Object.assign({},m,{saved:true}),ctx,m.text)}:/data-help/.test(h)?null:m.next};chat.msgs.push(slot);chat.busy++;
  if(asks||said||m.saved){   /* «а перед сном?» после быстрого ответа — тоже продолжение */
   var own=HappyKnowledge.sure(m.text);if(!own)HappyKnowledge.forget();

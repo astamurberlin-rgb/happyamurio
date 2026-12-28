@@ -15527,7 +15527,8 @@ if (typeof window !== 'undefined') window.HappyKnowledgeData = HappyKnowledgeDat
     const known = new Set(('стало стала стали бывает уехал пошла задал перепутал попадаю отварился отправилась нажимаю пахнет ' +
       'сладости сладость вывалился сцепились останови ладони волна грудной пружина пружину пружины секции секция секцию ' +
       'пульта пульте слова делать привели привести прошу просьба хорошо раньше просит записала звонить позвонить ' +
-      'сказал искала степень правильно неправильно куртка быстро сразу открыл положил капли капель нажать нажала нажатии нарезать шатается сидел сидела заперли грозят учащается ужинать отопление прошло').split(' '));
+      'сказал искала степень правильно неправильно куртка быстро сразу открыл положил капли капель нажать нажала нажатии нарезать шатается сидел сидела заперли грозят учащается ужинать отопление прошло храпит перестаю ' +
+      'отдохнуть оставил оставила оставили оставило оставить полежать полежал полежала выдыхаюсь выдыхается стать тушения тушение').split(' '));
     // Цифры в эту функцию не попадают, числительные словами тоже сохраняем.
     const keep = /^(?:ноль|один|одн|дв[аеу]|три(?:д|н|ст|над)|четыр|пят(?:ь|над|ид)|шест|сем|восем|девят|десят|сорок|сто|тысяч|перв|трет|миллион|двадц|пятьд|полтор|недел|минут|грамм|миллилитр)/u;
     function distance(a, b, limit) {
@@ -30297,13 +30298,36 @@ function missedAsk(raw,t,told){
 }
 /* часть фразы — вопрос, хотя стоит не в начале и без «?»: «…, как спал на этой неделе», «…, можно кофе» */
 function isAsk(part){var t=norm(part).replace(BESIDE_IN,'')+' ';return asked(part,true)||BESIDE.test(t)||/^(?:можно|нельзя|сколько|как(?! (?:обычно|всегда|вчера))|когда можно) /.test(t)}
+/* Где кончается сделанное и начинается речь о лекарстве: «выпил кофе 200 мл, можно ли бросить таблетки», а в диктовке и без запятой: «жим 60 на 10
+   чем запивать таблетки», «съел банан таблетки закончились что делать». Это вопрос, рассказ о самом лекарстве, жалоба («съел банан болит живот чем …»)
+   или фраза, записанная в базе. Место в строке; 0 — с этого она и начинается, -1 — такого в ней нет. by: 'base' — только записанное в базе,
+   'ask' — без жалоб */
+var DRUG_DID='(?:(?:за)?кончил(?:ся|ась|ось|ись)|(?:за)?канчива(?:ется|ются)|остал(?:ся|ась|ось|ись)|дает|дают|вызыва(?:ет|ют)|просроч\\S*|пропал[аио]?|потерял[аи]?|раскрошил\\S*|можно|нельзя|(?:не)?совместим\\S*|нет|не (?:подош\\S+|помога\\S+|действу\\S+))',DRUG_OWN='(?:'+DRUG+'|рецепт\\S*|ингалятор\\S*)',
+ ACHE_FROM=new RegExp('^'+ACHE+' '),ASK_FROM=new RegExp('^(?:(?:куда|где|если|с чего|с кем|к кому|к как\\S+|обязательно|хочу|не хочу|боюсь) |(?:(?:все время|постоянно|часто|вечно) )?забываю |(?:(?:у меня|мо[ийея]|все|уже|почти|совсем|опять|снова|кажется) )*(?:'
+  +DRUG_OWN+' (?:(?:(?:от|для|на) \\S+|у меня|все|уже|почти|совсем|опять|снова) )*'+DRUG_DID+'|'+DRUG_DID+' (?:(?:мо[ийея]|все|уже|почти|последн\\S+) )*'+DRUG_OWN+') )');
+function did(s){return DONE.test(' '+norm(s)+' ')||/\d/.test(s)}
+function askAt(raw,by){
+ var B=root.HappyKnowledge,word=/\S+/g,at=[],x,i,end,t,y;
+ while((x=word.exec(raw)))at.push(x.index);
+ for(i=0;i<at.length;i++){
+  end=at[i+20];   // вопроса длиннее двадцати слов в базе нет: на длинной диктовке не перечитываем её всю с каждого слова
+  t=norm(raw.slice(at[i],end)).replace(BESIDE_IN,'')+' ';y=end?null:B.same(t);
+  if(y&&MED_CARDS.test(y.id)||by!=='base'&&(BESIDE.test(t)||ASK_FROM.test(t)||by!=='ask'&&ACHE_FROM.test(t)&&did(raw.slice(0,at[i]))))return at[i];
+ }
+ return -1;
+}
 /* «Выпил кофе, можно ли бросить таблетки», «закончились таблетки, съел банан» — справка о части фразы: сделанное рядом приложение пишет отдельно */
 function partCard(raw,told){
- var B=root.HappyKnowledge,parts=raw.split(/[;!?\n]+|[.,](?!\d)/).map(function(x){return x.trim()}).filter(Boolean),asks=parts.filter(isAsk),x,e;
+ var B=root.HappyKnowledge,at=askAt(raw,'ask'),done=cut(at>0?raw.slice(0,at):''),ask=at>0?raw.slice(at):raw,parts=done.concat(cut(ask)),asks=parts.filter(isAsk),x,e;
+ function cut(s){return s.split(/[;!?\n]+|[.,](?!\d)/).map(function(x){return x.trim()}).filter(Boolean)}
+ function other(p){return illIn(p)||REST_SKIP.test(' '+norm(p)+' ')}
+ if(swallowed(raw))return null;
+ e=done.length&&!done.some(other)&&B.same(ask);
+ if(e&&MED_CARDS.test(e.id)&&(asks.length||told||MISS_DO.test(' '+norm(ask)+' ')))return {id:e.id,sure:true};   // «…, можно ли бросить таблетки, если стало лучше»
  if(parts.length<2||asks.length>1||!asks.length&&(!told||/\?/.test(raw)))return null;
  x=asks[0]||parts.filter(function(p){var y=B.same(p);return y&&MED_CARDS.test(y.id)})[0];
  e=x&&(asks.length?B.find(x):B.same(x));
- return e&&MED_CARDS.test(e.id)&&!parts.some(function(p){return p!==x&&(illIn(p)||REST_SKIP.test(' '+norm(p)+' '))})?{id:e.id,sure:!!B.same(x)}:null;
+ return e&&MED_CARDS.test(e.id)&&!parts.some(function(p){return p!==x&&other(p)})?{id:e.id,sure:!!B.same(x)}:null;
 }
 /* вопрос о том, что теперь делать без таблеток, или слова без вопроса, если их просят (told) */
 function leftAsk(raw,t,told){
@@ -30311,8 +30335,15 @@ function leftAsk(raw,t,told){
  return MISS_DO.test(t)||/ (?:без рецепта|рецепт\S*|купить|достать|взять) /.test(t)||!!told&&!/\?/.test(raw)&&!asked(raw)&&!parts.some(isAsk)&&!MISS_CMD.test(t);
 }
 /* болезнь или жалоба рядом с лекарством: само слово «антибиотик» болезнью не считается */
-var ANY_DRUG=new RegExp(DRUG,'g'),ACHING=new RegExp(' '+ACHE+' ');
+var ANY_DRUG=new RegExp(DRUG,'g'),ANY_DRUG_AT=new RegExp(' '+DRUG),ACHING=new RegExp(' '+ACHE+' ');
 function besideIll(t){return ACHING.test(t)||illIn(t.replace(MISS_FOR,' ').replace(ANY_DRUG,' '))}
+/* Сделанное рядом не отделилось: «съел банан у меня гастрит можно ли бросить таблетки», «жим 60 на 10 давление 150 на 90 чем запивать таблетки». Справка
+   его потеряла бы, поэтому её нет: отвечают прежние правила приложения, они такое записывают */
+var MG=/ \d+(?: \d+)? ?(?:мг|мкг|ме|ед)(?= )/g,MG_END=/\s\d+(?:[.,]\d+)?\s?(?:мг|мкг|ме|ед)\s*$/i;   // «выпил 500 мг антибиотика» — о лекарстве
+function swallowed(raw){
+ var at=askAt(raw,'ask'),x=ANY_DRUG_AT.exec(' '+raw.toLowerCase().replace(/ё/g,'е')),s=raw.slice(0,x&&(at<0||x.index<at)?x.index:Math.max(at,0)),t=(' '+norm(s)+' ').replace(ILL_NUMBER,' ').replace(MG,' ');
+ return (DONE.test(t)||/\d/.test(t))&&!t.trim().split(' ').every(function(w){return MISS_WORD.test(w)||REST_PILL.test(' '+w+' ')})&&!habit(s,'')&&!medicineRest(raw).rest.length;
+}
 /* {id, sure} или null; sure — вопрос узнали правила или он записан в базе слово в слово, иначе это её догадка по паре слов */
 function medicinePick(text,told){
  var raw=String(text||'').trim(),t=' '+norm(raw)+' ',B=root.HappyKnowledge,left=MED_LEFT.test(t),miss=!left&&MISSED.test(t),e;
@@ -30321,40 +30352,47 @@ function medicinePick(text,told){
  if(miss&&!/ если /.test(t))return {id:'missed-pill-med',sure:true};
  if(left)return leftAsk(raw,t,told)&&!besideIll(t)?{id:'med-ran-out-med',sure:true}:null;
  e=MED_MORE.filter(function(x){return x[0].test(t)})[0];if(e&&!miss&&!besideIll(t))return {id:e[1],sure:true};
- e=B.find(raw);if(!e&&!miss)return partCard(raw,told);
- e=e&&MED_CARDS.test(e.id)?e.id:'';
+ e=B.find(raw);e=e&&MED_CARDS.test(e.id)?e.id:'';
+ if(!e&&!miss)return B.same(raw)&&!MED_CARDS.test(B.same(raw).id)?null:partCard(raw,told);   // о «выпил кофе, можно ли бросить таблетки» база отвечает карточкой о кофе
  if(miss)return {id:e||'missed-pill-med',sure:true};   // «что будет, если пропустить» — какая справка ближе, знает база
- if(!e||e==='missed-pill-med'&&(!B.same(raw)||B.same(raw).id!==e)&&!/ (?:пропуск\S*|с опозданием|позже обычного|вспомнил[аи]?) /.test(t))return null;
- return {id:e,sure:!!(B.sure&&B.sure(raw))};
+ if(e==='missed-pill-med'&&(!B.same(raw)||B.same(raw).id!==e)&&!/ (?:пропуск\S*|с опозданием|позже обычного|вспомнил[аи]?) /.test(t))return null;
+ return swallowed(raw)?null:{id:e,sure:!!(B.sure&&B.sure(raw))};
 }
 /* о пропуске, «забыл дома» и «можно не допивать» карточку называют правила, а не поиск по базе */
 function medicineSaid(t){return MISSED.test(t)||MED_LEFT.test(t)||MED_MORE.some(function(x){return x[0].test(t)})}
 function medicineCard(text,told){return (medicinePick(text,told)||{}).id||''}
 /* Что ещё сказано в той же фразе: missed — сам пропуск («пропустил таблетку»), rest — сделанное рядом («выпил кофе», «погулял час»). Приложение пишет
    это, как сказанное отдельно, и само решает, его ли это запись. Вопрос, «если …», условие и слова о той же таблетке («выпил через три часа»,
-   «вечернюю пропустил») сюда не входят. Диктовка без запятых («выпил кофе пропустил таблетку что делать») делится по самому пропуску */
+   «вечернюю пропустил») и привычка («каждый день бегаю 5 км») сюда не входят. Диктовка без запятых делится по самому пропуску («выпил кофе пропустил
+   таблетку что делать») или там, где начинается вопрос («жим 60 на 10 чем запивать таблетки») */
 var REST_ASK=/(?:^|\s)(?:что\s+(?:(?:мне|нам|теперь|тогда|лучше)\s+)*(?:делать|сделать|теперь|дальше)|как\s+(?:(?:мне|теперь)\s+)*(?:быть|поступить))(?=\s|$).*$/i,
  REST_SKIP=/^ (?:(?:если|когда|чтобы|при|после|перед|до|во время|из-за|пока|раз|от) |(?:(?:мне|уже|вроде|сейчас) )*(?:стало|чувствую себя|себя чувствую) (?:уже |намного |гораздо )*(?:лучше|хуже|легче|хорошо|плохо|нормально) $)/,REST_NOT=new RegExp(' не (?:'+DID+') '),
  REST_PILL=/^ (?:(?:я|и|а|но|ну|то|уже|только|потом|позже|поздно|вовремя|снова|опять|тоже|через|в|на|раза?|один|одну|два|две|три|\d+|ее|его|их|утром|днем|вечером|ночью|вчера|сегодня|сейчас|обед|ночь|час|часа|часов|минут|минуты|полчаса|назад|(?:вы)?пил[аи]?|принял[аи]?) )+$/,
  REST_DAY=/^ (?:(?:я|а|и|но|ну) )*(вчера|позавчера) /,REST_WHEN=/ (?:вчера|позавчера|сегодня|сейчас|только что|недавно|(?:в )?(?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)|назад) /,
  REST_DRUG=new RegExp(' (?:'+MISS_DRUG+'|рецепт\\S*|'+MISS_VERB+') '),REST_LEAD=/^(?:[\s,–—-]+|(?:потому что|так как|после того как|зато|и|а|но|ну|то|так)(?=\s))+|[\s,–—-]+$|\s+(?:и|а|но)\s*$/gi;
 function medicineRest(text){
- var out={missed:'',rest:[]},day='',cut=/[;!?\n]+|[.,](?!\d)/g,raw=String(text||''),at=0,x;
+ var out={missed:'',rest:[]},day='',cut=/[;!?\n]+|[.,](?!\d)/g,raw=String(text||''),at=MISSED.test(plain(raw))?-1:askAt(raw,'base'),x;
  function plain(s){return ' '+norm(s)+' '}
  function add(s,ask){
-  s=s.replace(REST_ASK,'').replace(REST_LEAD,'').trim();var t=plain(s);
-  if(!s||ask||REST_SKIP.test(t)||REST_NOT.test(t)||REST_DRUG.test(t)||CMD_ONLY.test(t)||illIn(s)||isAsk(s)||t.trim().split(' ').every(function(w){return MISS_WORD.test(w)||REST_PILL.test(' '+w+' ')}))return;
+  s=s.replace(REST_ASK,'').replace(REST_LEAD,'').trim();var t=plain(s),i;
+  if(!s||ask||REST_SKIP.test(t)||REST_NOT.test(t)||REST_DRUG.test(t)||CMD_ONLY.test(t)||illIn(s)||ACHING.test(t)||isAsk(s)||habit(s,'')||t.trim().split(' ').every(function(w){return MISS_WORD.test(w)||REST_PILL.test(' '+w+' ')})){
+   i=askAt(s);if(i>0&&did(s.slice(0,i)))add(s.slice(0,i).replace(MG_END,''));   // с вопросом в запись не идёт вся часть, без него — сделанное
+   return;
+  }
   out.rest.push(day&&DONE.test(t)&&!REST_WHEN.test(t)?day+' '+s:s);   // «вчера пропустил таблетку, тревога сильная» — тревога сейчас
  }
+ if(at>=0)raw=raw.slice(0,at);   // «…, хочу бросить антидепрессанты, с чего начать» — вопрос базы целиком, после него сделанного нет
+ at=0;
  do{
   x=cut.exec(raw);
   var part=raw.slice(at,x?x.index:raw.length).trim(),ask=!!x&&x[0].indexOf('?')>=0,low=' '+part.toLowerCase().replace(/ё/g,'е')+' ',m=MISSED.exec(low);
-  if(MED_LEFT.test(plain(part))){at=cut.lastIndex;continue}
+  if(MED_LEFT.test(plain(part))){m=MED_LEFT.exec(low);if(m&&did(part.slice(0,m.index)))add(part.slice(0,m.index));at=cut.lastIndex;continue}
   if(m&&!/ если /.test(low)){
-   var before=part.slice(0,m.index),after=part.slice(m.index+m[0].length-1),done=DONE.exec(' '+after.toLowerCase().replace(/ё/g,'е')+' '),d=REST_DAY.exec(low);
+   var before=part.slice(0,m.index),after=part.slice(m.index+m[0].length-1),done=DONE.exec(' '+after.toLowerCase().replace(/ё/g,'е')+' '),d=REST_DAY.exec(low),late=/\S\s+(вчера|позавчера)\s*$/i.exec(before);
+   if(late)before=before.slice(0,late.index+1);   // «выпил кофе вчера забыл выпить таблетку» — вчера забыл
    if(done&&/ не$/.test(' '+after.slice(0,done.index).trimEnd()))done=null;
-   if(!out.missed)out.missed=((d&&d[0].length-1<=m.index+1?d[1]+' ':'')+part.slice(m.index,m.index+m[0].length-1)+(done?after.slice(0,Math.max(0,done.index)):after)).replace(REST_ASK,'').replace(REST_LEAD,'').replace(/\s+/g,' ').trim();
-   if(DONE.test(plain(before))||/\d/.test(before))add(before);
+   if(!out.missed)out.missed=((late?late[1]+' ':d&&d[0].length-1<=m.index+1?d[1]+' ':'')+part.slice(m.index,m.index+m[0].length-1)+(done?after.slice(0,Math.max(0,done.index)):after)).replace(REST_ASK,'').replace(REST_LEAD,'').replace(/\s+/g,' ').trim();
+   if(did(before))add(before);
    else if(d)day=d[1];   // «вчера пропустил таблетку, выпил кофе» — и кофе вчера
    if(done)add(after.slice(Math.max(0,done.index)));
   }else if(part)add(part,ask);
@@ -30392,15 +30430,16 @@ function medicine(text,app,forced,told){
 }
 /* Пропуск в вопросе, на который приложение уже ответило само: missed и rest без справки и без записи в журнал вопросов */
 function missed(text){return medicineCard(text)==='missed-pill-med'?medicineRest(text):null}
-function medical(text){
+/* part — вопрос лишь часть фразы, и справку о лекарстве приложение на неё не дало: рядом болит, назван ребёнок. Тогда «к врачу», как раньше */
+function medical(text,part){
  var raw=String(text||'').trim(),t=(' '+norm(raw)+' ').replace(HEAT,' градусы '),B=root.HappyKnowledge;
  if(t.length<8||crisisOf(raw)||MED_NOT.test(t)||sore(t))return null;
  var hit=function(x){return x.test(t)},first=MED_FIRST.some(hit),dose=!first&&MED_DOSE.test(t),what=!first&&!dose&&MED_WHAT.some(hit);
  if(!first&&!dose&&!what&&!MED_WHY.test(t)&&!MED_DO.test(t))return null;
- if((first||what)&&lang()==='ru'&&medicineCard(raw))return null;   // о лекарстве — справка, medicine() выше
+ if(!part&&(first||what)&&lang()==='ru'&&medicineCard(raw))return null;   // о лекарстве — справка, medicine() выше
  /* точная справка базы лучше отсылки: «почему сводит ноги ночью» — ответ, а не «к врачу»; о лекарстве — только справка о лекарстве */
  var e=!first&&!dose&&B&&B.exact&&B.exact(raw)&&B.find(raw);
- if(e&&(!what||new RegExp(DRUG).test(norm(e.q))))return null;
+ if(e&&!(part&&MED_CARDS.test(e.id))&&(!what||new RegExp(DRUG).test(norm(e.q))))return null;
  if(/ колен/.test(t)&&B&&(e=B.find(raw))&&e.id==='k30-50')return null;   // «болит колено, что делать» — справка о коленях при беге и приседаниях
  var W=SAY[lang()];
  return {topic:dose?'dose':'doctor',title:dose?W.dose:W.doctor,lines:[],sources:[],sourcesWord:W.sources};
