@@ -5053,6 +5053,12 @@ var MealBot=(function(){
       return SUP_UNIT.test(t)&&!actRx(C.not_intake).test(t)&&(k.told||actRx(C.taken).test(t))&&!k.rest.some(function(r){ return r.indexOf(x)>=0||x.indexOf(r)>=0 })&&supKnown(x);
     }).map(function(x){ return day&&!/(?:^|\s)(?:позавчера|вчера|сегодня)(?=\s|$)/i.test(x)?day[0]+' '+x:x });
   }
+  /* еда, добавки и напиток рядом с лекарством: «выпил таблетку с кофе, это нормально» */
+  function pillRest(raw,k){
+    var rest=k.rest.concat(supBeside(raw,k));
+    if(LIVE&&!k.missed) LIVE.pillDrinks(raw).forEach(function(x){ if(rest.join(', ').indexOf(x)<0) rest.push(x) });
+    return rest;
+  }
   function supQty(seg){
     var n=seg.match(/(?:^|\s)(\d+(?:[.,]\d+)?)\s*(?=капсул|таблет|драже|мерн|скуп|саше)/)||seg.match(/(?:^|\s)(одн[аиу]|один|две|два|три|четыре|пять|шесть|семь|восемь|девять|десять|пол|половин\S*)\s+(?=капсул|таблет|драже|мерн|скуп|саше)/);
     if(n) return SUP_NUM[n[1]]!=null?SUP_NUM[n[1]]:/^половин/.test(n[1])?0.5:+String(n[1]).replace(',','.');
@@ -5710,7 +5716,7 @@ var MealBot=(function(){
      и то и другое, а с Haiku вся фраза уходила в вопрос и еда терялась (28.12.2026) */
   function askedPill(m){
     var K=window.HappyKnow, raw=m.heard||m.text, k=K&&K.medicine?K.medicine(raw,'meal','',true):null, b=!k&&K&&K.beside?K.beside(raw,limits):null;
-    var did=k?k.rest.join(', '):b&&!b.habit&&K.drug&&K.drug(nrm(b.ask))?b.did:'';
+    var did=k?pillRest(raw,k).join(', '):b&&!b.habit&&K.drug&&K.drug(nrm(b.ask))?b.did:'';
     return did&&actRx(window.HappyMealSpeechData.intake_story.ate).test(nrm(did))?{did:did,ask:true}:null;
   }
   /* фраза только о лекарстве — справка правил: голосом её тоже отвечают они, а не разбор еды */
@@ -5724,7 +5730,8 @@ var MealBot=(function(){
     if(!x&&!inDanger(m)) x=askedPill(m);
     if(!x||x.habit||inDanger(m)||knowSaid(m)) return null;
     r=probe({kind:'text',text:x.did});
-    return r.nameless||!r.n&&r.clean&&!r.miss?null:{did:x.did,ask:!!x.ask,clear:!!r.clean&&r.n>0&&!r.miss};
+    /* «съел рыбу, пропустил таблетку, что делать»: Haiku записывает рыбу, а таблетка — к справке (29.12.2026) */
+    return r.nameless||!r.n&&r.clean&&!r.miss?null:{did:(!x.about&&!x.sick&&askedPill(m)||x).did,ask:!!x.ask,clear:!!r.clean&&r.n>0&&!r.miss};
   }
   /* вопрос о самом съеденном: «это опасно», «можно его», «можно ещё» */
   var OF_ATE=/ (?:него|нее|них|нем|ней|его|ее|их|это|этого|этом|там|тут|столько|так(?:ое|ую|ой|ие)) | (?:можно|стоит|нужно|надо) (?:ли )?(?:мне )?еще(?: (?:раз|один|одну|одно|немного|чуть\S*|чашк\S*|кус\S*|порци\S*|стакан\S*))? $/;
@@ -6051,16 +6058,16 @@ var MealBot=(function(){
   }
   /* О лекарстве, которое человек пьёт, — справка базы, а не одно «к врачу» (Астамур, «Показывать справку», 25.12.2026): «пропустил таблетку», «забыл выпить
      лекарство, можно сейчас?», «осталось две таблетки, рецепта нет». Еда и добавка из той же фразы записываются, как сказанные отдельно: «выпил кофе, пропустил
-     таблетку» теряло кофе. С Haiku правила отвечают, только если еду понимают без вопросов, — иначе всю фразу берёт она.
+     таблетку» теряло кофе. С Haiku отвечают правила, а еду, которую они не понимают без вопросов, следом
+     записывает она (29.12.2026): раньше и о двойной дозе отвечала она сама, без справки.
      «Не выпил магний B6» — о добавке и без вопроса: справка не нужна, ответ прежний, «Приём БАДа не записал» (28.12.2026) */
   function medReply(chat,S,m){
     var K=window.HappyKnow, raw=m.heard||m.text, k=!m.dry&&m.kind!=='photo'&&typeof raw==='string'&&K&&K.medicine?K.medicine(raw,'meal','',true):null, rest, t, say;
     if(!k||m.haiku&&!k.sure) return null;
-    rest=k.rest.concat(supBeside(raw,k));
-    if(LIVE&&!k.missed) LIVE.pillDrinks(raw).forEach(function(x){ if(rest.join(', ').indexOf(x)<0) rest.push(x) });   // «выпил таблетку с кофе, это нормально»
+    rest=pillRest(raw,k);
     /* «съел шаурму, пропустил таблетку»: шаурмы в базе нет — это скажет сама запись */
     rest=rest.some(function(x){ return !m.serviceOnly&&/^(?:я )?(?:съе|пое|е)л[аи]? /.test(nrm(x).trim())||spoken(function(){ return liveFood(x.replace(/^(?:поставь|добавь|внеси)\s+/i,''),true) })||supKnown(x) })?rest.join(', '):'';
-    if(rest&&m.serviceOnly&&(!(t=probe({kind:'text',text:rest})).clean||!t.n)) return '';
+    if(rest&&m.serviceOnly&&(!(t=probe({kind:'text',text:rest})).clean||!t.n)){ if(!m.next) return ''; rest='' }   // справка сразу, а еду следом запишет Haiku (m.next — svcTurn в amurio.js)
     S.final=m.id;
     say=k.told&&supSkipped(k.missed)&&!/(^|\s)(?:хуже|плохо|ухудши\S*)(?=\s|$)/.test(nrm(raw))?p(esc(portionData.supplement_words.no_intake_reply)):knowHTML(k,true);
     if(rest) return besideSaved(S,say)+replyPart(chat,Object.assign({},m,{text:rest,heard:null,sorts:null,serviceOnly:false,haiku:false,part:true}));
