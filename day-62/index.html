@@ -1946,7 +1946,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="row-swipe.js?v=61"></script>
 <script src="sheet-grip.js?v=61"></script>
 <script src="sheet-fold.js?v=61.7"></script>
-<script src="./selfcare-core.js?v=62"></script>
+<script src="./selfcare-core.js?v=62.40"></script>
 <style id="day-app-links">/* Day 58 (Астамур 12.11 11:50): соседние приложения — стопкой под аккаунтом: название открывает приложение, свитч — связь */
 .happy-app-links-section{margin-top:12px}.happy-app-links{padding:4px 16px!important}
 .happy-app-link{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px}
@@ -2300,8 +2300,8 @@ function paintCpMeal(){
 /* ── Время раздела и сон ──
    Время раздела — cp.time. Поставил вручную (cp.tm='m') — оно главное; прежнее время первой
    записи хранится в cp.t0 и возвращается, если ручное стереть. Без ручного у первого раздела
-   (Утро) — подъём из трекера сна, если он есть (day.sleep.wake, src не 'manual'); иначе — время
-   первой записи. Сон — day.sleep: {min, wake, src}; вручную — только длительность. */
+   (Утро) — подъём из трекера сна, если он есть (day.sleep, src не 'manual'; какой час считать
+   подъёмом — HappyCare.night); иначе — время первой записи. */
 function firstSec(){ return DB.sections[0]&&DB.sections[0].k }
 /* 57.6: начало раздела. Ручное время в Day — главное. Завтрак, обед, ужин при еде в Meal — время первого продукта
    (с ручным временем приёма или продукта из Meal; меняется, когда приходит свежая сводка). Дальше — подъём у первого
@@ -2311,8 +2311,8 @@ function secStartOf(d,k,c){
   c=c||{}; var e=DB.days[d]||{}, sl=e.sleep;
   if(c.time&&c.tm==='m') return {t:c.time,src:'manual'};
   if(MEAL_SECS.indexOf(k)>=0&&mealState(d,k)==='ate'){ var mt=mealRecordTime(mealOf(d,k)); if(mt) return {t:mt,src:'meal'} }
-  var sw=sl&&(sl.w||sl.wake);
-  if(k===firstSec()&&sw&&sl.src&&sl.src!=='manual') return {t:sw,src:'tracker'};
+  var nt=k===firstSec()&&sl&&sl.src&&sl.src!=='manual'?HappyCare.night(sl):null;
+  if(nt) return {t:nt.w,src:'tracker'};
   if(c.time) return {t:c.time,src:'first'};
   return null;
 }
@@ -3921,7 +3921,9 @@ function nwRemove(h){
    Осознанность — хаб: время в HappyDay (day.mind) плюс сессии других приложений из Health
    (day.mindx=[{s:'08:12',sec,src:'Дневник'}]). Сравнение только с собой; оценок и целей нет.
    day.sleep: {src:'health', from, tz, b:'02:26' отбой, w:'11:58' подъём, t0 (UTC), seg:'A540,C900,…'
-   — стадии подряд: A бодрствование, R быстрый, C базовый, D глубокий + секунды; naps — дневной сон}. */
+   — стадии подряд: A бодрствование, R быстрый, C базовый, D глубокий + секунды; naps — дневной сон;
+   up:'09:05' — подъём со слов человека, ask — ответ на вопрос бота «Как было?» (day-bot/more-night.js)}.
+   Подъём (28.12.2026) — слова человека, потом конец последней фазы сна, потом w, выключение трекера. */
 var ST={A:{t:'Бодрствование',c:'#FFD166'},R:{t:'Быстрый',c:'#FF9ECB'},C:{t:'Базовый',c:'#FFFFFF'},D:{t:'Глубокий',c:'#3C35B5'}};
 var ST_ORD=['A','R','C','D'];                // сверху вниз на дорожках ночи
 var JR_PER='today', JR_DAY=null, JR_RNG=null, JR_RNG_OPEN=false, JR_OPEN={}, JR_DOPEN={}, JR_DLG=null, JR_SHOT=null;
@@ -3954,17 +3956,18 @@ function slSeg(sl){
   if(!sl||!sl.seg) return [];
   return String(sl.seg).split(',').map(function(t){ return {x:t.charAt(0),s:+t.slice(1)} }).filter(function(o){ return ST[o.x]&&o.s>0 });
 }
-/* asl — сон, мин (без бодрствования); bed — в постели; wk — пробуждения от 5 минут между засыпанием и последним сном */
+/* asl — сон, мин (без бодрствования); wk — пробуждения от 5 минут между засыпанием и последним сном; оба — до подъёма.
+   w — подъём, off — когда выключен трекер, late — разница видна или подъём со слов (said): HappyCare.night.
+   bed — вся полоса трекера, её рисуют дорожки; till — от отбоя до подъёма */
 function slCalc(sl){
   if(!sl) return null;
-  var sg=slSeg(sl);
-  if(!sg.length) return sl.min?{asl:sl.min,man:true,summaryOnly:!!sl.summaryOnly,src:sl.from||'вручную',b:sl.b,w:sl.w,naps:sl.naps||null}:null;
-  var m={A:0,R:0,C:0,D:0}, i0=-1, i1=-1, wk=0, bed=0;
-  sg.forEach(function(o,i){ m[o.x]+=o.s; bed+=o.s; if(o.x!=='A'){ if(i0<0) i0=i; i1=i } });
-  sg.forEach(function(o,i){ if(o.x==='A'&&i>i0&&i<i1&&o.s>=300) wk++ });
-  return {asl:(m.R+m.C+m.D)/60, A:m.A/60, R:m.R/60, C:m.C/60, D:m.D/60, bed:bed/60, wk:wk, b:sl.b, w:sl.w, sg:sg,
+  var sg=slSeg(sl), n=HappyCare.night(sl);
+  if(!sg.length) return sl.min?{asl:n?n.asl:sl.min,man:true,summaryOnly:!!sl.summaryOnly,src:sl.from||'вручную',b:sl.b,w:n?n.w:sl.w,off:sl.w,late:!!n&&n.late,said:!!n&&n.said,naps:sl.naps||null}:null;
+  return {asl:n.asl, A:n.A, R:n.R, C:n.C, D:n.D, bed:n.bed, till:n.till, wk:n.wk, b:sl.b, w:n.w, off:sl.w, late:n.late, said:n.said, sg:sg,
           src:sl.from||'Apple Health', naps:sl.naps||null};
 }
+/* Вторая строка под сном: почему подъём не тот час, что в трекере. У сна без стадий часов на экране нет — назвать и подъём */
+function slLate(c){ return !c.late?'':c.said?'подъём '+(c.man?c.w+' ':'')+'с твоих слов, по трекеру '+c.off:'трекер выключен в '+c.off }
 function slOf(d){ return slCalc((DB.days[d]||{}).sleep) }
 /* медиана сна за 28 ночей до даты; меньше 7 ночей — «обычно» не говорим */
 function slUsual(a){
@@ -3980,10 +3983,10 @@ function nightsTxt(n){ return ruPlural(n,['ночи','ночей','ночей'])
 function lanesHTML(c){
   var tot=c.bed, x=0, pos=[];
   c.sg.forEach(function(o){ pos.push({x:o.x,l:x/tot*100,w:o.s/60/tot*100}); x+=o.s/60 });
-  var h='<div class="jLanes" role="img" aria-label="Стадии сна с '+c.b+' до '+c.w+'">'+ST_ORD.map(function(k){
+  var h='<div class="jLanes" role="img" aria-label="Стадии сна с '+c.b+' до '+c.off+'">'+ST_ORD.map(function(k){
     return '<div class="jLn"><span>'+ST[k].t+'</span><div class="jLane">'+pos.filter(function(p){ return p.x===k }).map(function(p){
       return '<i style="left:'+p.l.toFixed(2)+'%;width:'+Math.max(.35,p.w).toFixed(2)+'%;background:'+ST[k].c+'"></i>' }).join('')+'</div></div>' }).join('')+'</div>';
-  return h+'<div class="jLt"><span>'+c.b+'</span><span>'+hmOf18(m18(c.b)+tot/2)+'</span><span>'+c.w+'</span></div>';
+  return h+'<div class="jLt"><span>'+c.b+'</span><span>'+hmOf18(m18(c.b)+tot/2)+'</span><span>'+c.off+'</span></div>';
 }
 function stagesLine(v,wk){
   return ['D','C','R','A'].map(function(k){ return ST[k].t.toLowerCase()+' '+durTxt(v[k]) }).join(' · ')+(wk!=null?' · пробуждений от 5 мин: '+wk:'');
@@ -4005,8 +4008,8 @@ function sleepDayHTML(d){
     c=slOf(last); d=last; note='за эту ночь нет — последняя, на '+ruDate(last);
   }
   var u=slUsual(d), h='<div class="jCard"><div class="jBig">'+durTxt(c.asl)+'</div>';
-  if(c.man) return {cnt:note||'вручную',h:h+'<p class="jMut" style="margin:4px 0 0">'+(c.summaryOnly?'сон из '+escH(c.src)+' · без последовательности стадий':'сон без стадий — записан вручную')+''+(u?' · обычно '+durTxt(u):'')+'</p></div>'};
-  h+='<p class="jMut" style="margin:4px 0 0">отбой '+c.b+' · подъём '+c.w+(u?' · обычно '+durTxt(u):'')+'</p>'+lanesHTML(c)+
+  if(c.man) return {cnt:note||'вручную',h:h+'<p class="jMut" style="margin:4px 0 0">'+(c.summaryOnly?'сон из '+escH(c.src)+' · без последовательности стадий':'сон без стадий — записан вручную')+''+(u?' · обычно '+durTxt(u):'')+(c.late?'<br>'+slLate(c):'')+'</p></div>'};
+  h+='<p class="jMut" style="margin:4px 0 0">отбой '+c.b+' · подъём '+c.w+(u?' · обычно '+durTxt(u):'')+(c.late?'<br>'+slLate(c):'')+'</p>'+lanesHTML(c)+
     '<p class="jMut" style="margin:10px 0 0">'+stagesLine(c,c.wk)+'</p>';
   (c.naps||[]).forEach(function(n){ var nc=slCalc(n); if(nc&&nc.asl>=5) h+='<p class="jMut" style="margin:6px 0 0">дневной сон '+n.b+'–'+n.w+' · '+durTxt(nc.asl)+'</p>' });
   return {cnt:note||c.src,h:h+'</div>'};
@@ -4015,7 +4018,7 @@ function sleepPerHTML(r){
   var ds=jrDates(r), cs=ds.map(slOf), has=cs.filter(function(c){ return c&&c.asl });
   if(!has.length) return {cnt:'',h:jEmpty('За этот период данных о сне нет.')};   // 21.11.2026: подсказка о загрузке ушла в «Для разработчика» (аудит, п. 38) — без хвоста «. .»
   var avg=has.reduce(function(a,c){ return a+c.asl },0)/has.length, st=has.filter(function(c){ return c.sg }), mb=0, mw=0, u=slUsual(r.a);
-  st.forEach(function(c){ var a=m18(c.b); mb+=a; mw+=a+c.bed });
+  st.forEach(function(c){ var a=m18(c.b); mb+=a; mw+=a+c.till });
   var sub='в среднем'+(st.length?' · отбой около '+hmOf18(mb/st.length)+' · подъём около '+hmOf18(mw/st.length):'')+(u?' · обычно '+durTxt(u):'');
   return {cnt:'данные за '+has.length+' из '+ds.length+' '+nightsTxt(ds.length),
     h:'<div class="jCard"><div class="jBig">'+durTxt(avg)+'</div><p class="jMut" style="margin:4px 0 0">'+sub+'</p>'+
@@ -4366,7 +4369,7 @@ function jrCsvText(sel){
     if(sel.now||sel.rec) SelfCare.journalEvents(d).filter(function(x){return x.careKind==='mood'||x.careKind==='entry'}).forEach(function(x){row(d,x.t,x.title,'',x.sub)});
     if(sel.now) (e.now||[]).forEach(function(x){ if(x.k) row(d,x.t,'Как ты сейчас',x.n,x.w,'',(x.v+1)+' из 5'); else row(d,x.t,'Как ты сейчас','Тег',x.g) });
     if(sel.sleep){ var c=slCalc(e.sleep);
-      if(c&&c.asl){ row(d,c.b||'','Сон','Сон всего',Math.round(c.asl),'мин',c.man?(c.summaryOnly?c.src+' · без последовательности стадий':'вручную'):'отбой '+c.b+', подъём '+c.w+', '+c.src);
+      if(c&&c.asl){ row(d,c.b||'','Сон','Сон всего',Math.round(c.asl),'мин',c.man?(c.summaryOnly?c.src+' · без последовательности стадий':'вручную')+(c.late?', '+slLate(c):''):'отбой '+c.b+', подъём '+c.w+(c.late?', '+slLate(c):'')+', '+c.src);
         if(!c.man){ ['D','C','R','A'].forEach(function(k){ row(d,'','Сон',ST[k].t,Math.round(c[k]),'мин') }); row(d,'','Сон','Пробуждения от 5 мин',c.wk,'раз') }
         (c.naps||[]).forEach(function(nn){ var nc=slCalc(nn); if(nc&&nc.asl) row(d,nn.b,'Сон','Дневной сон',Math.round(nc.asl),'мин',nn.b+'–'+nn.w) }) } }
     if(sel.wo) HappyCare.activity(DB.selfCare,d).workouts.forEach(function(w){row(d,w.start.slice(11,16),'Активность · Happy Sport',w.title,n1(w.duration/60),'мин')});
@@ -4438,12 +4441,12 @@ function jrPrintMake(sel){
         head('Сон',c?c.src:'');
         card(function(){ if(!c){ para('За эту ночь данных о сне нет.',IN,14,500,MUT,CW); return }
           y+=30; txt(durTxt(c.asl),IN,y,30,800);
-          if(c.man){ para(c.summaryOnly?c.src+' · без последовательности стадий':'записан вручную',IN,13,500,MUT,CW); return }
-          var u=slUsual(r.a); para('отбой '+c.b+' · подъём '+c.w+(u?' · обычно '+durTxt(u):''),IN,13,500,MUT,CW);
+          if(c.man){ para(c.summaryOnly?c.src+' · без последовательности стадий':'записан вручную',IN,13,500,MUT,CW); if(c.late) para(slLate(c),IN,13,500,MUT,CW); return }
+          var u=slUsual(r.a); para('отбой '+c.b+' · подъём '+c.w+(u?' · обычно '+durTxt(u):''),IN,13,500,MUT,CW); if(c.late) para(slLate(c),IN,13,500,MUT,CW);
           y+=10; var lx=IN+96, lw=CW-96, x0=0;
           ST_ORD.forEach(function(k,i){ var yy=y+i*22; txt(ST[k].t,IN,yy+12,11.5,600,MUT); rr(lx,yy,lw,15,4,'rgba(255,255,255,.08)') });
           c.sg.forEach(function(o){ var i=ST_ORD.indexOf(o.x), w=o.s/60/c.bed*lw; ctx.fillStyle=ST[o.x].c; ctx.fillRect(lx+x0,y+i*22,Math.max(.6,w),15); x0+=w });
-          y+=4*22+12; txt(c.b,lx,y,11,600,MUT); txt(c.w,lx+lw,y,11,600,MUT,'right');
+          y+=4*22+12; txt(c.b,lx,y,11,600,MUT); txt(c.off,lx+lw,y,11,600,MUT,'right');
           y+=4; para(stagesLine(c,c.wk),IN,12.5,500,MUT,CW) });
       } else { var ds=jrDates(r), cs=ds.map(slOf), has=cs.filter(function(c){ return c&&c.asl });
         head('Сон',has.length?'данные за '+has.length+' из '+ds.length+' '+nightsTxt(ds.length):'');
@@ -4530,6 +4533,19 @@ function jrPrintMake(sel){
 document.getElementById('jrShotShare').addEventListener('click',function(){ if(JR_SHOT) jrGive(JR_SHOT,'Картинка передана') });
 document.getElementById('jrShotClose').addEventListener('click',function(){ document.getElementById('jrShot').hidden=true });
 
+/* Пришла ночь из трекера, а подъём уже назван словами (Астамур 28.12.2026: сначала слова человека). Слова — прежняя
+   поправка этой ночи (up) с ответом боту (ask), подъём ночи, записанной словами, или время «Утра», поставленное вручную.
+   Если после названного часа трекер насчитал больше полутора часов сна, это дело среди ночи, а не подъём; «Утро» позже
+   выключения трекера — время отметок, а не подъёма. */
+function slWords(e,was){
+  var sl=e.sleep, cp=(e.cp||{})[firstSec()]||{}, told=was&&was.src==='manual'?was.w:'';
+  if(was&&was.ask) sl.ask=was.ask;
+  if(was&&was.up){ sl.up=was.up; return }
+  if(was&&was.src!=='manual') return;
+  sl.up=told||(cp.tm==='m'?cp.time:''); var n=HappyCare.night(sl);
+  if(!n||!n.said||n.wake>n.off+(told?180:0)||HappyCare.asleep(n.rows,n.wake,n.end)>90) delete sl.up;
+}
+
 /* файл из Apple Health: сон по ночам, тренировки, осознанность других приложений; записи дневника не трогает.
    Тренировки и осознанность за период файла заменяются целиком — повторная загрузка не задваивает. */
 function healthImport(o){
@@ -4546,9 +4562,10 @@ function healthImport(o){
   confirmBox('Добавить из '+(o.src||'Apple Health')+' за '+jrRangeTxt({a:a,b:b})+': '+parts.join(', ')+'? Записи дневника не меняются, то, что уже есть, обновится.','Добавить').then(function(y){
     if(!y) return;
     if(RO){ roWarn(); return }
-    N.forEach(function(x){ var e=day(x.d);
+    N.forEach(function(x){ var e=day(x.d), was=e.sleep;
       e.sleep={src:'health',from:x.from||o.src||'Apple Health',tz:x.tz,b:x.b,w:x.w,t0:x.t0,seg:x.seg};
-      if(x.naps&&x.naps.length) e.sleep.naps=x.naps });
+      if(x.naps&&x.naps.length) e.sleep.naps=x.naps;
+      slWords(e,was) });
     if(wHas){
       Object.keys(DB.days).forEach(function(d){ if(d>=a&&d<=b&&DB.days[d].wo) delete DB.days[d].wo });
       Wo.forEach(function(w){ var e=day(w.d), x={t:w.t,type:w.type,s:w.s};
