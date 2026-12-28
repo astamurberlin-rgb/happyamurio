@@ -479,6 +479,17 @@ const CASES=[
  [['бег 5 км за 30 минут','за 28, а не за 30'],'running -/-/1680/5000','edit'],
  [['бег 5 км за 30 минут','за час 5'],'running -/-/3900/5000','edit'],
  [['бег 5 км','ещё 2 км за 10 минут'],'running -/-/-/5000 -/-/600/2000','record'],
+ // деления тренажёра: «на семёрке из семи», два деления подряд, поправка деления (28.12.2026)
+ [['жим ногами на шестёрке из десяти, 15 раз'],'machine-leg-press -/15/-/-','record'],
+ [['жим ногами уровень 4 из 9, 15 раз'],'machine-leg-press -/15/-/-','record'],
+ [['жим ногами, деление 4, 14 раз, потом деление 5, 11 раз'],'machine-leg-press -/14/-/- -/11/-/-','s15_both'],
+ [['жим ногами 20 раз','уровень 3, 16 раз, затем уровень 4, 13 раз'],'machine-leg-press -/20/-/- -/16/-/- -/13/-/-','s15_both'],
+ [['тренажёр во дворе, деление 4, 14 раз, потом деление 5, 11 раз'],'','s11_say'],
+ // тренировка не идёт, а говорят о её конце (28.12.2026)
+ [['закончил тренировку 5 минут назад'],'','s11_say'],
+ [['тренировка была в 12:00, закончила в 12:50'],'','s11_say'],
+ [['занималась с 12:00 до 12:50'],'','s11_say'],
+ [['с 12:00 до 12:50 жим 60 на 10'],'barbell-bench-press 60/10/-/-','record'],
 ];
 let bad=0;
 for(const [said,want,end,reply] of CASES){
@@ -491,6 +502,17 @@ for(const [said,want,end,reply] of CASES){
  const got=(state.active?.exercises||[]).filter(e=>e.sets.length).map(e=>e.id+' '+e.sets.filter(s=>s.done).map(s=>[s.weight,s.reps,s.seconds,s.distance].map(x=>x??'-').join('/')).join(' ')).join(' | ');
  if(got!==want||(end&&kind!==end)||(reply&&state.reply!==reply)){bad++;console.log('ОШИБКА: '+said.join(' → ')+'\n  ждали: '+want+'\n  вышло: '+got+' ['+kind+']'+(reply?' '+state.reply:''));}
 }
+// Поправка деления правит заметку, а не повторы; заметка другого упражнения и «было шесть» без слова об уровне — как раньше (28.12.2026)
+const LEG='machine-leg-press',legName=library.find(e=>e.id===LEG).name;
+for(const [said,id,notes,want] of [['нет, уровень 5',LEG,legName+' 12 раз: уровень 4','s15_level 4 5'],['четвёрки не было, была пятёрка',LEG,legName+' 12 раз: уровень 4','s15_level 4 5'],['не четвёрка, а пятёрка',LEG,legName+' 12 раз: деление 4','s15_level 4 5'],
+ ['нет, уровень 5','barbell-bench-press',legName+' 12 раз: уровень 4',''],['было пять',LEG,legName+' 12 раз: уровень 4',''],['шестёрки не было, была пятёрка',LEG,legName+' 12 раз: уровень 4','']]){
+ const a=bot.parse(said,{library,own:[],history:{},recentIds:[],programs:[],active:{exercises:[{id,sets:[{weight:null,reps:12,seconds:null,distance:null,done:true}]}],notes},lastExerciseIndex:0,pending:null}),got=a.kind==='s15_level'?[a.kind,a.from,a.to].join(' '):'';
+ if(got!==want){bad++;console.log('ОШИБКА: «'+said+'» после «'+notes+'»: '+(got||a.kind)+', ждали '+(want||'не деление'));}
+}
+// «Закончил 10 минут назад», когда сегодняшняя тренировка уже в журнале, — её конец
+{const a=bot.parse('закончил тренировку 10 минут назад',{...bot.contextOf({active:null,lastExerciseIndex:null,pending:null},{library,own:[],history:{},recentIds:[],programs:[]}),doneLately:true});if(a.kind!=='s15_ended'||a.minutes!==10){bad++;console.log('ОШИБКА: конец сегодняшней тренировки → '+a.kind);}}
+// «…, продолжать?» рядом с подходом — «можно ли продолжать?»; без подхода и «продолжать тренировку» — как было
+for(const [said,want] of [['тяга 70 на 6, спина ноет, продолжать?','тяга 70 на 6, спина ноет, можно ли продолжать?'],['жим 50 на 9, продолжать или нет?','жим 50 на 9, можно ли продолжать?'],['продолжать?','продолжать?'],['спина ноет, продолжать?','спина ноет, продолжать?']])if(bot.goOn(said)!==want){bad++;console.log('ОШИБКА: '+said+' → '+bot.goOn(said));}
 // Тренировка по программе, где есть и жим штанги, и жим гантелей на наклонной: «жим лёжа» — штанга, пока её подходы впереди; раньше подход уходил гантелям (23.12.2026)
 const plan=(id,done=0)=>({id,sets:[0,1].map(i=>({weight:i<done?18:0,reps:i<done?12:10,done:i<done}))}),INCLINE='dumbbell-incline-press';
 for(const [said,exercises,at,want] of [

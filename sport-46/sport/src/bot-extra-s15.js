@@ -6,6 +6,7 @@
    · s15_agenda — сколько занятий в расписании; s15_programs — готовые тренировки приложения;
    · s15_similar — чем заменить упражнение; s15_muscles — его мышцы по справочнику;
    · s15_recordAsk — «это рекорд?»: подход записан и сравнён с прошлыми;
+   · s15_level — «нет, уровень 6»: деление в заметке; s15_ended — «закончил 10 минут назад»;
    · s15_when — «это было пять минут назад»: время подхода строкой в заметку;
    · s15_both — одна фраза, несколько действий: у каждого свой ответ и своя «Отменить».
    Правки журнала помечаются correctedAt, как правка руками, и отменяются кнопкой. Claude · 23.12.2026 */
@@ -189,6 +190,14 @@
   let time=a.time;
   if(!time){const d=new Date(String(localNow()).slice(0,19)+'Z');d.setTime(d.getTime()-a.minutes*60000);time=d.toISOString().slice(11,16);}
   X.s12_effort({text:'был в '+time},ctx,ui);
+ };
+ /* «закончил тренировку 10 минут назад» после записанной тренировки — её конец */
+ X.s15_ended=(a,ctx,ui)=>{const d=new Date(String(localNow()).slice(0,19)+'Z');d.setTime(d.getTime()-a.minutes*60000);X.editTime({kind:'editTime',field:'end',time:d.toISOString().slice(11,16),minutes:null},ctx,ui);};
+ /* «нет, уровень 6»: деление в последней строке заметки */
+ X.s15_level=(a,ctx,ui)=>{
+  const w=state.active,rows=String(w?.notes||'').split('\n'),i=rows.length-1,was=a.word+' '+a.from,at=rows[i].lastIndexOf(was);if(at<0){ui.bubble('Этой заметки уже нет.');return;}
+  ui.remember();rows[i]=rows[i].slice(0,at)+a.word+' '+a.to+rows[i].slice(at+was.length);w.notes=rows.join('\n');ui.save();
+  const box=ui.bubble('Исправлено в заметке');ui.line(box,rows[i]);ui.withUndo(box,'Отменить');
  };
  X.s15_both=(a,ctx,ui)=>{for(const x of a.list)ui.answer(x);};
 })();
