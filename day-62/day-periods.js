@@ -196,10 +196,11 @@ var NOTCH_UP='<span class="dp-pk" aria-hidden="true"></span><svg class="dp-tab-u
    того же размера, что на главной (.rowcard: иконка 32, отступ 14, имя 16 жирное). У нового периода поле имени пустое
    (в подсказке — имя, которое останется, если ничего не написать), у периода без своей иконки — пустой кружок */
 var PLUS='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v12M6 12h12"/></svg>';
-var unnamed={};   // новые периоды, которым ещё не дали имя
+var unnamed={};   // новые периоды, которым ещё не дали имя: ключ → временное название («Период»)
+function noName(S){ if(unnamed[S.k]&&unnamed[S.k]!==S.t) delete unnamed[S.k]; return !!unnamed[S.k] }   // назвали словами в чате — имя уже есть
 function hasIc(S){ return !!(S.ic&&typeof ICON!=='undefined'&&ICON[S.ic])||(typeof IC!=='undefined'&&!!IC[S.k]) }
 function headHtml(r){
-  var S=r.s, k=esc(S.k), dt=daysText(S), ic=hasIc(S), un=!!unnamed[S.k], sm=dt?'<small>'+esc(dt)+'</small>':'';
+  var S=r.s, k=esc(S.k), dt=daysText(S), ic=hasIc(S), un=noName(S), sm=dt?'<small>'+esc(dt)+'</small>':'';
   return '<div class="dp-head">'+TAB+'<button type="button" class="dp-tog" data-dp-tog="'+k+'" aria-expanded="'+(S.k===openK)+'" aria-controls="dpBody-'+k+'">'+
       '<span class="dp-ic'+(ic?'':' dp-noic')+'">'+(ic?icon(S):'')+'</span><span class="dp-nm"><span class="dp-nmt">'+esc(S.t)+'</span>'+sm+'</span></button>'+
     '<div class="dp-ed"><button type="button" class="dp-ic dp-icbtn'+(ic?'':' dp-noic')+'" data-dp-ic="'+k+'" aria-label="Иконка периода">'+(ic?icon(S):PLUS)+'</button>'+
@@ -278,7 +279,7 @@ function paintHead(k,name){
   row.querySelectorAll('.dp-head .dp-ic').forEach(function(x){ x.classList.toggle('dp-noic',!ic); x.innerHTML=ic?icon(S):x.classList.contains('dp-icbtn')?PLUS:'' });
   row.querySelectorAll('.dp-head .dp-nm').forEach(function(nm){ var sm=nm.querySelector('small');
     if(dt){ if(!sm){ sm=document.createElement('small'); nm.appendChild(sm) } sm.textContent=dt } else if(sm) sm.remove() });
-  if(inp&&inp!==document.activeElement){ var un=!!unnamed[k]; inp.value=un?'':S.t; inp.placeholder=un?S.t:'Название периода' }
+  if(inp&&inp!==document.activeElement){ var un=noName(S); inp.value=un?'':S.t; inp.placeholder=un?S.t:'Название периода' }
   if(inp) nmFit(inp);
   var rh=row.querySelector('.dp-rh'); if(rh) rh.setAttribute('aria-label','Переставить «'+t+'»: стрелки вверх и вниз');
   var b=bodyOf(row); if(b) b.setAttribute('aria-label','Настройки: '+t);
@@ -1127,7 +1128,7 @@ function addPeriod(){
      время привязано к строкам (v37.6), поэтому строки всегда идут по порядку суток — как на главной */
   var at=DB.sections.length; rows().some(function(r,i){ if(typeof r.a==='number'&&r.a>N.a){ at=DB.sections.indexOf(r.s); return true } });
   DB.sections.splice(at<0?DB.sections.length:at,0,N); store(); after();
-  hint=''; hintK=null; fresh=N.k; unnamed[N.k]=1;
+  hint=''; hintK=null; fresh=N.k; unnamed[N.k]=t;
   renderList();
   var T=rowEl(N.k), sc=scr(), to=null, y=null;
   if(T&&sc){ y=T.getBoundingClientRect().top-sc.getBoundingClientRect().top; var pad=parseFloat(getComputedStyle(sc).paddingTop)||0;
