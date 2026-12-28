@@ -1,4 +1,4 @@
-# База знаний ботов Amurio · 1.5 · 28.12.2026
+# База знаний ботов Amurio · 1.6 · 28.12.2026
 
 Общая для Day, Meal и Sport: как связаны сон, еда, тренировки, вода, вес и самочувствие. Решение Астамура 21.12.2026.
 У каждого ответа есть дата проверки (поле `checked`). Перепроверил ответ по источникам — поставь новую дату. Ответ общий: без «тебе нужно» и без приказов (22.12.2026).
@@ -162,7 +162,7 @@
 - Fullagar HHK et al. Sleep and athletic performance: the effects of sleep loss on exercise performance, and physiological and cognitive responses to exercise. Sports Medicine, 2015. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/25315456/)
 - Barnes MJ. Alcohol: impact on sports performance and recovery in male athletes. Sports Medicine, 2014. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/24748461/)
 
-## Бессонница неделями на фоне тренировок · вопрос о здоровье
+## Бессонница неделями на фоне тренировок · вопрос о здоровье · нужна проверка специалистом
 
 Стойкая бессонница при больших нагрузках бывает признаком перегрузки, когда восстановление не успевает за тренировками. Если это держится неделями, это вопрос к врачу: он поможет найти причину. Врачу пригодятся записи сна и тренировок за это время.
 
@@ -292,7 +292,7 @@
 Научные источники:
 - American Academy of Sleep Medicine. Healthy Sleep Habits. sleepeducation.org, 2020. [Ссылка](https://sleepeducation.org/healthy-sleep/healthy-sleep-habits/)
 
-## Изжога ночью после ужина · вопрос о здоровье
+## Изжога ночью после ужина · вопрос о здоровье · нужна проверка специалистом
 
 Изжогу ночью усиливают большой ужин незадолго до сна, жирная и острая еда, алкоголь и положение лёжа. NHS советует заканчивать есть за 3–4 часа до сна и приподнять изголовье. Если изжога повторяется часто, это вопрос к врачу.
 
@@ -440,7 +440,7 @@
 - Blume C, Garbazza C, Spitschan M. Effects of light on human circadian rhythms, sleep and mood. Somnologie, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/31534436/)
 - Windred DP et al. Sleep regularity is a stronger predictor of mortality risk than sleep duration: A prospective cohort study. Sleep, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/37738616/)
 
-## Храп и остановки дыхания во сне · вопрос о здоровье
+## Храп и остановки дыхания во сне · вопрос о здоровье · нужна проверка специалистом
 
 Громкий храп с паузами в дыхании и сильная сонливость днём — частые признаки апноэ сна. Это вопрос к врачу: его можно проверить и лечить. Лишний вес и алкоголь вечером усиливают апноэ.
 
@@ -451,7 +451,7 @@
 Научные источники:
 - Peppard PE et al. Longitudinal study of moderate weight change and sleep-disordered breathing. JAMA, 2000. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/11122588/)
 
-## Бессонница и подавленное настроение · вопрос о здоровье
+## Бессонница и подавленное настроение · вопрос о здоровье · нужна проверка специалистом
 
 Сон и настроение связаны: при бессоннице подавленность бывает примерно вдвое чаще, а когда сон налаживался, тревоги и подавленности в исследованиях становилось меньше. Если плохой сон и настроение держатся неделями, с этим обычно идут к врачу. Если становится совсем тяжело, можно сразу позвонить в службу помощи.
 
@@ -544,7 +544,7 @@
 - Blume C, Garbazza C, Spitschan M. Effects of light on human circadian rhythms, sleep and mood. Somnologie, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/31534436/)
 - Windred DP et al. Sleep regularity is a stronger predictor of mortality risk than sleep duration: A prospective cohort study. Sleep, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/37738616/)
 
-## Вес растёт, плохой сон и усталость · вопрос о здоровье
+## Вес растёт, плохой сон и усталость · вопрос о здоровье · нужна проверка специалистом
 
 Набор веса вместе с плохим сном и постоянной усталостью без понятной причины — повод начать с терапевта: он решит, какие анализы и каких специалистов нужно. Врачу пригодятся записи веса, сна и самочувствия за последние недели.
 
@@ -702,7 +702,7 @@
 - Schoenfeld BJ, Aragon AA. How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution. Journal of the International Society of Sports Nutrition, 2018. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/29497353/)
 - Jäger R et al. International Society of Sports Nutrition Position Stand: protein and exercise. Journal of the International Society of Sports Nutrition, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28642676/)
 
-## Тошнота, головокружение, боль в груди на тренировке · острые признаки
+## Тошнота, головокружение, боль в груди на тренировке · острые признаки · нужна проверка специалистом
 
 Если сейчас давит в груди, темнеет в глазах, сильно кружится голова или тошнит, остановись и сядь или ляг. Если не проходит за пару минут, болит в груди или трудно дышать — звони 112 (по стране).
 
@@ -840,7 +840,7 @@
 - Mantantzis K et al. Sugar rush or sugar crash? A meta-analysis of carbohydrate effects on mood. Neuroscience & Biobehavioral Reviews, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/30951762/)
 - EFSA NDA Panel. Scientific Opinion on Dietary Reference Values for carbohydrates and dietary fibre. EFSA Journal, 2010. [Ссылка](https://doi.org/10.2903/j.efsa.2010.1462)
 
-## Слабость, дрожь или головокружение после еды · вопрос о здоровье
+## Слабость, дрожь или головокружение после еды · вопрос о здоровье · нужна проверка специалистом
 
 Слабость, дрожь или головокружение после еды бывают при резких колебаниях сахара в крови и при других причинах. Если это повторяется, обычно начинают с терапевта: он решит, что проверить. Если сейчас сильная слабость или почти теряешь сознание, лучше сразу вызвать помощь.
 
@@ -924,7 +924,7 @@
 - Cheung K, Hume P, Maxwell L. Delayed onset muscle soreness: treatment strategies and performance factors. Sports Medicine, 2003. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/12617692/)
 - Herbert RD, de Noronha M, Kamper SJ. Stretching to prevent or reduce muscle soreness after exercise. Cochrane Database of Systematic Reviews, 2011. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/21735398/)
 
-## Как возвращаться к тренировкам после болезни? · вопрос о здоровье
+## Как возвращаться к тренировкам после болезни? · вопрос о здоровье · нужна проверка специалистом
 
 К тренировкам обычно возвращаются, когда прошли температура и основные симптомы, и делают это постепенно: первые занятия заметно легче и короче привычных, дальше нагрузку прибавляют по самочувствию. После тяжёлой болезни, ковида или если были боль в груди, одышка или сильное сердцебиение, возврат сначала обсуждают с врачом.
 
@@ -1098,7 +1098,7 @@
 - World Health Organization. Obesity and overweight. Fact sheet, updated 7 October 2026. [Ссылка](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight)
 - Kreitzman SN, Coxon AY, Szaz KF. Glycogen storage: illusions of easy weight loss, excessive weight regain, and distortions in estimates of body composition. American Journal of Clinical Nutrition, 1992. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/1615908/)
 
-## На диете пропали месячные или выпадают волосы · вопрос о здоровье
+## На диете пропали месячные или выпадают волосы · вопрос о здоровье · нужна проверка специалистом
 
 Пропавшие месячные, заметное выпадение волос или потеря веса без понятной причины могут говорить о том, что телу не хватает энергии или питательных веществ, но бывают и другие причины, в том числе беременность. Это вопрос к врачу. NHS советует обратиться, если месячные пропали три раза подряд, а если вместе с этим меняется вес или появилась усталость, то уже после первого пропуска. При необъяснимой потере веса тоже не ждут.
 
@@ -1261,7 +1261,7 @@ EFSA называет для взрослых около 2 л воды в ден
 - Arab A et al. The Role of Magnesium in Sleep Health: a Systematic Review of Available Literature. Biological Trace Element Research, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/35184264/)
 - NIH Office of Dietary Supplements. Magnesium: Fact Sheet for Health Professionals. 2022. [Ссылка](https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/)
 
-## Как работает мелатонин? · вопрос о здоровье
+## Как работает мелатонин? · вопрос о здоровье · нужна проверка специалистом
 
 Мелатонин — гормон, который сообщает телу о ночи. Как снотворное он работает слабо: засыпание в среднем ускоряется на несколько минут, лучше всего он помогает сдвигать время сна при перелётах и сбитом режиме. В разных странах он продаётся как добавка или как лекарство; о приёме каждый день обычно спрашивают врача или фармацевта.
 
@@ -1288,7 +1288,7 @@ EFSA называет для взрослых около 2 л воды в ден
 - NIH Office of Dietary Supplements. Vitamin D: Fact Sheet for Health Professionals. 2024. [Ссылка](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/)
 - EFSA NDA Panel. Scientific Opinion on the Tolerable Upper Intake Level of vitamin D. EFSA Journal, 2012;10(7):2813. [Ссылка](https://www.efsa.europa.eu/en/efsajournal/pub/2813)
 
-## Нужно ли проверять железо при усталости? · вопрос о здоровье
+## Нужно ли проверять железо при усталости? · вопрос о здоровье · нужна проверка специалистом
 
 Нехватка железа — частая причина усталости, особенно у женщин и бегунов. Пить железо без анализа не советуют: избыток вреден, а усталость бывает и по другим причинам. Проверить ферритин можно у терапевта.
 
@@ -1360,7 +1360,7 @@ EFSA называет для взрослых около 2 л воды в ден
 - Jäger R et al. International Society of Sports Nutrition Position Stand: protein and exercise. Journal of the International Society of Sports Nutrition, 2017. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28642676/)
 - Maughan RJ et al. IOC consensus statement: dietary supplements and the high-performance athlete. British Journal of Sports Medicine, 2018. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/29540367/)
 
-## Можно ли сочетать добавки с лекарствами? · вопрос о здоровье
+## Можно ли сочетать добавки с лекарствами? · вопрос о здоровье · нужна проверка специалистом
 
 Некоторые добавки меняют действие лекарств: например, зверобой, железо, кальций, магний, витамин K. Это вопрос к врачу или фармацевту, им важно знать обо всём, что человек принимает.
 
@@ -1459,7 +1459,7 @@ EFSA называет для взрослых около 2 л воды в ден
 - Windred DP et al. Sleep regularity is a stronger predictor of mortality risk than sleep duration: A prospective cohort study. Sleep, 2024. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/37738616/)
 - Singh B et al. Effectiveness of physical activity interventions for improving depression, anxiety and distress: an overview of systematic reviews. British Journal of Sports Medicine, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/36796860/)
 
-## Когда при стрессе и тревоге идти к врачу? · вопрос о здоровье
+## Когда при стрессе и тревоге идти к врачу? · вопрос о здоровье · нужна проверка специалистом
 
 Если с тревогой или паникой трудно справляться или они мешают работать, спать или общаться, это повод обратиться к врачу или психологу. То же, если своих способов уже не хватает: ждать не нужно. Если сейчас совсем тяжело, можно сразу позвонить в службу помощи.
 
@@ -1527,7 +1527,7 @@ EFSA называет для взрослых около 2 л воды в ден
 - WHO Regional Office for Europe. No level of alcohol consumption is safe for our health. News release, 4 January 2023; based on: Anderson BO et al. Health and cancer risks associated with low levels of alcohol consumption. The Lancet Public Health, 2023. [Ссылка](https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health)
 - Ebrahim IO et al. Alcohol and sleep I: effects on normal sleep. Alcoholism: Clinical and Experimental Research, 2013. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/23347102/)
 
-## Не уснуть без алкоголя или он с лекарствами · вопрос о здоровье
+## Не уснуть без алкоголя или он с лекарствами · вопрос о здоровье · нужна проверка специалистом
 
 Алкоголь опасно сочетать со многими лекарствами, особенно со снотворными и успокоительными. Если без него не получается уснуть, это вопрос к врачу: есть способы лечить бессонницу без алкоголя.
 
@@ -1629,7 +1629,7 @@ EFSA называет для взрослых около 2 л воды в ден
 - Lowe DA et al. Effects of Time-Restricted Eating on Weight Loss and Other Metabolic Parameters in Women and Men With Overweight and Obesity: The TREAT Randomized Clinical Trial. JAMA Internal Medicine, 2020. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/32986097/)
 - Mountjoy M et al. 2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs). British Journal of Sports Medicine, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/37752011/)
 
-## Кому нельзя интервальное голодание? · вопрос о здоровье
+## Кому нельзя интервальное голодание? · вопрос о здоровье · нужна проверка специалистом
 
 Интервальное голодание не советуют детям и подросткам, при беременности и кормлении грудью, при недостаточном весе и расстройствах пищевого поведения, в том числе в прошлом. При диабете, особенно на лекарствах, снижающих сахар, и при других хронических болезнях или постоянном приёме лекарств его сначала обсуждают с врачом.
 
@@ -2715,7 +2715,7 @@ EFSA называет для взрослых около 2 л воды в ден
 - NHS, Великобритания: [Stomach ache](https://www.nhs.uk/symptoms/stomach-ache/)
 - NHS, Великобритания: [Food intolerance](https://www.nhs.uk/conditions/food-intolerance/)
 
-## Почему вздувает живот и что помогает? · вопрос о здоровье
+## Почему вздувает живот и что помогает? · вопрос о здоровье · нужна проверка специалистом
 
 Обычно вздутие дают газы: от газированных напитков, капусты, фасоли и чечевицы, проглоченного воздуха, а ещё запор и непереносимость продуктов. По советам NHS помогают движение, вода, небольшие порции почаще и еда без спешки, с закрытым ртом. Если вздутие бывает часто, не проходит после смены питания, вместе с ним уходит вес или появляется кровь в стуле, это повод пойти к врачу.
 
@@ -2724,7 +2724,7 @@ EFSA называет для взрослых около 2 л воды в ден
 Справочники для населения:
 - NHS, Великобритания: [Bloating](https://www.nhs.uk/symptoms/bloating/)
 
-## Что помогает при запоре? · вопрос о здоровье
+## Что помогает при запоре? · вопрос о здоровье · нужна проверка специалистом
 
 Чаще всего помогают клетчатка, вода и движение. NHS называет овсянку, отруби, семена льна и фрукты с сорбитом: яблоки, абрикосы, виноград, изюм, клубнику, малину. Чернослив тоже помогает: в опыте с 40 людьми он сработал лучше, чем псиллиум, клетчатка из семян подорожника. Клетчатку прибавляют постепенно, а в туалет ходят в одно и то же время, не откладывая. Результат бывает через несколько дней, иногда через недели. Если не помогает, запор повторяется, есть кровь в стуле или уходит вес, с этим обычно идут к врачу.
 
@@ -2745,7 +2745,7 @@ EFSA называет для взрослых около 2 л воды в ден
 - NHS, Великобритания: [Lactose intolerance](https://www.nhs.uk/conditions/lactose-intolerance/)
 - NIDDK, США: [Eating, Diet, & Nutrition for Lactose Intolerance](https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition)
 
-## Что значат цифры в анализе крови? · вопрос о здоровье
+## Что значат цифры в анализе крови? · вопрос о здоровье · нужна проверка специалистом
 
 Цифру из анализа читает врач: он сопоставляет её с самочувствием, болезнями в семье и другими данными. Я анализы не расшифровываю. Полезно знать одно: норма напечатана на бланке рядом с результатом, и у разных лабораторий она разная, поэтому сравнивают только со своим бланком. Выход за границы не всегда означает болезнь, а на результат влияют еда, лекарства, добавки и тяжёлая тренировка накануне.
 
@@ -2754,7 +2754,7 @@ EFSA называет для взрослых около 2 л воды в ден
 Справочники для населения:
 - MedlinePlus (National Library of Medicine), США: [How to Understand Your Lab Results](https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/)
 
-## Можно ли пить ибупрофен с алкоголем? · вопрос о здоровье
+## Можно ли пить ибупрофен с алкоголем? · вопрос о здоровье · нужна проверка специалистом
 
 NHS не советует много алкоголя вместе с ибупрофеном: это повышает риск побочных эффектов. Безопасно ли сочетание именно для человека, зависит от его здоровья и других лекарств: на это ответит врач или фармацевт. Это правило только об ибупрофене. У других таблеток свои запреты на алкоголь, они указаны в инструкции.
 
@@ -2777,7 +2777,7 @@ NHS не советует много алкоголя вместе с ибупр
 - NHS, Великобритания: [Methotrexate: a medicine to treat autoimmune conditions and cancer](https://www.nhs.uk/medicines/methotrexate/)
 - NHS, Великобритания: [Semaglutide: a medicine to manage type 2 diabetes or treat obesity](https://www.nhs.uk/medicines/semaglutide/)
 
-## Можно ли пить кофе и молоко с антибиотиками? · вопрос о здоровье
+## Можно ли пить кофе и молоко с антибиотиками? · вопрос о здоровье · нужна проверка специалистом
 
 Можно ли кофе и молоко, зависит от антибиотика, поэтому точный ответ — в инструкции или у врача и фармацевта. Молочное и напитки с кальцием мешают усвоиться некоторым препаратам: например, с ципрофлоксацином NHS советует разносить их минимум на 2 часа, а саму таблетку запивать водой. О кофе и чае у каждого препарата сказано отдельно.
 
@@ -3120,7 +3120,7 @@ RPE — это оценка усилия по ощущениям, обычно �
 Научные источники:
 - Fragala et al., J Strength Cond Res, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/31343601/)
 
-## Можно ли бегать и тренироваться при беременности? · вопрос о здоровье
+## Можно ли бегать и тренироваться при беременности? · вопрос о здоровье · нужна проверка специалистом
 
 При беременности тренироваться обычно можно: движение безопасно и для матери, и для ребёнка, пишет NHS. Там советуют 150 минут умеренной нагрузки в неделю, например ходьбы, плавания или йоги, и силовые упражнения. Привычные занятия чаще всего можно продолжать, а начинать бег с нуля в беременность не рекомендуют. Бегунам позже бывает удобнее быстрая ходьба. Тренеру говорят о беременности сразу. Не подходят контактные виды и занятия, где легко упасть, дайвинг и долгое лежание на спине. Что можно в конкретном случае, скажет врач или акушерка.
 
@@ -3130,7 +3130,7 @@ RPE — это оценка усилия по ощущениям, обычно �
 - NHS, Великобритания: [Exercise in pregnancy](https://www.nhs.uk/pregnancy/keeping-well/exercise/)
 - ВОЗ, международная: [Physical activity](https://www.who.int/news-room/fact-sheets/detail/physical-activity) — подтверждает частично
 
-## Что нельзя есть при беременности? · вопрос о здоровье
+## Что нельзя есть при беременности? · вопрос о здоровье · нужна проверка специалистом
 
 При беременности NHS советует обойтись без сырого и непрожаренного мяса, печени, сырой рыбы и суши с ней, сырых моллюсков, рыбы-меча, непастеризованного молока и мягких сыров с плесенью без тепловой обработки. Рыбу холодного копчения и готовые охлаждённые креветки прогревают до пара. Можно суши с готовой рыбой, твёрдый сыр, арахис и орехи, если нет аллергии и ограничений от врача или акушерки. Кофеина — не больше 200 мг в день, это около двух чашек растворимого кофе. Сёмги и другой жирной рыбы — до двух порций в неделю, тунца — до 4 банок. Алкоголь NHS советует исключить.
 
@@ -3196,7 +3196,7 @@ RPE — это оценка усилия по ощущениям, обычно �
 Справочники для населения:
 - NCCIH, США: [Antioxidant Supplements: What You Need To Know](https://www.nccih.nih.gov/health/antioxidant-supplements-what-you-need-to-know)
 
-## Можно ли фрукты и финики при диабете? · вопрос о здоровье
+## Можно ли фрукты и финики при диабете? · вопрос о здоровье · нужна проверка специалистом
 
 Фрукты при диабете 2 типа можно: NHS советует их вместе с овощами, бобовыми и цельным зерном, а меньше есть фабричную еду, где много соли и сахара: чипсы, бекон, сладости, печенье. Финики и изюм очень сладкие, поэтому важна порция. В небольшом опыте люди с диабетом 12 недель ели по 60 г фиников или изюма в день, и сахар в крови не ухудшился, но и не улучшился. Сколько подходит именно этому человеку, решают с врачом, особенно если он колет инсулин.
 
@@ -3276,7 +3276,7 @@ RPE — это оценка усилия по ощущениям, обычно �
 - Facer-Childs et al., Sleep Med, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/31202686/)
 - Chaput et al., Appl Physiol Nutr Metab, 2020. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/33054339/)
 
-## Когда лучше пить цинк? · вопрос о здоровье
+## Когда лучше пить цинк? · вопрос о здоровье · нужна проверка специалистом
 
 Особого времени суток у цинка нет: Национальный институт здоровья США (NIH) его не называет. Пить его можно и с едой, и без неё, а если тошнит, обычно помогает принимать его с едой, пишет Cleveland Clinic. Важнее соседи. Железо от 25 мг вместе с цинком мешает ему усвоиться, поэтому их пьют в разное время. Некоторые антибиотики принимают минимум за 2 часа до цинка или через 4–6 часов после. Из добавок NHS советует не больше 25 мг в день без врача: лишний цинк мешает усваивать медь, а от этого бывает анемия.
 
@@ -3853,7 +3853,7 @@ FDA (США) и ведомство по безопасности еды Авст
 - BZfE, Германия: [Vitamine – Viel hilft viel?](https://www.bzfe.de/presse/pressemeldungen-archiv/vitamine-viel-hilft-viel)
 - NHS, Великобритания: [Vitamins and minerals: Vitamin D](https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/)
 
-## Что есть при высоком холестерине? · вопрос о здоровье
+## Что есть при высоком холестерине? · вопрос о здоровье · нужна проверка специалистом
 
 При высоком холестерине NHS советует больше жирной рыбы, цельнозерновых, орехов, овощей и фруктов, а из масел — оливковое и рапсовое. Реже — жирное мясо и колбасы, сливочное масло, сливки, сыр, выпечку, кокосовое и пальмовое масло. Помогают ещё 150 минут движения в неделю и отказ от курения. Нужны ли лекарства, решает врач по анализам.
 
@@ -4126,7 +4126,7 @@ VO2max, или МПК, — это сколько кислорода тело м�
 Справочники для населения:
 - NHS, Великобритания: [Back pain](https://www.nhs.uk/conditions/back-pain/)
 
-## Можно ли тренироваться при высоком давлении? · вопрос о здоровье
+## Можно ли тренироваться при высоком давлении? · вопрос о здоровье · нужна проверка специалистом
 
 Движение давление снижает: в сводке 270 опытов, где было почти 16 тысяч человек, верхнее давление падало в среднем на 4–8 единиц. Работали и кардио, и силовые, а сильнее всего статика, например стульчик у стены. NHS при высоком давлении советует от 150 минут движения в неделю. Какая нагрузка подходит и можно ли начинать, решает врач, особенно если давление не держится в норме.
 
@@ -4137,7 +4137,7 @@ VO2max, или МПК, — это сколько кислорода тело м�
 Научные источники:
 - Edwards et al., Br J Sports Med, 2023. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/37491419/)
 
-## Чем опасны стероиды? · вопрос о здоровье
+## Чем опасны стероиды? · вопрос о здоровье · нужна проверка специалистом
 
 Анаболические стероиды — это лекарства по рецепту, и принимать их ради мышц NHS называет опасной привычкой: страдают сердце, печень и почки, бывают трудности с зачатием, а бросить непросто. У подростков может остановиться рост. Со стороны бывают заметны сильные прыщи, выпадение волос, перепады настроения и агрессия. Если бросить не получается, с этим обычно идут к врачу: он поможет сделать это безопасно.
 
@@ -4700,7 +4700,7 @@ NHS в Великобритании советует детям от полуг�
 - Thøgersen-Ntoumani et al., Br J Health Psychol, 2021. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/33368932/)
 - Westenhoefer et al., Int J Eat Disord, 1999. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/10349584/)
 
-## Почему весь день хочется спать? · вопрос о здоровье
+## Почему весь день хочется спать? · вопрос о здоровье · нужна проверка специалистом
 
 Чаще всего просто не хватает ночного сна. Сонливости прибавляют алкоголь, стресс и лекарства, от которых клонит в сон. Бывает, что сон прерывается из-за громкого храпа с остановками дыхания. Обычно помогает ложиться и вставать в одно и то же время, больше двигаться, а за пару часов до сна не есть и не пить кофе. Если сонливость держится несколько недель без понятной причины или человек засыпает днём сам собой, с этим обычно идут к врачу.
 
@@ -4724,7 +4724,7 @@ NHS в Великобритании советует детям от полуг�
 - Teixeira et al., Int J Behav Nutr Phys Act, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/22726453/)
 - Baz-Valle et al., PLoS One, 2019. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/31881066/)
 
-## Можно ли это при болезни, после операции или с лекарствами? · вопрос о здоровье
+## Можно ли это при болезни, после операции или с лекарствами? · вопрос о здоровье · нужна проверка специалистом
 
 С этим вопросом обычно идут к врачу: он знает диагноз, анализы и назначения, а общие советы здесь рассчитаны на здоровых взрослых. NHS советует поговорить с врачом и перед тем, как начинать тренироваться, если есть болезнь. После операции, когда возвращаться к делам и чего избегать, обычно спрашивают перед выпиской или у своего врача. С добавками осторожнее: FDA (США) пишет, что витамины, минералы и травы могут менять действие лекарств. О таком сочетании можно спросить и фармацевта.
 
@@ -7918,15 +7918,16 @@ NHS предлагает перекусы без добавленного сах
 
 ## Можно ли резко бросить лекарство или сделать перерыв? · вопрос о здоровье · нужна проверка специалистом
 
-Лекарства, которые принимают постоянно, резко обычно не бросают, даже если стало лучше: болезнь может вернуться, а у части средств, например антидепрессантов, снотворных и некоторых от давления, бывают симптомы отмены. Если хочется прекратить или сделать перерыв, об этом говорят врачу, и дозу снижают постепенно, за недели или месяцы. Если мешают побочные действия, врач может подобрать другое средство. Если приём уже прерван и стало хуже, врачу звонят сразу.
+Лекарства, которые принимают постоянно, резко обычно не бросают, даже если стало лучше: болезнь может вернуться, а у части средств, например антидепрессантов, снотворных и некоторых от давления, бывают симптомы отмены. Если хочется прекратить или сделать перерыв, об этом говорят врачу, и дозу снижают постепенно, за недели или месяцы. Если мешают побочные действия, врач может подобрать другое средство. Как начать снова после перерыва в несколько дней, решает лечащий врач, который назначил лекарство: обычно спрашивают у него и смотрят инструкцию. Если приём уже прерван и стало хуже, врачу звонят сразу.
 
-Проверено: 25.12.2026.
+Проверено: 28.12.2026.
 
 Справочники для населения:
 - Harvard Health, США: [Stopping a medication](https://www.health.harvard.edu/medications-and-treatments/stopping-a-medication)
 - UPMC, США: [Stopping medications: talk to your doctor](https://www.upmc.com/healthbeat/family-health/stopping-medications-talk-to-doctor)
 - NHS, Великобритания: [Antidepressants](https://www.nhs.uk/medicines/antidepressants/)
 - Royal College of Psychiatrists, Великобритания: [Stopping antidepressants](https://www.rcpsych.ac.uk/docs/default-source/mental-health/treatments-and-wellbeing/print-outs/stopping-antidepressants-information-resource-print-version-18-03-24.pdf)
+- NHS, Великобритания: [Lithium: a medicine for mania, depression and bipolar disorder](https://www.nhs.uk/medicines/lithium/)
 
 ## Как не забывать пить таблетки? · вопрос о здоровье · нужна проверка специалистом
 
@@ -8312,7 +8313,7 @@ NHS предлагает перекусы без добавленного сах
 - Mastrofini et al., J Int Soc Sports Nutr, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/42829807/)
 - Dereli, Magnes Res, 2026. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/42439043/)
 
-## С чем нельзя сочетать магний? · вопрос о здоровье
+## С чем нельзя сочетать магний? · вопрос о здоровье · нужна проверка специалистом
 
 Магний мешает усвоиться некоторым антибиотикам и средствам от остеопороза, поэтому их принимают в разное время, с разницей в несколько часов. О любом постоянном лекарстве спрашивают фармацевта или врача, а при болезни почек это обязательно. Кальций в большинстве исследований магнию не мешал. Большие дозы цинка усвоение магния снижали: в опыте это было 142 мг в день, намного больше обычной добавки.
 
@@ -8516,7 +8517,7 @@ NHS предлагает перекусы без добавленного сах
 - WorkSafe Queensland, Австралия: [People and activity](https://worksafe.qld.gov.au/safety-and-prevention/hazards/workplace-hazards/slips-trips-and-falls/people-and-activity)
 - NHS, Великобритания: [Falls](https://www.nhs.uk/conditions/falls/)
 
-## Какие признаки у нехватки магния? · вопрос о здоровье
+## Какие признаки у нехватки магния? · вопрос о здоровье · нужна проверка специалистом
 
 Нехватка магния сначала незаметна, а её признаки, усталость, слабость, тошнота и плохой аппетит, бывают и от многих других причин. У здоровых людей такое случается редко, пишет американский институт здоровья NIH: почки придерживают магний, когда его мало. Чаще его не хватает при болезнях кишечника, диабете 2 типа, долгой привычке к алкоголю и в пожилом возрасте. Обычный анализ крови показывает не всё, потому что почти весь магний хранится в костях и клетках. Поэтому сдавать ли его и что он значит, решают с врачом.
 
@@ -8525,3 +8526,79 @@ NHS предлагает перекусы без добавленного сах
 Справочники для населения:
 - NIH Office of Dietary Supplements, США: [Magnesium: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/magnesium-consumer/)
 - NIH Office of Dietary Supplements, США: [Magnesium: Fact Sheet for Health Professionals](https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/)
+
+## Лишняя таблетка или двойная доза по ошибке: что делать? · вопрос о здоровье · нужна проверка специалистом
+
+Одна лишняя таблетка или двойная доза часто обходится без последствий, но это зависит от лекарства, а вред бывает заметен не сразу. Поэтому обычно не ждут, а сразу звонят в аптеку, врачу или в центр по отравлениям: называют лекарство, сколько и когда принято, и спрашивают о следующем приёме. Особенно это важно с лекарствами для сердца, от давления, диабета и депрессии, для разжижения крови, с литием, метотрексатом, снотворными и сильными обезболивающими. Рвоту не вызывают, упаковку держат под рукой. Если трудно дышать, человека не разбудить, начались судороги, таблеток было много, их принял ребёнок или дозвониться некуда, звонят 112.
+
+Проверено: 28.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Poisoning](https://www.nhs.uk/conditions/poisoning/)
+- Poison Control, США: [Double dosing: What to do if you take too much](https://www.poison.org/articles/medication-errors-double-dosing)
+- Banner Health, США: [Medication Mistakes You Might Be Making (And How to Fix Them)](https://www.bannerhealth.com/healthcareblog/advise-me/common-medication-mistakes-and-ways-to-fix-them)
+- gesund.bund.de (Минздрав Германии), Германия: [Erste Hilfe bei Vergiftungen](https://gesund.bund.de/erste-hilfe-bei-vergiftungen)
+- NHS, Великобритания: [Omeprazole: a medicine to treat heartburn and indigestion](https://www.nhs.uk/medicines/omeprazole/)
+- NHS, Великобритания: [Apixaban: medicine used to prevent blood clots](https://www.nhs.uk/medicines/apixaban/)
+- NHS, Великобритания: [Lithium: a medicine for mania, depression and bipolar disorder](https://www.nhs.uk/medicines/lithium/)
+- NHS, Великобритания: [Methotrexate: a medicine to treat autoimmune conditions and cancer](https://www.nhs.uk/medicines/methotrexate/)
+- NHS, Великобритания: [Zopiclone: a medicine used to treat insomnia](https://www.nhs.uk/medicines/zopiclone/)
+Научные источники:
+- Hodges et al., Clinical Toxicology, 2018. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/28691871/)
+- Taylor et al., Australian and New Zealand Journal of Public Health, 2009. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/19689602/)
+
+## Когда можно принять ещё одну таблетку и сколько их можно в день? · вопрос о здоровье · нужна проверка специалистом
+
+Сколько таблеток принимают за раз, какой нужен перерыв и сколько можно за день, написано в инструкции: у каждого лекарства это своё. Раньше этого срока и сверх дневного предела новую таблетку обычно не принимают, даже если боль или жар не прошли. Одно и то же вещество бывает в разных упаковках: например, парацетамол есть и во многих средствах от простуды. Поэтому смотрят на состав, чтобы случайно не принять вдвое больше. Обезболивающие без врача обычно пьют лишь несколько дней. Если инструкции нет или лекарство не помогает, спрашивают фармацевта или врача.
+
+Проверено: 28.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Paracetamol for adults: painkiller for pain and high temperature](https://www.nhs.uk/medicines/paracetamol-for-adults/)
+- gesundheitsinformation.de (IQWiG), Германия: [Rezeptfreie Schmerzmittel sicher anwenden](https://www.gesundheitsinformation.de/rezeptfreie-schmerzmittel-sicher-anwenden.html)
+- FDA, США: [Medicines In My Home: Know Your Medicines for Colds, Fever, and Pain](https://www.fda.gov/media/78625/download)
+
+## Пропущен укол, снотворное или лекарство раз в неделю: что делать? · вопрос о здоровье · нужна проверка специалистом
+
+Для уколов, снотворных и лекарств, которые принимают раз в неделю, порядок свой: правило «выпить, как только вспомнили» подходит им не всегда. Снотворное среди ночи обычно уже не пьют и ждут следующего вечера. Как быть с пропущенным инсулином, заранее решают с врачом, а сутки после пропуска сахар проверяют чаще обычного. Лекарство раз в неделю иногда принимают с опозданием в день-два и больше: срок есть в инструкции. Двойную дозу не берут. Если порядок неясен или пропусков было несколько, в тот же день спрашивают врача или фармацевта. Если после пропуска инсулина сильно хочется пить, тошнит или клонит в сон, нужна срочная помощь.
+
+Проверено: 28.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [Insulin: a medicine to manage types 1 and 2 diabetes, and gestational diabetes](https://www.nhs.uk/medicines/insulin/)
+- Diabetes.co.uk, Великобритания: [Missing Insulin Injections - What To Do & Late Injections](https://www.diabetes.co.uk/insulin/missing-insulin-injection.html)
+- NHS, Великобритания: [Zopiclone: a medicine used to treat insomnia](https://www.nhs.uk/medicines/zopiclone/)
+- MedlinePlus (National Library of Medicine), США: [Eszopiclone](https://medlineplus.gov/druginfo/meds/a605009.html)
+- NHS, Великобритания: [Methotrexate: a medicine to treat autoimmune conditions and cancer](https://www.nhs.uk/medicines/methotrexate/)
+- NHS, Великобритания: [Semaglutide: a medicine to manage type 2 diabetes or treat obesity](https://www.nhs.uk/medicines/semaglutide/)
+- NHS, Великобритания: [Diabetic ketoacidosis](https://www.nhs.uk/conditions/diabetic-ketoacidosis/)
+
+## Пропущена противозачаточная таблетка: что делать? · вопрос о здоровье · нужна проверка специалистом
+
+Что делать с пропущенной противозачаточной таблеткой, зависит от её вида, числа пропусков и недели упаковки: точный порядок есть в инструкции, его подскажет и фармацевт. Одну забытую обычно пьют, как только вспомнили, даже если в этот день выходит две. У мини-пили допустимое опоздание короче, иногда всего три часа. Если пропущены две и больше, защита может не сработать: пьют последнюю забытую и семь дней добавляют презерватив. Если секс без защиты уже был, ещё три-пять дней помогает экстренная контрацепция, и чем раньше, тем лучше: о ней спрашивают фармацевта или врача. Лишняя таблетка обычно не вредит, может немного тошнить.
+
+Проверено: 28.12.2026.
+
+Справочники для населения:
+- NHS, Великобритания: [What to do if you miss a combined pill or take an extra one](https://www.nhs.uk/contraception/methods-of-contraception/combined-pill/missed-or-extra-pill/)
+- NHS, Великобритания: [What to do if you miss a progestogen-only pill or take an extra one](https://www.nhs.uk/contraception/methods-of-contraception/progestogen-only-pill/missed-or-extra-pill/)
+- CDC, США: [Recommended Actions After Late or Missed Combined Oral Contraceptives](https://www.cdc.gov/contraception/media/pdfs/2024/07/recommended-action-late-missed-contraception-508.pdf)
+- CDC, США: [Progestin-Only Pills (U.S. Selected Practice Recommendations for Contraceptive Use, 2024)](https://www.cdc.gov/contraception/hcp/usspr/progestin-only-pills.html)
+- familienplanung.de (BIÖG), Германия: [Die Minipille](https://www.familienplanung.de/verhuetung/verhuetungsmethoden/minipille/)
+- NHS, Великобритания: [Emergency contraception](https://www.nhs.uk/contraception/emergency-contraception/)
+
+## Вырвало после таблетки: пить ещё раз? · вопрос о здоровье · нужна проверка специалистом
+
+После рвоты таблетку пьют ещё раз не всегда: часть лекарства могла уже подействовать, и выйдет двойная доза. Обычно смотрят на время. Если вырвало в первые 15–30 минут или таблетка видна целиком, приём повторяют, когда станет легче. Если прошёл час и больше, ждут следующего приёма. Между этими сроками спрашивают фармацевта или врача. Лекарства для сердца, от диабета, судорог, для разжижения крови и снотворные без их совета не повторяют: лишняя доза здесь опаснее. У противозачаточных таблеток срок свой, от двух до четырёх часов, он есть в инструкции. Если вырвало и второй раз, больше не повторяют и звонят врачу.
+
+Проверено: 28.12.2026.
+
+Справочники для населения:
+- Medicines for Children (RCPCH, NPPG, WellChild), Великобритания: [Ampicillin for infection](https://www.medicinesforchildren.org.uk/medicines/ampicillin-for-infection/)
+- TRC Healthcare, Pharmacist’s Letter, США: [Answer Questions About Redosing Meds After Vomiting](https://pharmacist.therapeuticresearch.com/Content/Articles/PL/2024/Nov/Answer-Questions-About-Redosing-Meds-After-Vomiting)
+- PTAheute (Deutscher Apotheker Verlag), Германия: [Erbrechen nach Medikamentengabe: Was tun?](https://www.ptaheute.de/aktuelles/2025/10/27/erbrechen-nach-medikamentengabe-was-tun)
+- NHS, Великобритания: [What to do if you’re sick or have diarrhoea when taking the combined pill](https://www.nhs.uk/contraception/methods-of-contraception/combined-pill/sickness-or-diarrhoea/)
+- NHS, Великобритания: [What to do if you’re sick or have diarrhoea when taking the progestogen-only pill](https://www.nhs.uk/contraception/methods-of-contraception/progestogen-only-pill/sickness-or-diarrhoea/)
+- familienplanung.de (BIÖG), Германия: [Die Pille](https://www.familienplanung.de/verhuetung/verhuetungsmethoden/pille/)
+Научные источники:
+- Kendrick et al., Can J Hosp Pharm, 2012. [Ссылка](https://pubmed.ncbi.nlm.nih.gov/22783030/)
