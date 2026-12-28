@@ -3253,6 +3253,21 @@
     const T = DayScaleWords.tags;
     const names = [...DB.metrics.flatMap(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])]), ...(DB.taps || []).map(c => c.t), ...(DB.counters || []).map(c => c.t)]
       .map(n => DaySpeech.clean(n)).filter(Boolean);
+    // «Выпил таблетку, умылся»: таблетка — лекарство человека, а не новая отметка «Выпил таблетку». Оно одно — отмечаем вместе с остальным,
+    // несколько — спросим, какое, когда остальное записано. «Нет сил, умылся»: часть, которую бот читает как шкалу, тоже не новая отметка.
+    // Понятны все части — их разберёт обычный план (28.12.2026).
+    const all = DayChatMarks.sections(date), now = DayChatMarks.current(), hints = DaySpeech.dateHints(raw, DayScaleWords), scales = [], wide = found.unknown.length + found.groups.length > 4;
+    let dose = null;
+    if (liveOn()) found.unknown = found.unknown.filter(piece => {
+      const mark = mixedPart(hints[0] && !DaySpeech.dateHints(piece, DayScaleWords).length ? DayScaleWords.dates[hints[0]][0] + ' ' + piece : piece, place, all, now, hints[0] === 'yesterday');
+      if (mark?.kind === 'scale') { scales.push(mark.text); return false; }
+      const pill = DayTagSpeech.parse(piece, all, now);
+      if (!pill?.nameNeeded) return true;
+      const one = !pill.location && doseTag(place ? [place] : all);
+      if (one) found.groups.push(one); else dose = {...pill, location:pill.location || place || null};
+      return false;
+    });
+    if (scales.length && !found.unknown.length && !dose && !wide) return false;
     for (const piece of found.unknown) {
       const said = DaySpeech.clean(piece);
       if (/\d/u.test(said) || DayScaleWords.blocked.test(said) || /(?:^| )(?:завтра|послезавтра|хочу|хотел|хотела|надо|нужно|собираюсь|планирую|он|она|они|друг|подруга)(?: |$)/u.test(said)) return false;
@@ -3260,9 +3275,17 @@
       if (DaySpeech.dateHints(said, DayScaleWords).length) return false;
     }
     const owner = DayData.account.current()?.uid;
+    // «Погулял, но устал»: «но» — связка, а не начало имени (28.12.2026).
+    if (liveOn()) found.unknown = found.unknown.map(piece => piece.replace(/^(?:но|а|зато|однако)\s+(?=\S)/iu, ''));
     const name = piece => piece[0].toLocaleUpperCase('ru') + piece.slice(1);
     const offer = () => {
       if (DayData.account.current()?.uid !== owner) return;
+      if (scales.length) { processPhrase(scales.shift(), new Date(), null, offer, true, true); return; }
+      if (dose) {
+        const which = dose; dose = null;
+        chooseTags(date, which, all);
+        if (found.unknown.length && pending) { bubble(DayLive.SAY.later.replace('%s', found.unknown.join(', '))); return; }
+      }
       // «Кофе не пил, гулял»: несделанное новой отметкой не предлагаем.
       if (liveOn()) found.unknown = found.unknown.filter(piece => !(isNot(piece) && notDone(piece, date)));
       if (!found.unknown.length) return;
@@ -3855,7 +3878,7 @@
       return item ? {name:item.t, on:[]} : null;
     };
     // «Не работал и не гулял» — об обоих сразу.
-    const parts = liveOn() && /^не /u.test(spoken) ? spoken.split(/ (?:и )?(?=не )/u) : [], all = parts.length > 1 && parts.length < 5 ? parts.map(find) : [find(spoken)];
+    const parts = liveOn() && /^(?:(?:еще|пока|так и) )*не /u.test(spoken) ? spoken.split(/ (?:и )?(?:(?:еще|пока|так и) )*(?=не )/u).filter(x => /^(?:.* )?не /u.test(x)) : [], all = parts.length > 1 && parts.length < 5 ? parts.map(find) : [find(spoken)];
     if (all.some(x => !x)) return false;
     // Галочка уже стоит — говорим, что в записях, а не «не отмечаю».
     for (const x of all.filter(x => x.on.length)) sayTagState({tag:x.name, place:null, named:[], on:x.on, sections, date});
