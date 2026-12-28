@@ -298,12 +298,14 @@ var MealBotLive=(function(){
         hit=true; t=t.slice(0,o.index)+' '+ate; if(rest.length){ out.later.push(verb+' '+rest.join(' и ')); if(!rx(F.far).test(t)) out.soon.push(rest.join(' и ')) } }
     }
     bits=clauses(' '+t+' ');
+    var after=false;
     var calm=!/\?/.test(text)&&!bits.some(function(x,n){ return n%2===0&&rx(D.aside.ask).test(x.trim()+' ') });
     for(var i=0;i<bits.length;i+=2){
       var c=bits[i].trim(), k=c?asideKind(c,calm):null;
+      if(!k&&c&&i&&out.later.length&&!keep.length&&(rx(F.then).test(c)||rx(F.then).test(bits[i-1].trim()+' ')||after&&/^\s*(?:и|,)\s*$/.test(bits[i-1]))&&!rx(D.aside.eaten).test(c.replace(/\d.*/,''))&&food(c)){ hit=after=true; out.later.push(c.replace(lead,'')); if(!rx(F.far).test(t)) out.soon.push(c.replace(lead,'')); continue }   // «сначала съем салат, потом суп» — и суп ещё не съеден
       if(k==='body'){ hit=true; out.day.push(c.replace(lead,'')); when=timeOf(c,when,numbers); continue }
-      if(k==='later'&&rx(D.future.bare).test(c)){ hit=true; out.later.push(c.replace(lead,'')); continue }   // «через час буду обедать» — еда ещё не названа
-      if(k&&food((k==='later'?c.replace(rx(D.future.match),' '):c.replace(rx(D.aside.lead),'')).replace(rx(D.aside.strip,'g'),' '))===(k==='later')){
+      if(k==='later'&&(rx(F.bare).test(c)||rx(F.supplement).test(c))){ hit=true; out.later.push(c.replace(lead,'')); continue }   // «через час буду обедать» — еда ещё не названа
+      if(k&&food((k==='later'?c.replace(rx(D.future.match),' '):c.replace(rx(D.aside.lead),'')).replace(rx(D.aside.strip,'g'),' '),k==='later')===(k==='later')){
         hit=true; out[k].push(c.replace(lead,'')); if(k==='later'&&!rx(F.far).test(t)) out.soon.push(c.replace(rx(F.match),' '));
         var w=rx(D.aside.wake).exec(numbers?nrm(numbers(hourWords(c))):hourWords(c)); if(w&&+w[1]<24){ out.wake=+w[1]*60+(+w[2]||0); out.woke=!keep.length }
         if(k!=='later') when=timeOf(c,when,numbers);
@@ -896,6 +898,8 @@ var MealBotLive=(function(){
       if((m=is('refine'))){ var pend=A.asked(m[1]); if(pend) return {text:nrm(pend).split(' ').map(function(w){ return w.length>3&&w.slice(0,Math.max(4,m[1].length-1))===m[1].slice(0,Math.max(4,m[1].length-1))?m[1]:w }).join(' ')+' '+m[2]} }
       return null;
     }
+    /* «лапша быстрого приготовления вредная?» — тот же вопрос, что «вредна ли лапша…» (28.12.2026) */
+    if(q&&(m=is('harm'))){ var hq=(m[2]==='вредн'?{'ый':'вреден','ая':'вредна','ое':'вредно','ые':'вредны'}:{'ый':'полезен','ая':'полезна','ое':'полезно','ые':'полезны'})[m[3]]+' ли '+m[1]+'?'; if(A.knows(hq)&&(A.sure(hq)||!A.knows(raw))) return {text:hq} }
     if((m=is('compare'))&&!/\d|(?:^|\s)(?:съел|ел|поел|выпил|пил|взял|купил|запиши|добавь|был)[аио]?(?=\s|$)/.test(t)&&A.food(m[1])&&A.food(m[2])&&!A.knows(raw)) return {text:'сравни '+m[1]+' и '+m[2]};
     var note=remarkOf(raw); if(note) return note;
     /* «кефир или йогурт» — что записать, спросит сам дневник; рядом кнопка «Сравнить состав» (карта ситуаций 100) */

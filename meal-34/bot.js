@@ -5414,6 +5414,7 @@ var MealBot=(function(){
       weight:function(){ return p(esc(whyNotLosing(C))) },
       nutrient:function(w){ var k=cmpKey(w); return !!k&&k!=='all' },
       knows:function(t){ return !!(K&&!K.personal(t)&&K.answer(t,'meal')) },
+      sure:function(t){ return !!knowSaid({text:t}) },
       habitAsk:habitAsk,
       last:function(){ if(!lc) return null; var add=lc.add.filter(function(a){ return day(a.date).items.indexOf(a.item)>=0 }), z=add[add.length-1]; return {items:add.map(function(a){ return a.item }),one:add.every(function(a){ return a.line===z.line }),dish:dishOf(add),date:z.date,t:z.item.t,sec:z.item.sec,assumed:!!(z.item.approx||z.line&&(z.line.usual||z.line.approx||z.line.tapFirst||z.line.explicit===false))} },
       fresh:function(){ return !!lc&&(lc.turn||0)>=(S.turn||0)-1 },
@@ -5700,7 +5701,7 @@ var MealBot=(function(){
   /* фраза только о лекарстве — справка правил: голосом её тоже отвечают они, а не разбор еды */
   function pillSaid(m){ var K=window.HappyKnow, k=K&&K.medicine?K.medicine(m.heard||m.text,'meal','',true):null; return !!k||!!(K&&K.drug&&K.drug(nrm(m.text))&&knowSaid(m)) }
   function ateBeside(m){
-    boot(); m=spelled(m);
+    boot(); m=asked(spelled(m));
     var whole=WHOLE, x, r;
     if(typeof m.text!=='string'||!m.text.trim()) return null;
     WHOLE=doctorAsk(m.text.trim())?m.text.trim():'';
@@ -5794,8 +5795,21 @@ var MealBot=(function(){
     if(!h){ var gap=x.habit?plainWords(raw):K.besideAsk(q)||ask; missLog('вопросы без ответа (не продукты)',gap,gap); h=p('Пока не знаю, что ответить: такого совета в справочнике ещё нет. Вопрос записал, чтобы добавить.') }   // одно «как выбирать» в журнале ни о чём не скажет
     return x.habit?h:besideSaved(S,h)+eat();   // «на завтрак ем яйца, можно их каждый день», «ем по два яйца в день, это нормально» — привычка: ответ без записи
   }
+  /* бот ждёт ответа («какая каша?»), а сказано «выпил кофе, как теперь уснуть»: новая еда и вопрос — как без открытого вопроса, а вопрос о каше остаётся.
+     Раньше бот искал в базе продукт «как уснуть» (28.12.2026) */
+  function askedBeside(chat,S,m){
+    if(m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string'||!(S.ask||S.pend.length)||S.offer||S.steps) return null;
+    var x=ateAsk(m), parts=x?null:splitRequests(m.text), did=x&&!x.habit?x.did:parts&&parts[0].kind==='food'&&parts[1].kind==='request'&&actRx(window.HappyMealSpeechData.intake_story.ate).test(nrm(parts[0].text))?parts[0].text:''; if(!did) return null;
+    var r=probe({kind:'text',text:did}); if(!r.n||!r.clean||r.miss) return null;
+    var ask=S.ask, pend=S.pend, h; S.ask=null; S.pend=[];
+    try{ h=replyAll(chat,m) } finally { if(!S.ask&&!S.pend.length){ S.ask=ask; S.pend=pend } else { S.pend=pend.concat(S.pend); S.ask=ask||S.ask } }
+    return h;
+  }
+  /* «выпил кофе в 18, это не помешает уснуть» — вопрос и без знака в конце: диктовка его часто не ставит (28.12.2026) */
+  var ASKS_SLEEP=/(?:^|[\s,.])(?:это|он|она|оно)?\s*(?:мне )?не (?:помешает|повредит|испортит|навредит) (?:мне )?(?:уснуть|заснуть|спать|сну|сон)\s*[.!]?\s*$/i;
+  function asked(m){ return typeof m.text==='string'&&!m.inbox&&!m.dry&&m.kind!=='photo'&&ASKS_SLEEP.test(m.text)?Object.assign({},m,{text:m.text.replace(/[\s.!]*$/,'?')}):m }
   function replyAll(chat,m){
-    boot(); if(SP) SP.pairs(true);
+    boot(); if(SP) SP.pairs(true); m=asked(m);
     var S=state(chat);
     if(!m.dry) forgetGone(S);
     /* слова о беде — раньше всего остального, даже посреди вопроса о еде */
@@ -5808,6 +5822,7 @@ var MealBot=(function(){
       if(risk!=null) return risk;
       m=plain;
     }
+    var side=askedBeside(chat,S,m); if(side) return side;
     if(m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string'||S.ask||S.pend.length||S.offer||S.steps)return replyPart(chat,m);
     var mix=liveMix(S,m);
     if(mix) return replyPart(chat,Object.assign({},m,{text:mix.fix,part:true}))+replyPart(chat,Object.assign({},m,{text:mix.rest,part:true}));
