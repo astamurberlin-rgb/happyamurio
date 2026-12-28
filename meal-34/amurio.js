@@ -595,7 +595,7 @@ async function knowTurn(chat,m,ctx,text,slot,rule){
   var e=B.find(q),solo=ruled(ctx,m,q,true),sick=!solo&&!e&&MealBot.doctorAsk(q);
   if(solo){rule=solo;if(MealBot.state(chat).final===m.id)title=e?e.q:q}
   if(!sick&&rule&&!(e&&MealBot.gaveUp(rule))){say(rule+'<p class="mlHint">Правила бота · без Haiku · $0</p>');return}   // «замеров пока нет» на «почему вес вырос за день» — не ответ, карточка лучше
-  if(e){html=MealBot.knowCard(e.id);title=e.q}
+  if(e){html=MealBot.knowCard(e.id,'',m.text);title=e.q}
   say((html||(sick?line(KSAY.doctor):ifPain(line(KSAY.none),m.text)))+'<p class="mlHint">Amurio не ответил ('+esc(j.error||'нет связи')+').</p>');return;
  }
  spent+=j.cost_usd||0;count++;prev={ms:nowMs,text:q};setTimeout(spendShow,800);
@@ -603,7 +603,7 @@ async function knowTurn(chat,m,ctx,text,slot,rule){
  if(d.do==='help'){sos(chat,slot,j,ctx,m.text);return}
  /* выбрана норма здорового взрослого, а спрашивают при болезни, о лекарстве, о беременной или ребёнке: к врачу */
  if(d.do==='card'&&all[d.card-1]&&B.adultOnly(all[d.card-1].id,(back?back.text+' ':'')+q))d={do:'doctor'};
- if(d.do==='card'&&all[d.card-1]){html=MealBot.knowCard(all[d.card-1].id);if(html){title=all[d.card-1].q;say(html);return}}
+ if(d.do==='card'&&all[d.card-1]){html=MealBot.knowCard(all[d.card-1].id,'',m.text);if(html){title=all[d.card-1].q;say(html);return}}
  if(d.do==='own'){
   html=d.ask&&ruled(ctx,m,d.ask)||rule||'';if(html){say(html);return}   // в ask — вопрос попроще: ответ правил был не о том
   if(HappyKnow.personal(d.ask||q)){say(line(KSAY.records));return}
