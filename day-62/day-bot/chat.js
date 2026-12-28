@@ -2484,7 +2484,7 @@
     const away = !scalesOnly && !onlyAsks ? notToday(original) : null;
     if (away && !piece) liveMemo.away = {text:original, kind:away, turn};   // «уже отработал», «и у меня» — о том же деле
     if (away && !piece && (ownMark(answer) || shorter(original) || away === 'other' && DayTagSpeech.parse(answer,sections,DayChatMarks.current())?.unknown)) {
-      if (away === 'other') { bubble(DayLive.SAY.someone); done(); } else story(away === 'plan');
+      if (away === 'other') { bubble(DayLive.other(original)); done(); } else story(away === 'plan');
       return;
     }
     if (!scalesOnly && !onlyAsks && !DayScaleWords.tags.noFact.test(spoken)) {
@@ -2666,7 +2666,7 @@
         // Про будущее отметок не ставим; мысль — в дневник словами человека, если он скажет (08.12.2026).
         story(true);
       } else if (away === 'other') {
-        bubble(DayLive.SAY.someone); done();
+        bubble(DayLive.other(original)); done();
       } else if (scaleAsked && scaleAsked.turn === turn - 1 && original.trim().split(/\s+/u).length <= 3) {
         scaleAsked.again();
       } else if (!scalesOnly && !selected && askedSomething(original)) {
