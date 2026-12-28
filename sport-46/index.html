@@ -30021,7 +30021,7 @@ function fromBase(text,app,L,chat,links){
  /* Day: «как X влияет на Y» — «Связи» по записям человека, не база. Вопрос, который в базе записан и не о своих шкалах, отвечает база:
     «что помогает от кашля», «от чего болит голова», «влияет ли погода на самочувствие» — раньше Day говорил «Не понял вопрос» (24.12.2026) */
  if(app==='day'&&links!==false&&/влия|связ|завис|от чего|помога\S* .*от /i.test(String(text))&&!(B.exact&&B.exact(text)&&!has(OWN_SCALE,norm(text))))return null;
- var r=B.answer(text,{app:app||'',chat:!!chat});if(!r)return null;var out=shape(r,L);
+ var r=B.answer(text,{app:app||'',chat:!!chat});if(!r)return null;var out=missedCare(shape(r,L),text,app,L);
  if(r.rec&&r.rec[0]===app)out.here=true;   // последняя строка — «Отметить можно здесь: …»
  log({app:app||null,q:String(text||'').slice(0,500),topic:out.topic,by:'rules',a:out.title});
  return out;
@@ -30061,8 +30061,9 @@ function first(text,app,forced,links,story){
  if(!story&&!B.isQuestion(text)&&!asked(text,true)&&!ASKED.test(norm(text))&&!e.aid)return null;   // рассказ: «просыпаюсь каждый час»
  return fromBase(text,app,lang(forced),true,links);
 }
-// opts.help — вид беды от Haiku (now, doctor, life, person), opts.raw — сама фраза: по ней под текстом помощи встают первые шаги.
-function card(id,app,forced,opts){var L=lang(forced),B=root.HappyKnowledge,r=(L==='ru'||id==='crisis')&&B&&B.card?B.card(id,Object.assign({app:app||''},opts)):null;return r?shape(r,L):null}
+// opts.help — вид беды от Haiku (now, doctor, life, person), opts.raw — сама фраза: по ней под текстом помощи встают первые шаги, а справка о пропуске
+// начинается с нужного места.
+function card(id,app,forced,opts){var L=lang(forced),B=root.HappyKnowledge,r=(L==='ru'||id==='crisis')&&B&&B.card?B.card(id,Object.assign({app:app||''},opts)):null;return r?missedCare(shape(r,L),opts&&opts.raw,app,forced):null}
 /* Строка под обычным ответом: приложение фразу не поняло, а в ней боль, кровь или температура (Астамур, «Да, как в документе», 24.12.2026). '' — не нужна. */
 function pain(text){var B=root.HappyKnowledge;return B&&B.pain?B.pain(text):''}
 function crisisOf(text){var B=root.HappyKnowledge;return !!(B&&B.crisis&&B.crisis(text))}
@@ -30361,14 +30362,31 @@ function medicineRest(text){
  }while(x);
  return out;
 }
-/* Справка о лекарстве или null; вместе с ней — missed и rest. Приложение показывает её раньше своих команд и своего «к врачу».
-   Рядом с алкоголем («выпил вина, пропустил таблетку, можно сейчас?») к пропуску добавляется первая фраза справки о нём и лекарствах */
-var DRANK=/ (?:алкогол\S*|спиртно\S*|вин(?:о|а|ом|ишк\S*)|пив(?:о|а|ом|к\S*|ас\S*)|водк\S*|коньяк\S*|виски|шампанск\S*|просекко|ликер\S*|самогон\S*|джин\S*|текил\S*|коктейл\S*|настойк\S*) /;
+/* Справка о пропуске начинается с общего правила «обычно пьют, как только вспомнили» (28.12.2026). Оно опасно, если это укол, снотворное, противозачаточное
+   или другое лекарство из её же списка, если пропущено несколько дней, стало хуже, рядом алкоголь или не помнят, выпита ли таблетка. Тут вместо него —
+   другие фразы базы: дозу не удваивают, порядок в инструкции, спросить сразу, вторую на всякий случай не пьют. Нет в базе такой фразы — справка целиком */
+var DRANK=/ (?:алкогол\S*|спиртно\S*|вин(?:о|а|ом|ишк\S*)|пив(?:о|а|ом|к\S*|ас\S*)|водк\S*|коньяк\S*|виски|шампанск\S*|просекко|ликер\S*|самогон\S*|джин\S*|текил\S*|коктейл\S*|настойк\S*) /,
+ MISS_OWN=/ (?:укол\S*|вкол\S*|инъекци\S*|ингалятор\S*|инсулин\S*|противозачаточн\S*|контрацептив\S*|гормон\S*|снотворн\S*|мелатонин\S*|донормил\S*|феназепам\S*|зопиклон\S*|имован\S*|бессонниц\S*|для сна|(?:крове)?разжиж\S*|антикоагулянт\S*|варфарин\S*|ксарелто|эликвис\S*|прадакс\S*|клексан\S*|гепарин\S*|(?:противо)?судоро\S*|эпилепси\S*|карбамазепин\S*|финлепсин\S*|депакин\S*|ламотриджин\S*|ламиктал\S*|кеппр\S*|паркинсон\S*|леводоп\S*|мадопар\S*|рака|онколог\S*|хими[яию]|химиотерапи\S*|пересадк\S*|трансплант\S*|такролимус\S*|циклоспорин\S*|лити[йяю]|метотрексат\S*|оземпик\S*|семаглутид\S*|раз в (?:неделю|месяц|полгода)|еженедельн\S*|метформин\S*|амитриптилин\S*|трамадол\S*|грейпфрут\S*) /,
+ MISS_LONG=new RegExp(' (?:(?:\\d+|пар[уы]|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|несколько|много) (?:дня|дней|день|сут\\S*|раза?(?! в (?:день|сутки)))|недел\\S|месяц\\S*|год|полгода|подряд|давно|позавчера|вчера и сегодня|сегодня и вчера|'
+  +MISS_VERB+' (?:(?:уже|выпить|принять) )*(?:\\d+|два|две|три|четыре|пять|несколько|много|все) (?:таблет|доз|прием|капсул|антибиотик|лекарств|укол)\\S*) '),
+ MISS_WORSE=/ (?:стал[аои]?|становится|чувствую себя|себя чувствую) (?:\S+ )?(?:хуже|плохо) | ухудши\S* /,
+ TOOK='(?:(?:вы)?пил|принял|принимал|вколол)[аи]? (?:ли |(?:\\S+ ){0,4}или нет )',UNSURE='не (?:помню|вспомню|вспомнить|уверен\\S*|знаю) ',
+ MISS_DOUBT=new RegExp(' (?:'+UNSURE+'|забыл[аи]? )(?:\\S+ ){0,3}'+TOOK+'| '+TOOK+'(?:\\S+ ){0,3}'+UNSURE+'| (?:кажется|вроде|похоже|наверное|возможно) (?:бы |я |что )*'+MISS_VERB+' | на всякий случай ');
+function missedCare(k,text,app,forced){
+ var t=' '+norm(text)+' ',first=MISS_WORSE.test(t)?['med-stop-med',/Если приём уже прерван[^.]*\./]:DRANK.test(t)?['alcohol-sleep-dep-med',/^[^.]*\./]:null,doubt=MISS_DOUBT.test(t),say;
+ if(k.topic!=='kb:missed-pill-med'||!first&&!doubt&&!MISS_OWN.test(t)&&!MISS_LONG.test(t))return k;
+ say=[['med-ran-out-med',/Если приём уже пропущен[^.]*\./],['missed-pill-med',/Особенно важно спросить[^.]*\./],['missed-pill-med',/Если не вспомнить[^.]*\./]];
+ if(doubt)say.unshift(say.pop());
+ if(first)say.unshift(first);
+ say=say.map(function(x){var c=card(x[0],app,forced);return c&&(x[1].exec([c.title].concat(c.lines).join(' '))||[])[0]});
+ card('missed-pill-med',app,forced);   // последней — сама справка: «откуда это?» спросят о ней
+ return say.every(Boolean)?Object.assign({},k,{title:say[0],lines:[say.slice(1).join(' ')]}):k;
+}
+/* Справка о лекарстве или null; вместе с ней — missed и rest. Приложение показывает её раньше своих команд и своего «к врачу» */
 function medicine(text,app,forced,told){
- var x=medicinePick(text,told),id=x&&x.id,k=id?card(id,app,forced):null,a=k&&id==='missed-pill-med'&&DRANK.test(' '+norm(text)+' ')?card('alcohol-sleep-dep-med',app,forced):null;
+ var x=medicinePick(text,told),k=x?card(x.id,app,forced,{raw:text}):null;
  if(!k)return null;
  log({app:app||null,q:String(text||'').slice(0,500),topic:k.topic,by:'rules',a:k.title});
- if(a)k=Object.assign({},k,{lines:[a.title].concat(k.lines)});
  return Object.assign({},k,medicineRest(text),{sure:x.sure,told:!!told&&!medicinePick(text)});   // told — вопроса не было: слова «пропустил таблетку» сами по себе
 }
 /* Пропуск в вопросе, на который приложение уже ответило само: missed и rest без справки и без записи в журнал вопросов */

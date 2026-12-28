@@ -4663,7 +4663,7 @@ var MealBot=(function(){
      встают первые шаги (Астамур, «Да, номер и шаги», 24.12.2026). Она видна на любом языке экрана: перевода нет — по-русски */
   function knowCard(id,help,raw){
     var K=window.HappyKnow, o={help:help,raw:raw||''}; if(!K) return '';
-    if(id!=='crisis') return knowHTML(K.card(id,'meal'));
+    if(id!=='crisis') return knowHTML(K.card(id,'meal','',o));
     var k=K.card(id,'meal','',o)||K.card(id,'meal','ru',o); return k?helpHTML(k):'';
   }
   function knowHTML(k,fit){
