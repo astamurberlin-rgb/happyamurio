@@ -5907,6 +5907,8 @@
      Запись вопроса не ждёт, и вопрос её тоже: человек отмечает дальше, а кнопки под «Как было?» живые, пока он не ответил. */
   let nightAsk = null, nightWas = null;
   const NIGHT_API = {...LIVE_API, live:(action, answer) => liveSay(action, answer),
+    taps:text => countPart(text, todayISO(), DayChatMarks.sections(todayISO()))?.kind === 'tap',   // счётчик с часом нажатия, а не время («работал час»)
+    say(text, whole) { const before = saidWhole; saidWhole = before || whole; try { submit(text, null, false, SHOWN); } finally { saidWhole = before; } },
     ask(prompt, options) { const box = ask(prompt, options); nightAsk = options; return box; },
     // «Что ещё отметим?» рядом с вопросом о ночи — второй вопрос подряд: убираем.
     quiet() { if (!pending?.idle) return; pending.box.dcOptions?.remove(); pending.box.remove(); pending = null; }};

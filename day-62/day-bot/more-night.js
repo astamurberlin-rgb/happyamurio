@@ -232,7 +232,7 @@
       if (!mine.some(a => a.at === at)) for (const a of mine) if (a.tag) heard.set(a.date + '|' + a.tag, at);
     }
   }
-  const SLEPT_ON = /(?:^| )(?:(?:опять|снова|обратно|потом|дальше|еще(?: раз| немного| чуть)?) (?:я )?(?:уснул|заснул|лег|легла|поспал|спал|доспал|проспал)[а-я]*|(?:уснул|заснул|лег|легла)[а-я]* (?:опять|снова|обратно|дальше)|доспал[а-я]*)(?= |$)/;
+  const SLEPT_ON = /(?:^| )(?:(?:(?:опять|снова|обратно|потом|затем|дальше|еще(?: раз| немного| чуть)?) (?:я )?)+(?:уснул|заснул|лег|легла|поспал|спал|доспал|проспал)[а-я]*|(?:уснул|заснул|лег|легла)[а-я]* (?:опять|снова|обратно|дальше)|доспал[а-я]*)(?= |$)/;
   function after(was, api, {text = '', busy = false} = {}) {
     if (was) hearHour(was, text);
     if (busy || was && wait?.phrase === api.phrase()) { late = true; return false; }   // бот уже спросил о другом или этой же фразе ответил «напиши время»
@@ -294,18 +294,23 @@
     no:s => /^(?:нет|неа|не|не помню|не знаю|не важно|неважно|без разницы|все равно|не скажу(?: точно)?|не уверена?|пропусти|не надо|не сейчас|никак|хз|забей|оставь(?: как (?:есть|было))?|(?:это )?все (?:верно|правильно|так)|так и (?:было|есть|оставь))$/.test(s),
     yes:s => /^(?:да|ага|угу|точно|верно|конечно|именно|ну)$/.test(s)
   };
+  function partsOf(text) {
+    const parts = [];
+    let from = 0;
+    for (const m of text.matchAll(CUT)) { parts.push(text.slice(from, m.index)); from = m.index + m[0].length; }
+    return [...parts, text.slice(from)];
+  }
+  // Последние слова части буквами человека: tail — те же слова после flat.
+  const tailOf = (part, tail) => tail ? part.trim().split(/\s+/).filter(flat).slice(-tail.split(' ').length).join(' ') : '';
   const soon = (a, b) => { const [x, y] = [a, b].map(t => minOf(DayLive.first(t)?.rise)); return x !== null && y !== null && y >= x && y - x <= 180; };
   const hourIn = s => 'встал в ' + s.replace(new RegExp('^' + AT + '*'), '');
   /* Разобрать фразу: say — подъём словами, которые понимает live.js, off — трекер остался включён, more — потом ещё сон, lag — сколько
      трекер работал после подъёма (less — на сколько раньше встал, ago — сколько назад), rest — остальное, что нужно записать. answering — это ответ на вопрос бота. */
   function parse(raw, answering = false) {
     const text = String(raw == null ? '' : raw).trim(), tracker = TRACKER.test(flat(text)), about = tracker || answering, out = {rest:''}, rest = [];
-    let from = 0, claim = false, known = false;
-    const parts = [];
-    for (const m of text.matchAll(CUT)) { parts.push(text.slice(from, m.index)); from = m.index + m[0].length; }
-    parts.push(text.slice(from));
+    let claim = false, known = false;
     const put = (key, value = true) => { out[key] = value; known = true; };
-    for (const part of parts) {
+    for (const part of partsOf(text)) {
       const whole = flat(part), s = whole.replace(HEAD, ''), tr = TRACKER.test(s), told = claim && /^(?:что|будто|как будто|якобы) /.test(whole);
       claim = false;
       if (!s || told || about && /^(?:после того )?(?:как|чем) (?:я |уже |только )*(?:встал|проснул|поднял)|^(?:не )?(?:заметил|увидел)[аи]?$/.test(s)) continue;   // «трекер показывает, что я проснулся в 9:40» — это о трекере
@@ -325,7 +330,7 @@
       if (tr && is.shows(s)) { put('shows'); claim = true; continue; }
       if (RISEN.test(s) && HAS_HOUR.test(s)) {
         // Без вступления («на самом деле встал в девять»), но буквами человека: дальше в той же части может быть и запись.
-        const head = whole.split(' ').length - s.split(' ').length, say = part.trim().split(/\s+/).filter(flat).slice(head).join(' ');
+        const say = tailOf(part, s);
         // «Проснулся в девять, встал в 9:20»: сон кончился, когда проснулся.
         if (out.say && /проснул/.test(flat(out.say)) && /(?:^| )(?:встал|поднял)/.test(s) && soon(out.say, say)) out.two = true; else put('say', say);
         continue;
@@ -387,10 +392,44 @@
     setRise(api, date, up, {ask:'said'});
     return true;
   }
+  /* «Проснулся в пять, выпил кофе и опять уснул»: подъём прежний, а дело было в пять. Слова о самом сне убираем, час пробуждения отдаём
+     счётчику без своего часа (у тегов своего времени нет). «Потом поспал час», «лёг поспать в 14» — дневной сон, это не сюда.
+     '' — фраза не об этом или своих отметок в ней не видно. */
+  const AT_HOUR = '(?:часа |часов )?' + AT + '+(?:' + HOUR + '|' + HALF + ')', SOME = '(?:(?:я|сам|сама|ночью|утром|под утро|рано|сегодня|уже|один раз|от [а-я]+|из-за [а-я]+|в туалет|с кровати) )*';
+  const WOKE = new RegExp('^' + SOME + '(' + AT_HOUR + ' )?' + SOME + '(?:(вставал[аи]?|просыпал(?:ся|ась|ись)|поднимал(?:ся|ась))|встал[аи]?|проснул(?:ся|ась|ись)|поднял(?:ся|ась)|разбудил[аи]?) ' + SOME + '(' + AT_HOUR + ' )?' + SOME);
+  const BACK = /(?:^| )(?:опять|снова|обратно|дальше|еще|доспал[а-я]*)(?= |$)/, JUST_SLEPT = /^(?: (?:спать|поспать|досыпать|еще|немного|немножко|чуть|чуть-чуть|в кровать|в постель|до утра|до будильника|крепко|сразу|быстро))*$/;
+  function woke(raw, api) {
+    const text = String(raw == null ? '' : raw), q = ' ' + flat(text) + ' ', deeds = [];
+    if (!SLEPT_ON.test(q) || NOT_NOW.test(q) || / (?:позавчера|вчера|прошл[а-я]+) /.test(q) || /\?\s*$/.test(text)) return '';
+    let up = '', night = false, slept = false;
+    for (const part of partsOf(text)) {
+      let s = flat(part).replace(/^(?:(?:и|а|но|ну|да) )+/, '');
+      const bare = s.replace(HEAD, ''), rise = !up && !slept && WOKE.exec(bare + ' ');
+      if (rise && (rise[1] || rise[3])) {
+        up = riseOf(rise[1] || rise[3])?.rise || '';
+        if (!up || up > nowHM()) return '';
+        night = !!rise[2] || up < '06:00'; s = bare.slice(rise[0].length);
+      }
+      const again = SLEPT_ON.exec(s), words = s && tailOf(part, s);
+      if (again && (up || deeds.length || again.index)) {
+        const did = s.slice(0, again.index), rest = s.slice(again.index + again[0].length), then = new RegExp('(?:^| )' + RISE + ' .*').exec(rest), till = new RegExp('^ до ' + HOUR + '$').test(rest);
+        if (!night && !BACK.test(again[0]) || !then && !till && !JUST_SLEPT.test(rest)) return '';
+        slept = true;
+        if (did) deeds.push(words.split(' ').slice(0, did.split(' ').length).join(' '));
+        if (then || till) deeds.push(till ? 'проспал' + rest : tailOf(part, then[0].trim()));   // «опять уснул до девяти», «опять уснул встал в девять»
+      } else if (s) deeds.push(words);
+    }
+    const timed = x => HAS_HOUR.test(flat(x));
+    if (!slept || !up && !deeds.some(timed) || deeds.some(x => JUST.test(flat(x))) || !deeds.some(x => api.taps(x) || api.ownIn(x))) return '';
+    return deeds.map(x => up && !timed(x) && api.taps(x) ? 'в ' + up + ' ' + x : x).join(', ');
+  }
   /* true — ответили, false — фраза идёт обычным путём. */
   function hears(raw, api) {
+    if (DayLive.aside(raw)) return false;   // «жена забыла выключить трекер»
+    const did = woke(raw, api);
+    if (did) { api.say(did, raw); return true; }
     const a = match(raw);
-    if (!a || DayLive.aside(raw)) return false;   // «жена забыла выключить трекер»
+    if (!a) return false;
     if (isMark(a.mark)) return false;
     if (a.kind === 'night_ask') return api.live(DayLive.first(a.say), raw) !== false;
     const date = / вчера /.test(' ' + flat(raw) + ' ') ? isoAdd(todayISO(), -1) : api.day(raw), o = nightOf(date), rest = () => { if (a.rest) api.rest(a.rest, raw); };
