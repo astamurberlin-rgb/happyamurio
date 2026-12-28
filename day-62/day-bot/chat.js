@@ -25,11 +25,13 @@
     thread.append(box);thread.scrollTop=thread.scrollHeight;if(fromStart)showStart(box);return box;
   }
   /* Длинный ответ помощи открывается с первой строки (28.12.2026): облачко выше видимой части переписки — она встаёт
-     на его начало, остальное листается вниз. Облачко помещается — как раньше, виден конец переписки. Текст ответа прежний. */
-  function showStart(box){
+     на его начало, остальное листается вниз. Облачко помещается — как раньше, виден конец переписки. Текст ответа прежний.
+     last — до какого места должно поместиться: справка вместе с вопросом под ней (factAbove). spare — на сколько точек верх облачка
+     может зайти в верхний отступ: первая строка и так видна, а кнопки под вопросом не уходят под поле ввода. */
+  function showStart(box,last=box,spare=0){
     if(!box||typeof getComputedStyle!=='function')return;
     const cs=getComputedStyle(thread),top=parseFloat(cs.paddingTop)||0,room=thread.clientHeight-top-(parseFloat(cs.paddingBottom)||0);
-    if(!(room>0)||!(box.offsetHeight>room))return;
+    if(!(room>0)||!(last.offsetTop+last.offsetHeight-box.offsetTop>room+spare))return;
     stickToEnd=false;thread.scrollTop=box.offsetTop-top;
   }
   /* Подсказки ответа (Астамур, 21.12.2026, макеты «Чат Day · подсказки и отмена»): кнопки — пилюли-стекло 36 под облачком,
@@ -84,7 +86,7 @@
     const line = globalThis.HappyKnow?.pain?.(said);
     if (!line) return;
     for (let box = thread.lastElementChild; box && box !== from; box = box.previousElementSibling)
-      if (box.matches('.dc-msg:not(.dc-mine)') && DayScaleWords.lost.test(box.textContent)) { box.append('\n\n' + line); thread.scrollTop = thread.scrollHeight; return; }
+      if (box.matches('.dc-msg:not(.dc-mine)') && DayScaleWords.lost.test(box.textContent)) { const end = atEnd(); box.append('\n\n' + line); if (end) thread.scrollTop = thread.scrollHeight; return; }
   }
 
   // Что значит число (отчёт проверки, 09.12.2026): «5 из 10», «−1 (от −2 до 2)», у подписанного деления — «5 · полон сил».
@@ -1737,8 +1739,7 @@
   }
   function sayFact(k) {
     lastFact = {turn, text:factText(k), sources:factSources(k).trim()};
-    bubble([k.title].concat(k.lines).join('\n') + factSources(k));
-    return true;
+    return bubble([k.title].concat(k.lines).join('\n') + factSources(k));
   }
   /* Вопрос записан в базе знаний слово в слово — её ответ раньше своих правил: «чем лечить кашель» получало «к врачу», «сколько раз в день
      чистить зубы» — «Записей пока нет», «ребёнка ударило током» — «Записать это в дневник?» (24.12.2026). Что с чем связано, показывают
@@ -1755,6 +1756,44 @@
     linksCtx = null;
     if (DayScaleWords.advise.form.test(spoken) || DayLive.first(original)?.kind === 'fact') sayAdvice(k, original, spoken); else sayFact(k);
     return true;
+  }
+  /* Слова без вопроса, записанные в базе слово в слово: «туман в голове после ковида», «закончились таблетки». Справку на них дают и Meal, и Sport, а Day
+     предлагал один дневник или говорил «Не разобрал, какую отметку поставить». Теперь сразу под словами человека справка, ниже прежний ответ
+     (28.12.2026). Фраза сначала проходит прежний путь целиком: записалось своё (отметка, счётчик, заметка о пропуске) — справки нет. */
+  let baseCard = null;
+  function baseStory(original) {
+    const K = window.HappyKnow, B = globalThis.HappyKnowledge;
+    // У «мне одиноко» свой ответ. Последним стоит уже не она, а ответ — читаем часть фразы.
+    if (!K?.first || !B?.same || !ownRu || DayChatText.isCommand(original) || DayScaleWords.inDistress(original) || DayLive.last(original)?.kind === 'low' || Array.from(thread.children).at(-1) !== said) return;
+    const about = original.replace(/(?<![а-яё])(?:у меня|я|мне|меня|сегодня|вчера)(?![а-яё])\s?/giu, '');
+    const text = [saidWhole, original, about].find(x => x && B.same(x));
+    if (text) baseCard = () => K.first(text, 'day', 'ru', true, true);
+  }
+  // «Не разобрал…» и «к врачу» (unread) справка заменяет: под ней «Записать это в дневник?». Просьбу и вопрос о здоровье («посмотри мои анализы») записать не предлагаем.
+  function factAbove(original) {
+    const all = Array.from(thread.children), replies = all.slice(all.indexOf(said) + 1), k = replies.some(n => n.querySelector('.dc-undo')) ? null : baseCard();
+    if (!k) return;
+    linksCtx = null;
+    const fact = sayFact(k);
+    said.after(fact);
+    const unread = replies.filter(n => DayScaleWords.unread.test(n.textContent));
+    if (unread.includes(pending?.box)) pending = null;
+    for (const n of unread) { n.dcOptions?.remove(); n.remove(); }
+    const hints = DaySpeech.dateHints(original, DayScaleWords), date = hints.length === 1 ? spokenDate(hints[0]) : home && !hints.length ? home.date : todayISO();
+    if (unread.length && !medicalAsk(original) && !DayLive.asks(original) && !DayChatMarks.available(date)) { said.dcDay = date; offerDiary(date, saidWhole || original); }
+    if (pending) pending.underFact = true;
+    showStart(fact, thread.lastElementChild, 24);
+  }
+  function offerDiary(date, own, done = () => {}) {
+    const owner = DayData.account.current()?.uid;
+    ask('Записать это в дневник?', [
+      {name:'Да', run:() => {
+        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+        DayChatText.diary(date, own, {ask, bubble, button});
+        done();
+      }},
+      {name:'Нет', run:() => { bubble('Фраза осталась в чате.'); done(); }}
+    ]);
   }
   /* Личный вопрос о здоровье («почему у меня третий день болит голова», «холестерин 6,2 это плохо?», «сколько мелатонина
      мне пить»): диагнозов и доз бот не называет, отвечает общий текст shared/happy-know.js — «к врачу» (карта ситуаций 135–137,
@@ -1790,7 +1829,7 @@
     if (!ask) return false;
     const did = original.split(/[;!?\n]+|[.,](?!\d)/).map(x => x.trim()).filter(x => { const c = DaySpeech.clean(x); return c && !B.health(x) && !SICK_ASK.test(c) && !SICK_IF.test(c) && SICK_DID.test(c); }).join(', ');
     if (!did && SICK_DID.test(spoken) && /\d/.test(spoken)) return false;   // «у меня мигрень спал 5 часов что делать» одной фразой: сделанное отделить нельзя, разберёт прежний путь
-    const k = K.answer(original, 'day', 'ru');
+    const k = K.answer(original, 'day', 'ru') || baseCard?.();   // «с какими лекарствами нельзя магний» без «?» записано в базе
     linksCtx = null;
     if (k) { lastFact = {turn, text:factText(k), sources:factSources(k).trim()}; bubble([k.title].concat(k.lines).join('\n') + factSources(k)); }
     else { B.miss(original, 'day'); bubble(K.SAY.ru.doctor); }
@@ -2471,14 +2510,15 @@
     }
     // Рассказ, а не отметка: предложить дневник, текст — слово в слово. plan — о том, чего ещё не было.
     const story = plan => {
+      if (!plan) { offerDiary(date, forDiary, done); return; }
       const F = DayScaleWords.text.futureAsk, own = forDiary, soon = DayScaleWords.text.tomorrow.some(w => DaySpeech.has(DaySpeech.clean(original), w));
-      ask(!plan ? 'Записать это в дневник?' : soon ? F.tomorrow : F.plan, [
-        {name:plan ? F.yes : 'Да',run:() => {
+      ask(soon ? F.tomorrow : F.plan, [
+        {name:F.yes,run:() => {
           if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
           DayChatText.diary(date,own,{ask,bubble,button});
           done();
         }},
-        {name:plan ? F.no : 'Нет',run:() => { bubble(plan ? F.left : 'Фраза осталась в чате.'); done(); }}
+        {name:F.no,run:() => { bubble(F.left); done(); }}
       ]);
     };
     const away = !scalesOnly && !onlyAsks ? notToday(original) : null;
@@ -5906,10 +5946,15 @@
     if (!again) setQuote(null);
     if (prior) prior.left = null;
     if (lastSaved !== seenSaved) { seenSaved = lastSaved; savedTurn = turn; }   // запись появилась после прошлой фразы
+    if (!again) baseCard = null;
+    const fact = lastFact;
     hear(answer, text, chosen, again, prior, quote, asked, left, shown, trouble);
     if (lastSaved?.kind === 'text' && lastSaved !== noted) { const box = lastBox(); if (box) keep(box, lastSaved); }
     if (again || !calm) return;
-    const wait = left && left.box && !left.done ? left : quote && asked && !asked.done ? asked : null;
+    if (baseCard && lastFact === fact) factAbove(answer);   // справку уже дали — вторая не нужна
+    // «Откуда это?», «объясни проще» — о справке: вопрос под ней ждёт дальше.
+    const aside = prior?.underFact && !prior.done && (globalThis.HappyKnowledge?.whence?.(answer) || ['source', 'simpler'].includes(DayLive.first(answer)?.kind));
+    const wait = left && left.box && !left.done ? left : aside || quote && asked && !asked.done ? prior : null;
     if (!wait) return;
     if (pending) { if (pending !== wait) pending.left = wait; return; }
     pending = wait; wait.turn = turn;
@@ -6003,6 +6048,7 @@
     // «Как добавить раздел», «где сменить язык» — вопрос о месте в приложении: дорогу показывает more-where.js, живая речь его не перехватывает (23.12.2026).
     const place = (globalThis.DayBotMore || []).some(m => m.early === 'app' && m.match(answer));
     if (fromPerson && !prior?.textReply && !place) {
+      if (!prior?.reply) baseStory(answer);
       try { if (!prior?.reply && (!medicalAsk(answer) && sickAsk(answer) || baseFirst(answer))) return; } catch (e) { bubble(e.message); return; }
       try { if (neighbourAsk(answer, true) || liveSay(DayLive.first(answer), answer, prior) || neighbourAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
