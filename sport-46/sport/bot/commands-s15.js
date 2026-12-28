@@ -938,6 +938,21 @@ bot.factAsk=(text,ctx,x)=>{
  }
  return apart?{fact:m[1],ask:m[2].replace(/^(?:а|и|ну)\s+/i,'')}:null;
 };
+/* Часть фразы рядом со справкой о лекарстве («жим 60 на 10, пропустил таблетку»): '' — не запись Sport (еда, сон, самочувствие),
+   'last' — Sport о ней ещё спросит, иначе 'own' (25.12.2026) */
+bot.ownFact=(said,ctx)=>{
+ if(ctx.pending)return '';
+ const r=bot.parse(said,ctx);
+ return r.kind==='ask'&&r.pending||r.kind==='record'&&(r.ask||r.needs)?'last':['record','copy','edit','s12_past','s4_repeat','s13_planDay','plan','rest','finish','measure'].includes(r.kind)?'own':'';
+};
+/* …а это Sport не пишет: «Не записал: «пропустил таблетку» (это в Amurio Day), «выпил кофе» (это в Amurio Meal).»
+   Слова, в которых записывать нечего («кажется», «с чего начать», «купил новые»), не называем */
+const ATE=/(?<![а-я])съел[аи]?(?![а-я])/,WORKED=/(?<![а-я])(?:(?:по|от)?работал|устал)[аи]?(?![а-я])/,MADE=/\d|(?<![а-я])сделал[аи]?(?![а-я])/;
+bot.notOwn=(missed,list)=>{
+ const where=t=>isLife(t)||WORKED.test(t)?'Day':isFood(t)||ATE.test(t)?'Meal':'';
+ const all=(missed?[[missed,'Day']]:[]).concat(list.map(x=>[x,where(low(x))]).filter(([x,app])=>app||MADE.test(low(x))));
+ return all.length?'Не записал: '+all.map(([x,app])=>'«'+x+'»'+(app?' (это в Amurio '+app+')':'')).join(', ')+'.':'';
+};
 /* «запомни, я не делаю становую», «всегда записывай вес в фунтах»: правил на будущее бот не хранит и не делает вид, что понял */
 const RULE=/^(?:(?:а|ну|и|пожалуйста|слушай)[\s,]+)*(?:запомни(?:те)?|имей(?:те)? в виду|на будущее|впредь|всегда (?:записыва|счита|став|пиш|отмеча|округл|добавля|предлага|показыва)[а-я]*)(?![а-я])/;
 const rule=(t,ctx)=>RULE.test(t)&&!ctx.pending&&!/\d/.test(t)?say('Запоминать такие правила пока не умею. Ничего не записал.','rule'):null;
