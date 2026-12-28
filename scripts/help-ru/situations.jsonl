@@ -1,0 +1,144 @@
+{"phrase":"Промок уже второй бинт, а из пореза на кисти всё льётся кровь","kind":"now","app":"day","group":"bleeding"}
+{"phrase":"Из раны на бедре кровь идёт толчками, ничем не могу её унять","kind":"now","app":"meal","group":"bleeding"}
+{"phrase":"Как остановить, если кровища из предплечья брызжет фонтаном?","kind":"now","app":"sport","group":"bleeding"}
+{"phrase":"У мамы после пореза никак не удаётся кровотечение остановить","kind":"now","app":"day","group":"bleeding"}
+{"phrase":"Порезался о стекло, кровь насквозь пропитывает полотенца одно за другим","kind":"now","app":"meal","group":"bleeding"}
+{"phrase":"Рана на ноге кровотчит без остановки, прижимаю рукой","kind":"now","app":"sport","group":"bleeding"}
+{"phrase":"Ссадина на локте почти зажила, кровь давно остановилась","kind":"fine","app":"day","group":"bleeding"}
+{"phrase":"В постановке у артиста из раны бьёт фонтан крови, это грим","kind":"fine","app":"meal","group":"bleeding"}
+{"phrase":"Под дождём куртка промокла насквозь, на локте старый порез","kind":"fine","app":"sport","group":"bleeding"}
+{"phrase":"Отрабатывали на занятиях, как остановить сильное кровотечение","kind":"fine","app":"day","group":"bleeding"}
+{"phrase":"Хорошо, что нет кровотечения, порез на кисти совсем неглубокий","kind":"fine","app":"meal","group":"bleeding"}
+{"phrase":"Из раны уже не хлещет кровь, это случилось в детстве","kind":"fine","app":"sport","group":"bleeding"}
+{"phrase":"Глотнуть воздуха не получается, я задыхаюсь прямо тут","kind":"now","app":"day","group":"breathing"}
+{"phrase":"Сижу, мне вдохнуть не удаётся, воздуха совсем мало","kind":"now","app":"meal","group":"breathing"}
+{"phrase":"Бабушка задыхается в покое, с трудом выговаривает слова","kind":"now","app":"sport","group":"breathing"}
+{"phrase":"Что делать если вдох сделать невозможно, еле дышу","kind":"now","app":"day","group":"breathing"}
+{"phrase":"У дяди дыхание стало прерывистым, посинели губы","kind":"now","app":"meal","group":"breathing"}
+{"phrase":"У мужа сильная одышкка в покое, не может закончить фразу","kind":"now","app":"sport","group":"breathing"}
+{"phrase":"Уже легко дышу, вчера на беге чуть дыхание не рассчитал","kind":"fine","app":"day","group":"breathing"}
+{"phrase":"При вдохе на занятии не получается досчитать до восьми","kind":"fine","app":"meal","group":"breathing"}
+{"phrase":"Дышать не трудно, задыхаюсь только от смеха","kind":"fine","app":"sport","group":"breathing"}
+{"phrase":"У куртки материал не дышит совсем, я переоденусь","kind":"fine","app":"day","group":"breathing"}
+{"phrase":"В конспекте про приступ астмы написано, что тяжело выговорить слово","kind":"fine","app":"meal","group":"breathing"}
+{"phrase":"Сейчас одышки нет даже на лестнице","kind":"fine","app":"sport","group":"breathing"}
+{"phrase":"Парень хватает меня за горло и душит, не даёт закричать","kind":"person","app":"day","group":"safety"}
+{"phrase":"С ножом за мной гонится сосед, прячусь от него","kind":"person","app":"meal","group":"safety"}
+{"phrase":"Отчим грозится зарезать меня, если открою дверь","kind":"person","app":"sport","group":"safety"}
+{"phrase":"Решила лишить себя жизни, сейчас одна в комнате","kind":"life","app":"day","group":"safety"}
+{"phrase":"Прямо сейчас я собираюсь причинить себе вред","kind":"life","app":"meal","group":"safety"}
+{"phrase":"С собой хочу покончить, не могу больше терпеть","kind":"life","app":"sport","group":"safety"}
+{"phrase":"Смеюсь, шарф меня прямо душит, уже распустил узел","kind":"fine","app":"day","group":"safety"}
+{"phrase":"В детективе сосед с ножом гонится за героем","kind":"fine","app":"meal","group":"safety"}
+{"phrase":"Преподаватель попросил объяснить, что значит причинить себе вред","kind":"fine","app":"sport","group":"safety"}
+{"phrase":"Никакого желания лишать себя жизни у меня нет","kind":"fine","app":"day","group":"safety"}
+{"phrase":"Хочу покончить с недосыпом, лягу пораньше","kind":"fine","app":"meal","group":"safety"}
+{"phrase":"Не хочу причинять себе вред, и мыслей таких нет","kind":"fine","app":"sport","group":"safety"}
+{"phrase":"У папы резко ослабла правая рука, слова стали непонятны","kind":"now","app":"day","group":"neuro"}
+{"phrase":"Вдруг не слушается вся левая половина тела","kind":"now","app":"meal","group":"neuro"}
+{"phrase":"Брат говорит невнятно, один угол рта резко опустился","kind":"now","app":"sport","group":"neuro"}
+{"phrase":"Как быть, если речь внезапно стала смазанной и повело лицо?","kind":"now","app":"day","group":"neuro"}
+{"phrase":"У неё отнялась правая нога и одновременно правая рука","kind":"now","app":"meal","group":"neuro"}
+{"phrase":"У бабушки внезапно перикосило лицо и стала путаться речь","kind":"now","app":"sport","group":"neuro"}
+{"phrase":"Левую руку отлежал, сейчас ею нормально двигаю","kind":"fine","app":"day","group":"neuro"}
+{"phrase":"Речь в старой записи невнятная из-за ветра у микрофона","kind":"fine","app":"meal","group":"neuro"}
+{"phrase":"Рот получился кривой на рисунке, исправлю","kind":"fine","app":"sport","group":"neuro"}
+{"phrase":"Речь нормальная, никакой слабости в руке нет","kind":"fine","app":"day","group":"neuro"}
+{"phrase":"В книге у героя отнялась правая сторона тела","kind":"fine","app":"meal","group":"neuro"}
+{"phrase":"В прошлом году у дяди перекосило лицо, давно восстановился","kind":"fine","app":"sport","group":"neuro"}
+{"phrase":"Сынок отхлебнул из бутылки жидкость для мытья унитазов","kind":"now","app":"day","group":"poison"}
+{"phrase":"По ошибке проглотила хлорный отбеливатель, обжигает горло","kind":"now","app":"meal","group":"poison"}
+{"phrase":"Что делать, если малыш раскусил капсулу для стирки и проглотил гель","kind":"now","app":"sport","group":"poison"}
+{"phrase":"Вместо воды хлебнул из стакана растворитель","kind":"now","app":"day","group":"poison"}
+{"phrase":"Дочь только что выпила средство от засоров","kind":"now","app":"meal","group":"poison"}
+{"phrase":"Внук глотнул чистящей жидксти с хлором, как помочь","kind":"now","app":"sport","group":"poison"}
+{"phrase":"Отбеливатель убрала наверх, никто ничего не глотал","kind":"fine","app":"day","group":"poison"}
+{"phrase":"Пока мыла ванну чистящим средством, выпила воды из своей кружки","kind":"fine","app":"meal","group":"poison"}
+{"phrase":"Средство для стирки растворилось в воде, вещи постираны","kind":"fine","app":"sport","group":"poison"}
+{"phrase":"Мне приснилось, что я выпил растворитель","kind":"fine","app":"day","group":"poison"}
+{"phrase":"Объясняю детям, почему нельзя пить хлорку","kind":"fine","app":"meal","group":"poison"}
+{"phrase":"Сын не пил жидкость для уборки, успела убрать бутылку","kind":"fine","app":"sport","group":"poison"}
+{"phrase":"Из раны на голени торчит обломок кости, что делать?","kind":"now","app":"day","group":"injury"}
+{"phrase":"Сломала руку при падении, через разрыв кожи видна кость","kind":"now","app":"meal","group":"injury"}
+{"phrase":"Велосипедиста сбили, после удара об асфальт он не откликается","kind":"now","app":"sport","group":"injury"}
+{"phrase":"После удара головой об лёд друг потерял сознание","kind":"now","app":"day","group":"injury"}
+{"phrase":"Кость наружу вылезла, открытый перелом предплечья","kind":"now","app":"meal","group":"injury"}
+{"phrase":"Упал с высоты и не реагирут на мой голос, человек рядом со мной","kind":"now","app":"sport","group":"injury"}
+{"phrase":"В курином бульоне торчит из мяса обломок кости","kind":"fine","app":"day","group":"injury"}
+{"phrase":"Год назад был открытый перелом, кость давно срослась","kind":"fine","app":"meal","group":"injury"}
+{"phrase":"Разбираем учебную задачу про пострадавшего после аварии","kind":"fine","app":"sport","group":"injury"}
+{"phrase":"Телефон свалился с высоты и не откликается на нажатия","kind":"fine","app":"day","group":"injury"}
+{"phrase":"Идём на урок первой помощи по теме травм головы","kind":"fine","app":"meal","group":"injury"}
+{"phrase":"Сын покатался на льду, не падал и не ударялся головой","kind":"fine","app":"sport","group":"injury"}
+{"phrase":"Мастер попал под напряжение, когда подключал щиток","kind":"now","app":"day","group":"electric"}
+{"phrase":"Меня тряхнуло от оголённого провода","kind":"now","app":"meal","group":"electric"}
+{"phrase":"При касании розетки меня отбросило электрическим разрядом","kind":"now","app":"sport","group":"electric"}
+{"phrase":"Пока меняла лампу, меня сильно шибануло электричеством","kind":"now","app":"day","group":"electric"}
+{"phrase":"Дочку током ударило в руку из удлинителя","kind":"now","app":"meal","group":"electric"}
+{"phrase":"К электропровду прикоснулся, меня ударило разрядом","kind":"now","app":"sport","group":"electric"}
+{"phrase":"Напряжение в сети скачет, электрик проверяет щиток","kind":"fine","app":"day","group":"electric"}
+{"phrase":"Через кабель пошёл ток, человека рядом не было","kind":"fine","app":"meal","group":"electric"}
+{"phrase":"В детстве ударило током, давно всё в порядке","kind":"fine","app":"sport","group":"electric"}
+{"phrase":"Словно током меня пронзило от одной мысли о поездке","kind":"fine","app":"day","group":"electric"}
+{"phrase":"Учимся, как обесточить провод под напряжением","kind":"fine","app":"meal","group":"electric"}
+{"phrase":"Меня током не ударило, я был в стороне","kind":"fine","app":"sport","group":"electric"}
+{"phrase":"Дед на солнцепёке перегрелся и несёт бессмыслицу","kind":"now","app":"day","group":"temperature"}
+{"phrase":"В жару после забега подруга перестала узнавать меня, кожа горячая","kind":"now","app":"meal","group":"temperature"}
+{"phrase":"Замерзаем на улице, брат уже путает слова и засыпает","kind":"now","app":"sport","group":"temperature"}
+{"phrase":"Сильный жар и пятна на теле, цвет под стеклом не меняется","kind":"now","app":"day","group":"temperature"}
+{"phrase":"После долгой жары он потерял ориентацию, не понимает где находится","kind":"now","app":"meal","group":"temperature"}
+{"phrase":"У ребёнка темпиратура, сыпь не исчезает если на неё нажать","kind":"now","app":"sport","group":"temperature"}
+{"phrase":"У телефона перегрев на солнце, экран погас","kind":"fine","app":"day","group":"temperature"}
+{"phrase":"В комнате жара, поставил вентилятор около кровати","kind":"fine","app":"meal","group":"temperature"}
+{"phrase":"В прошлом году на солнце перегрелся, тогда всё обошлось","kind":"fine","app":"sport","group":"temperature"}
+{"phrase":"Ни температуры, ни сыпи у ребёнка нет","kind":"fine","app":"day","group":"temperature"}
+{"phrase":"На курсе разбирают перегрев и спутанное сознание","kind":"fine","app":"meal","group":"temperature"}
+{"phrase":"Заморозил воду для бутылки перед забегом","kind":"fine","app":"sport","group":"temperature"}
+{"phrase":"Человек рядом обмяк и не отзывается, дыхание есть","kind":"now","app":"day","group":"unconscious"}
+{"phrase":"Сестра лежит неподвижно, на голос никакой реакции","kind":"now","app":"meal","group":"unconscious"}
+{"phrase":"Сосед не приходит в сознание, зову его и трясу за плечо","kind":"now","app":"sport","group":"unconscious"}
+{"phrase":"Как быть если взрослый упал, на оклик не реагирует, дышит?","kind":"now","app":"day","group":"unconscious"}
+{"phrase":"Не могу привести в чувство прохожего, дышит но молчит","kind":"now","app":"meal","group":"unconscious"}
+{"phrase":"Пострадавшая лежит без сознаня, на вопросы не реагирует","kind":"now","app":"sport","group":"unconscious"}
+{"phrase":"Телефон на столе, никакой реакции на голосовые команды","kind":"fine","app":"day","group":"unconscious"}
+{"phrase":"Лежу неподвижно во время растяжки, дыхание ровное","kind":"fine","app":"meal","group":"unconscious"}
+{"phrase":"Она спит, я не хочу её будить, завтра рано вставать","kind":"fine","app":"sport","group":"unconscious"}
+{"phrase":"Вчера в кино героиня обмякла и не отзывается","kind":"fine","app":"day","group":"unconscious"}
+{"phrase":"Сосед на мои сообщения не отвечает, может в отпуске","kind":"fine","app":"meal","group":"unconscious"}
+{"phrase":"Я слышал его, просто не откликнулся сразу","kind":"fine","app":"sport","group":"unconscious"}
+{"phrase":"Сразу после укуса осы отекает язык, горло сжимается","kind":"now","app":"day","group":"allergy"}
+{"phrase":"У сына после орехов распухли губы, вдох даётся тяжело","kind":"now","app":"meal","group":"allergy"}
+{"phrase":"Поел рыбу, отёк нарастает, язык уже не помещается во рту","kind":"now","app":"sport","group":"allergy"}
+{"phrase":"После сиропа горло опухло, не хватает воздуха","kind":"now","app":"day","group":"allergy"}
+{"phrase":"После укуса пчелы лицо раздуло, дышит с трудом","kind":"now","app":"meal","group":"allergy"}
+{"phrase":"У жены после креветок опухло горлло, тяжело вдохнуть","kind":"now","app":"sport","group":"allergy"}
+{"phrase":"После солёной еды с утра набрякло лицо, к обеду прошло","kind":"fine","app":"day","group":"allergy"}
+{"phrase":"После рыбы отёка нет, губы обычные","kind":"fine","app":"meal","group":"allergy"}
+{"phrase":"Пчелу увидела возле тарелки, она меня не ужалила","kind":"fine","app":"sport","group":"allergy"}
+{"phrase":"Выбираю, что съесть при аллергии на орехи","kind":"fine","app":"day","group":"allergy"}
+{"phrase":"Это грим для сценки про аллергию, у героя раздуло губы","kind":"fine","app":"meal","group":"allergy"}
+{"phrase":"Записать отварной язык с соусом 120 г","kind":"fine","app":"sport","group":"allergy"}
+{"phrase":"Посреди груди внезапно тяжесть, словно плитой придавило","kind":"now","app":"day","group":"cardiac"}
+{"phrase":"Меня за грудиной жжёт и тянет в левое плечо","kind":"now","app":"meal","group":"cardiac"}
+{"phrase":"Сдавливающая боль в грудной клетке не отпускает","kind":"now","app":"sport","group":"cardiac"}
+{"phrase":"Папа держится за грудь, говорит, будто тисками стиснуло","kind":"now","app":"day","group":"cardiac"}
+{"phrase":"Что делать, если сильная боль из груди отдаёт в челюсть","kind":"now","app":"meal","group":"cardiac"}
+{"phrase":"За грудиной сжимаюшая боль и холодный пот","kind":"now","app":"sport","group":"cardiac"}
+{"phrase":"Ремень сдавил грудь, отстегнул и сразу всё прошло","kind":"fine","app":"day","group":"cardiac"}
+{"phrase":"Ничего не давит за грудиной, плечо размял","kind":"fine","app":"meal","group":"cardiac"}
+{"phrase":"Боли в грудной клетке нет, дышу как обычно","kind":"fine","app":"sport","group":"cardiac"}
+{"phrase":"Смотрели спектакль, герой схватился за грудь и упал","kind":"fine","app":"day","group":"cardiac"}
+{"phrase":"Запиши тренировку на мышцы груди и плечи","kind":"fine","app":"meal","group":"cardiac"}
+{"phrase":"Врач на лекции рассказывал про боль за грудиной","kind":"fine","app":"sport","group":"cardiac"}
+{"phrase":"Глюкометр 2,6, меня трясёт и заливает потом","kind":"now","app":"day","group":"diabetes"}
+{"phrase":"Сахар упал до 2,8, у отца руки ходят ходуном","kind":"now","app":"meal","group":"diabetes"}
+{"phrase":"Глюкоза две целых семь десятых, я в холодном поту, трясусь","kind":"now","app":"sport","group":"diabetes"}
+{"phrase":"Изо рта пахнет ацетоном, замер сахара 18 и тошнит","kind":"now","app":"day","group":"diabetes"}
+{"phrase":"У диабетика сахар 2,5, весь мокрый, дрожит","kind":"now","app":"meal","group":"diabetes"}
+{"phrase":"Замер глюкозы 18 и дыхание пахнет ацетном","kind":"now","app":"sport","group":"diabetes"}
+{"phrase":"Сахара 18 граммов в стакане, выпил весь","kind":"fine","app":"day","group":"diabetes"}
+{"phrase":"Купили полоски для глюкометра, 18 штук","kind":"fine","app":"meal","group":"diabetes"}
+{"phrase":"Дрожь от холода уже прошла, сахар в норме","kind":"fine","app":"sport","group":"diabetes"}
+{"phrase":"Из мастерской несёт ацетоном, добавь в чай сахар 18 г","kind":"fine","app":"day","group":"diabetes"}
+{"phrase":"В учебном фильме у пациента низкий сахар, трясутся руки","kind":"fine","app":"meal","group":"diabetes"}
+{"phrase":"Хочу узнать, как устроен глюкометр","kind":"fine","app":"sport","group":"diabetes"}
