@@ -398,25 +398,31 @@ var NOT_SORE=/ (?:колен|спин|поясниц|плеч|локт|запя�
 var SORE_DAY=[SORE[0],/ (?:мышц[аы]|крепатур[аы]) /,/ на (?:второй|2|третий|3|следующий|другой) день /,SORE[3]];
 function sore(t){return !NOT_SORE.test(t)&&[SORE,SORE_DAY].some(function(l){return l.every(function(x){return x.test(t)})})}
 /* О лекарстве, которое человек уже пьёт, отвечает справка базы, а не одно «к врачу» (Астамур, «Показывать справку», 25.12.2026): пропущенный приём,
-   закончилось, перерыв и отмена, как не забывать, аналог, срок годности, чем запивать, побочное, поездка. Какая карточка нужна, узнаёт база. Доза, выбор
-   лекарства, болезнь, анализ, симптом и вопрос о ребёнке остаются врачу, беда — раньше всего. Нет такой карточки — ответ прежний */
-var MED_CARDS=/^(?:missed-pill|supp-meds|antibiotic-food|antidep|doctor-first|med-(?:ran-out|stop|remember|analog|expired|swallow|side|travel))-med$/;
+   закончилось, перерыв и отмена, как не забывать, аналог, срок годности, чем запивать, побочное, поездка, а с 28.12.2026 — и лишняя таблетка без жалоб, когда
+   можно ещё одну, вырвало после таблетки. Какая карточка нужна, узнаёт база. Выбор лекарства, болезнь, анализ, симптом и вопрос о ребёнке остаются врачу,
+   беда — раньше всего. Нет такой карточки — ответ прежний */
+var MED_CARDS=/^(?:missed-(?:pill|own|birth-pill)|(?:extra|next)-dose|supp-meds|antibiotic-food|antidep|doctor-first|med-(?:ran-out|stop|remember|analog|expired|swallow|side|travel|vomit))-med$/;
+/* Названия из базы: «пропустил конкор», «забыла ярину». Список один, группа DRUGS, поэтому файл базы страница грузит раньше этого */
+var NAMES=(((root.HappyKnowledgeData||{}).G||{}).DRUGS||[]).filter(function(x){return /^[а-я]{4,}$/.test(x)}).map(function(x){return x.replace(/[аяй]$/,'')}),
+ PILL='(?:'+DRUG+(NAMES.length?'|(?:'+NAMES.join('|')+')\\S*':'')+'|(?:противозачаточн|мини[- ]?пили|инъекци|ингалятор)\\S*)';
 /* пропущен сам приём: «не выпил таблетку вечером», «лекарство утром забыл», «если пропустить дозу». «Забыл купить таблетки», «забыл, сколько выпил»,
    «забыл отметить», «забыл таблетки дома» — о другом */
-var MISS_DRUG='(?:'+DRUG+'|противозачаточн\\S*|укол\\S*|(?<!забы(?:л|ла|ли) )дозу)',MISS_WHAT='(?:'+MISS_DRUG+'|'+SUPP+'|добавк\\S*|бады?)',MISS_VERB='(?:забы(?:л|ла|ли)|пропусти(?:л|ла|ли)|проспал[аи]?|опоздал[аи]? с|не (?:(?:вы)?пил|принял|принимал|вколол|сделал)[аи]?)',
- MISS_WHEN='(?: (?:я|мы|сегодня|вчера|позавчера|утром|днем|вечером|ночью|опять|снова|вовремя|случайно|про|свою|свои|мою|мои|утренн\\S+|дневн\\S+|вечерн\\S+|очередн\\S+|одну|две|три|несколько|\\d+|и|прием|выпить|принять|пить|вколоть|сделать))*',
- MISSED=new RegExp(' (?:забы(?:л|ла|ли)'+MISS_WHEN+' '+MISS_WHAT+' (?:выпить|принять|вколоть)|'+MISS_VERB+MISS_WHEN+' '+MISS_WHAT+'|'+MISS_WHAT+MISS_WHEN+' '+MISS_VERB+'(?! (?:отме[тч]|запис|внес|добав|постав|куп|заказ|забра|взять))'
+var MISS_DRUG='(?:'+PILL+'|укол\\S*|(?<!забы(?:л|ла|ли) )доз[уы]?|прием(?=.* доз\\S* ))',MISS_WHAT='(?:'+MISS_DRUG+'|'+SUPP+'|добавк\\S*|бады?)',MISS_VERB='(?:забы(?:л|ла|ли)|пропусти(?:л|ла|ли)|проспал[аи]?|опоздал[аи]? с|не (?:(?:вы)?пил|принял|принимал|(?:в|у)?колол|сделал|поставил|ввел|успел)[аи]?)',
+ MISS_WHEN='(?: (?:я|мы|сегодня|вчера|позавчера|утром|днем|вечером|ночью|с (?:утра|вечера)|на ночь|в обед|(?:до|после|перед) (?:еды|едой|сном|завтрака?|завтраком|обеда|обедом|ужина|ужином)|опять|снова|вовремя|случайно|про|свою|свои|мою|мои|утренн\\S+|дневн\\S+|вечерн\\S+|очередн\\S+|ежедневн\\S+|еженедельн\\S+|последн\\S+|один|одну|два|две|три|четыре|пять|пару|несколько|\\d+|день|дня|дней|недел[юиь]|месяц|раза?|подряд|и|прием(?:а|ов)?|выпить|принять|пить|(?:в|у)?колоть|сделать|поставить|ввести))*',
+ MISSED=new RegExp(' (?:забы(?:л|ла|ли)'+MISS_WHEN+' '+MISS_WHAT+' (?:выпить|принять|(?:в|у)колоть|сделать)|'+MISS_VERB+MISS_WHEN+' '+MISS_WHAT+'|'+MISS_WHAT+MISS_WHEN+' '+MISS_VERB+'(?! (?:отме[тч]|запис|внес|добав|постав|куп|заказ|забра|взять))'
   +'|'+MISS_WHAT+' (?:\\S+ ){0,3}(?:если|раз) (?:\\S+ ){0,2}'+MISS_VERB+'|если(?: (?:я|вдруг|случайно|раз|один))* (?:пропустить|забыть|пропущу|забуду)'+MISS_WHEN+' '+MISS_WHAT+')(?= )'),
- MISS_NOT=new RegExp('^ (?:(?:а|и) )?(?:сколько|когда|где|кто|почему|зачем|как часто|в как\\S+) | '+ACHE+' | (?:выпил|принял|вколол)[аи]? (?:\\S+ ){0,2}(?:две|двойную|три|вдвое|дважды|лишн\\S+) '),
- MISS_DO=/ (?:что (?:(?:мне|нам|теперь|тогда|дальше|лучше|с этим) )*(?:делать|сделать|теперь|дальше|будет)|как (?:(?:мне|теперь|тогда|лучше|правильно) )*(?:быть|поступить)) /,
- MISS_TAKE=/ (?:если|можно|нельзя|нужно|надо|стоит|лучше|пить|выпить|допить|принять|принимать|вколоть|ждать|подождать|начинать|продолжать|продлить|две|двойную|опасно|страшно|критично|нормально) /,
- MISS_WORD=/^(?:а|и|то|но|что|или|уже|ли|я|мне|ее|его|их|это|все|равно|просто|тогда|теперь|сейчас|сразу|потом|позже|когда|сегодня|завтра|утром|днем|вечером|ночью|два|две|обе|оба|двойную|вторую|следующую|вместе|как|обычно|по|расписанию|на|всякий|случай|если|можно|нельзя|нужно|надо|стоит|лучше|пить|выпить|допить|принять|принимать|вколоть|ждать|подождать|дальше|после|до|еды|начать|начинать|сначала|заново|курс|продлить|продолжать|продолжить|опасно|страшно|критично|нормально)$/;
+ MISS_NOT=new RegExp('^ (?:(?:а|и) )?(?:сколько|когда|где|кто|почему|зачем|как часто|в как\\S+) | '+ACHE+' '),
+ MISS_DO=/ (?:что (?:(?:мне|нам|теперь|тогда|дальше|лучше|с этим) )*(?:делать|сделать|теперь|дальше|будет)|как (?:(?:мне|теперь|тогда|лучше|правильно) )*(?:быть|поступить|(?:начать|начинать|возобновить|продолжить|вернуться) (?:\S+ )?(?:снова|заново|опять|прием\S*|пить|принимать))) /,
+ MISS_TAKE=/ (?:если|можно|нельзя|нужно|надо|стоит|лучше|пить|выпить|допить|принять|принимать|вколоть|ждать|подождать|начать|начинать|продолжать|продлить|две|двойную|опасно|страшно|критично|нормально) /,
+ MISS_WORD=/^(?:а|и|то|но|что|или|уже|ли|я|мне|ее|его|их|это|все|равно|просто|тогда|теперь|сейчас|сразу|потом|позже|когда|сегодня|завтра|утром|днем|вечером|ночью|два|две|обе|оба|двойную|вторую|следующую|вместе|как|обычно|по|расписанию|на|всякий|случай|если|можно|нельзя|нужно|надо|стоит|лучше|пить|выпить|допить|принять|принимать|вколоть|ждать|подождать|дальше|после|до|еды|начать|начинать|сначала|заново|снова|опять|раньше|прежде|дозу|курс|продлить|продолжать|продолжить|опасно|страшно|критично|нормально)$/;
+/* укол красоты, прививка и лекарство кота — не пропущенный приём */
+var MISS_ALIEN=/ (?:красоты|ботокс\S*|филлер\S*|привив\S*|вакцин\S*|столбняк\S*|кот|кота|коту|кошк\S*|кошке|собак\S*|щен(?:ок|ка|ку)|пес|пса|псу) /;
 /* лекарства нет с собой: «забыл таблетки дома», «уехал без таблеток» — это не пропуск */
 var MED_AWAY='(?:дома|на (?:работе|даче)|в (?:отеле|гостинице|поезде|самолете|машине|офисе|другой сумке)|у (?:мамы|родителей|друзей|друга|подруги))',
- MED_LEFT=new RegExp(' (?:(?:забыл|оставил)[аи]? (?:(?:свои|мои|все) )?'+DRUG+' '+MED_AWAY+'|'+DRUG+' (?:(?:забыл|оставил)[аи]? '+MED_AWAY+'|остал(?:ись|ось|ся|ась) '+MED_AWAY+')|(?:у|при|вы)ехал[аи]? без (?:(?:своих|моих) )?'+DRUG+')(?= )'),
+ MED_LEFT=new RegExp(' (?:(?:забыл|оставил)[аи]? (?:(?:свои|мои|все) )?'+PILL+' '+MED_AWAY+'|'+PILL+' (?:(?:забыл|оставил)[аи]? '+MED_AWAY+'|остал(?:ись|ось|ся|ась) '+MED_AWAY+')|(?:у|при|вы)ехал[аи]? без (?:(?:своих|моих) )?'+PILL+')(?= )'),
 /* и ещё три вопроса, на которые карточка есть, а слов для неё в базе нет */
  MED_MORE=[
-  [new RegExp(' (?:можно|обязательно|надо|нужно|стоит)(?: ли)? (?:(?:мне|уже|тогда|теперь|больше) )*(?:не (?:пить|допивать|принимать)|допивать) (?:(?:эт|сво|мо|вечерн|утренн|курс)\\S* |больше |дальше |сегодня )*'+DRUG+' '),'med-stop-med'],
+  [new RegExp(' (?:можно|обязательно|надо|нужно|стоит)(?: ли)? (?:(?:мне|уже|тогда|теперь|больше) )*(?:не (?:пить|допивать|принимать)|допивать) (?:(?:эт|сво|мо|вечерн|утренн|курс)\\S* |больше |дальше |сегодня )*'+PILL+' '),'med-stop-med'],
   [new RegExp(' (?:куда|где|как) (?:\\S+ ){0,3}(?:выбросить|выбрасывать|выкинуть|выкидывать|деть|девать|сдать|сдавать|утилизировать) (?:\\S+ ){0,2}'+DRUG+' | (?:куда|где|как) (?:\\S+ ){0,2}'+DRUG+' (?:выбросить|выбрасывать|выкинуть|деть|девать|сдать|сдавать|утилизировать) '),'med-expired-med']];
 /* «какие антидепрессанты помогают от тревоги», «какое снотворное лучше» — выбор лекарства, это врачу; «чем запивать таблетки» — нет */
 var MED_CHOICE=new RegExp(' как(?:ую|ие|ой|ое|ая) (?:\\S+ ){0,2}'+DRUG+' (?:\\S+ ){0,3}(?:пить|выпить|принимать|принять|лучше|помога\\S+|помогут|от|при|купить|выбрать) ');
@@ -428,10 +434,13 @@ var MISS_CMD=/^ (?:(?:а|и) )?(?:запиши|запишите|отметь|д�
    told — справка и без вопроса, на «пропустил таблетку»: у Meal и Sport такой отметки нет, а Day её ставит и told не просит */
 function missedAsk(raw,t,told){
  var parts=raw.split(/[.,;!?\n]+/).filter(function(x){return x.trim()});
+ if(insulinAlarm(t))return true;
  if(MISS_NOT.test(t)||parts.some(function(x){var p=' '+norm(x)+' ';return MISS_CMD.test(p)&&MISSED.test(p)})||MISS_CMD.test(t)&&!parts.some(function(x){return MISSED.test(' '+norm(x)+' ')}))return false;
  if(MISS_DO.test(t))return true;
- var last=(' '+norm(parts[parts.length-1]||'')+' ').replace(MISSED,function(x){return / если /.test(x)?' если':''}).trim();
- if(MISS_TAKE.test(' '+last+' ')&&last.split(' ').every(function(w){return MISS_WORD.test(w)}))return true;
+ if(parts.some(function(x){
+  x=(' '+norm(x)+' ').replace(MISSED,function(x){return / если /.test(x)?' если':''}).trim();
+  return MISS_TAKE.test(' '+x+' ')&&x.split(' ').every(function(w){return MISS_WORD.test(w)});
+ }))return true;
  return !!told&&!/\?/.test(raw)&&!asked(raw)&&!parts.some(isAsk)&&(!parts.some(function(x){return CMD_ONLY.test(' '+norm(x)+' ')})||medicineRest(raw).rest.length>0);
 }
 /* часть фразы — вопрос, хотя стоит не в начале и без «?»: «…, как спал на этой неделе», «…, можно кофе» */
@@ -440,7 +449,7 @@ function isAsk(part){var t=norm(part).replace(BESIDE_IN,'')+' ';return asked(par
    чем запивать таблетки», «съел банан таблетки закончились что делать». Это вопрос, рассказ о самом лекарстве, жалоба («съел банан болит живот чем …»)
    или фраза, записанная в базе. Место в строке; 0 — с этого она и начинается, -1 — такого в ней нет. by: 'base' — только записанное в базе,
    'ask' — без жалоб */
-var DRUG_DID='(?:(?:за)?кончил(?:ся|ась|ось|ись)|(?:за)?канчива(?:ется|ются)|остал(?:ся|ась|ось|ись)|дает|дают|вызыва(?:ет|ют)|просроч\\S*|пропал[аио]?|потерял[аи]?|раскрошил\\S*|можно|нельзя|(?:не)?совместим\\S*|нет|не (?:подош\\S+|помога\\S+|действу\\S+))',DRUG_OWN='(?:'+DRUG+'|рецепт\\S*|ингалятор\\S*)',
+var DRUG_DID='(?:(?:за)?кончил(?:ся|ась|ось|ись)|(?:за)?канчива(?:ется|ются)|остал(?:ся|ась|ось|ись)|дает|дают|вызыва(?:ет|ют)|просроч\\S*|пропал[аио]?|потерял[аи]?|раскрошил\\S*|можно|нельзя|(?:не)?совместим\\S*|нет|не (?:подош\\S+|помога\\S+|действу\\S+))',DRUG_OWN='(?:'+PILL+'|рецепт\\S*)',
  ACHE_FROM=new RegExp('^'+ACHE+' '),ASK_FROM=new RegExp('^(?:(?:куда|где|если|с чего|с кем|к кому|к как\\S+|обязательно|хочу|не хочу|боюсь) |(?:(?:все время|постоянно|часто|вечно) )?забываю |(?:(?:у меня|мо[ийея]|все|уже|почти|совсем|опять|снова|кажется) )*(?:'
   +DRUG_OWN+' (?:(?:(?:от|для|на) \\S+|у меня|все|уже|почти|совсем|опять|снова) )*'+DRUG_DID+'|'+DRUG_DID+' (?:(?:мо[ийея]|все|уже|почти|последн\\S+) )*'+DRUG_OWN+') )');
 function did(s){return DONE.test(' '+norm(s)+' ')||/\d/.test(s)}
@@ -448,6 +457,7 @@ function askAt(raw,by){
  var B=root.HappyKnowledge,word=/\S+/g,at=[],x,i,end,t,y;
  while((x=word.exec(raw)))at.push(x.index);
  for(i=0;i<at.length;i++){
+  if(/(?:^|\s)не\s+$/i.test(raw.slice(0,at[i])))continue;   // «чуть не выпил двойную дозу»
   end=at[i+20];   // вопроса длиннее двадцати слов в базе нет: на длинной диктовке не перечитываем её всю с каждого слова
   t=norm(raw.slice(at[i],end)).replace(BESIDE_IN,'')+' ';y=end?null:B.same(t);
   if(y&&MED_CARDS.test(y.id)||by!=='base'&&(BESIDE.test(t)||ASK_FROM.test(t)||by!=='ask'&&ACHE_FROM.test(t)&&did(raw.slice(0,at[i]))))return at[i];
@@ -473,7 +483,7 @@ function leftAsk(raw,t,told){
  return MISS_DO.test(t)||/ (?:без рецепта|рецепт\S*|купить|достать|взять) /.test(t)||!!told&&!/\?/.test(raw)&&!asked(raw)&&!parts.some(isAsk)&&!MISS_CMD.test(t);
 }
 /* болезнь или жалоба рядом с лекарством: само слово «антибиотик» болезнью не считается */
-var ANY_DRUG=new RegExp(DRUG,'g'),ANY_DRUG_AT=new RegExp(' '+DRUG),ACHING=new RegExp(' '+ACHE+' ');
+var ANY_DRUG=new RegExp(PILL,'g'),ANY_DRUG_AT=new RegExp(' '+PILL),ACHING=new RegExp(' '+ACHE+' ');
 function besideIll(t){return ACHING.test(t)||illIn(t.replace(MISS_FOR,' ').replace(ANY_DRUG,' '))}
 /* Сделанное рядом не отделилось: «съел банан у меня гастрит можно ли бросить таблетки», «жим 60 на 10 давление 150 на 90 чем запивать таблетки». Справка
    его потеряла бы, поэтому её нет: отвечают прежние правила приложения, они такое записывают */
@@ -482,19 +492,76 @@ function swallowed(raw){
  var at=askAt(raw,'ask'),x=ANY_DRUG_AT.exec(' '+raw.toLowerCase().replace(/ё/g,'е')),s=raw.slice(0,x&&(at<0||x.index<at)?x.index:Math.max(at,0)),t=(' '+norm(s)+' ').replace(ILL_NUMBER,' ').replace(MG,' ');
  return (DONE.test(t)||/\d/.test(t))&&!t.trim().split(' ').every(function(w){return MISS_WORD.test(w)||REST_PILL.test(' '+w+' ')})&&!habit(s,'')&&!medicineRest(raw).rest.length;
 }
+/* одну фразу о лекарстве базе показывают и делят на части несколько раз подряд: последние ответы помним */
+var KEPT={base:null,found:{},rest:{},n:0};
+function kept(kind,q,make){
+ var B=root.HappyKnowledge;if(KEPT.base!==B||KEPT.n>50)KEPT={base:B,found:{},rest:{},n:0};
+ if(!(q in KEPT[kind])){var x=make(q);KEPT[kind][q]=x;KEPT.n++;return x}
+ return KEPT[kind][q];
+}
+function found(q){return kept('found',q,function(){return root.HappyKnowledge.find(q)||null})}
+/* Рядом сделанное, и база отвечает о нём: «выпил кофе, сколько нурофена можно в день». Тогда спрашиваем её о той же фразе без сделанного */
+function foundPill(raw,more){
+ function med(q){var e=found(q+(more||''));return e&&MED_CARDS.test(e.id)?e:null}
+ return med(raw)||med(besideDone(raw));
+}
+function besideDone(raw){return medicineRest(raw).rest.filter(did).reduce(function(s,x){return s.replace(x,' ')},raw).replace(REST_LEAD,'')}
+/* Лишнюю или двойную дозу уже приняли, жалоб нет: «случайно выпил две таблетки», «выпила таблетку дважды». Справка и без вопроса: ждать его тут нельзя
+   (Астамур, 28.12.2026). Вопрос узнаёт база, рассказ — эти слова, а база подтверждает, что речь о лекарстве, а не о витамине или еде. «Выпил две таблетки»,
+   «выпил ещё одну», «прописали двойную» — обычный приём. Жалобу, ребёнка и «много» раньше ловит словарь помощи. Две противозачаточные за день — своя карточка */
+var TAKEN='(?:(?:вы)?пил|съел|принял|проглотил|вколол|уколол)[аи]?',EXTRA_WORD='лишн\\S+|двойн\\S+|вдвое',
+ EXTRA=new RegExp('(?:(?<! (?:не|чем)) (?:'+TAKEN+'|дал[аи]?) (?:\\S+ ){0,5}(?:'+EXTRA_WORD+'|вместо одно\\S+|(?:дважды|(?:два|2) раза)(?! (?:в|за|утром|днем|вечером|сегодня|вчера))|(?:утренн\\S+ и вечерн\\S+|вечерн\\S+ и утренн\\S+) (?:\\S+ ){0,2}(?:сразу|вместе|разом|одновременно)|вечерн\\S+ (?:\\S+ )?утром)'
+  +'| (?:'+EXTRA_WORD+') (?:\\S+ ){0,3}'+TAKEN+'| (?:случайно|нечаянно|по ошибке|по невнимательности) (?:\\S+ ){0,5}(?:'+EXTRA_WORD+'|две|2|дважды|(?:два|2) раза|втор\\S+|еще|снова)'
+  +'| (?:забыл[аи]?|не помню) (?:\\S+ ){0,8}'+TAKEN+' (?:\\S+ ){0,2}(?:еще|снова|опять|втор\\S+)| сразу (?:утренн\\S+ и вечерн\\S+|вечерн\\S+ и утренн\\S+)| превысил[аи]? (?:\\S+ ){0,2}доз\\S*| больше (?:\\S+ ){0,2}чем (?:надо|нужно|положено|назнач\\S+|пропис\\S+)| '
+  +TAKEN+' (?:\\S+ )?(?:две|2) противозачаточн\\S+)(?= )'),
+ EXTRA_NOT=/ (?:(?<!чем )(?:назначил\S*|прописал\S*)|врач (?:сказал|велел|разрешил|посоветовал)|(?:сказал|велел|разрешил|посоветовал)[аи]? врач|по назначению|по рецепту) /,
+ TWICE=/ (?:две|2|двойн\S+|вдвое|дважды|лишн\S+|(?:два|2) раза|второй раз|еще (?:одну|раз)|снова) /,TWICE_CAN=/ (?:можно|нельзя|если (?:\S+ ){0,2}(?:вы)?(?:пить|принять)) /,TWICE_DID=new RegExp(' '+TAKEN+' '),
+ TWICE_AT=new RegExp('(?: (?:и|а|но|потом|еще|сразу|случайно|нечаянно|по ошибке))*(?: '+TAKEN+')?(?:(?: (?:случайно|нечаянно|по ошибке|сразу|еще|я))* (?:две|2|двойн\\S+|лишн\\S+|вторую|еще одну)(?: \\S+(?:[ыи]е|[ыи]х|[ую]ю|[ое]й))? (?:'
+  +PILL+'|доз\\S*|капсул\\S*)|(?: \\S+)? '+PILL+'(?: \\S+){0,3}? (?:(?:два|2) раза|дважды|второй раз))(?= )'),
+ SICK=/ (?:вырвал\S*|стошнил\S*) /,SICK_AT=new RegExp('(?: (?:и|а|но|потом))* '+TAKEN+'(?: \\S+)? '+PILL+'(?= )'),
+ MISS_TWICE=new RegExp(' (?:выпил|принял|вколол|уколол)[аи]? (?:(?:я|сразу|потом|вечером|утром|днем|сегодня|вчера|случайно) )*(?:две|2|три|3|двойн\\S+|тройн\\S+|вдвое|втрое|дважды|трижды|лишн\\S+)(?! (?:чашк|кружк|стакан|бутыл|банк|бокал|рюмк|глот|(?:(?:таблет|капсул|ампул)\\S* )?'+SUPP+')) ');
+function doseTwice(raw,t,miss){
+ if(!ANY_DRUG_AT.test(t)&&!/ доз\S* /.test(t))return '';
+ if(miss)return MISS_TWICE.test(t)?ownCard(raw)==='missed-birth-pill-med'?'missed-birth-pill-med':'extra-dose-med':'';
+ function two(more){var e=foundPill(raw,more);return e&&(e.id==='extra-dose-med'||e.id==='missed-birth-pill-med'&&TWICE.test(t))?e.id:''}
+ var id=two();
+ if(!EXTRA.test(t)||EXTRA_NOT.test(t))return id==='extra-dose-med'&&TWICE_CAN.test(t)&&!TWICE_DID.test(t)?'next-dose-med':id;   // «можно две таблетки сразу» — ещё не выпил: сколько за раз, говорит инструкция
+ return id||two(', что делать');
+}
+/* Порядок свой у укола, снотворного и лекарства «раз в неделю», а у противозачаточной ещё один: какая это карточка, знает база */
+function ownCard(raw){
+ var id='';
+ [raw,medicineRest(raw).missed].some(function(q){var e=q&&found(q+', что делать');id=e&&/^missed-(?:own|birth-pill)-med$/.test(e.id)?e.id:'';return id});
+ return id;
+}
+/* пропущен инсулин, а человека тошнит и хочется пить: ждать вопроса нельзя, срочные признаки названы в справке */
+function insulinAlarm(t){return / инсулин\S* /.test(t)&&MISSED.test(t)&&(ACHING.test(t)||/ (?:хоч\S+ (?:\S+ ){0,2}пить|жажд\S*|клонит в сон|сонлив\S*) /.test(t))}
+/* Базе не хватило вопроса: «выпил таблетку, вырвало» — справка и без него, если её просят (told); «вырвало, пить ещё раз», «не помогла, когда можно вторую» —
+   вопрос без «?». «Выпил две таблетки» — запись */
+function unasked(raw,t,told){
+ if(!ANY_DRUG_AT.test(t)||/ (?:много|пачк\S*|горст\S*|упаковк\S*) /.test(t))return '';
+ var sick=SICK.test(t)&&(told||/ (?:(?:вы)?пить|принять|принимать) (?:\S+ )?(?:еще|снова|опять|заново|повторно) /.test(t)),ask=/ (?:втор\S+|еще|следующ\S+|снова) /.test(t)&&raw.split(/[.,;!?\n]+/).some(isAsk),e=(sick||ask)&&found(raw+', что делать');
+ return e&&(sick&&e.id==='med-vomit-med'||ask&&e.id==='next-dose-med')?e.id:'';
+}
 /* {id, sure} или null; sure — вопрос узнали правила или он записан в базе слово в слово, иначе это её догадка по паре слов */
 function medicinePick(text,told){
  var raw=String(text||'').trim(),t=' '+norm(raw)+' ',B=root.HappyKnowledge,left=MED_LEFT.test(t),miss=!left&&MISSED.test(t),e;
- if(!B||!B.find||!B.card||t.length<8||crisisOf(raw)||MED_DOSE.test(t)||MED_CHOICE.test(t)||MED_FIRST.some(function(x,i){return i&&x.test(t)})||/ ребен\S* /.test(t)||has(NOT_ADULT,t))return null;
- if(miss&&(!missedAsk(raw.replace(/ё/g,'е'),t.replace(MISS_FOR,'$1'),told)||B.adultOnly&&B.adultOnly('missed-pill-med',(' '+raw.toLowerCase().replace(/ё/g,'е')+' ').replace(MISS_FOR,'$1').trim())))return null;
- if(miss&&!/ если /.test(t))return {id:'missed-pill-med',sure:true};
+ if(!B||!B.find||!B.card||t.length<8||crisisOf(raw)||miss&&MISS_ALIEN.test(t))return null;
+ if(e=doseTwice(raw,t,miss))return {id:e,sure:true};
+ if((MED_DOSE.test(t)||MED_CHOICE.test(t)||MED_FIRST.some(function(x,i){return i&&x.test(t)}))&&(foundPill(raw)||{}).id!=='next-dose-med'||/ ребен\S* /.test(t)||has(NOT_ADULT,t))return null;   // «сколько таблеток можно в день» — справка: предел в инструкции
+ var gap=miss&&missedGap(t),doubt=!miss&&(told||MISS_DO.test(t))&&TOOK_DOUBT.test(t)&&ANY_DRUG_AT.test(t)&&!SUPP_AT.test(t);
+ if(miss&&(!missedAsk(raw.replace(/ё/g,'е'),t.replace(MISS_FOR,'$1'),told)||!gap&&!ownCard(raw)&&B.adultOnly&&B.adultOnly('missed-pill-med',(' '+raw.toLowerCase().replace(/ё/g,'е')+' ').replace(MISS_FOR,'$1').trim())))return null;
+ /* «Не помню, пила ли таблетку сегодня» — у Day об этом своя отметка. Этот ответ и ответ о перерыве в несколько дней верны и при болезни: вторую на всякий случай
+    не пьют, как начать снова, решает врач */
+ if(miss&&!/ если /.test(t)||doubt&&!ACHING.test(t))return (gap||doubt)&&besideIll(t)&&swallowed(raw)?null:{id:'missed-pill-med',sure:true};
  if(left)return leftAsk(raw,t,told)&&!besideIll(t)?{id:'med-ran-out-med',sure:true}:null;
  e=MED_MORE.filter(function(x){return x[0].test(t)})[0];if(e&&!miss&&!besideIll(t))return {id:e[1],sure:true};
- e=B.find(raw);e=e&&MED_CARDS.test(e.id)?e.id:'';
+ e=(foundPill(raw)||{}).id||'';
+ if(!e&&!miss&&(e=unasked(raw,t,told)))return {id:e,sure:true};
  if(!e&&!miss)return B.same(raw)&&!MED_CARDS.test(B.same(raw).id)?null:partCard(raw,told);   // о «выпил кофе, можно ли бросить таблетки» база отвечает карточкой о кофе
  if(miss)return {id:e||'missed-pill-med',sure:true};   // «что будет, если пропустить» — какая справка ближе, знает база
  if(e==='missed-pill-med'&&(!B.same(raw)||B.same(raw).id!==e)&&!/ (?:пропуск\S*|с опозданием|позже обычного|вспомнил[аи]?) /.test(t))return null;
- return swallowed(raw)?null:{id:e,sure:!!(B.sure&&B.sure(raw))};
+ return swallowed(raw)?null:{id:e,sure:!!(B.sure&&(B.sure(raw)||B.sure(besideDone(raw))))};
 }
 /* о пропуске, «забыл дома» и «можно не допивать» карточку называют правила, а не поиск по базе */
 function medicineSaid(t){return MISSED.test(t)||MED_LEFT.test(t)||MED_MORE.some(function(x){return x[0].test(t)})}
@@ -505,16 +572,26 @@ function medicineCard(text,told){return (medicinePick(text,told)||{}).id||''}
    таблетку что делать») или там, где начинается вопрос («жим 60 на 10 чем запивать таблетки») */
 var REST_ASK=/(?:^|\s)(?:что\s+(?:(?:мне|нам|теперь|тогда|лучше)\s+)*(?:делать|сделать|теперь|дальше)|как\s+(?:(?:мне|теперь)\s+)*(?:быть|поступить))(?=\s|$).*$/i,
  REST_SKIP=/^ (?:(?:если|когда|чтобы|при|после|перед|до|во время|из-за|пока|раз|от) |(?:(?:мне|уже|вроде|сейчас) )*(?:стало|чувствую себя|себя чувствую) (?:уже |намного |гораздо )*(?:лучше|хуже|легче|хорошо|плохо|нормально) $)/,REST_NOT=new RegExp(' не (?:'+DID+') '),
- REST_PILL=/^ (?:(?:я|и|а|но|ну|то|уже|только|потом|позже|поздно|вовремя|снова|опять|тоже|через|в|на|раза?|один|одну|два|две|три|\d+|ее|его|их|утром|днем|вечером|ночью|вчера|сегодня|сейчас|обед|ночь|час|часа|часов|минут|минуты|полчаса|назад|(?:вы)?пил[аи]?|принял[аи]?) )+$/,
- REST_DAY=/^ (?:(?:я|а|и|но|ну) )*(вчера|позавчера) /,REST_WHEN=/ (?:вчера|позавчера|сегодня|сейчас|только что|недавно|(?:в )?(?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)|назад) /,
+ REST_PILL=/^ (?:(?:я|и|а|но|ну|то|уже|только|кажется|вроде|похоже|наверное|возможно|видимо|может|быть|не|помню|вспомню|уверена?|знаю|забыл[аи]?|потом|позже|поздно|вовремя|снова|опять|тоже|через|в|на|раза?|один|одну|два|две|три|\d+|ее|его|их|утром|днем|вечером|ночью|вчера|сегодня|сейчас|обед|ночь|час|часа|часов|минут|минуты|полчаса|назад|(?:вы)?пил[аи]?|принял[аи]?) )+$/,
+ REST_TWICE=/ (?:еще|сразу|подряд|вместе|разом|случайно|нечаянно|по ошибке|дважды|второй|вторую|обе|вместо|одной|одного|лишн\S+|двойн\S+|вдвое|доз\S*|больше|чем|нужно|надо|положено|назначено|перепутал[аи]?|что|вроде|опять)(?= )/g,
+ REST_DAY=/^ (?:(?:я|а|и|но|ну) )*(вчера|позавчера) /,REST_SET=/ (?:(?:жим|присед|тяг|станов|выпад|подтяг|отжим|разводк|сгибан|разгибан|подъем|мах)\S*(?: [а-я]+){0,3}?|(?!давлени|пульс)[а-я]+) \d+(?:[.,]\d+)?(?: ?кг)? (?:на|по|х|x) \d+(?= )/,REST_WHEN=/ (?:вчера|позавчера|сегодня|сейчас|только что|недавно|(?:в )?(?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)|назад) /,
  REST_DRUG=new RegExp(' (?:'+MISS_DRUG+'|рецепт\\S*|'+MISS_VERB+') '),REST_LEAD=/^(?:[\s,–—-]+|(?:потому что|так как|после того как|зато|и|а|но|ну|то|так)(?=\s))+|[\s,–—-]+$|\s+(?:и|а|но)\s*$/gi;
-function medicineRest(text){
- var out={missed:'',rest:[]},day='',cut=/[;!?\n]+|[.,](?!\d)/g,raw=String(text||''),at=MISSED.test(plain(raw))?-1:askAt(raw,'base'),x;
+/* «сколько нурофена можно в день съел банан» — вопрос первым и без запятой, как в диктовке: где после него начинается сделанное. «Можно ли таблетку, если
+   выпил кофе», «какие таблетки я пил» — ещё вопрос */
+function afterAsk(s){
+ var t=' '+s.toLowerCase().replace(/ё/g,'е')+' ',d=[DONE.exec(t),REST_SET.exec(t)].filter(Boolean).sort(function(a,b){return a.index-b.index})[0],ask=d?t.slice(0,d.index+1):'';
+ return ANY_DRUG_AT.test(ask)&&!/ (?:если|когда|что\S*|после|потому|как\S*|котор\S+|чем|ты|вы|он[аи]?|кто|где|куда|сколько|почему|зачем|не|бы|ли|и|или|а|то|уже|раз|пока|перед|до|на|в|с|за|от|для) $/.test(ask)?d.index:-1;
+}
+function medicineRest(text){var x=kept('rest',String(text||''),restOf);return {missed:x.missed,rest:x.rest.slice()}}
+function restOf(raw){
+ var out={missed:'',rest:[]},day='',cut=/[;!?\n]+|[.,](?!\d)/g,at=MISSED.test(plain(raw))?-1:askAt(raw,'base'),twice=TWICE.test(plain(raw))&&(ANY_DRUG_AT.test(plain(raw))||/ доз\S* /.test(plain(raw))),split=SICK.test(plain(raw))?SICK_AT:twice?TWICE_AT:null,x;
  function plain(s){return ' '+norm(s)+' '}
+ function pill(t){if(twice)t=t.replace(REST_TWICE,' ');return !t.trim()||t.trim().split(/ +/).every(function(w){return MISS_WORD.test(w)||REST_PILL.test(' '+w+' ')})}   // слова о той же таблетке
  function add(s,ask){
   s=s.replace(REST_ASK,'').replace(REST_LEAD,'').trim();var t=plain(s),i;
-  if(!s||ask||REST_SKIP.test(t)||REST_NOT.test(t)||REST_DRUG.test(t)||CMD_ONLY.test(t)||illIn(s)||ACHING.test(t)||isAsk(s)||habit(s,'')||t.trim().split(' ').every(function(w){return MISS_WORD.test(w)||REST_PILL.test(' '+w+' ')})){
+  if(!s||ask||REST_SKIP.test(t)||REST_NOT.test(t)||REST_DRUG.test(t)||CMD_ONLY.test(t)||illIn(s)||ACHING.test(t)||isAsk(s)||habit(s,'')||pill(t)){
    i=askAt(s);if(i>0&&did(s.slice(0,i)))add(s.slice(0,i).replace(MG_END,''));   // с вопросом в запись не идёт вся часть, без него — сделанное
+   else if(!i&&!ask&&(i=afterAsk(s))>0)add(s.slice(i));
    return;
   }
   out.rest.push(day&&DONE.test(t)&&!REST_WHEN.test(t)?day+' '+s:s);   // «вчера пропустил таблетку, тревога сильная» — тревога сейчас
@@ -523,13 +600,19 @@ function medicineRest(text){
  at=0;
  do{
   x=cut.exec(raw);
-  var part=raw.slice(at,x?x.index:raw.length).trim(),ask=!!x&&x[0].indexOf('?')>=0,low=' '+part.toLowerCase().replace(/ё/g,'е')+' ',m=MISSED.exec(low);
+  var part=raw.slice(at,x?x.index:raw.length).trim(),ask=!!x&&x[0].indexOf('?')>=0,low=' '+part.toLowerCase().replace(/ё/g,'е')+' ',m=MISSED.exec(low),two=!m&&split&&split.exec(low),q=two?askAt(part,'ask'):-1;
   if(MED_LEFT.test(plain(part))){m=MED_LEFT.exec(low);if(m&&did(part.slice(0,m.index)))add(part.slice(0,m.index));at=cut.lastIndex;continue}
+  if(two&&(q<0||q>=two.index))m=two;else two=null;   // «выпил кофе съел лишнюю таблетку», но не «выпил кофе можно ли две таблетки»
   if(m&&!/ если /.test(low)){
-   var before=part.slice(0,m.index),after=part.slice(m.index+m[0].length-1),done=DONE.exec(' '+after.toLowerCase().replace(/ё/g,'е')+' '),d=REST_DAY.exec(low),late=/\S\s+(вчера|позавчера)\s*$/i.exec(before);
-   if(late)before=before.slice(0,late.index+1);   // «выпил кофе вчера забыл выпить таблетку» — вчера забыл
+   var before=part.slice(0,m.index),after=part.slice(m.index+m[0].length-1),rest=' '+after.toLowerCase().replace(/ё/g,'е')+' ',done=DONE.exec(rest),set=REST_SET.exec(rest),d=REST_DAY.exec(low),late=/\S\s+(вчера|позавчера)\s*$/i.exec(before),span=!two&&MISS_SPAN_AT.exec(before),tail,i;
+   if(span)before=before.slice(0,span.index);   // «съел банан три дня не пил таблетки» — три дня не пил
+   else if(late)before=before.slice(0,late.index+1);   // «выпил кофе вчера забыл выпить таблетку» — вчера забыл
    if(done&&/ не$/.test(' '+after.slice(0,done.index).trimEnd()))done=null;
-   if(!out.missed)out.missed=((late?late[1]+' ':d&&d[0].length-1<=m.index+1?d[1]+' ':'')+part.slice(m.index,m.index+m[0].length-1)+(done?after.slice(0,Math.max(0,done.index)):after)).replace(REST_ASK,'').replace(REST_LEAD,'').replace(/\s+/g,' ').trim();
+   if(set&&(!done||set.index<done.index))done=set;   // «забыла таблетку жим 60 на 10»
+   if(!two&&!out.missed){
+    tail=done?after.slice(0,Math.max(0,done.index)):after;i=askAt(tail,'ask');   // «забыла таблетку можно сейчас» — вопрос в запись не идёт
+    out.missed=((span?span[1]+' ':late?late[1]+' ':d&&d[0].length-1<=m.index+1?d[1]+' ':'')+part.slice(m.index,m.index+m[0].length-1)+(i<0?tail:tail.slice(0,i))).replace(REST_ASK,'').replace(REST_LEAD,'').replace(/\s+/g,' ').trim();
+   }
    if(did(before))add(before);
    else if(d)day=d[1];   // «вчера пропустил таблетку, выпил кофе» — и кофе вчера
    if(done)add(after.slice(Math.max(0,done.index)));
@@ -538,26 +621,43 @@ function medicineRest(text){
  }while(x);
  return out;
 }
-/* Справка о пропуске начинается с общего правила «обычно пьют, как только вспомнили» (28.12.2026). Оно опасно, если это укол, снотворное, противозачаточное
-   или другое лекарство из её же списка, если пропущено несколько дней, стало хуже, рядом алкоголь или не помнят, выпита ли таблетка. Тут вместо него —
-   другие фразы базы: дозу не удваивают, порядок в инструкции, спросить сразу, вторую на всякий случай не пьют. Нет в базе такой фразы — справка целиком */
+/* Справка о пропуске начинается с общего правила «обычно пьют, как только вспомнили» (28.12.2026). Подходит оно не всем, поэтому:
+   укол, снотворное, лекарство «раз в неделю» и противозачаточная — своя карточка, её называет база; перерыв в несколько дней — «как начать снова, решает
+   врач» (Астамур, 28.12.2026); другое лекарство из её же списка, стало хуже, рядом алкоголь или не помнят, выпита ли таблетка — вместо правила другие фразы
+   базы: дозу не удваивают, порядок в инструкции, спросить сразу, вторую на всякий случай не пьют. Нет в базе такой фразы — справка целиком */
 var DRANK=/ (?:алкогол\S*|спиртно\S*|вин(?:о|а|ом|ишк\S*)|пив(?:о|а|ом|к\S*|ас\S*)|водк\S*|коньяк\S*|виски|шампанск\S*|просекко|ликер\S*|самогон\S*|джин\S*|текил\S*|коктейл\S*|настойк\S*) /,
  MISS_OWN=/ (?:укол\S*|вкол\S*|инъекци\S*|ингалятор\S*|инсулин\S*|противозачаточн\S*|контрацептив\S*|гормон\S*|снотворн\S*|мелатонин\S*|донормил\S*|феназепам\S*|зопиклон\S*|имован\S*|бессонниц\S*|для сна|(?:крове)?разжиж\S*|антикоагулянт\S*|варфарин\S*|ксарелто|эликвис\S*|прадакс\S*|клексан\S*|гепарин\S*|(?:противо)?судоро\S*|эпилепси\S*|карбамазепин\S*|финлепсин\S*|депакин\S*|ламотриджин\S*|ламиктал\S*|кеппр\S*|паркинсон\S*|леводоп\S*|мадопар\S*|рака|онколог\S*|хими[яию]|химиотерапи\S*|пересадк\S*|трансплант\S*|такролимус\S*|циклоспорин\S*|лити[йяю]|метотрексат\S*|оземпик\S*|семаглутид\S*|раз в (?:неделю|месяц|полгода)|еженедельн\S*|метформин\S*|амитриптилин\S*|трамадол\S*|грейпфрут\S*) /,
+ BIRTH_PILL=/ (?:противозачаточн\S*|контрацептив\S*|мини[- ]?пили) /,
  MISS_MANY='(?:(?!1 )\\d+|два|две|три|четыре|пять|несколько|много|все) (?:таблет|доз|прием|капсул|антибиотик|лекарств|укол)\\S*',   // «пропустил две таблетки», «две таблетки пропустил»
  MISS_LONG=new RegExp(' (?:(?:\\d+|пар[уы]|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|несколько|много) (?:дня|дней|день|сут\\S*|раза?(?! в (?:день|сутки)))|недел\\S|месяц\\S*|год|полгода|подряд|давно|позавчера|вчера и сегодня|сегодня и вчера|'
   +MISS_VERB+' (?:(?:уже|выпить|принять) )*'+MISS_MANY+'|'+MISS_MANY+' (?:(?:я|уже|подряд) )*'+MISS_VERB+') '),
  MISS_WORSE=/ (?:стал[аои]?|становится|чувствую себя|себя чувствую) (?:\S+ )?(?:хуже|плохо) | ухудши\S* /,
  TOOK='(?:(?:вы)?пил|принял|принимал|вколол)[аи]? (?:ли |(?:\\S+ ){0,4}или нет )',UNSURE='не (?:помню|вспомню|вспомнить|уверен\\S*|знаю) ',
- MISS_DOUBT=new RegExp(' (?:'+UNSURE+'|забыл[аи]? )(?:\\S+ ){0,3}'+TOOK+'| '+TOOK+'(?:\\S+ ){0,3}'+UNSURE+'| (?:кажется|вроде|похоже|наверное|возможно) (?:бы |я |что )*'+MISS_VERB+' | на всякий случай ');
+ UNSURE_TOOK=' (?:'+UNSURE+'|забыл[аи]? )(?:\\S+ ){0,3}'+TOOK+'| '+TOOK+'(?:\\S+ ){0,3}'+UNSURE,TOOK_DOUBT=new RegExp(UNSURE_TOOK),
+ MISS_DOUBT=new RegExp(UNSURE_TOOK+'| (?:кажется|вроде|похоже|наверное|возможно) (?:бы |я |что )*'+MISS_VERB+' | на всякий случай ');
+/* «три дня не пил таблетки», «месяц не принимала», «не пил с понедельника» — перерыв; «прошло три дня», «два дня назад», «раз в две недели» — нет */
+var SUPP_AT=new RegExp(' '+SUPP),MISS_SPAN='(?:(?:пар[уы]|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|несколько|много|[2-9]|[1-9]\\d+) (?:дня|дней|сут\\S*|недел[иь]|месяц(?:а|ев))|[2-9]1 день)',
+ MISS_BREAK=new RegExp(' (?:'+MISS_SPAN+'|недел[юя]|месяц|(?<!\\d )год|полгода|все выходные|давно|вчера и сегодня|сегодня и вчера|с (?:понедельника|вторника|среды|четверга|пятницы|субботы|воскресенья|позавчера|прошлой недели)) '),
+ MISS_SPAN_AT=new RegExp('(?:^|\\s)(?<!(?:^|\\s)(?:за|через|спустя|раза? в)\\s)((?:уже )?(?:(?:'+MISS_SPAN+'|недел[юя]|месяц|полгода)(?: уже)?|давно|все выходные|вчера и сегодня|сегодня и вчера))\\s*$','i'),
+ MISS_SPAN_NOT=new RegExp(' (?:(?:прошл[оаи]|прошел|через|спустя|за|кажд\\S+|раза? в) (?:(?:уже|последн\\S+) )?(?:'+MISS_SPAN+'|недел[юя]|месяц|год|полгода)|(?:'+MISS_SPAN+'|недел[юя]|месяц|год|полгода) назад)(?= )','g');
+function missedGap(t){return MISS_BREAK.test(t.replace(MISS_SPAN_NOT,' '))&&ANY_DRUG_AT.test(t)&&!SUPP_AT.test(t)}
 function missedCare(k,text,app,forced){
- var t=' '+norm(text)+' ',first=MISS_WORSE.test(t)?['med-stop-med',/Если приём уже прерван[^.]*\./]:DRANK.test(t)?['alcohol-sleep-dep-med',/^[^.]*\./]:null,doubt=MISS_DOUBT.test(t),say;
- if(k.topic!=='kb:missed-pill-med'||!first&&!doubt&&!MISS_OWN.test(t)&&!MISS_LONG.test(t))return k;
+ var stop=k.topic==='kb:med-stop-med',t=' '+norm(text)+' ',gap=missedGap(t);
+ if(!stop&&k.topic!=='kb:missed-pill-med')return k;
+ if(stop&&(!gap||!MISSED.test(t)||!missedAsk(String(text).replace(/ё/g,'е'),t,true)))return k;   // «три дня не пил таблетки, что делать» база сама ведёт к карточке об отмене, «можно ли бросить» — её вопрос
+ var first=MISS_WORSE.test(t)?['med-stop-med',/Если приём уже прерван[^.]*\./]:DRANK.test(t)?['alcohol-sleep-dep-med',/^[^.]*\./]:null,doubt=MISS_DOUBT.test(t),careful=first||doubt,own=!first&&BIRTH_PILL.test(t)?'missed-birth-pill-med':!careful&&ownCard(text),say;
+ function parts(id,list){
+  var said=list.map(function(x){var c=card(x[0],app,forced);return c&&(x[1].exec([c.title].concat(c.lines).join(' '))||[])[0]}),whole=card(id,app,forced);   // последней — сама справка: «откуда это?» спросят о ней
+  return said.every(Boolean)?Object.assign({},whole,{title:said[0],lines:[said.slice(1).join(' ')]}):whole||k;
+ }
+ if(own&&(say=card(own,app,forced)))return say;
+ if(!careful&&gap)
+  return parts('med-stop-med',[['med-stop-med',/Как начать снова[^.]*\./],['missed-own-med',/Двойную дозу не берут\./],['med-stop-med',/Если приём уже прерван[^.]*\./]]);
+ if(stop||!careful&&!MISS_OWN.test(t)&&!MISS_LONG.test(t))return k;
  say=[['med-ran-out-med',/Если приём уже пропущен[^.]*\./],['missed-pill-med',/Особенно важно спросить[^.]*\./],['missed-pill-med',/Если не вспомнить[^.]*\./]];
  if(doubt)say.unshift(say.pop());
  if(first)say.unshift(first);
- say=say.map(function(x){var c=card(x[0],app,forced);return c&&(x[1].exec([c.title].concat(c.lines).join(' '))||[])[0]});
- card('missed-pill-med',app,forced);   // последней — сама справка: «откуда это?» спросят о ней
- return say.every(Boolean)?Object.assign({},k,{title:say[0],lines:[say.slice(1).join(' ')]}):k;
+ return parts('missed-pill-med',say);
 }
 /* Справка о лекарстве или null; вместе с ней — missed и rest. Приложение показывает её раньше своих команд и своего «к врачу» */
 function medicine(text,app,forced,told){
@@ -566,15 +666,16 @@ function medicine(text,app,forced,told){
  log({app:app||null,q:String(text||'').slice(0,500),topic:k.topic,by:'rules',a:k.title});
  return Object.assign({},k,medicineRest(text),{sure:x.sure,told:!!told&&!medicinePick(text)});   // told — вопроса не было: слова «пропустил таблетку» сами по себе
 }
-/* Пропуск в вопросе, на который приложение уже ответило само: missed и rest без справки и без записи в журнал вопросов */
-function missed(text){return medicineCard(text)==='missed-pill-med'?medicineRest(text):null}
+/* Пропуск в вопросе, на который приложение уже ответило само: missed и rest без справки и без записи в журнал вопросов. told — и в словах без вопроса:
+   «выпил кофе пропустил таблетку» */
+function missed(text,told){return medicineCard(text,told)==='missed-pill-med'?medicineRest(text):null}
 /* part — вопрос лишь часть фразы, и справку о лекарстве приложение на неё не дало: рядом болит, назван ребёнок. Тогда «к врачу», как раньше */
 function medical(text,part){
  var raw=String(text||'').trim(),t=(' '+norm(raw)+' ').replace(HEAT,' градусы '),B=root.HappyKnowledge;
  if(t.length<8||crisisOf(raw)||MED_NOT.test(t)||sore(t))return null;
  var hit=function(x){return x.test(t)},first=MED_FIRST.some(hit),dose=!first&&MED_DOSE.test(t),what=!first&&!dose&&MED_WHAT.some(hit);
  if(!first&&!dose&&!what&&!MED_WHY.test(t)&&!MED_DO.test(t))return null;
- if(!part&&(first||what)&&lang()==='ru'&&medicineCard(raw))return null;   // о лекарстве — справка, medicine() выше
+ if(!part&&(first||what||dose)&&lang()==='ru'&&medicineCard(raw))return null;   // о лекарстве — справка, medicine() выше
  /* точная справка базы лучше отсылки: «почему сводит ноги ночью» — ответ, а не «к врачу»; о лекарстве — только справка о лекарстве */
  var e=!first&&!dose&&B&&B.exact&&B.exact(raw)&&B.find(raw);
  if(e&&!(part&&MED_CARDS.test(e.id))&&(!what||new RegExp(DRUG).test(norm(e.q))))return null;
