@@ -5600,8 +5600,18 @@ var MealBot=(function(){
     var K=window.HappyKnow, x=!WHOLE&&K.terms&&K.terms(m.heard||m.text,limits);
     return x&&x.did&&BAN.test(nrm(x.about))&&!actRx(window.HappyMealSpeechData.intake_story.guard).test(nrm(x.did))?{did:x.did,ask:'',about:x.about,sick:window.HappyKnowledge.health(x.did),told:true}:null;
   }
+  /* «Съел банан, у меня диабет, забыл выпить таблетку» — рассказ без вопроса: банан записать, о таблетке «к врачу». Банан терялся молча (28.12.2026) */
+  function sickPill(m){
+    var K=window.HappyKnow, raw=m.heard||m.text, x=K.terms&&K.missed&&!K.isQuestion(raw)&&K.terms(raw,limits), y=x&&x.did&&K.missed(x.did+', что делать');
+    return y&&y.missed&&y.rest.length?{did:y.rest.join(', '),ask:'',about:x.about+', '+y.missed,sick:false,told:true}:null;
+  }
+  /* «кофе без молока, у меня непереносимость лактозы» — сказано без «выпил»: еда понятна целиком, и запрет не о ней самой («орехи, у меня на них аллергия») */
+  function banPlain(x){
+    if(!x.told||/(?:^|\s)(?:на|от)\s+(?:нее|него|них|это|эту|этот|эти)(?=[\s,.]|$)/.test(nrm(x.about))) return false;
+    var r=probe({kind:'text',text:x.did}); return !r.nameless&&!!r.clean&&r.n>0&&!r.miss;
+  }
   function ateAsk(m){
-    var K=window.HappyKnow, B=window.HappyKnowledge, C=window.HappyMealSpeechData, x=K&&K.beside&&(K.beside(m.heard||m.text,limits)||banAsk(m)), it=x&&OF_IT.exec(plainWords(x.bare||x.ask));   // «это вредно» из разбора еды уже убрано, вопрос — в том, как сказано
+    var K=window.HappyKnow, B=window.HappyKnowledge, C=window.HappyMealSpeechData, x=K&&K.beside&&(K.beside(m.heard||m.text,limits)||banAsk(m)||sickPill(m)), it=x&&OF_IT.exec(plainWords(x.bare||x.ask));   // «это вредно» из разбора еды уже убрано, вопрос — в том, как сказано
     /* «Съел банан, у меня диабет, пропустил таблетку, что делать» — о таблетке, а не о банане: выходила справка о фруктах, а запись терялась. Ответ — как без
        еды, «к врачу», и в запись таблетка не идёт. В Day и Sport так и есть (28.12.2026) */
     var missed=function(t){ return K.missed&&K.missed(t+', '+x.bare) }, pill=x&&x.about&&x.bare&&missed(x.did);
@@ -5610,18 +5620,28 @@ var MealBot=(function(){
     if(!x||WHOLE&&!x.about&&!x.sick&&(!it||!substanceOf(it[1])||B.health(x.did))) return null;   // «каждый день ем сало, сколько в нём холестерина» — вопрос о составе, а не о болезни
     var did=nrm(x.did).replace(/(\d):(?=\d)/g,'$1 ').trim();
     var eats=EATS.test(' '+did+' '), now=/\d/.test(did)&&(eats||/ на (?:завтрак|обед|ужин|перекус) /.test(' '+did+' '))&&!actRx(C.intake_story.guard).test(did);   // «ужинаю рыбой 150 г» — ест сейчас: сказано сколько
-    if(!(x.habit?eats:now)&&!actRx(C.intake_story.ate).test(did)&&!(SP&&SP.eaten&&SP.eaten(x.did))||actRx(C.two_requests.unsafe_food).test(did)||actRx(C.intake_story.foreign).test(did)||!x.habit&&/ и т(?:о|от|у|е) же(?: |$)/.test(did)) return null;   // «ем одно и то же» — не о продукте
+    if(!(x.habit?eats:now)&&!actRx(C.intake_story.ate).test(did)&&!(SP&&SP.eaten&&SP.eaten(x.did))&&!banPlain(x)||actRx(C.two_requests.unsafe_food).test(did)||actRx(C.intake_story.foreign).test(did)||!x.habit&&/ и т(?:о|от|у|е) же(?: |$)/.test(did)) return null;   // «ем одно и то же» — не о продукте
     if(TELLS.test(' '+plainWords(x.bare||x.ask)+' ')||!x.about&&!x.sick&&K.medical&&K.medical(m.text)||B&&B.hurts&&B.hurts(m.text)) return null;   // с условием — «к врачу» и запись: «съел банан, у меня диабет, что поесть»
     return x;
   }
   /* Для amurio.js: что съедено (did), есть ли рядом вопрос (ask) и понимают ли правила эту еду целиком (clear). Еда не названа («поел», «съел жирное») — null.
      В чате с Haiku вопрос уходил правилам без разбора еды или в базу, а запись терялась молча: «съел банан, у меня аллергия на рыбу, что поесть» (28.12.2026) */
+  /* «Как хранить лекарства? Съел два яйца», «выпил кофе 200 мл, можно ли бросить таблетки ребёнку»: вопрос о лекарстве и еда рядом. Правила без Haiku делают
+     и то и другое, а с Haiku вся фраза уходила в вопрос и еда терялась (28.12.2026) */
+  function askedPill(m){
+    var K=window.HappyKnow, raw=m.heard||m.text, k=K&&K.medicine?K.medicine(raw,'meal','',true):null, b=!k&&K&&K.beside?K.beside(raw,limits):null;
+    var did=k?k.rest.join(', '):b&&!b.habit&&K.drug&&K.drug(nrm(b.ask))?b.did:'';
+    return did&&actRx(window.HappyMealSpeechData.intake_story.ate).test(nrm(did))?{did:did,ask:true}:null;
+  }
+  /* фраза только о лекарстве — справка правил: голосом её тоже отвечают они, а не разбор еды */
+  function pillSaid(m){ var K=window.HappyKnow, k=K&&K.medicine?K.medicine(m.heard||m.text,'meal','',true):null; return !!k||!!(K&&K.drug&&K.drug(nrm(m.text))&&knowSaid(m)) }
   function ateBeside(m){
     boot(); m=spelled(m);
     var whole=WHOLE, x, r;
     if(typeof m.text!=='string'||!m.text.trim()) return null;
     WHOLE=doctorAsk(m.text.trim())?m.text.trim():'';
     try{ x=ateAsk(m) } finally { WHOLE=whole }
+    if(!x&&!inDanger(m)) x=askedPill(m);
     if(!x||x.habit||inDanger(m)||knowSaid(m)) return null;
     r=probe({kind:'text',text:x.did});
     return r.nameless||!r.n&&r.clean&&!r.miss?null:{did:x.did,ask:!!x.ask,clear:!!r.clean&&r.n>0&&!r.miss};
@@ -5687,7 +5707,7 @@ var MealBot=(function(){
     /* «Съел банан, у меня аллергия на рыбу, что поесть», «…, я беременна, можно ли творог»: ответ — как на вопрос вместе с условием, запись — без него.
        Раньше условие шло в «недостающее», а в подборке первым стоял лосось (25.12.2026) */
     if(x.about){
-      if(!food&&!x.habit) return null;
+      if(!food&&!x.habit&&(trial.nameless||!trial.miss)) return null;   // «съел шаурму, у меня диабет, можно ли ещё»: шаурмы в базе нет — скажет сама запись (28.12.2026)
       avoidNote(S,x.about,true);
       /* Справка обо всём названном — «выпил вина, пью антидепрессанты», «выпил молока, можно ли антибиотик» — раньше ответа на один вопрос с условием:
          в нём про вино уже ни слова. Просьба подобрать и вопрос о замене — не о съеденном: они спрашиваются сами. Общее «к врачу» — последним */
@@ -5943,7 +5963,9 @@ var MealBot=(function(){
     var K=window.HappyKnow, raw=m.heard||m.text, k=!m.dry&&m.kind!=='photo'&&typeof raw==='string'&&K&&K.medicine?K.medicine(raw,'meal','',true):null, rest, t, say;
     if(!k||m.haiku&&!k.sure) return null;
     rest=k.rest.concat(supBeside(raw,k));
-    rest=rest.some(function(x){ return spoken(function(){ return liveFood(x.replace(/^(?:поставь|добавь|внеси)\s+/i,''),true) })||supKnown(x) })?rest.join(', '):'';
+    if(LIVE&&!k.missed) LIVE.pillDrinks(raw).forEach(function(x){ if(rest.join(', ').indexOf(x)<0) rest.push(x) });   // «выпил таблетку с кофе, это нормально»
+    /* «съел шаурму, пропустил таблетку»: шаурмы в базе нет — это скажет сама запись */
+    rest=rest.some(function(x){ return !m.serviceOnly&&/^(?:я )?(?:съе|пое|е)л[аи]? /.test(nrm(x).trim())||spoken(function(){ return liveFood(x.replace(/^(?:поставь|добавь|внеси)\s+/i,''),true) })||supKnown(x) })?rest.join(', '):'';
     if(rest&&m.serviceOnly&&(!(t=probe({kind:'text',text:rest})).clean||!t.n)) return '';
     S.final=m.id;
     say=k.told&&supSkipped(k.missed)&&!/(^|\s)(?:хуже|плохо|ухудши\S*)(?=\s|$)/.test(nrm(raw))?p(esc(portionData.supplement_words.no_intake_reply)):knowHTML(k,true);
@@ -9972,5 +9994,5 @@ var MealBot=(function(){
   MORE_API.findItem=findItem;
   MORE_API.tapDo=tapDo;
   MORE_API.undo=undo;
-  return {two:splitRequests,beside:ateBeside,unkept:unkept,knowCard:knowCard,gaveUp:gaveUp,inBase:inBase,doctorAsk:doctorAsk,adopt:botAdopt,missList:missGet,oil:{info:oilInfo,toggle:oilToggle,follow:oilFollow},help:function(t){ try{ return !!appHelp(t) }catch(e){ return false } },minusLike:minusLike,hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; MEATIS=''; EATEN=WEIGHED=READY=STOVE=false;   /* состав рецепта — сырой, как взвешивают перед готовкой; сказанное до этого не считается */ try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
+  return {two:splitRequests,beside:ateBeside,pillSaid:pillSaid,unkept:unkept,knowCard:knowCard,gaveUp:gaveUp,inBase:inBase,doctorAsk:doctorAsk,adopt:botAdopt,missList:missGet,oil:{info:oilInfo,toggle:oilToggle,follow:oilFollow},help:function(t){ try{ return !!appHelp(t) }catch(e){ return false } },minusLike:minusLike,hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; MEATIS=''; EATEN=WEIGHED=READY=STOVE=false;   /* состав рецепта — сырой, как взвешивают перед готовкой; сказанное до этого не считается */ try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
 })();
