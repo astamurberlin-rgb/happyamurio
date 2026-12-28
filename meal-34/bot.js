@@ -4916,6 +4916,7 @@ var MealBot=(function(){
      В еду и в список недостающего такие слова не идут. Тема «БАДы голосом», ступень 1 (Астамур 22.11.2026) */
   var SUP_UNIT=/(^|\s)(капсул\S*|таблет\S*|драже|мерн\S*\s+ложк\S*|скуп\S*|саше)(?=\s|$)/;
   var SUP_NUM={'одна':1,'одну':1,'один':1,'одни':1,'две':2,'два':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7,'восемь':8,'девять':9,'десять':10,'пол':0.5,'половину':0.5,'половинку':0.5};
+  var SUP_ANY=/(^|\s)(бад(ы|а|ов)?|добавк\S*|[дd]3|[вb]12)(?=\s|$)/;
   var SUP_FILL=/(^|\s)(и|а|на|ещё|еще|тоже|то|же|же|одни|выпил\S*|принял\S*|съел\S*|по|штук\S*|шт|мг|мкг|ме|г|утром|вечером|днем|днём|сегодня|значит|так|ну|это|вот|они|ни|он|она|него|нее|неё)(?=\s|$)/g;
   function supStem(w){ w=String(w||''); return /^\d/.test(w)?w:w.slice(0,Math.max(4,Math.min(5,w.length-1))) }
   function supWords(text){
@@ -4959,6 +4960,24 @@ var MealBot=(function(){
     if(variants.length) return {variant:variants[0]};
     var template=S.templates.find(function(x){return x.id!=='custom'&&matches(x)});
     return template?{template:template}:{none:words.join(' ')};
+  }
+  /* «не выпил магний и цинк», «вчера не пила витамины» — только о добавках; «не выпил таблетку и магний» — и о лекарстве */
+  function supSkipped(seg){
+    var t=nrm(seg), possible=actRx(portionData.supplement_words.possible);
+    return / не (?:\S+ ){0,3}?(?:(?:вы)?пил|принял|принимал)[аи]? /.test(t)&&t.split(/\s(?:и|а также)\s/).every(function(x){ return SUP_ANY.test(x)||possible.test(x) });
+  }
+  /* своя добавка или шаблон каталога: «вчера выпил магний B6 и цинк» */
+  function supKnown(seg){
+    return seg.split(/\s+и\s+/i).some(function(x){ var f=supFind(x.replace(/^(?:позавчера|вчера|сегодня)\s+/i,'')); return f&&(f.variant||f.template) });
+  }
+  /* «выпил таблетку магния B6, забыл омегу»: для справки о лекарстве «таблетка» — лекарство, и приём рядом она пропускает. Добавки ведёт Meal —
+     находим их сами. Вопрос («две таблетки магния B6?») приёмом не считается */
+  function supBeside(raw,k){
+    var C=portionData.supplement_words, day=/^(?:позавчера|вчера)(?=\s)/i.exec(k.missed);
+    return raw.replace(k.missed,',').replace(/[^.,;!?\n]*\?/g,',').split(/[;!\n]+|[.,](?!\d)/).map(function(x){ return x.trim().replace(/^(?:и|а|но)\s+|\s+(?:и|а|но)$/gi,'') }).filter(function(x){
+      var t=nrm(x);
+      return SUP_UNIT.test(t)&&!actRx(C.not_intake).test(t)&&(k.told||actRx(C.taken).test(t))&&!k.rest.some(function(r){ return r.indexOf(x)>=0||x.indexOf(r)>=0 })&&supKnown(x);
+    }).map(function(x){ return day&&!/(?:^|\s)(?:позавчера|вчера|сегодня)(?=\s|$)/i.test(x)?day[0]+' '+x:x });
   }
   function supQty(seg){
     var n=seg.match(/(?:^|\s)(\d+(?:[.,]\d+)?)\s*(?=капсул|таблет|драже|мерн|скуп|саше)/)||seg.match(/(?:^|\s)(одн[аиу]|один|две|два|три|четыре|пять|шесть|семь|восемь|девять|десять|пол|половин\S*)\s+(?=капсул|таблет|драже|мерн|скуп|саше)/);
@@ -5913,16 +5932,19 @@ var MealBot=(function(){
   }
   /* О лекарстве, которое человек пьёт, — справка базы, а не одно «к врачу» (Астамур, «Показывать справку», 25.12.2026): «пропустил таблетку», «забыл выпить
      лекарство, можно сейчас?», «осталось две таблетки, рецепта нет». Еда и добавка из той же фразы записываются, как сказанные отдельно: «выпил кофе, пропустил
-     таблетку» теряло кофе. С Haiku правила отвечают, только если еду понимают без вопросов, — иначе всю фразу берёт она */
+     таблетку» теряло кофе. С Haiku правила отвечают, только если еду понимают без вопросов, — иначе всю фразу берёт она.
+     «Не выпил магний B6» — о добавке и без вопроса: справка не нужна, ответ прежний, «Приём БАДа не записал» (28.12.2026) */
   function medReply(chat,S,m){
-    var K=window.HappyKnow, raw=m.heard||m.text, k=!m.dry&&m.kind!=='photo'&&typeof raw==='string'&&K&&K.medicine?K.medicine(raw,'meal','',true):null, rest, t;
+    var K=window.HappyKnow, raw=m.heard||m.text, k=!m.dry&&m.kind!=='photo'&&typeof raw==='string'&&K&&K.medicine?K.medicine(raw,'meal','',true):null, rest, t, say;
     if(!k||m.haiku&&!k.sure) return null;
-    rest=k.rest.some(function(x){ var f; return spoken(function(){ return liveFood(x.replace(/^(?:поставь|добавь|внеси)\s+/i,''),true) })||(f=supFind(x))&&(f.variant||f.template) })?k.rest.join(', '):'';
+    rest=k.rest.concat(supBeside(raw,k));
+    rest=rest.some(function(x){ return spoken(function(){ return liveFood(x.replace(/^(?:поставь|добавь|внеси)\s+/i,''),true) })||supKnown(x) })?rest.join(', '):'';
     if(rest&&m.serviceOnly&&(!(t=probe({kind:'text',text:rest})).clean||!t.n)) return '';
     S.final=m.id;
-    if(rest) return besideSaved(S,knowHTML(k,true))+replyPart(chat,Object.assign({},m,{text:rest,heard:null,sorts:null,serviceOnly:false,haiku:false,part:true}));
+    say=k.told&&supSkipped(k.missed)&&!/(^|\s)(?:хуже|плохо|ухудши\S*)(?=\s|$)/.test(nrm(raw))?p(esc(portionData.supplement_words.no_intake_reply)):knowHTML(k,true);
+    if(rest) return besideSaved(S,say)+replyPart(chat,Object.assign({},m,{text:rest,heard:null,sorts:null,serviceOnly:false,haiku:false,part:true}));
     S.turn=(S.turn||0)+1; S.q=null;
-    return knowHTML(k,true);
+    return say;
   }
   /* data-help на первой строке — метка ответа помощи: по ней переписка открывает длинный ответ с начала (index.html, helpStart; 28.12.2026) */
   /* текст помощи с номером и первые шаги. Шаги есть только по-русски, поэтому не переводятся; stepsFirst — они выше номера (запах газа) */
@@ -6143,7 +6165,7 @@ var MealBot=(function(){
       return says('medical',words)||says('treatment_case',words)?C.answer_medical:aboutHealth(text);
     }
     /* Симптом, анализ, пропущенная таблетка: узнают общие правила Day, Meal и Sport (shared/happy-know.js), ответ прежний. */
-    function aboutHealth(text){ var K=window.HappyKnow, about=K&&K.medical&&K.medical(text); return about?about.topic==='dose'?C.answer_supplement:C.answer_medical:null }
+    function aboutHealth(text){ var K=window.HappyKnow, about=K&&K.medical&&K.medical(text,text!==raw); return about?about.topic==='dose'?C.answer_supplement:C.answer_medical:null }
     /* Ясно съеденная порция перед отдельным вопросом о лечении остаётся записью еды. */
     function mixedAdvice(expected){
       var separators=Array.from(raw.matchAll(new RegExp(C.mixed_separator,'gi'))), mixed=null, follow=null;
