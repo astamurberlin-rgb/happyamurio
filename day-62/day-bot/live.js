@@ -252,7 +252,7 @@
   const ABOUT = '((?:(?:где-то|примерно|около|ближе|уже|только|аж|ровно)\\s+)*(?:(?:в|во|к|до|около|после)\\s+))';
   const SAID = new RegExp('^' + FILL + '(' + BED + '|' + OUT + '|' + NAP + '|' + RISE + ')\\s+' + FILL + ABOUT + CLOCK + '(?:\\s+(?:я|утром|ночью|ровно))?$', 'u');
   const FROM_TO = new RegExp('^' + FILL + '(' + NAP + '|(?:по|про)?спал[аи]?)\\s+' + FILL + 'с\\s+' + CLOCK + '\\s+до\\s+' + CLOCK + '(?:\\s+(утром|днем))?$', 'u');
-  const VERBS = new RegExp('(?<=[а-я0-9])\\s+(?=(?:' + BED + '|' + NAP + '|встал[аи]?|проснул(?:ся|ась)|поднял(?:ся|ась))' + E + ')', 'gu');
+  const UP_DOWN = '(?:' + BED + '|' + NAP + '|встал[аи]?|проснул(?:ся|ась)|поднял(?:ся|ась))', VERBS = new RegExp('(?<=[а-я0-9])\\s+(?=' + UP_DOWN + E + ')', 'gu');
   // День, названный в части фразы: «вчера», «сегодня» или другой прошлый — «позавчера», «в субботу», «20 декабря», «три дня назад».
   const dayIn = part => {
     const q = ' ' + flat(part);
@@ -342,8 +342,9 @@
       if (got?.nap) return napOf(got.bed, got.rise, day);
       return got && {...out, bed:got.bed, rise:got.rise, ...(day ? {day} : {})};
     }
-    for (const part of text.replace(/[.!…]+\s*$/u, '').split(/\s*[,;]\s*|\s+(?:и|а потом|потом|затем)\s+/u).flatMap(p => p.split(new RegExp(VERBS.source.replace(/е/g, '[её]'), 'giu')))) {
-      const p = bare(part), m = p && SAID.exec(p), own = dayIn(p), near = LEAD_IN.test(prev) ? prev + ' ' + p : p;   // «ночью встал в три»: «ночью» — отдельная часть
+    const {parts, theirs} = whoSlept(text.replace(/[.!…]+\s*$/u, '').split(/\s*[,;]\s*|\s+(?:и|а потом|потом|затем)\s+/u));
+    for (const part of parts) {
+      const p = bare(part), m = p && !theirs.has(part) && SAID.exec(p), own = dayIn(p), near = LEAD_IN.test(prev) ? prev + ' ' + p : p;   // «ночью встал в три»: «ночью» — отдельная часть
       prev = p;
       if (own) when = own;
       if (!m) { if (p) rest.push({text:part.trim(), own, when}); continue; }
@@ -510,11 +511,35 @@
   // «У мамы пил кофе» — это о себе: дело сделано в гостях.
   const THEIRS = new RegExp('^(?:(?:а|и|но|ну|вот|сегодня|вчера|сейчас|утром|днем|вечером|опять|еще) )*(?:у ' + WHOSE + '(?:' + KIN_OF + ') (?!(?:.* )?' + DID_IT + ')\\S|' + WHOSE + '(?:' + KIN + ') ' + WHOSE + THEIR_DAY + DID_IT + ')', 'u');
   const ME_TOO = /(?:^| )(?:я|меня|мне|мной|мною|мы|нас|нам|нами)(?: |$)/;
+  /* Чужой сон (28.12.2026): «ребёнок проснулся в 9», «муж лёг в час», «Маша встала в 8» вставали подъёмом и отбоем самого человека. Кто спал, сказано прямо
+     перед глаголом, и дальше речь о нём же, пока не названо «я»: «сын уснул в девять, проснулся в семь». Имён, похожих на обычные слова
+     («Роман», «Вера»), в списке нет. */
+  const PETS = 'кот|кошка|котенок|собака|пес|щенок', NAMES = 'саша|александр|паша|павел|миша|михаил|дима|дмитрий|вова|владимир|леша|алексей|сережа|сергей|андрей|антон|артем|макс|максим|никита|ваня|иван|петя|петр|коля|николай|олег|игорь|илья|кирилл|костя|денис|женя|евгений|рома|юра|юрий|гриша|егор|федя|федор|тимофей|тимур|матвей|марк|стас|вадим|витя|виктор|толя|боря|борис|гоша|даня|даниил|глеб|арсений|руслан|ярослав|степа|степан|сеня|семен|лева|леня|вася|василий|артур|маша|мария|даша|дарья|катя|екатерина|аня|анна|настя|анастасия|лена|елена|оля|ольга|таня|татьяна|наташа|наталья|ира|ирина|юля|юлия|света|светлана|ксюша|ксения|полина|соня|софия|софья|алиса|вика|виктория|лиза|елизавета|алина|арина|марина|кристина|диана|карина|галя|галина|люда|люба|надя|нина|варя|варвара|ева|яна|кира|милана|василиса|ульяна|вероника|валя|инна|алла|жанна|лариса|оксана|тамара';
+  const THEIR_SLEEP = new RegExp('^' + FILL + '(?:у (?:меня|нас) )?' + WHOSE + '(?:' + KIN + '|' + PETS + '|' + NAMES + ') ' + WHOSE + '(?:(?!(?:я|меня) )(?:' + FILL_WORDS + '|тоже|еще|там) )*(?<verb>' + UP_DOWN + ')' + E, 'u'), SLEEPS = new RegExp('(?:^| )' + UP_DOWN + E, 'u');
+  const PET_SLEEP = new RegExp('^' + FILL + WHOSE + '(?:' + PETS + ') ', 'u'), other = raw => PET_SLEEP.test(bare(raw)) ? SAY.pet : SAY.someone;
+  const theirSleep = q => { const m = THEIR_SLEEP.exec(q); return m && {verb:m.groups.verb, at:q.slice(m[0].length).trim()}; };
+  /* Части фразы о сне: какие режутся на глаголы, а какие целиком о другом (theirs). «Ребёнок проснулся в 9, а я в 7» — подъём в семь,
+     «проснулся в 6 и я вместе с ним» — в шесть. */
+  function whoSlept(clauses) {
+    const theirs = new Set(), cut = new RegExp(VERBS.source.replace(/е/g, '[её]'), 'giu');
+    let away = null, last = null;
+    const parts = clauses.flatMap(c => theirSleep(bare(c)) ? c.split(/(?<!\s(?:а|но|и))\s+(?=(?:(?:а|но|и)\s+)?я\s)/iu) : [c]).flatMap(c => {
+      const q = bare(c), was = away;
+      away = aside(c, away);
+      if (away === 'other') { theirs.add(c); last = theirSleep(q) || last; return [c]; }
+      const me = was === 'other' && last && /^(?:(?:а|и|но) )?я (?:(тоже|(?:вместе )?с (?:ним|ней|ними))|(.+))$/u.exec(q), at = me && (me[1] ? last.at : me[2]);
+      const said = at && (new RegExp('^(?:' + BED + '|' + NAP + ')$', 'u').test(last.verb) ? 'отбой ' : /^просн/.test(last.verb) ? 'проснулся ' : 'подъем ') + at;
+      return said && SAID.test(said) ? [said] : c.split(cut);
+    });
+    return {parts, theirs};
+  }
   const DID_ANY = new RegExp('(?:^| )' + DID_IT, 'u'), DO_ANY = /(?:^| )[а-я]{2,}(?:ть|ться|ти|тись|чь|чься)(?= |$)/u;
   function aside(raw, before = null) {
     const q = flat(raw);
     if (!q) return before;
     if (THEIRS.test(q) && !ME_TOO.test(q)) return 'other';
+    const their = THEIR_SLEEP.exec(q);
+    if (their ? !ME_TOO.test(q.slice(their[0].length)) : before === 'other' && SLEEPS.test(q) && !ME_TOO.test(q)) return 'other';
     if (LONG_AGO.test(q) || USUALLY.test(q)) return 'past';
     const todo = TO_DO.exec(q);
     if (todo && !DID_ANY.test(todo[1]) && !TO_BOT.test(todo[2])) return 'plan';
@@ -909,7 +934,7 @@
   const ASIDE = /(?:^| )(?:перед|после|до) (?:работ\S+|уч[её]б\S+|школ\S+|занят\S+|тренировк\S+|зал\S*|сн\S+|душ\S*)(?= |$)/u;
   function timed(q) {
     const m = LASTS.exec(q);
-    if (!m || /(?:^| )(?:сколько|назад|через|раз|до|после|каждый|каждую|каждое)(?: |$)/u.test(q.replace(ASIDE, ' '))) return null;
+    if (!m || /^ (?:ночи|утра|дня|вечера)(?: |$)/u.test(q.slice(m.index + m[0].length)) || /(?:^| )(?:сколько|назад|через|раз|до|после|каждый|каждую|каждое)(?: |$)/u.test(q.replace(ASIDE, ' '))) return null;
     const what = (q.slice(0, m.index) + ' ' + q.slice(m.index + m[0].length)).replace(/\s+/g, ' ').trim().replace(ASIDE, ' ').trim();
     return what && what.split(' ').length <= 4 && !LASTS.test(what) ? {kind:'timed', what, lasts:m[1].trim()} : null;
   }
@@ -1109,7 +1134,7 @@
     lost:'Что отметим? Скажи просто, например «%e».',
     praise:'Рад помочь!', fine:'Хорошо. Если это об отметке, назови шкалу, например «%e».', ok:'Хорошо.',
     keep:'Переписка остаётся здесь, пока открыт Day, отдельно её не сохраняю. Важное скажи так: «запиши в дневник: …», и оно останется.',
-    someone:'Понял, речь о другом человеке.',
+    someone:'Понял, речь о другом человеке.', pet:'Понял, речь не о тебе.',
     person:'Дневник здесь один, для одного человека. Другому человеку нужен свой вход в Happy.',
     rule:'Запоминать такие правила пока не умею. Ничего не записал.',
     send:'Отправить сам не могу. Сделай картинку журнала или скачай данные: их можно переслать.', picture:'Картинка журнала', data:'Скачать данные',
@@ -1648,6 +1673,6 @@
     return !!f && (done === 'later' ? done : done !== false);
   }
 
-  root.DayLive = {lastNight, riseSaid, unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, ago, FIRST, aside, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, openDay, run, SAY};
+  root.DayLive = {lastNight, riseSaid, unname, lead, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, ago, FIRST, aside, other, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, asks, plainAsk, first, last, lasting, openDay, run, SAY};
   if (typeof module !== 'undefined') module.exports = root.DayLive;
 })(globalThis);

@@ -103,6 +103,11 @@ for(const [q,id] of [['ребёнка ударило током','electric-shock
 // запах газа: сначала выйти, потом звонить с улицы, поэтому шаги выше номера — и от правил, и когда беду назвал Haiku
 {const q='пахнет газом, что делать',gas=B.card('gas-med').text.replace(/112/g,B.emergency()),call=B.sos('now');
  for(const r of [...['day','meal','sport'].map(app=>K.answer(q,app)),K.card('crisis','meal','ru',{help:'now',raw:q})])ok(r?.title===gas&&r.lines.join()===call&&r.stepsFirst===true,'запах газа: шаги выше номера');}
+// подавился и сильное кровотечение: помогают руками сразу, звонит тот, кто рядом, — шаги тоже выше номера (Астамур, «Принять все пять», 28.12.2026)
+for(const [q,id] of [['подавился, не могу откашляться','choking-med'],['порезался, кровь хлещет','bleeding-med']]){const steps=B.card(id).text.replace(/112/g,B.emergency()),call=B.sos('now');
+ for(const app of ['day','meal','sport']){const r=K.answer(q,app);ok(r?.title===steps&&r.lines.join()===call&&r.stepsFirst===true,`шаги выше номера, ${app}: ${q}`)}}
+// авария на дороге: номер и под ним шаги своей карточки
+{const q='авария на трассе, человек зажат в машине, в крови',r=K.answer(q,'day');ok(r?.topic==='crisis'&&r.title===B.sos('now')&&r.lines.join()===B.card('accident-med').text.replace(/112/g,B.emergency())&&!r.stepsFirst,'авария: номер и шаги карточки аварии');}
 ok(K.pain('болит живот').includes(B.emergency())&&K.pain('суп 300 г')===''&&K.pain('подавился')==='','строка под ответом — только когда болит и беды правила не увидели');
 ok(B.forCase('моему ребёнку 5 лет, сколько ему спать')?.id==='kids-sleep','сон ребёнка — детская справка');
 ok(K.medical('почему у меня болит голова').title===K.SAY.ru.doctor&&K.medical('мне нечем дышать, что делать')===null,'тревожная фраза — текст помощи, а не «к врачу»');
