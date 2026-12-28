@@ -66,8 +66,10 @@ class Element {
   setAttribute(k,v){(this.attrs||={})[k]=String(v)}
   getAttribute(k){return this.attrs?.[k]??null}
   get childElementCount(){return this.nodes.length}
-  append(...nodes){for(const n of nodes)if(n&&typeof n==='object')n.parent=this;this.nodes.push(...nodes)}
-  after(n){const p=this.parent;n.parent=p;p.nodes.splice(p.nodes.indexOf(this)+1,0,n)}
+  // Узел переходит на новое место, как на странице, а не раздваивается.
+  remove(){const at=this.parent?.nodes.indexOf(this)??-1;if(at>=0)this.parent.nodes.splice(at,1);this.parent=null}
+  append(...nodes){for(const n of nodes)if(n&&typeof n==='object'){n.remove();n.parent=this;}this.nodes.push(...nodes)}
+  after(n){n.remove();const p=this.parent;n.parent=p;p.nodes.splice(p.nodes.indexOf(this)+1,0,n)}
   replaceChildren(...nodes){this.nodes=nodes;this.own=''}
   click(){return this.onclick?.()}
   descendants(){return this.nodes.flatMap(n=>[n,...n.descendants()]);}
@@ -250,7 +252,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0, t
     return events;
   }
   /* Ответ на сообщение (Астамур 24.12.2026), набор --reply (reply.json). Шаг: {say} — фраза, {to} — цитата: последнее сообщение
-     с этими словами, {press} — кнопка; bot — что должно быть в ответе бота, saved — записи после шага, pills — живые кнопки в переписке. */
+     с этими словами, {press} — кнопка; bot — что должно быть в ответе бота (списком — по одному на облачко, все и по порядку), saved — записи после шага, pills — живые кнопки в переписке. */
   if(talk){
     for(const [i,step] of talk.entries()){
       offset+=60000;
@@ -264,7 +266,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0, t
       const reply=grab().slice(shown).map(x=>x.text), saved=persisted().map(e=>e.map(x=>x==='2026-11-30'?'сегодня':x==='2026-11-29'?'вчера':x).join(' · ')).sort();
       const pills=thread.querySelectorAll('[data-choice]').filter(live).map(b=>b.textContent);
       if(process.env.DAY_BOT_DUMP){console.log(where+(step.to?'  ⟵ «'+step.to+'»':'')+'\n   бот: '+JSON.stringify(reply)+'\n   записи: '+JSON.stringify(saved)+'\n   кнопки: '+JSON.stringify(pills));continue;}
-      if(step.bot)assert(reply.join('\n').includes(step.bot),where+': ждали «'+step.bot+'», а бот: '+JSON.stringify(reply));
+      if(step.bot)assert(Array.isArray(step.bot)?reply.length===step.bot.length&&step.bot.every((t,n)=>reply[n].includes(t)):reply.join('\n').includes(step.bot),where+': ждали «'+step.bot+'», а бот: '+JSON.stringify(reply));
       if(step.saved)assert.deepEqual(saved,[...step.saved].sort(),where);
       if(step.pills)assert.deepEqual(pills,step.pills,where);
     }

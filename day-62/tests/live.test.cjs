@@ -20,7 +20,7 @@ const inDay = x => ({before, here}) => !x.day || !before.includes(x.day) ? '' : 
 test('«10 минут назад», «только что» — время на часах', () => assert.deepEqual(wrong(D.ago, x => L.ago(x.said, x.now || '19:30', inDay(x))), []));
 test('время по порядку рассказа', () => assert.deepEqual(wrong(D.inOrder, x => L.inOrder(x.parts, x.now, x.after)), []));
 test('оговорка в числе', () => assert.deepEqual(wrong(D.amend, x => L.amend(x.said)), []));
-test('план, «обычно» и чужое — не отметка за сегодня', () => assert.deepEqual(wrong(D.aside, x => L.aside(x.said)), []));
+test('план, «обычно» и чужое — не отметка за сегодня', () => assert.deepEqual(wrong(D.aside, x => L.aside(x.said, x.was)), []));
 test('записано не то: «ой, это был чай»', () => assert.deepEqual(wrong(D.wrongThing, x => L.wrongThing(x.said)), []));
 test('слова вокруг отметки: «опять», «думаю», «с собакой»', () => assert.deepEqual(wrong(D.around, x => L.around(x.said)), []));
 test('«обычно 2, сегодня 4» — сегодня 4', () => assert.deepEqual(wrong(D.nowIs, x => L.nowIs(x.said)), []));
