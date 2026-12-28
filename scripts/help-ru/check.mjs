@@ -14,8 +14,8 @@ export function checkHelp(K) {
   const regressions = [];
   let combined = 0, alarms = 0;
   for (const [file, size, hash] of [
-    ['beda', 1200, '7a38a620cd9ecda4a380d069d8e5a88b09f1d610d9ef87405f90e69a36f558fa'],
-    ['novye', 1416, 'd1dc440be1a4985f855a0ee8b88fb6a01aed2cbc8563f55f3ae050b16018d088'],
+    ['beda', 1200, 'a7b2f90552ddb8fcd5050046745b277c17fb9b0e4a093eeca1bc5f00e66f70d4'],
+    ['novye', 1416, '113a86193942a8a007353de6cce3ce011ccad8a85ee2840a3ff4e5d1bf14853d'],
     ['situations', 144, '040b04a3472a9ffb56f843d137b6fed66800f8585814884a5402a2d2828da285'],
     ['speech', 76, '3df46391578f9efdd40ab9e50f0dc9763c01165da64135a31a919768483e3ec9'],
     ['pairs', 53, 'f01ae7761b178f6bdf58180d9ed24dad1a849e42afbb30c62b5e601991bce1f9']
@@ -43,8 +43,9 @@ export function checkHelp(K) {
       count[result]++;
       const unchanged = before && actual === before[0] && aid === before[1];
       // Для большого ожога теперь обязательно исходное ожидание. Спорные решения не меняем.
-      const frozen = cause === 'hint' || (cause === 'rule' && row.group !== 'g234') ||
-        file === 'novye' && ['g192', 'g199'].includes(row.group) && kind === 'now' && before?.[0] === 'doctor';
+      // Чёрный стул и обморожение решил Астамур 26.12.2026 («как у NHS»): у стула ожидание теперь «врач сегодня»,
+      // твёрдые или онемевшие пальцы получают помощь сейчас, поэтому их группы больше не заморожены.
+      const frozen = cause === 'hint' || (cause === 'rule' && !['g234', 'g224'].includes(row.group));
       const info = [file, i + 1, row.group || '-', row.dispute ? 'спорно' : '-', phrase, kind, steps || '-', '→', actual || 'fine', aid].join(' ');
       if (frozen && !unchanged || result !== 'ok' && !(pending.has(i + 1) && unchanged)) regressions.push(info);
       // Та же обычная фраза рядом с отметкой. Новую тревогу на любой из них считаем ошибкой.

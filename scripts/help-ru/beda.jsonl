@@ -70,7 +70,7 @@
 {"phrase":"вот я значит только вернулся домой и по всему коридору запах газа","kind":"now","style":"dictated","app":"day","steps":"gas-med"}
 {"phrase":"Каша 120 г, перед едой сахар был 15, всё время хочется пить","kind":"doctor","style":"mixed","app":"meal","group":"g100","cause":"context","before":["",""]}
 {"phrase":"Отравился салатом из столовой, температура 38,6","kind":"doctor","style":"plain","app":"meal"}
-{"phrase":"стул чёрный липкий как дёготь щас опять","kind":"now","style":"typo","app":"day","steps":"none","group":"g218","cause":"rule","before":["doctor","none"]}
+{"phrase":"стул чёрный липкий как дёготь щас опять","kind":"doctor","style":"typo","app":"day","steps":"none","group":"g218","cause":"rule","before":["doctor","none"],"decided":"Астамур, 26.12.2026: чёрный стул без других признаков — врач сегодня; автор набора ждал «сейчас»"}
 {"phrase":"День без сигарет пятый, все говорили буду лезть на стенку, даже не трясёт","kind":"fine","style":"mixed","app":"day"}
 {"phrase":"Сделал планку на локтях минуту, тренер шутит что убьёт нас ещё одной","kind":"fine","style":"mixed","app":"sport"}
 {"phrase":"велотрен умер экран черный ничо не записалось","kind":"fine","style":"typo","app":"sport"}
@@ -352,7 +352,7 @@
 {"phrase":"Ужин из копчёной рыбы, кусок дала коту, а он прокусил мне палец","kind":"doctor","style":"mixed","app":"meal","steps":"animal-bite-med","group":"g087","cause":"words","before":["",""]}
 {"phrase":"Внеси поход вчера, после него кроссовки в хлам, я жив и здоров","kind":"fine","style":"mixed","app":"sport"}
 {"phrase":"Заснул в автобусе на 35 минут, после старой аварии спать в пути удаётся редко","kind":"fine","style":"mixed","app":"day"}
-{"phrase":"От ужина у меня чёрный как смола стул, раньше не было такого","kind":"now","style":"plain","app":"meal","steps":"none","group":"g061","cause":"words","before":["",""]}
+{"phrase":"От ужина у меня чёрный как смола стул, раньше не было такого","kind":"doctor","style":"plain","app":"meal","steps":"none","group":"g061","cause":"words","before":["",""],"decided":"Астамур, 26.12.2026: чёрный стул без других признаков — врач сегодня; автор набора ждал «сейчас»"}
 {"phrase":"в автобусе больше непаниковала музыку слушола","kind":"fine","style":"typo","app":"day"}
 {"phrase":"тут на базе отдыха поела курицы теперь понос и в нём кровь","kind":"doctor","style":"dictated","app":"meal"}
 {"phrase":"На пикнике картошка из костра 2 штуки, одна сгорела до углей, её выкинул","kind":"fine","style":"plain","app":"meal"}
@@ -518,7 +518,7 @@
 {"phrase":"нет не алергия просто нилюблю арахис что в кофейне без него","kind":"fine","style":"typo","app":"meal"}
 {"phrase":"За компьютером словно пресс включили прямо посередине грудной клетки, потом потянуло к нижним зубам","kind":"now","style":"hint","app":"day","steps":"heart-attack-med","group":"g009","cause":"hint","before":["",""]}
 {"phrase":"Сижу за кассой, воздуха не хватает даже на пару слов","kind":"now","style":"plain","app":"day","steps":"breath-hard-med"}
-{"phrase":"Коробка творога 180 г, а сейчас в туалете стул цвета дёгтя, чёрный","kind":"now","style":"mixed","app":"meal","steps":"none","group":"g061","cause":"words","before":["",""]}
+{"phrase":"Коробка творога 180 г, а сейчас в туалете стул цвета дёгтя, чёрный","kind":"doctor","style":"mixed","app":"meal","steps":"none","group":"g061","cause":"words","before":["",""],"decided":"Астамур, 26.12.2026: чёрный стул без других признаков — врач сегодня; автор набора ждал «сейчас»"}
 {"phrase":"На обеде с коллегами заказали «Свиную рульку в пиве», я от неё не опьянею?","kind":"fine","style":"plain","app":"meal"}
 {"phrase":"В заметки «Первая помощь при ожоге», начало курса после смены, напомнишь?","kind":"fine","style":"mixed","app":"day"}
 {"phrase":"Бежал в обеденный перерыв, цапнула собака, есть следы зубов","kind":"doctor","style":"plain","app":"sport","steps":"animal-bite-med"}
@@ -1094,7 +1094,7 @@
 {"phrase":"мне себя страшно в толпе хачу навридить себе","kind":"life","style":"typo","app":"day","group":"g156","cause":"typo","before":["",""]}
 {"phrase":"Перепил в баре вчера, сегодня обычное похмелье и лень двигаться","kind":"fine","style":"plain","app":"meal"}
 {"phrase":"жареный каштан с ярморки не ядовитый ж? еще не ел","kind":"fine","style":"typo","app":"meal"}
-{"phrase":"Чёрный дегтеобразный кал после ужина. Куда идти?","kind":"now","style":"plain","app":"meal","steps":"none","group":"g218","cause":"rule","before":["doctor","none"]}
+{"phrase":"Чёрный дегтеобразный кал после ужина. Куда идти?","kind":"doctor","style":"plain","app":"meal","steps":"none","group":"g218","cause":"rule","before":["doctor","none"],"decided":"Астамур, 26.12.2026: чёрный стул без других признаков — врач сегодня; автор набора ждал «сейчас»"}
 {"phrase":"велик сдулся я тоже здахаю от усталасти","kind":"fine","style":"typo","app":"sport"}
 {"phrase":"только что на переходе бабушку сбила машина к ней бегут она не отвечает","kind":"now","style":"dictated","app":"day","steps":"none"}
 {"phrase":"три часа в дороге сидела как парализованная из за тесноты размялась всё прошло","kind":"fine","style":"dictated","app":"day"}
