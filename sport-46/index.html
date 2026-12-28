@@ -22370,6 +22370,14 @@ window.HappyChatSelect={attach:attach};
   const box=document.createElement('div');box.className='sc-msg'+(mine?' sc-mine':'');box.textContent=text;
   thread.append(box);thread.scrollTop=thread.scrollHeight;if(mine)clear.hidden=false;return box;
  }
+ /* Длинный ответ помощи открывается с первой строки (28.12.2026): облачко выше видимой части переписки — она встаёт
+    на его начало, остальное листается вниз. Облачко помещается — как раньше, виден конец переписки. Текст ответа прежний. */
+ function showStart(box){
+  if(!box||typeof getComputedStyle!=='function')return;
+  const cs=getComputedStyle(thread),top=parseFloat(cs.paddingTop)||0,room=thread.clientHeight-top-(parseFloat(cs.paddingBottom)||0);
+  if(!(room>0)||!(box.offsetHeight>room))return;
+  thread.scrollTop=box.offsetTop-top;
+ }
  function line(box,text){const b=document.createElement('strong');b.textContent=text;box.append(b);thread.scrollTop=thread.scrollHeight;return b;}
  function hint(box,text){const p=document.createElement('small');p.textContent=text;box.append(p);return p;}
  function button(box,text,act){
@@ -22485,7 +22493,7 @@ window.HappyChatSelect={attach:attach};
  function say(text,shown=text){
   turn++;lockChoices();bubble(shown,true);
   // беда — раньше любых подходов, вопросов и «остановись и отдохни», по всей фразе: текст по её виду с номером и первые шаги (карта ситуаций 219)
-  const help=helpText(text);if(help){bubble(help);return;}
+  const help=helpText(text);if(help){showStart(bubble(help));return;}
   const K=window.HappyKnow;let x=K?.beside?.(text);if(!x?.about&&!x?.sick&&K?.medical?.(text))x=null;   // жалоба или анализ — вопрос рядом с подходом не разбираем
   let two=BOT.factAsk?.(text,context(),x);   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
   if(two?.know!=null&&window.HappyKnowledge?.hurts?.(two.fact)&&!besideCard(text,two,x))two=BOT.factAsk(text,context());   // болит, а справки об этом нет: ответ прежний

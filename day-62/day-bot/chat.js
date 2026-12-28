@@ -19,10 +19,18 @@
   let ownRu=false;
   // Ответ на сообщение (Астамур 24.12.2026): quoted — цитата над полем, said — последняя фраза человека, noted — запись, у которой уже есть облачко.
   let quoted=null, said=null, noted=null;
-  function bubble(content,mine=false){
+  function bubble(content,mine=false,fromStart=false){
     const box=document.createElement('div');box.className=mine?'dc-msg dc-mine':'dc-msg';box.textContent=content;
     if(mine||ownRu)box.setAttribute('translate','no');
-    thread.append(box);thread.scrollTop=thread.scrollHeight;return box;
+    thread.append(box);thread.scrollTop=thread.scrollHeight;if(fromStart)showStart(box);return box;
+  }
+  /* Длинный ответ помощи открывается с первой строки (28.12.2026): облачко выше видимой части переписки — она встаёт
+     на его начало, остальное листается вниз. Облачко помещается — как раньше, виден конец переписки. Текст ответа прежний. */
+  function showStart(box){
+    if(!box||typeof getComputedStyle!=='function')return;
+    const cs=getComputedStyle(thread),top=parseFloat(cs.paddingTop)||0,room=thread.clientHeight-top-(parseFloat(cs.paddingBottom)||0);
+    if(!(room>0)||!(box.offsetHeight>room))return;
+    stickToEnd=false;thread.scrollTop=box.offsetTop-top;
   }
   /* Подсказки ответа (Астамур, 21.12.2026, макеты «Чат Day · подсказки и отмена»): кнопки — пилюли-стекло 36 под облачком,
      не внутри него, строкой во всю ширину переписки по ширине текста; что не влезло — на новую строку. Нажал ответ —
@@ -69,7 +77,7 @@
   }
 
   // Помощь при беде: текст по её виду, первые шаги, если о ней есть карточка, и где остались слова человека.
-  const sayHelp = said => ownLanguage(bubble(DayScaleWords.helpFor(said) + '\n\nТвои слова пока в чате.'), said);
+  const sayHelp = said => ownLanguage(bubble(DayScaleWords.helpFor(said) + '\n\nТвои слова пока в чате.', false, true), said);
   const inTrouble = said => DayScaleWords.inDistress(saidWhole || said);
   // Строка «Если кому-то плохо прямо сейчас…» под ответом, в котором бот фразу не понял. from — последний пузырь до неё.
   function painLine(said, from) {
