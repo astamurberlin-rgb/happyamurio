@@ -16,7 +16,7 @@ const families=JSON.parse(await read(new URL('assets/exercise-library/v2/familie
 for(const f of families.families)for(const v of f.variants)if(!library.some(e=>e.id===v.exerciseId)){const base=library.find(e=>e.id===f.baseExerciseId);library.push({...base,id:v.exerciseId,name:v.name||base.name,aliases:v.aliases||[]});}
 const data={cases:[]};for(const f of (await readdir(new URL('bot/',here))).filter(f=>/^phrases-commands-.+\.json$/.test(f)).sort())data.cases.push(...JSON.parse(await read(new URL('bot/'+f,here))).cases);
 const programs=[{id:'tpl-chest',title:'Грудь'},{id:'tpl-legs',title:'Ноги'},{id:'tpl-back',title:'Спина'},{id:'tpl-legs2',title:'Ноги и ягодицы'}];
-const base={library,own:[],history:{},recentIds:[],programs};
+const base={today:'2026-12-22',library,own:[],history:{},recentIds:[],programs};   // today — «20 декабря бег 5 км» пишется в прошлый день, «25 декабря» — план
 const ctxOf=(st,w=[])=>({...base,active:st==='none'?null:{exercises:[{id:'barbell-bench-press',sets:[{weight:60,reps:10,done:true}]},...w.map(id=>({id,sets:[{done:false}]}))]},lastExerciseIndex:st==='none'?null:0,pending:null});
 const idOf=(w,ctx)=>bot.parse(w+' 50 на 5',{...ctx,noCommands:true}).exerciseId||null;
 let ok=0,bad=0;const all=process.argv.includes('--all');

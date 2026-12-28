@@ -56,7 +56,7 @@ const DayChatText = (() => {
       let body = after;
       const za = body.match(/^\s*за\s+(?:\d{4}-\d{2}-\d{2}|сегодня|вчера|позавчера)(?![\p{L}\d])/iu);
       if (za) { dayText = za[0]; body = body.slice(za[0].length); }
-      text = body.replace(W().that,'').replace(/^[\s,—–-]+/u,'');
+      text = body.replace(W().that,'').replace(/^[\s,.…;!—–-]+/u,'');   // «Запиши в дневник. Был тяжёлый день.»: точка после просьбы — не текст записи
     }
     return {kind:dest.kind, name:dest.name, preDay, dayText, text};
   }
@@ -285,7 +285,7 @@ const DayChatText = (() => {
     });
     // Запись сохранена словами человека; если ему, по его словам, очень плохо — показать, куда обратиться.
     // Помощь — на языке фразы человека (16.12): русская фраза — пузырь не переводится.
-    if (DayScaleWords.inDistress(text)) { const help = bubble(DayScaleWords.help); if (help && /[А-Яа-яЁё]/u.test(text)) help.setAttribute('translate', 'no'); }
+    if (DayScaleWords.inDistress(text)) { const help = bubble(DayScaleWords.helpFor(text), false, true); if (help && /[А-Яа-яЁё]/u.test(text)) help.setAttribute('translate', 'no'); }
   }
 
   /* Свободный рассказ без зацепки: chat.js спрашивает «Записать это в дневник?» и зовёт сюда. */

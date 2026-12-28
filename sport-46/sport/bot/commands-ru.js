@@ -108,7 +108,12 @@ function rest(text,s,P,ctx,h,id){
  if(i<0)return null;
  const head=low.slice(0,i).replace(/[\s,;.:!—-]+$/,'').replace(/ (?:и|а|потом|затем)$/,''),hn=norm(head,h);
  // «…, отдых 2 минуты, присед 100 на 5» — после отдыха фраза идёт дальше (длинная диктовка, 22.12.2026)
- let cut=/[,;.!](?!\d)\s*|\s(?:потом|затем|дальше)\s|(?<=минут\S*|секунд\S*|\sмин|\sсек)\s+(?:и\s+)?(?=[а-я]|\d+(?:[.,]\d+)?\s*(?:кг|на|раз|[xх×])(?![а-я]))/.exec(low.slice(i));if(cut){const x=norm(low.slice(i,i+cut.index),h);if((dur(x)??bare(x))==null)cut=null;}                // «перерыв подольше, минуты три» — время ещё не названо
+ const CUT=/[,;.!](?!\d)\s*|\s(?:потом|затем|дальше)\s|(?<=минут\S*|секунд\S*|\sмин|\sсек)\s+(?:и\s+)?(?=[а-я]|\d+(?:[.,]\d+)?\s*(?:кг|на|раз|[xх×])(?![а-я]))/g;let cut=null;
+ for(let m,first=true;!cut&&(m=CUT.exec(low.slice(i)));first=false){
+  const x=norm(low.slice(i,i+m.index),h);
+  if(/(?:^|[^\d ] )(?:минуты|минут|минутки|секунды|секунд)$/.test(x))continue;      // «отдых минуты | три, присед…» — число ещё впереди
+  if((dur(x)??(first?bare(x):null))!=null)cut=m;                                    // «перерыв подольше, минуты три» — время ещё не названо
+ }
  const after=cut?low.slice(i+cut.index+cut[0].length).trim():'',tail=norm(after&&/\d|минут/.test(after)?low.slice(i,i+cut.index):low.slice(i),h);
  let sec=dur(tail)??bare(tail),alone=false;
  if(sec==null&&/^(?:\d+(?:\.\d+)? )?(?:мин\S*|сек\S*|час\S*|полминуты|полчаса)$|^\d+:\d\d$/.test(hn)){sec=dur(hn);alone=true;}   // «2 минуты отдыха»

@@ -171,7 +171,8 @@
     var r=null; try{ r=window.MealBot&&MealBot.foodOf?MealBot.foodOf(a.to):null }catch(e){}
     if(!r) return null;
     if(r.fid) return swap(S,api,x,r.fid,'Заменил');
-    return api.p('На что заменить «'+esc(nmOf(x))+'»?')+api.chips(r.alts.map(function(id){ return ['more:m1:rep:'+x.id+':'+id,FOODS[id].n] }));
+    var ids=r.alts.map(function(id){ return api.ready?api.ready(id):id }).filter(function(id,i,l){ return l.indexOf(id)===i });   // мясо и рыба в чате — готовые (Астамур, 23.12.2026)
+    return api.p('На что заменить «'+esc(nmOf(x))+'»?')+api.chips(ids.map(function(id){ return ['more:m1:rep:'+x.id+':'+id,FOODS[id].n] }));
   }
 
   /* 8 · время записи или всего приёма — mlStamp, с проверкой порядка приёмов */
