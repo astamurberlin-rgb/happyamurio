@@ -1694,6 +1694,8 @@
     const now = aid => ({kind: 'now', extra: true, aid});
     const GOING = / перестаю дышать /u, STOPS = W(r`(?:(?:${WHOM}|${KIDS}) (?:\S+ ){0,5}перестает дышать|перестает дышать (?:\S+ )?(?:${WHOM}|${KIDS}))`);
     const PLEAD = W(r`(?:помоги\S*|спасите|скорую|душ(?:ат|ит)|задыха\S*|горл\S*|опух\S*|отек\S*)`), DOZING = W(r`(?:храп\S*|во сне|ночью|ночами|по ночам|спит|когда спит|апноэ|иногда|бывает|периодически)`);
+    // «Проглотил таблетки, помогите»: крик о помощи стоит последним. «…, помогите составить меню» — просьба к приложению.
+    const CRY = new RegExp(r` ${TOOK} (?:\S+ ){0,2}${ALL_MEDS} (?:(?:люди|срочно|пожалуйста|и) ){0,2}(?:помоги|помогите|спасите)(?: (?:мне|срочно|пожалуйста|скорее|кто нибудь)){0,2} $`, 'u');
     const FELL = W(r`(?:упал\S*|рухнул\S*|без сознания|синеет|посинел\S*|не (?:просыпа|отвеча|реагиру|буди|добуди)\S*|помоги\S*|скорую)`);
     return raw => {
       const t = norm(raw);
@@ -1702,6 +1704,7 @@
       if (STOPS.test(t) && (FELL.test(t) || !DOZING.test(t)) && !TRAINING.test(t)) return now('cpr');
       if (BEFORE.test(t)) return null;
       if (HEAPED.test(t) && !HEAP_OK.test(t)) return now('poison');
+      if (CRY.test(t) || CRY.test(norm(raw.replace(/((?<![а-яё])(?:помоги|помогите|спасите)(?![а-яё]))\s*[,.!?;].*$/isu, '$1')))) return now('poison');   // «…, помогите, накормил ребёнка»
       const well = t.replace(HEALED, ' '), ails = AILS.test(well);
       if (MISSED.test(t) && SOUR.test(well)) return now('');
       if (!ABOUT_DRUG.test(t) || !TAKEN.test(t) || HARMLESS.test(t)) return null;
