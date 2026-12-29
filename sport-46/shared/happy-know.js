@@ -526,9 +526,12 @@ var TAKEN='(?:(?:вы)?пил|съел|принял|проглотил|вкол�
 /* Помощь о лишней дозе без жалоб молчит, и как бы ни стояли слова, отвечает справка: «дважды проглотил таблетки», «мама выпила капсулу два раза, забыла, что
    уже пила» оставались и без 112, и без неё (29.12.2026) */
 function dosed(raw){var B=root.HappyKnowledge;return !!(B&&B.extraDose&&B.extraDose(raw))}
+/* «выпил таблетку, дважды проснулся ночью», «два раза, утром и вечером»: «дважды» здесь не о лишней дозе */
+function elsewhere(raw,t){var B=root.HappyKnowledge,own=TWICE.test(t)&&B&&B.dosePart?B.dosePart(raw,ANY_DRUG_AT):'';return !!own&&!TWICE.test(own)&&!EXTRA.test(own)}
 function doseTwice(raw,t,miss){
  if(dosed(raw))return BIRTH_PILL.test(t)?'missed-birth-pill-med':'extra-dose-med';
  if(!ANY_DRUG_AT.test(t)&&!/ доз\S* /.test(t))return '';
+ if(!miss&&elsewhere(raw,t))return '';
  if(miss)return MISS_TWICE.test(t)?ownCard(raw)==='missed-birth-pill-med'?'missed-birth-pill-med':'extra-dose-med':'';
  function two(more){var e=foundPill(raw,more);return e&&(e.id==='extra-dose-med'||e.id==='missed-birth-pill-med'&&TWICE.test(t))?e.id:''}
  var id=two();
@@ -565,8 +568,9 @@ function medicinePick(text,told){
  if(!miss&&lowPill(t)&&!ACHING.test(t)&&leftAsk(raw,t,told))return {id:'med-ran-out-med',sure:true};
  e=MED_MORE.filter(function(x){return x[0].test(t)})[0];if(e&&!miss&&!besideIll(t))return {id:e[1],sure:true};
  e=(foundPill(raw)||{}).id||'';
+ if(e==='extra-dose-med'&&elsewhere(raw,t))return null;
  if(!e&&!miss&&(e=unasked(raw,t,told)))return {id:e,sure:true};
- if(!e&&!miss)return B.same(raw)&&!MED_CARDS.test(B.same(raw).id)?null:partCard(raw,told);   // о «выпил кофе, можно ли бросить таблетки» база отвечает карточкой о кофе
+ if(!e&&!miss)return B.same(raw)&&!MED_CARDS.test(B.same(raw).id)||(e=partCard(raw,told))&&e.id==='extra-dose-med'&&elsewhere(raw,t)?null:e||null;   // о «выпил кофе, можно ли бросить таблетки» база отвечает карточкой о кофе
  if(miss)return {id:e||'missed-pill-med',sure:true};   // «что будет, если пропустить» — какая справка ближе, знает база
  if(e==='missed-pill-med'&&(!B.same(raw)||B.same(raw).id!==e)&&!/ (?:пропуск\S*|с опозданием|позже обычного|вспомнил[аи]?) /.test(t))return null;
  return swallowed(raw)?null:{id:e,sure:!!(B.sure&&(B.sure(raw)||B.sure(besideDone(raw))))};
