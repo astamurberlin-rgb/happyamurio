@@ -387,8 +387,8 @@ test('удаление записи списка на одном устройс�
 
 test('отбой, названный вечером на телефоне, утром виден на компьютере, а записанная там ночь убирает его везде', async () => {
   const [phone, computer] = await pair();
-  phone.state.db.selfCare.bed = { date: '2026-10-21', t: '23:30', eve: '2026-10-20' }; phone.save(); phone.sync(); computer.sync();
+  phone.state.db.selfCare = { settings: { a: 1 } }; phone.state.db.selfCare.bed = { date: '2026-10-21', t: '23:30', eve: '2026-10-20' }; phone.save(); phone.sync(); computer.sync();
   assert.deepEqual(plain(computer.state.db.selfCare.bed), { date: '2026-10-21', t: '23:30', eve: '2026-10-20' });
   delete computer.state.db.selfCare.bed; computer.day('2026-10-21').sleep = { b: '23:30', w: '08:00', asl: 510 }; computer.save(); computer.sync(); phone.sync();
-  for (const device of [phone, computer]) { assert.ok(!('bed' in device.state.db.selfCare)); assert.equal(device.day('2026-10-21').sleep.w, '08:00'); }
+  for (const device of [phone, computer]) { assert.deepEqual(plain(device.state.db.selfCare.settings), { a: 1 }); assert.ok(!('bed' in device.state.db.selfCare)); assert.equal(device.day('2026-10-21').sleep.w, '08:00'); }
 });
