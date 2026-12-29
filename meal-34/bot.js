@@ -619,12 +619,22 @@ var MealBot=(function(){
   var DRYW=/(семен|сушен|молот|сублимир|порош|консерв|маринов|солен|копчен|вялен|заморож)/;
   /* «сухая колбаса», «сухие грибы» — сушёное названо словом «сухой» (диктовки шортката id 123, 23.11.2026) */
   var DRYS=/\sсух(ой|ая|ое|ие|ую|ого|их|им|ими)\s/;
+  var DRIEDW=/(семен|сушен|молот|сублимир|порош)/;
+  /* этот продукт человек уже записывал, не называя способа */
+  function saidPlain(fid){
+    var ds=Object.keys(DB.days||{}).sort();
+    for(var i=ds.length-1;i>=0;i--){ var it=(DB.days[ds[i]].items)||[]; for(var j=it.length-1;j>=0;j--){ if(it[j].fid===fid&&it[j].said) return !DRYW.test(norm(it[j].said)) } }
+    return false;
+  }
   function preferPlain(l){
     if(l.pin) return;
     var ids=(l.fid?[l.fid]:[]).concat(l.alts||[]).filter(function(x,i,a){ return x&&FOODS[x]&&a.indexOf(x)===i }); if(ids.length<2) return;
     var said=norm(String(l.spoken||l.name||'')), fw=said.split(' ').filter(Boolean);
     if(!DRYW.test(norm(FOODS[ids[0]].n))||DRYW.test(said)||DRYS.test(' '+said+' ')) return;
-    var ok=ids.filter(function(x){ return !DRYW.test(norm(FOODS[x].n))&&headOk(x,fw) })[0]; if(!ok) return;
+    /* записанное раньше справочник не вытесняет: «чернослив» остаётся черносливом, а не «Чернослив, обезвоженный…, свежий», «тунец» после консервированного — консервированным.
+       Сушёное, названное словом, — как раньше: были «сушёные грибы», сказано «грибы» — обычные (29.12.2026) */
+    var keep=!loose(ids[0],fw)&&(!DRIEDW.test(norm(FOODS[ids[0]].n))||saidPlain(ids[0]));
+    var ok=ids.filter(function(x){ return !DRYW.test(norm(FOODS[x].n))&&headOk(x,fw)&&!(keep&&loose(x,fw)) })[0]; if(!ok) return;
     l.fid=ok; l.alts=[ok].concat(ids.filter(function(x){ return x!==ok })); l.st='ok'; l.picked=true; l.g=gramsFor(ok,l.q,l.u);
   }
   /* обычная мера подставляется только в новой диктовке и после ответа на вопрос; в поправках и заменах («перепиши капучино на кефир») количество остаётся прежним */
@@ -991,6 +1001,7 @@ var MealBot=(function(){
       var minus=c.minus||0;
       if(c.dup) res.dupSeen=true;
       var missingKind=/⁇⁇/.test(c.text), unsure=/⁇/.test(c.text); if(unsure) c.text=c.text.replace(/⁇/g,' ').replace(/\s+/g,' ').trim();   // «того соуса, одного из двух» — какой, не сказано (Т7)
+      if(SP&&SP.partAs&&!c.memPart) c.text=SP.partAs(c.text,true);
       var r=parseText(c.text);
       c.unsure=unsure;
       if(c.wo&&!c.memPart){   // «борщ без сметаны»: сметана в блюде не ищется; блюда со сметаной не подходят
