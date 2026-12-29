@@ -2,7 +2,7 @@
 //   node scripts/check-day-bot.mjs                  — прогнать все наборы replay.mjs; хоть одна фраза не сошлась — ошибка.
 //   node scripts/check-day-bot.mjs --changed <ref>  — назвать фразы, у которых принятый ответ не такой, как в изменении <ref>.
 // Список наборов берётся из самого replay.mjs, папка выпуска — из shared/apps.json: новый набор и новая папка подхватываются сами.
-// Ответы набора лежат в expected.json, а у набора разговоров --reply — в своём файле reply.json.
+// Ответы набора лежат в expected.json, а у наборов разговоров --reply и --night — в своих файлах reply.json и night.json.
 // Второй режим не падает: принятый ответ меняется по слову Астамура (rules/bots.md), а было ли оно, знает только человек.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,7 +23,7 @@ const list = (ref, dir) => ref
   ? execFileSync('git', ['ls-tree', '--name-only', ref, dir + '/'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean).map(p => path.posix.basename(p))
   : fs.readdirSync(path.join(root, dir));
 const botDir = read => JSON.parse(read('shared/apps.json')).day.entry.split('/')[0] + '/tests/day-bot';
-const TALKS = 'reply';   // набор разговоров: имя → { talk: [шаги] }, у шага свои ожидания bot, saved, pills
+const TALKS = ['reply', 'night'];   // наборы разговоров, каждый в своём файле (у night — в поле talks): имя → { talk: [шаги] }, у шага свои ожидания bot, saved, pills
 const annotate = (kind, title, text) => {
   const esc = s => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
   if (onGitHub) console.log(`::${kind} title=${esc(title).replace(/:/g, '%3A').replace(/,/g, '%2C')}::${esc(text)}`);
@@ -35,7 +35,7 @@ async function runSets() {
   const flags = [...new Set([...read(dir + '/replay.mjs').matchAll(/process\.argv\.includes\('(--[a-z0-9]+)'\)/g)].map(m => m[1]))];
   // Набор без флага (или флаг без ответов) молча не проверялся бы: сверяем со списком наборов в expected.json.
   const known = Object.keys(JSON.parse(read(dir + '/expected.json'))).filter(k => k !== 'isolated').map(k => '--' + k);
-  if (read(`${dir}/${TALKS}.json`)) known.push('--' + TALKS);
+  for (const t of TALKS) if (read(`${dir}/${t}.json`)) known.push('--' + t);
   const lost = [...known.filter(k => !flags.includes(k)).map(k => `ответы набора ${k.slice(2)} есть, а флага ${k} в replay.mjs нет`),
     ...flags.filter(f => !known.includes(f)).map(f => `в replay.mjs есть флаг ${f}, а принятых ответов к нему нет`)];
   const queue = ['', ...flags], failed = [];
@@ -77,9 +77,11 @@ function accepted(ref) {
     if (rows.length !== Object.keys(answers).length) throw new Error(`Набор ${name}${ref ? ' в ' + ref : ''}: фраз ${rows.length}, ответов ${Object.keys(answers).length}`);
     sets[name] = rows;
   }
-  const talks = read(`${dir}/${TALKS}.json`);
-  if (talks) sets[TALKS] = Object.entries(JSON.parse(talks)).flatMap(([name, { who = '', talk }]) =>
-    talk.map(({ say, press, to = '', ...answer }) => ({ context: [name, who, to].join('\n'), phrase: say ?? press, answer })));
+  for (const t of TALKS) {
+    const talks = JSON.parse(read(`${dir}/${t}.json`) || 'null');
+    if (talks) sets[t] = Object.entries(talks.talks || talks).flatMap(([name, { who = '', talk }]) =>
+      talk.map(({ say, press, came, open, to = '', ...answer }) => ({ context: [name, who, to].join('\n'), phrase: say ?? press ?? (came ? 'пришла ночь' : open ? 'открыл чат' : ''), answer })));
+  }
   for (const file of list(ref, dir).filter(f => /^phrases-more-.+\.json$/.test(f)))
     sets[file.replace(/\.json$/, '')] = JSON.parse(read(`${dir}/${file}`)).cases.map(c => ({ context: '', phrase: c.phrase, answer: { expect: c.expect ?? null } }));
   return sets;
