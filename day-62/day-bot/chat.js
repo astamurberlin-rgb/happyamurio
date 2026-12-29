@@ -1845,10 +1845,10 @@
   }
   /* О лекарстве, которое человек пьёт, — справка базы, а не «Про лекарства не подскажу» (Астамур, «Показывать справку», 25.12.2026): «пропустил таблетку,
      это опасно?», «стоит ли мне бросить таблетки». Какие справки о лекарстве есть, знает shared/happy-know.js; нет такой — прежние ответы. */
-  function medicineRule(original) {
+  function medicineRule(original, twice = false) {
     if (!ownRu || DayChatText.isCommand(original) || DayScaleWords.inDistress(original)) return false;
     const k = window.HappyKnow?.medicine?.(original, 'day', 'ru');
-    if (!k) return false;
+    if (!k || twice && (k.missed || !/^kb:(?:extra-dose|missed-birth-pill)-med$/.test(k.topic))) return false;
     const read = k.topic === 'kb:med-stop-med' && linksRead(original);
     linksCtx = null;
     sayFact(k);
@@ -6216,6 +6216,8 @@
       try { if (globalThis.DayNight && !DayChatText.isCommand(answer) && !WRITES.test(answer) && DayNight.hears(answer, NIGHT_API)) return; } catch (e) { bubble(e.message); return; }
       if (!prior?.reply) baseStory(answer);
       try { if (!prior?.reply && (!medicalAsk(answer) && sickAsk(answer) || baseFirst(answer))) return; } catch (e) { bubble(e.message); return; }
+      // «Съел банан, выпил таблетку дважды», «встал в 7, случайно выпил две таблетки»: разбор по частям отвечал о еде и подъёме, а о лишней дозе предлагал тег. Сначала справка (29.12.2026)
+      try { if ((!prior?.reply || prior.idle) && medicineRule(answer, true)) return; } catch (e) { bubble(e.message); return; }
       try { if (neighbourAsk(answer, true) || liveSay(DayLive.first(answer), answer, prior) || neighbourAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && medicalRule(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if ((!prior?.reply || prior.idle) && (medicineRule(answer) || didAsk(answer))) return; } catch (e) { bubble(e.message); return; }
