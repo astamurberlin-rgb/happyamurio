@@ -108,8 +108,10 @@ def check_buttons(spec):
     kind, chips = p["chart"]["kind"], p["chart"]["chips"]
     check(kind + " — «В общем», подпись графика", summary(p) and
           page.get_attribute("#lkChart svg", "aria-label") == p["title"] + " " + p["when"])
-    check(kind + " — количество, порядок и полные слова кнопок",
-          page.locator("#lkFreq button").evaluate_all("bs=>bs.map(b=>b.ariaLabel)") == chips)
+    # Кнопка отметки показывает дни в неделю («1–2»), полная подпись — в aria-label; слово частоты остаётся ключом (Астамур, 17.12.2026).
+    check(kind + " — количество, порядок и подписи кнопок",
+          page.locator("#lkFreq button").evaluate_all("bs=>bs.map(b=>[b.dataset.freq,b.textContent,b.ariaLabel])") ==
+          page.evaluate("""([kind,chips])=>chips.map(w=>[w,DayLinksCore.rateLabel(w),kind==='tag'?DayLinksCore.rateLong(w):w])""", [kind, chips]))
     out["buttons"][kind] = {"chips": chips}
     for width in (390, 360, 320):
         page.set_viewport_size({"width": width, "height": 844})
@@ -176,12 +178,13 @@ with sync_playwright() as pw:
     p = check_buttons(choices["tag"])
     check_stats("Пара")
     page.click("#lkHist summary")
-    check("История — даты, слова и текст из слоя", page.locator("#lkHist .lkItem").evaluate_all(
+    # Подпись периода — та же частота, что в тексте, и текст под ней её не повторяет (Астамур, 22.12.2026).
+    check("История — даты, частота и текст из слоя", page.locator("#lkHist .lkItem").evaluate_all(
         """items=>items.map(e=>['i','b','p:nth-child(2)'].map(s=>e.querySelector(s).textContent))"""
-    ) == [[h["dates"], h["word"], h["text"]] for h in p["history"]])
+    ) == [[h["dates"], h["rate"], h["short"]] for h in p["history"]])
     page.locator("#lkHist .lkShow").first.click()
     check("Приближение в истории и выбор частоты", page.is_visible("#lkReset") and
-          page.get_attribute("#lkFreq .on", "aria-label") == p["history"][0]["word"])
+          page.get_attribute("#lkFreq .on", "data-freq") == p["history"][0]["word"])
     inspect("Приближение")
     page.click("#lkReset")
     page.select_option("#lkView", "line")

@@ -9,9 +9,11 @@ import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=process.env.DAY_QA_ROOT || path.resolve(here,'../..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const advising=process.argv.includes('--advice'), wishing=process.argv.includes('--wish'), newc=process.argv.includes('--newcomer'), editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), tagSet=process.argv.includes('--tags'), timed=process.argv.includes('--time'), notes=process.argv.includes('--notes'), deleting=process.argv.includes('--delete'), helping=process.argv.includes('--help'), homing=process.argv.includes('--home'), listing=process.argv.includes('--taglist'), scaling=process.argv.includes('--scales'), setting=process.argv.includes('--settings'), summary=process.argv.includes('--summary'), counting=process.argv.includes('--counters'), apps=process.argv.includes('--apps'), intro=process.argv.includes('--intro'), clock=process.argv.includes('--clock'), offt=process.argv.includes('--offtopic'), wipe=process.argv.includes('--wipe'), books=process.argv.includes('--books'), gone=process.argv.includes('--gone'), greet=process.argv.includes('--greet'), dayask=process.argv.includes('--dayask'), asking=process.argv.includes('--asks'), forms=process.argv.includes('--forms'), fixing=process.argv.includes('--fix'), appinfo=process.argv.includes('--appinfo'), small=process.argv.includes('--small'), own=process.argv.includes('--own'), linking=process.argv.includes('--links'), pilot=process.argv.includes('--pilot'), mywords=process.argv.includes('--mywords');
-const sequential=advising||mywords||pilot||linking||wishing||newc||own||small||appinfo||fixing||forms||dayask||asking||greet||gone||books||wipe||offt||clock||intro||apps||counting||summary||setting||scaling||listing||homing||helping||deleting||editing||otherDays||tagSet||timed||notes||process.argv.includes('--user50');
-const setName=advising?'advice':mywords?'mywords':pilot?'pilot':linking?'links':wishing?'wish':newc?'newcomer':own?'own':small?'small':appinfo?'appinfo':fixing?'fix':forms?'forms':dayask?'dayask':asking?'asks':greet?'greet':gone?'gone':books?'books':wipe?'wipe':offt?'offtopic':clock?'clock':intro?'intro':apps?'apps':counting?'counters':summary?'summary':setting?'settings':scaling?'scales':listing?'taglist':homing?'home':helping?'help':deleting?'delete':editing?'edit':otherDays?'days':tagSet?'tags':timed?'time':notes?'notes':'user50';
+const advising=process.argv.includes('--advice'), wishing=process.argv.includes('--wish'), newc=process.argv.includes('--newcomer'), editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), tagSet=process.argv.includes('--tags'), timed=process.argv.includes('--time'), notes=process.argv.includes('--notes'), deleting=process.argv.includes('--delete'), helping=process.argv.includes('--help'), homing=process.argv.includes('--home'), listing=process.argv.includes('--taglist'), scaling=process.argv.includes('--scales'), setting=process.argv.includes('--settings'), summary=process.argv.includes('--summary'), counting=process.argv.includes('--counters'), apps=process.argv.includes('--apps'), intro=process.argv.includes('--intro'), clock=process.argv.includes('--clock'), offt=process.argv.includes('--offtopic'), wipe=process.argv.includes('--wipe'), books=process.argv.includes('--books'), gone=process.argv.includes('--gone'), greet=process.argv.includes('--greet'), dayask=process.argv.includes('--dayask'), asking=process.argv.includes('--asks'), forms=process.argv.includes('--forms'), fixing=process.argv.includes('--fix'), appinfo=process.argv.includes('--appinfo'), small=process.argv.includes('--small'), own=process.argv.includes('--own'), linking=process.argv.includes('--links'), pilot=process.argv.includes('--pilot'), mywords=process.argv.includes('--mywords'), living=process.argv.includes('--live');
+const sequential=living||advising||mywords||pilot||linking||wishing||newc||own||small||appinfo||fixing||forms||dayask||asking||greet||gone||books||wipe||offt||clock||intro||apps||counting||summary||setting||scaling||listing||homing||helping||deleting||editing||otherDays||tagSet||timed||notes||process.argv.includes('--user50');
+const setName=living?'live':advising?'advice':mywords?'mywords':pilot?'pilot':linking?'links':wishing?'wish':newc?'newcomer':own?'own':small?'small':appinfo?'appinfo':fixing?'fix':forms?'forms':dayask?'dayask':asking?'asks':greet?'greet':gone?'gone':books?'books':wipe?'wipe':offt?'offtopic':clock?'clock':intro?'intro':apps?'apps':counting?'counters':summary?'summary':setting?'settings':scaling?'scales':listing?'taglist':homing?'home':helping?'help':deleting?'delete':editing?'edit':otherDays?'days':tagSet?'tags':timed?'time':notes?'notes':'user50';
+// Набор --live (23.12.2026): живая речь, day-bot/live.js. Номера фраз, после которых проверяется «Отменить».
+const LIVE_UNDONE=[];
 // Набор --pilot: нажатия по номерам фраз и фразы, после которых проверяется «Отменить».
 // «Выпил таблетку» без названия (Астамур, 18.12.2026): «Не понятно, какое именно лекарство» — кнопка тега; 38–41 — выбор запомнен.
 const PILOT_STEPS={4:'Отметить',8:'Сейчас · вяло',31:'Посмотреть',37:'Отметить',38:'Препарат'}, PILOT_UNDONE=[4,7,8,9,12,13,16,37,38,44,45,48,49];
@@ -64,9 +66,12 @@ class Element {
   setAttribute(k,v){(this.attrs||={})[k]=String(v)}
   getAttribute(k){return this.attrs?.[k]??null}
   get childElementCount(){return this.nodes.length}
-  append(...nodes){for(const n of nodes)if(n&&typeof n==='object')n.parent=this;this.nodes.push(...nodes)}
-  after(n){const p=this.parent;n.parent=p;p.nodes.splice(p.nodes.indexOf(this)+1,0,n)}
+  // Узел переходит на новое место, как на странице, а не раздваивается.
+  remove(){const at=this.parent?.nodes.indexOf(this)??-1;if(at>=0)this.parent.nodes.splice(at,1);this.parent=null}
+  append(...nodes){for(const n of nodes)if(n&&typeof n==='object'){n.remove();n.parent=this;}this.nodes.push(...nodes)}
+  after(n){n.remove();const p=this.parent;n.parent=p;p.nodes.splice(p.nodes.indexOf(this)+1,0,n)}
   replaceChildren(...nodes){this.nodes=nodes;this.own=''}
+  click(){return this.onclick?.()}
   descendants(){return this.nodes.flatMap(n=>[n,...n.descendants()]);}
   querySelectorAll(s){
     return this.descendants().filter(n=>s==='[data-choice]' ? 'choice' in n.dataset
@@ -106,11 +111,11 @@ function linksDiary(isoOf){
   }
   return days;
 }
-async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
+async function trial([id,phrase,profile='base',choice], sequence=null, base=0, talk=null, nightly=null){
   const dom=new Element('section','dc-screen'), thread=new Element('div','dc-thread'),form=new Element('form'),field=new Element('textarea'),send=new Element('button');
   send.type='submit';form.append(field,send);
   dom.append(thread,form,new Element('button','dc-clear'),new Element('button','dc-rules'));
-  const fakeDocument={querySelector:s=>s==='#day-chat'?dom:null,getElementById:()=>null,createElement:t=>new Element(t),addEventListener(){}};   // строка «Правила бота» в настройках (chat.js, 21.12.2026) — в прогоне её нет
+  const fakeDocument={querySelector:s=>s==='#day-chat'?dom:null,getElementById:()=>null,createElement:t=>new Element(t),addEventListener(){},body:{scrollTo(){}}};   // строка «Правила бота» в настройках (chat.js, 21.12.2026) — в прогоне её нет
   const statePath=path.join(dir,id+'.records.json');
   const docs={};
   fs.writeFileSync(statePath,'{}');
@@ -124,8 +129,8 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   for(const script of ['shared/happy-store.js','selfcare-core.js','day-docs.js'])js(read(script));
   const data=read('day-data.js');js(data.slice(data.indexOf('var DayData=(()=>{')));
   js(html.slice(html.indexOf('var MIN_OBS='),html.indexOf('var PALETTE=')));
-  for(const name of ['isoOf','todayISO','sec','scalesOf','day','nowHM','ruDate','jCap','jWord','tapTotal','pctOf','cntVal','screenTotal','durRu','cntSet','cntLogOf','cntPut'])js(fromHtml(name));
-  js("var CFG={weight:null,kcal:null,prot:null},DB_DEFAULTS=JSON.stringify(DB),curDate=todayISO(),MEAL_SECS=['am','pm','dn']; const defaults=JSON.parse(JSON.stringify(DB)); DayData.load(defaults); HappyCare.init(DB,todayISO()); function saveNow(){return DayData.save(DB,CFG)};");
+  for(const name of ['isoOf','todayISO','sec','scalesOf','day','nowHM','ruDate','jCap','jWord','tapTotal','pctOf','cntVal','screenTotal','durRu','cntSet','cntLogOf','cntPut','isoAdd','slSeg','slCalc','slOf'])js(fromHtml(name));
+  js("var CFG={weight:null,kcal:null,prot:null},DB_DEFAULTS=JSON.stringify(DB),curDate=todayISO(),MEAL_SECS=['am','pm','dn']; const defaults=JSON.parse(JSON.stringify(DB)); DayData.load(defaults); HappyCare.init(DB,todayISO()); function saveNow(){return DayData.save(DB,CFG)}; function save(){saveNow()};");
   const wake=c.DB.sections.find(s=>s.k==='wake'),now=c.DB.selfCare.checkinSection;
   // Copy the public beta's mood scale into the synthetic profile only.
   const mood={k:'mood',t:'Настроение',c:'#FF9ECB',w:['плохо','скорее плохо','нейтрально','хорошо','отлично']};
@@ -161,6 +166,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
     // Список с незнакомой частью (Астамур «Да» 19.12.2026): придуманные теги в двух разделах.
     lena:{tags:{wake:['Умывание','Витамин D','Зарядка'],eve:['Магний','Чтение перед сном']}},
     nina:{tags:{wake:['Вода','Стакан воды','Медитация','Витамин D']},taps:[{k:'water',t:'Вода',step:1}]},
+    gleb:{tags:{wake:['Лекарство','Умывание']}},   // набор --night
     // Личные слова (21.12.2026), набор --mywords: лекарства утром и вечером, сейчас вечер.
     meds:{tags:{wake:['Ламотриджин','Витамин D','Зарядка'],eve:['Кветиапин','Магний']},times:{wake:[0,600],am:[600,720],pm:[720,780],dn:[780,800],eve:[800,1440]}}
   }[profile];
@@ -207,18 +213,33 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   if(profile==='links')c.DB.days=linksDiary(js('isoOf'));
   js('saveNow()');
   for(const script of ['shared/happy-knowledge-ru.js','shared/happy-knowledge.js','shared/happy-know.js'])if(fs.existsSync(path.join(root,script)))js(read(script));   // общая база знаний (21.12.2026)
-  for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
-  // Запись за прошлый день сначала показывает «Понял так: запись за …» (Астамур, 21.12.2026). Наборы проверяют саму запись,
-  // поэтому карточка подтверждается здесь же, а её текст остаётся в ответе.
-  const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));
-    const last=thread.children.filter(n=>!n.className.includes('dc-options')).at(-1),yes=last&&last.own.startsWith('Понял так: запись за')&&(last.dcOptions?.querySelectorAll('button')||[]).find(b=>b.textContent==='Записать'&&!b.disabled);
-    if(yes){await yes.onclick();await new Promise(resolve=>setImmediate(resolve));}};
+  // Набор --live: рядом Meal и Sport с придуманными записями — вопросы о них идут в общий журнал (shared/happy-journal.js, 23.12.2026).
+  if(living){
+    js(read('shared/happy-journal.js'));
+    disk.neighbor=()=>({all:()=>[{id:'w1',value:{start:'2026-11-27T18:40:00+03:00',end:'2026-11-27T19:30:00+03:00',duration:3000,title:'Спина'}}]});
+    const eaten=(k,am,pm)=>({k,p:90,f:50,c:150,food:true,sec:{am:{food:true,t0:'08:20',k:am},pm:{food:true,t0:'13:30',k:pm}}});
+    c.DB.mealLink={days:{'2026-11-29':eaten(1100,450,650),'2026-11-27':eaten(1300,500,800)},secs:[{k:'am',t:'Завтрак'},{k:'pm',t:'Обед'}]};
+    js('var DayFeed={own:()=>true};function jEvents(){return []}');
+  }
+  /* Набор --night (28.12.2026): лента дня — настоящая, бот берёт дела из неё. Ночи придуманные, лежат в night.json. */
+  if(nightly){
+    const ui=read('selfcare-ui.js'),part=name=>{const at=ui.indexOf('function '+name+'(');assert(at>=0,name);const line=ui.slice(at,ui.indexOf('\n',at));return line.trimEnd().endsWith('}')?line:ui.slice(at,ui.indexOf('\n}',at)+2);};
+    js(html.slice(html.indexOf("var ST={A:{t:'Бодрствование'"),html.indexOf('var ST_ORD=')));
+    for(const name of ['ruPlural','durTxt','hmMin','firstSec','secStartOf','secTime','dayScales','pastOf','markM','valTxt','jCnt','mealOf','mealRecordTime','mealJournalEntries','mealExtras','woName','woSrcTxt','secTxt','slWords','jEvents'])js(fromHtml(name));
+    js('var SelfCare=(()=>{const C=HappyCare,data=()=>C.init(DB,todayISO()),num=v=>String(v),activityPageEnabled=()=>false;'+['checkinDetails','checkinText','journalEvents'].map(part).join('\n')+'\nreturn {data,journalEvents,checkinTime:()=>null,checkinSection:()=>data().checkinSection}})()');
+    for(const [when,name] of Object.entries(nightly.days||{}))js('day')(isoDay(when)).sleep=structuredClone(nightly.nights[name]||name);
+    js('saveNow()');
+  }
+  for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'live','chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
+  // Часть ответов бот показывает через setTimeout(…, 0) («Ложусь спать, выпил кофе», вопрос о подъёме): один setImmediate мог сработать раньше, и ответ выходил пустым (29.12.2026).
+  const settled=async()=>{await new Promise(r=>setImmediate(r));await new Promise(r=>setTimeout(r,0));await new Promise(r=>setImmediate(r));};
+  const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await settled();};
   // Подсказки ответа — строка после облачка (21.12.2026): её кнопки — кнопки этого облачка; ушедшая строка (hidden) не считается.
   const live=b=>!b.disabled&&!b.parent?.hidden;
   const grab=()=>thread.children.filter(n=>!n.className.includes('dc-mine')&&!n.className.includes('dc-options')).map(n=>({
     text:[n.own,...n.nodes.filter(x=>x.tag==='strong').map(x=>x.textContent)].join(' / '),
     buttons:[...n.querySelectorAll('button'),...(n.dcOptions?n.dcOptions.querySelectorAll('button'):[])].filter(live).map(b=>b.textContent)}));
-  const press=async(label)=>{let b=thread.querySelectorAll('button').filter(b=>b.textContent===label&&live(b)).at(-1);assert(b,label+' '+id);await b.onclick();await new Promise(r=>setImmediate(r));};
+  const press=async(label)=>{let b=thread.querySelectorAll('button').filter(b=>b.textContent===label&&live(b)).at(-1);assert(b,label+' '+id);await b.onclick();await settled();};
   function persisted(){
     const deep=JSON.parse(fs.readFileSync(statePath,'utf8'));
     const rows=Object.fromEntries(Object.entries(deep).map(([name,box])=>[name,Object.entries(box).map(([id,value])=>({id,value}))]));
@@ -242,14 +263,76 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
     for(const e of result.selfCare?.entries||[]){events.push([e.date||e.d,'Дневник',e.text]);for(const a of e.additions||[])events.push([a.date,'Дневник · дописано',a.text]);}
     return events;
   }
+  // Дни разговоров о ночи: «сегодня», «вчера», «3 дня назад».
+  function isoDay(when){return js('isoOf')(new DemoDate(DemoDate.now()-(when==='сегодня'?0:when==='вчера'?1:parseInt(when))*864e5));}
+  /* Набор --night (night.json): {at} — который час, {came} — ночь пришла из трекера, {open} — открыл чат, {say}, {to} и {press} — как в --reply.
+     bot — что есть в ответе, not — чего в нём нет, night — подъём и пометка о вопросе в сохранённых данных. */
+  if(nightly){
+    const said=()=>thread.children.filter(n=>n.className.includes('dc-msg')&&!n.className.includes('dc-mine'));
+    for(const [i,step] of talk.entries()){
+      if(step.at){const [h,m]=step.at.split(':').map(Number);offset=((h-14)*60+m)*60000;}
+      const where=id+' · шаг '+(i+1)+' · '+(step.say||step.press||(step.came?'пришла ночь':step.open?'открыл чат':'')),shown=new Set(step.press==='Отменить'?[]:said());
+      if(step.came){for(const [when,name] of Object.entries(step.came)){const e=js('day')(isoDay(when)),was=e.sleep;e.sleep=structuredClone(nightly.nights[name]||name);js('slWords')(e,was);}js('saveNow()');continue;}
+      // Дела мимо чата: чашка на главном экране, завтрак из Meal, тренировка из Sport.
+      if(step.shot||step.meal||step.sport){
+        for(const [when,t] of Object.entries(step.shot||{})){const e=js('day')(isoDay(when));((e.taps||={}).coffee||=[]).push({t,n:1,id:'s'+t});}
+        for(const [when,t] of Object.entries(step.meal||{}))c.DB.mealLink={days:{[isoDay(when)]:{k:300,p:10,f:10,c:40,food:true,sec:{am:{food:true,t0:t,k:300}}}},secs:[{k:'am',t:'Завтрак'}]};
+        for(const [when,t] of Object.entries(step.sport||{}))js('day')(isoDay(when)).wo=[{s:t,t:'Бег',min:30}];
+        js('saveNow()');continue;
+      }
+      if(!step.open&&!step.clear&&!step.press&&!step.say)continue;
+      if(step.to){const box=thread.children.filter(n=>n.className.includes('dc-msg')&&n.textContent.includes(step.to)).at(-1);assert(box,where+': нет сообщения «'+step.to+'»');c.DayScaleChat.quote(box);}
+      if(step.open){c.DayScaleChat.navigate('day-chat');await new Promise(r=>setImmediate(r));}
+      if(step.clear)c.DayScaleChat.clear();
+      if(step.press)await press(step.press);
+      if(step.say)await respond(step.say);
+      const rows=JSON.parse(fs.readFileSync(statePath,'utf8')),db=c.DayDocs.build(Object.fromEntries(Object.entries(rows).map(([name,box])=>[name,Object.entries(box).map(([id,value])=>({id,value}))])),{}).db;
+      const reply=said().filter(n=>!shown.has(n)).map(n=>n.textContent),sleep=db.days[isoDay(step.day||'сегодня')]?.sleep,n=c.HappyCare.night(sleep);
+      const night=(n?n.w:'нет')+(sleep?.up?' '+(sleep.up===n.w?'слова':'?'+sleep.up):'')+(sleep?.ask?' '+sleep.ask:''),pills=thread.querySelectorAll('[data-choice]').filter(live).map(b=>b.textContent);
+      const saved=persisted().filter(e=>e[0]===isoDay(step.day||'сегодня')).map(e=>e.slice(1).join(' · ')).sort();
+      if(process.env.DAY_BOT_DUMP){console.log(where+'\n   бот: '+JSON.stringify(reply)+'\n   ночь: '+night+'   кнопки: '+JSON.stringify(pills)+'\n   записи: '+JSON.stringify(saved));continue;}
+      const all=reply.join('\n');
+      for(const t of [].concat(step.bot||[]))assert(all.includes(t),where+': ждали «'+t+'», а бот: '+JSON.stringify(reply));
+      for(const t of [].concat(step.not||[]))assert(!all.includes(t),where+': лишнее «'+t+'», бот: '+JSON.stringify(reply));
+      if(step.night!==undefined)assert.equal(night,step.night,where+' · ночь; бот: '+JSON.stringify(reply));
+      if(step.pills)assert.deepEqual(pills,step.pills,where);
+      if(step.saved)assert.deepEqual(saved,[...step.saved].sort(),where);
+      if(step.silent)assert.deepEqual(reply,[],where+': бот должен молчать');
+      if(step.count!==undefined)assert.equal(reply.length,step.count,where+': облачков '+JSON.stringify(reply));
+    }
+    return;
+  }
+  /* Ответ на сообщение (Астамур 24.12.2026), набор --reply (reply.json). Шаг: {say} — фраза, {to} — цитата: последнее сообщение
+     с этими словами, {press} — кнопка; bot — что должно быть в ответе бота (списком — по одному на облачко, все и по порядку), saved — записи после шага, pills — живые кнопки в переписке. */
+  if(talk){
+    for(const [i,step] of talk.entries()){
+      offset+=60000;
+      const where=id+' · шаг '+(i+1)+' · '+(step.say||step.press||'');
+      if(step.to){
+        const box=thread.children.filter(n=>n.className.includes('dc-msg')&&n.textContent.includes(step.to)).at(-1);assert(box,where+': нет сообщения «'+step.to+'»');
+        c.DayScaleChat.quote(box);
+      }
+      const shown=grab().length;
+      if(step.say)await respond(step.say);else await press(step.press);
+      const reply=grab().slice(shown).map(x=>x.text), saved=persisted().map(e=>e.map(x=>x==='2026-11-30'?'сегодня':x==='2026-11-29'?'вчера':x).join(' · ')).sort();
+      const pills=thread.querySelectorAll('[data-choice]').filter(live).map(b=>b.textContent);
+      if(process.env.DAY_BOT_DUMP){console.log(where+(step.to?'  ⟵ «'+step.to+'»':'')+'\n   бот: '+JSON.stringify(reply)+'\n   записи: '+JSON.stringify(saved)+'\n   кнопки: '+JSON.stringify(pills));continue;}
+      if(step.bot)assert(Array.isArray(step.bot)?reply.length===step.bot.length&&step.bot.every((t,n)=>reply[n].includes(t)):reply.join('\n').includes(step.bot),where+': ждали «'+step.bot+'», а бот: '+JSON.stringify(reply));
+      if(step.saved)assert.deepEqual(saved,[...step.saved].sort(),where);
+      if(step.pills)assert.deepEqual(pills,step.pills,where);
+    }
+    return;
+  }
   if(sequence){
     const results=[];
-    let id=base;
-    // Строка «= фраза» готовит записи и в счёт не входит. В наборах --delete и --pilot записи и чат общие внутри блока, «= ~» очищает чат.
+    let id=base,shift=0;
+    // Строка «= фраза» готовит записи и в счёт не входит. В наборах --delete, --pilot и --live записи и чат общие внутри блока, «= ~» очищает чат.
     for(const [index,line] of sequence.entries()){
-      offset=index*60000;
+      offset=index*60000+shift;
       const setup=line.startsWith('= '), input=setup?line.slice(2):line;
       if(input==='~'){c.DayScaleChat.clear();continue;}
+      // «= &00:30» — дальше на часах 00:30, уже следующее число (набор --live: ночь после полуночи).
+      if(setup&&input.startsWith('&')){const [h,m]=input.slice(1).split(':').map(Number);shift=((h-14)*60+m)*60000+(h<14?864e5:0);continue;}
       // «= !Кнопка» — нажать кнопку в подготовке (набор --scales: сначала создать шкалу).
       if(setup&&input.startsWith('!')){await press(input.slice(1));continue;}
       // «= +Утро: Пропустил лекарство» — добавить тег в раздел (набор --pilot: свой тег пропуска, Астамур 19.12.2026).
@@ -262,7 +345,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
         c.DayScaleChat.from(key==='-'?null:{date:iso,key:key==='сейчас'?null:key});
         continue;
       }
-      if(!deleting&&!listing&&!pilot&&!fixing)c.DayScaleChat.clear();
+      if(!deleting&&!listing&&!pilot&&!fixing&&!living)c.DayScaleChat.clear();
       const before=persisted(), snapshot=JSON.stringify(docs);
       const shown=grab().length;
       await respond(input);
@@ -273,8 +356,8 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       // Шкала, которой нет в разделе (Астамур, 03.12.2026): «Добавить в раздел».
       const create=name=>['Да, шкалу с делениями','Оставить «'+name+'»','0–5','Оставить цифры','Только в «Утро»'];
       // Поменять настройки, шаг 1 (Астамур, 04.12.2026).
-      const options=advising?ADVICE_STEPS:mywords?MYWORDS_STEPS:pilot?PILOT_STEPS:linking?LINKS_STEPS:wishing?{1:'Шкала',4:'Создать «Стаканы воды»',6:'Создать «Массаж лица»',7:'Создать «Витамины»',11:'Нажать'}:newc?{}:own?{5:'Рассвет',8:'Да',11:'Рассвет',12:'Рассвет'}:small?{1:'В дневник',2:'Не надо'}:appinfo?{}:fixing?{9:'собран',10:'рассеян',17:'Исправить',18:'Отметить'}:forms?{}:asking?{}:dayask?{13:'Подъём',14:'Подъём'}:greet?{1:'бодро',5:'нет сил'}:gone?{1:'Убрать с экрана',3:'Убрать с экрана',7:'Удалить с историей',8:'Не надо',10:'Утро',13:'Удалить с историей',14:['Сонливость','Убрать с экрана'],15:['Сонливость','Утро'],20:'Сонливость'}:books?{9:'Завести «Путешествия»'}:wipe?{1:'Удалить всё',2:'Удалить всё',3:'Удалить всё',4:'Удалить всё',5:'Удалить всё',6:'Удалить',7:'Удалить',8:'Удалить',10:'Не надо'}:offt?{}:clock?{10:'Работа 09:00–17:00'}:intro?{1:'хорошо',2:'плохо',3:'бодро',4:'нейтрально',5:'Умывание',6:['Другой раздел','Вечер','Тренировка'],7:'Энергия',8:'Теги',9:'В дневник',10:'Энергия',15:'средне',16:'отлично',18:['бодро','Хватит'],19:['>ну такое']}:apps?{8:'В заметку дня'}:counting?{1:'Создать «Медитация»',2:'Создать «Чтение»',3:'Создать «Чтение»',5:'Создать «Чтение»',8:'>перерывы',9:'Создать «Сигареты»',14:'>до 13',15:'>с 9',17:'>с 9',19:'Создать «Чай»'}:summary?{12:'Сонливость'}:setting?{4:['>бодрость'],5:'Не надо',7:'Убрать из «Утро»',8:'Удалить отметку',18:'Энергия',19:['бодро','>норм'],20:'Вернуть'}:scaling?{1:'Добавить в «Утро»',3:'Добавить в «Утро»',11:'Добавить в «Утро»',13:create('Головная боль'),14:create('Тошнота'),15:['Да, шкалу с делениями','>мигрень','>от середины','>оставь цифры','Только в «Утро»'],16:['Да, шкалу с делениями','Оставить «Слабость»','1–5','>не чувствую, немного, средне, сильно, очень сильно','Только в «Обед»'],17:'В заметку дня',18:'Не надо',20:['Да, просто отметку','Оставить «Медитация»'],26:['>ну не знаю','>шкалой','Оставить «Тяжесть»','>с единицы до десяти','>цифры','>везде'],37:['0–5','Оставить цифры'],38:['Оставить цифры'],40:['0–10','>нет, пять'],41:['0–10','Назад'],42:['0–10','>добавь шкалу сон'],43:['0–10','Оставить цифры','>назад']}:listing?{44:'Полить цветы',45:'Другой раздел'}:homing?{}:helping?{10:'В дневник'}:deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'Создать «Медитация»',12:'Создать «Чтение»'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',22:'Записать',25:'отлично',35:'Да'};
-      const undone=advising?[]:mywords?MYWORDS_UNDONE:pilot?PILOT_UNDONE:linking?[]:wishing?[]:newc?[]:own?[1,2,3,4,5,6,7,8,9,11,12,13,15,18,19]:small?[1,9,10,11,12]:appinfo?[12]:fixing?[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,24,25,27,30,31,32,33,34,35,36]:forms?[2,3,4,5,6,7,8,9,10,11,12,13]:dayask?[]:asking?[]:greet?[1]:gone?[1,3,5,7,10,13,14,15,20,24]:books?[1,9,10,13,14]:wipe?[1,2,3,4,5,6,7,8]:offt?[]:clock?[1,2,3,4,5,6,7,8,10,11]:intro?[1,2,3,4,5,6]:apps?[8,13,14]:counting?[1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18]:summary?[]:setting?[1,2,3,4,6,7,8,9,13,14,15,16,17,18,19,20]:scaling?[1,6,7,12,14,16,17,19,20,22]:listing?[]:homing?[1,2]:helping?[10,21,29]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
+      const options=living?{}:advising?ADVICE_STEPS:mywords?MYWORDS_STEPS:pilot?PILOT_STEPS:linking?LINKS_STEPS:wishing?{1:'Шкала',4:'Создать «Стаканы воды»',6:'Создать «Массаж лица»',7:'Создать «Витамины»',11:'Нажать'}:newc?{}:own?{5:['Другой раздел','Ночь']}:small?{1:'В дневник',2:'Не надо'}:appinfo?{}:fixing?{9:'собран',10:'рассеян',17:'Исправить',18:'Отметить'}:forms?{}:asking?{}:dayask?{13:'Подъём',14:'Подъём'}:greet?{1:'бодро',5:'нет сил'}:gone?{1:'Убрать с экрана',3:'Убрать с экрана',7:'Удалить с историей',8:'Не надо',10:'Утро',13:'Удалить с историей',14:['Сонливость','Убрать с экрана'],15:['Сонливость','Утро'],20:'Сонливость'}:books?{9:'Завести «Путешествия»'}:wipe?{1:'Удалить всё',2:'Удалить всё',3:'Удалить всё',4:'Удалить всё',5:'Удалить всё',6:'Удалить',7:'Удалить',8:'Удалить',10:'Не надо'}:offt?{}:clock?{10:'Работа 09:00–17:00'}:intro?{1:'хорошо',2:'плохо',3:'бодро',4:'нейтрально',5:'Умывание',6:['Другой раздел','Вечер','Тренировка'],7:'Энергия',8:'Теги',9:'В дневник',10:'Энергия',15:'средне',16:'отлично',18:['бодро','Хватит'],19:['>ну такое']}:apps?{8:'В заметку дня'}:counting?{1:'Создать «Медитация»',2:'Создать «Чтение»',3:'Создать «Чтение»',5:'Создать «Чтение»',8:'>перерывы',9:'Создать «Сигареты»',14:'>до 13',15:'>с 9',17:'>с 9',19:'Создать «Чай»'}:summary?{12:'Сонливость'}:setting?{4:['>бодрость'],5:'Не надо',7:'Убрать из «Утро»',8:'Удалить отметку',18:'Энергия',19:['бодро','>норм'],20:'Вернуть'}:scaling?{1:'Добавить в «Утро»',3:'Добавить в «Утро»',11:'Добавить в «Утро»',13:create('Головная боль'),14:create('Тошнота'),15:['Да, шкалу с делениями','>мигрень','>от середины','>оставь цифры','Только в «Утро»'],16:['Да, шкалу с делениями','Оставить «Слабость»','1–5','>не чувствую, немного, средне, сильно, очень сильно','Только в «Обед»'],17:'В заметку дня',18:'Не надо',20:['Да, просто отметку','Оставить «Медитация»'],26:['>ну не знаю','>шкалой','Оставить «Тяжесть»','>с единицы до десяти','>цифры','>везде'],37:['0–5','Оставить цифры'],38:['Оставить цифры'],40:['0–10','>нет, пять'],41:['0–10','Назад'],42:['0–10','>добавь шкалу сон'],43:['0–10','Оставить цифры','>назад']}:listing?{44:'Полить цветы',45:'Другой раздел'}:homing?{}:helping?{10:'В дневник'}:deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:['Другой раздел','Обед'],12:'29 ноября'}:tagSet?{}:timed?{11:'Создать «Медитация»',12:'Создать «Чтение»'}:notes?{11:'В «Личный дневник»',12:'Да'}:{22:'Записать',25:'отлично',35:'Да'};
+      const undone=living?LIVE_UNDONE:advising?[]:mywords?MYWORDS_UNDONE:pilot?PILOT_UNDONE:linking?[]:wishing?[]:newc?[]:own?[1,2,3,4,5,6,7,8,9,11,12,13,15,18,19]:small?[1,9,10,11,12]:appinfo?[12]:fixing?[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,24,25,27,30,31,32,33,34,35,36]:forms?[2,3,4,5,6,7,8,9,10,11,12,13]:dayask?[]:asking?[]:greet?[1]:gone?[1,3,5,7,10,13,14,15,20,24]:books?[1,9,10,13,14]:wipe?[1,2,3,4,5,6,7,8]:offt?[]:clock?[1,2,3,4,5,6,7,8,10,11]:intro?[1,2,3,4,5,6]:apps?[8,13,14]:counting?[1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18]:summary?[]:setting?[1,2,3,4,6,7,8,9,13,14,15,16,17,18,19,20]:scaling?[1,6,7,12,14,16,17,19,20,22]:listing?[]:homing?[1,2]:helping?[10,21,29]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13,16,17]:[50];
       // Ответ текстом на вопрос бота: «Хочу записать в дневник» → следующее сообщение.
       const typed=notes?{13:'Сходил в бассейн'}:{};
       if(typed[id]){
@@ -322,7 +405,23 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   return result;
 }
 try{
-  if(sequential){
+  if(process.argv.includes('--reply')){
+    const talks=JSON.parse(fs.readFileSync(path.join(here,'reply.json'),'utf8'));
+    for(const [name,{who,talk}] of Object.entries(talks)){offset=0;await trial([name,null,who||'base'],null,0,talk);}
+    if(!process.env.DAY_BOT_DUMP)console.log(`Ответ на сообщение: ${Object.keys(talks).length} разговоров`);
+  }else if(process.argv.includes('--night')){
+    const {nights,talks,...lists}=JSON.parse(fs.readFileSync(path.join(here,'night.json'),'utf8')),only=process.argv[process.argv.indexOf('--night')+1];
+    // answers — ответы на вопрос бота, says — поправки без вопроса, quiet — ночь не трогаем: [фраза, ночь после неё, ещё проверки].
+    for(const [set,{days,first,list}] of Object.entries(lists))for(const [say,night,more] of list)talks[set+' «'+say+'»']={days,talk:[...first,{say,night,...more}]};
+    const bad=[];let steps=0;
+    for(const [name,{days,talk}] of Object.entries(talks)){
+      if(only&&!name.includes(only))continue;
+      offset=(10*60+5-14*60)*60000;steps+=talk.length;
+      try{await trial([name.replaceAll('/','-'),null,'gleb'],null,0,talk,{nights,days});}catch(e){if(e.code!=='ERR_ASSERTION')throw e;bad.push(e.message);}
+    }
+    assert(!bad.length,'не сошлось '+bad.length+'\n'+bad.join('\n'));
+    if(!process.env.DAY_BOT_DUMP)console.log(`Записи раньше конца сна: ${Object.keys(talks).length} разговоров, ${steps} шагов`);
+  }else if(sequential){
     const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n').filter(line=>!line.startsWith('= '));
     const lines=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');
     let ids=[];
@@ -332,14 +431,14 @@ try{
       const flush=async()=>{if(block)ids.push(...await trial([setName+ids.length,null,who],block,ids.length));};
       for(const line of lines){if(line.startsWith('= #')){await flush();who=line.slice(3);block=[];}else block.push(line);}
       await flush();
-    }else if(advising||pilot||linking||wishing||newc||own||small||appinfo||fixing||forms||dayask||asking||greet||gone||books||wipe||offt||clock||intro||apps||counting||summary||setting||scaling||deleting||helping){
+    }else if(living||advising||pilot||linking||wishing||newc||own||small||appinfo||fixing||forms||dayask||asking||greet||gone||books||wipe||offt||clock||intro||apps||counting||summary||setting||scaling||deleting||helping){
       // Каждый блок «= …» + фраза — свой чистый аккаунт и свой чат.
       let block=[];
       for(const line of lines){block.push(line);if(!line.startsWith('= ')){ids.push(...await trial([setName+ids.length,null,pilot?'oleg':linking||advising?'links':books?'books':own?'flora':'base'],block,ids.length));block=[];}}
     }else ids=await trial([setName,null,tagSet?'amurio':'base'],lines);
     if(process.env.DAY_BOT_DUMP)fs.writeFileSync(process.env.DAY_BOT_DUMP,JSON.stringify(globalThis.dump,null,1));
     else assert.deepEqual(ids.map(String),Object.keys(expected[setName]));
-    console.log(`${advising?'Справка вместо отказа':mywords?'Личные слова':pilot?'Пилот Олега':linking?'Вопросы о «Связях»':wishing?'Хочу отмечать':newc?'Новичок':own?'Свои названия':small?'Мелочи':appinfo?'Функции Day вне бота':fixing?'Поправки и перенос':forms?'Формы подписей':dayask?'Вопрос о дне':asking?'Ответ на заданный вопрос':greet?'Приветствие':gone?'Удалить шкалу совсем':books?'Свой блокнот':wipe?'Удалить всё за день':offt?'Не по теме':clock?'Время занятия':intro?'Вводные фразы':apps?'Это в Meal / Sport':counting?'Новый счётчик':summary?'Сводка за период':setting?'Поменять настройки':scaling?'Шкалы нет в разделе':listing?'Теги списком, вымышленные люди':homing?'Раздел, из которого открыт чат':helping?'Помощь при «плохо»':deleting?'Удалить и перенести':editing?'Поправки записей':otherDays?'Другой день':tagSet?'Теги':timed?'Счётчики и время':notes?'Дневник и заметки':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
+    console.log(`${living?'Живая речь':advising?'Справка вместо отказа':mywords?'Личные слова':pilot?'Пилот Олега':linking?'Вопросы о «Связях»':wishing?'Хочу отмечать':newc?'Новичок':own?'Свои названия':small?'Мелочи':appinfo?'Функции Day вне бота':fixing?'Поправки и перенос':forms?'Формы подписей':dayask?'Вопрос о дне':asking?'Ответ на заданный вопрос':greet?'Приветствие':gone?'Удалить шкалу совсем':books?'Свой блокнот':wipe?'Удалить всё за день':offt?'Не по теме':clock?'Время занятия':intro?'Вводные фразы':apps?'Это в Meal / Sport':counting?'Новый счётчик':summary?'Сводка за период':setting?'Поменять настройки':scaling?'Шкалы нет в разделе':listing?'Теги списком, вымышленные люди':homing?'Раздел, из которого открыт чат':helping?'Помощь при «плохо»':deleting?'Удалить и перенести':editing?'Поправки записей':otherDays?'Другой день':tagSet?'Теги':timed?'Счётчики и время':notes?'Дневник и заметки':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
   }else{
     assert.deepEqual(cases.map(([id])=>id),Object.keys(expected.isolated));
     let original=0,dictation=0;
@@ -354,7 +453,7 @@ try{
       else original++;
     }
     if(process.env.DAY_BOT_DUMP)fs.writeFileSync(process.env.DAY_BOT_DUMP,JSON.stringify(globalThis.dump,null,1));
-    console.log(`Основной набор: ${original} из 58\nДиктовка и разделы: ${dictation} из 6`);
+    console.log(`Основной набор: ${original} из 57\nДиктовка и разделы: ${dictation} из 6`);
   }
 }finally{
   fs.rmSync(dir,{recursive:true,force:true});

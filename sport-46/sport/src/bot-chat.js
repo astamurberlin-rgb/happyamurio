@@ -8,6 +8,7 @@
  const BOT=window.HappySportBot;if(!BOT)return;
  const R=()=>window.HappySportSpeechData.replies;
  const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
+ let eyeSync=()=>{};
  let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0,lastRec=null,lastEdit=null;   // lastEdit — номер подхода, который только что правили; lastRec — что записала прошлая фраза (поправка «там было 40 на 8 и 45 на 5»)
  const undo=[];
 
@@ -28,6 +29,10 @@
   document.body.append(root,form);
   thread=root.querySelector('.sc-thread');field=form.querySelector('textarea');send=form.querySelector('[type=submit]');clear={hidden:true};   /* «Очистить» в шапке нет: «Очистить переписку» — в выборе сообщений (21.12.2026) */sug=form.querySelector('.sc-sug');
   const sync=()=>{send.classList.toggle('is-empty',!field.value.trim());suggest();};
+  /* «пипетка» (Астамур 22.12): фон поля — фон экрана чата с того же места. Поле сдвигается с клавиатурой и растёт с текстом */
+  const eye=()=>requestAnimationFrame(()=>{const p=root.getBoundingClientRect(),f=field.getBoundingClientRect();if(!f.width||!p.width)return;const st=form.style;   /* на строке, не на поле: подгонка высоты поля переписывает его style */
+   st.setProperty('--sc-fx',Math.round(f.left-p.left)+'px');st.setProperty('--sc-fy',Math.round(f.top-p.top)+'px');st.setProperty('--sc-pw',Math.round(p.width)+'px');st.setProperty('--sc-ph',Math.round(p.height)+'px');});
+  eyeSync=eye;if(window.ResizeObserver){const ro=new ResizeObserver(eye);ro.observe(form);ro.observe(field);}window.addEventListener('resize',eye);field.addEventListener('focus',eye);field.addEventListener('blur',eye);
   field.addEventListener('input',sync);field.addEventListener('focus',sync);field.addEventListener('blur',()=>setTimeout(sync,160));
   field.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();form.requestSubmit();}});
   // «Отправить» и подсказки не забирают курсор из поля: клавиатура после отправки остаётся (дизайн-система, как в Meal)
@@ -72,7 +77,7 @@
    const atEnd=()=>thread.scrollHeight-thread.scrollTop-thread.clientHeight<4;
    const leave=end=>{if(picking.on())picking.stop();if(end)thread.scrollTop=thread.scrollHeight;};   // был виден конец переписки — он и остаётся над строкой ввода
    const check=()=>{if(!picking.on())return;const end=atEnd();
-    setTimeout(()=>{if(picking.on()&&!thread.querySelector('.hcsPick'))leave(end);},0);};
+    setTimeout(()=>{if(!picking.on()||!thread.querySelector('.hcsPick'))leave(end);},0);};   // «Готово» выбор уже закрыло — остаётся вернуть конец переписки (24.12.2026)
    for(const el of [root,form])el.addEventListener('click',check,true);   // капсула выбора («Снять выбор») — в строке ввода, она вне листа
    let from=null;
    thread.addEventListener('pointerdown',e=>{from=picking.on()?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;},{passive:true});
@@ -113,7 +118,7 @@
  function kb(){
   const vv=window.visualViewport;if(!vv)return;
   const fit=()=>{const cut=document.activeElement===field?Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop)):0;
-   const b=document.body.style;if(cut>80)b.setProperty('--sc-kb',cut+'px');else b.removeProperty('--sc-kb');document.body.classList.toggle('sc-kb',cut>80);};
+   const b=document.body.style;if(cut>80)b.setProperty('--sc-kb',cut+'px');else b.removeProperty('--sc-kb');document.body.classList.toggle('sc-kb',cut>80);eyeSync();};
   vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);field.addEventListener('focus',()=>setTimeout(fit,60));field.addEventListener('blur',()=>setTimeout(fit,60));
  }
  /* Астамур 18.12: виджет перерыва и таймер в открытом чате сворачиваются в кружок и продолжают идти; закрыл чат — как было */
@@ -138,7 +143,7 @@
   else if(unfolded&&!ev.target.closest?.('.floating-rest-pill,#timer-actions-root')){unfolded=false;curl();}},true);
  // вкладки нижнего меню при открытом чате: чат закрывается, вкладка открывается как обычно (Астамур 18.12: «перейти на другие страницы нельзя»)
  document.addEventListener('click',ev=>{if(ev.target.closest?.('[data-action="navigate"]')){parked=false;if(root&&!root.hidden)close();}},true);   // сам кружок раскрывает timer-pill.js
- function open(quiet){build();parked=false;root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);if(!thread.children.length)greet();if(!quiet)field.focus({preventScroll:true});}
+ function open(quiet){build();parked=false;root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);eyeSync();if(!thread.children.length)greet();if(!quiet)field.focus({preventScroll:true});}
  /* Астамур 18.12: таймер, раскрытый из виджета при открытом чате, — на весь экран, как без чата; закрыл таймер — снова чат.
     Пока таймер открыт, чат убран (переписка сохраняется). */
  let parked=false;
@@ -154,6 +159,14 @@
  function bubble(text,mine=false){
   const box=document.createElement('div');box.className='sc-msg'+(mine?' sc-mine':'');box.textContent=text;
   thread.append(box);thread.scrollTop=thread.scrollHeight;if(mine)clear.hidden=false;return box;
+ }
+ /* Длинный ответ помощи открывается с первой строки (28.12.2026): облачко выше видимой части переписки — она встаёт
+    на его начало, остальное листается вниз. Облачко помещается — как раньше, виден конец переписки. Текст ответа прежний. */
+ function showStart(box){
+  if(!box||typeof getComputedStyle!=='function')return;
+  const cs=getComputedStyle(thread),top=parseFloat(cs.paddingTop)||0,room=thread.clientHeight-top-(parseFloat(cs.paddingBottom)||0);
+  if(!(room>0)||!(box.offsetHeight>room))return;
+  thread.scrollTop=box.offsetTop-top;
  }
  function line(box,text){const b=document.createElement('strong');b.textContent=text;box.append(b);thread.scrollTop=thread.scrollHeight;return b;}
  function hint(box,text){const p=document.createElement('small');p.textContent=text;box.append(p);return p;}
@@ -179,12 +192,13 @@
   const done=state.workouts.filter(w=>!w.demo).sort((a,b)=>String(a.start).localeCompare(String(b.start)));
   for(const w of done)for(const e of w.exercises||[]){const sets=(e.sets||[]).filter(s=>s.done);if(sets.length)history[e.id]=sets;}
   for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
-  const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets})),templateId:state.active.templateId||null,program:!!state.active.templateId}:null;
+  const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets})),notes:state.active.notes||'',templateId:state.active.templateId||null,program:!!state.active.templateId}:null;
   const programs=(typeof templates==='function'?templates():[]).filter(t=>t&&t.id&&t.title).map(t=>({id:t.id,title:t.title}));
-  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null,program:window.SportBotExtra?.programNow?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
+  const ended=done.at(-1)?.end,doneLately=!!ended&&Date.parse(String(localNow()).slice(0,19)+'Z')-Date.parse(String(ended).slice(0,19)+'Z')<432e5;   // закончилась меньше 12 часов назад
+  return {today:dayNow(),doneLately,library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null,asked,program:window.SportBotExtra?.programNow?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
  }
  function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
- function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
+ function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;const first=state.active?.templateId?list.findIndex(e=>e.sets.some(s=>!s.done)):-1;return first>=0?first:list.length?list.length-1:null;}   // тренировка по программе только началась — первое упражнение, а не последнее (24.12.2026)
  function nameOf(id){return exercise(id)?.name||id;}
 
  /* ---------- запись ---------- */
@@ -266,27 +280,101 @@
  }
 
  /* ---------- разговор ---------- */
+ let asked=null;   // прошлый вопрос о записях
  function say(text,shown=text){
   turn++;lockChoices();bubble(shown,true);
+  // беда — раньше любых подходов, вопросов и «остановись и отдохни», по всей фразе: текст по её виду с номером и первые шаги (карта ситуаций 219)
+  const help=helpText(text);if(help){showStart(bubble(help));return;}
+  if(pillSaid(text))return;
+  text=BOT.goOn?.(text)||text;
+  const K=window.HappyKnow;let x=K?.beside?.(text);if(!x?.about&&!x?.sick&&K?.medical?.(text))x=null;   // жалоба или анализ — вопрос рядом с подходом не разбираем
+  let two=BOT.factAsk?.(text,context(),x);   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
+  if(two?.know!=null&&window.HappyKnowledge?.hurts?.(two.fact)&&!besideCard(text,two,x))two=BOT.factAsk(text,context());   // болит, а справки об этом нет: ответ прежний
+  if(two){
+   const done=!x?.habit;   // «обычно жму 60 на 10, сколько отдыхать» — привычка: ответить, подход не писать
+   if(done&&!two.last)hear(two.fact);if(two.know==null||!besideKnow(text,two,x))hear(two.ask);if(done&&two.last)hear(two.fact);return;
+  }
+  const from=thread.lastElementChild;hear(text);painLine(text,from);
+ }
+ /* Подход записан, рядом вопрос: свои записи, технику и замену показывает Sport сам, остальное — база знаний. Не знает и она — так и говорит,
+    но без «Ничего не записал»: подход-то записан */
+ function besideCard(text,two,x){const K=window.HappyKnow,pick=q=>K.answer(q,'sport');return K.besideFind(text,x,pick)||K.besideFind(text,x,pick,two.name);}
+ function besideKnow(text,two,x){
+  const K=window.HappyKnow,shown=k=>fact(x?.habit?k:K.noted(k));
+  // названа болезнь, беременность или лекарство: ответ тот же, что на один вопрос с ними, — справка об этом или «к врачу», а не норма для здорового (25.12.2026)
+  if(x?.about||x?.sick){const q=x.sick?text:x.ask,k=!x.sick&&two.know&&K.answer(two.know,'sport')||K.answer(q,'sport');return k?shown(k):know(!x.sick&&two.know||q,true,true);}
+  const sure=two.know&&K.answer(two.know,'sport');if(sure)return shown(sure);
+  const a=BOT.parse(two.ask,context());if(BOT.LOOKS.has(a.kind)||BOT.ownShow(a,two.ask,state.active)||a.kind==='advice')return false;
+  const k=besideCard(text,two,x);if(k)return shown(k);
+  know(two.ask,true,true);const last=thread.lastElementChild,none=K.SAY[K.lang()].none;if(!x?.habit&&last?.textContent===none)last.textContent=none.split(/(?<=\.)\s/)[0];
+  return true;
+ }
+ /* Беды в словах нет, бот фразу не понял, а в ней боль, кровь или температура: под ответом ещё строка, куда звонить
+    (Астамур, «Да, как в документе», 24.12.2026). from — облачко человека, раньше него не ищем. */
+ const LOST=/^(?:Я записываю подходы|Ничего не записал|В справочнике нет|Справки |Не понял|Не разобрал|Еду ведёт|Здесь только тренировки)/;
+ function painLine(text,from){
+  const s=window.HappyKnow?.pain?.(text);if(!s)return;
+  for(let b=thread.lastElementChild;b&&b!==from;b=b.previousElementSibling)if(b.classList.contains('sc-msg')&&LOST.test(b.textContent)){b.append('\n'+s);thread.scrollTop=thread.scrollHeight;return;}
+ }
+ /* О лекарстве, которое человек уже пьёт, — справка базы раньше своих команд: «пропустил таблетку, что делать» было пропущенным занятием,
+    «таблетки, которые пью каждый день» — планом недели. Подход, прогулка, замер и команда из той же фразы — как сказанные отдельно: сначала
+    записать, потом ответить, а если Sport сам о них спрашивает, его вопрос последний. Чего он не пишет — названо (Астамур, «Показывать справку», 25.12.2026) */
+ function pillSaid(text){
+  const ctx=context();let k=null;
+  try{k=!ctx.pending&&!BOT.ownShow(BOT.parse(text,ctx),text,state.active)&&window.HappyKnow?.medicine?.(text,'sport','',true);}catch{}
+  if(!k)return false;
+  const mine=k.rest.filter(x=>BOT.ownFact(x,ctx)),own=mine.join(', '),last=own&&BOT.ownFact(own,ctx)==='last',note=BOT.notOwn(k.told?k.missed:'',k.rest.filter(x=>!mine.includes(x)));
+  if(own&&!last)hear(own);
+  asked=null;fact(k);if(note)bubble(note);
+  if(last)hear(own);
+  return true;
+ }
+ function hear(text){
   const ctx=context();let action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons&&!action.said)action.said=text;   // said — кусок длинной диктовки
   }catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  if(action.kind==='s2_removeSet'&&!action.exerciseId&&action.index>0&&(state.active?.exercises[lastIndex]?.sets||[]).filter(s=>s.done).length>=action.index)action={kind:'remove',target:'last',index:action.index-1};   // «убери первый подход» — то же, что «удали первый»
+  // фраза записана в базе слово в слово — её ответ раньше своих команд: «что делать при обмороке», «съел неизвестный гриб, что делать»,
+  // «каждый час делать паузу это правильно» — вопрос, а не час отдыха; что Sport оставляет себе — bot/commands-s15.js (24.12.2026)
+  const known=!ctx.pending&&!BOT.ownShow(action,text,state.active)&&window.HappyKnow?.first?.(text,'sport',null,null,!BOT.ownStory(action,text));if(known){asked=null;fact(known);return;}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
-  if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague))ctx.pending=pending=null;
+  if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague||ctx.pending.field==='either'))ctx.pending=pending=null;
+  asked=BOT.LOOKS.has(action.kind)?{text,action}:['refuse','offer','ask'].includes(action.kind)&&asked&&!asked.late?{...asked,late:true}:null;   // «а в пятницу?», «а присед?» — только сразу после вопроса (bot/commands-s15.js)
   if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.(action.kind);   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
-  if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(text);if(j){const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
+  if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(action.asked||text);if(j){asked={text:action.asked||text,action:{kind:'journal'}};const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
   // знание правил («как недосып влияет на тренировку») и вопрос, которого правила не знают: ответ, а не запись (21.12.2026, shared/happy-know.js)
-  if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(text,action.kind!=='help',action.question))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js)
+  // «мне 14, пропустил таблетку, что делать» — к врачу, а не «в справочнике нет упражнения»
+  if(action.kind==='notFound'&&!ctx.pending&&window.HappyKnow?.medical?.(text)&&know(text,false))return;
+  // названа болезнь, лекарство или беременность — базу спрашиваем словами человека: «можно ли тренироваться каждый день при диабете» короче без диабета, но это уже норма для здорового (24.12.2026)
+  const sick=!!window.HappyKnowledge?.health?.(text);
+  if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(!sick&&action.query||text,action.kind!=='help',action.question||sick&&window.HappyKnowledge.isQuestion(text)))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js); query — тот же вопрос словами базы (bot/commands-s15.js)
+  // вопрос без знака вопроса, на который есть справка («норма сна для взрослого», «через сколько недель виден результат»), — не «это в Amurio Day» и не сводка за неделю (24.12.2026)
+  if((action.kind==='s11_say'&&action.what==='other'||action.kind==='s15_period')&&!ctx.pending&&window.HappyKnowledge?.exact?.(text)&&know(text,false))return;
+  // «Справки о тренировках при высоком давлении у меня нет. Спроси врача.» — теперь справка в базе есть; можно ли начинать, там тоже решает врач (24.12.2026)
+  if(action.kind==='s11_say'&&action.what==='doctor'&&!ctx.pending&&(know(text,false)||action.query&&know(action.query,false)))return;
+  // «сколько отдыхать?», когда перерыв не идёт, — вопрос о паузе между подходами, а не об остатке перерыва
+  if(action.kind==='s10_status'&&action.what==='rest'&&!/остал|ещ[её]/i.test(text)&&!(state.active?.countdown?.kind==='rest'&&!state.active.countdown.finished)&&know(sick?text:'сколько отдыхать между подходами',sick))return;
+  if(action.eaten&&/\?|(?:^|[,.;!]\s*|\s)(?:что|чем|как|можно|нужно|надо ли|сколько|почему|когда|опасно|вредно)(?=\s|$)/i.test(text)&&know(text,true,true))return;   // «съел хлеб с плесенью, что будет» — вопрос, а не «здесь только тренировки»
+  if(action.kind==='s9_source'&&!action.exerciseId&&know(text,false))return;   // «дай источник» сразу после справки — источники этой справки, а не вопрос об упражнении
   answer(action,ctx);
+ }
+ /* Слова о беде узнают общие правила Day, Meal и Sport (shared/happy-knowledge.js, карта ситуаций 132–134). Острая жалоба на тренировке
+    получает свой текст (healthNote): «кружится голова» словарь бедой не считает. «Больше не могу» посреди тренировки — о подходе, а не о жизни.
+    Тексты (Астамур, «Да, как в документе», 24.12.2026) и первые шаги одни на Day, Meal и Sport. */
+ function helpText(text){
+  const K=window.HappyKnowledge;if(!K?.crisis?.(text)||state.active&&/^\s*(?:(?:я|вс[её]|ну)[,\s]+)*больше не могу[\s.!…]*$/i.test(text))return '';
+  const a=window.HappyKnow.answer(text,'sport');return [a.title,...a.lines].join('\n\n');
  }
  /* Астамур 21.12.2026: «Как недосып влияет на качество тренировки — это наша тема»; где знаний нет — «хайку отправить» и собирать
     вопросы. Знание — ответ с источниками; нет знания, а фраза — вопрос: записи нет, ответ модели (если страница её дала) или
     «пока не знаю». Ответ модели кладётся текстом на место «Ищу ответ…». */
+ function fact(k){const box=bubble([k.title].concat(k.lines).join('\n'));if(k.sources.length)hint(box,k.sourcesWord+': '+k.sources.map(s=>s.t).join('; '));return true;}
  function know(text,gapOk,asked){
   const K=window.HappyKnow;if(!K)return false;
+  const about=K.medical?.(text);if(about){bubble(about.title);return true;}   // симптом, анализ, доза: к врачу, а не соседняя справка
   const k=K.answer(text,'sport');
-  if(k){const box=bubble([k.title].concat(k.lines).join('\n'));if(k.sources.length)hint(box,k.sourcesWord+': '+k.sources.map(s=>s.t).join('; '));return true;}
+  if(k)return fact(k);
   if(!gapOk||!(asked||K.isQuestion(text,true)))return false;
   let box=null;
   const first=K.gap(text,'sport',r=>{if(!box)return;box.textContent=r.lines.join('\n');if(r.sources&&r.sources.length)hint(box,r.sourcesWord+': '+r.sources.map(s=>s.t).join('; '));if(r.note)hint(box,r.note);box.classList.remove('sc-live');thread.scrollTop=thread.scrollHeight;});
@@ -300,7 +388,7 @@
   const read=f=>{try{return f();}catch{return null;}};
   const feed=read(()=>S.store.neighbor('day','feed').all())||[],meal=read(()=>HappyFood.summary(S.store.neighbor('meal','summary').all())),own=read(()=>S.store.doc('summary').all())||[];
   const links=typeof SportAppLinks!=='undefined'?SportAppLinks.list():null;
-  return J.answer(text,{self:'sport',today:dayNow(),linked:a=>typeof SportAppLinks==='undefined'||SportAppLinks.on(a),
+  return J.answer(text,{self:'sport',today:dayNow(),hour:+String(localNow()).slice(11,13),linked:a=>typeof SportAppLinks==='undefined'||SportAppLinks.on(a),
    events:d=>J.day(d,{day:feed,meal,sport:own},links,'sport'),mealDay:d=>meal&&meal.days[d]||null});
  }
  /* Длинная диктовка (22.12.2026): что бот не смог отнести к упражнению («тяга 50 на 10» — какая?), он спрашивает по одному после записи.
@@ -338,6 +426,7 @@
     const past=lines.filter(([a])=>a.weightFromPast);
     if(past.length)hint(box,'Вес — как в прошлый раз'+(lines.length>1?': '+past.map(([a])=>nameOf(a.exerciseId)).join(', '):'')+'.');
     if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
+    for(let x=action.next;x;x=x.next)if(x.kind==='rest'&&x.between>1&&x.seconds)hint(box,'Отдых между подходами '+clock(x.seconds)+'.');   // «два по 5, отдых между ними полторы минуты» (23.12.2026)
     if(action.effort)window.SportBotExtra?.effortNote?.(action.effort,box,ui);
     window.SportBotExtra?.settingsNote?.(lines,box,ui);   // скорость, наклон, сопротивление, стиль плавания — в заметку (22.12.2026)
     withUndo(box,'Отменить');
@@ -347,7 +436,7 @@
      const q=bubble(action.ask.question);
      askChoices(q,action.ask);
     }
-    if(action.also)bubble(action.also);   // «жим 80 на 8, давление 150, можно ещё?» — подход записан, ответ следом
+    if(action.also&&!(action.alsoQuery&&know(action.alsoQuery,false)))bubble(action.also);   // «жим 80 на 8, давление 150, можно ещё?» — подход записан, ответ следом
     return;
    }
    case 'plan':{
@@ -376,6 +465,7 @@
     const box=bubble(action.kind==='remove'?'Убрано':action.kind==='nextWeight'?'Готово':action.kind==='copy'||action.answer?'Записано':'Исправлено');
     const at=model.edited!=null?model.edited:action.index,many=model.editedCount>1;
     if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:many?editedLine(model.editedAll,action.on):lastLine(at,action.on)+(at!=null&&action.index!=null?' · подход '+(at+1):''));
+    if(action.kind==='copy'&&action.count>1)hint(box,'Таких подходов добавлено: '+action.count+'.');
     withUndo(box,action.kind==='remove'?'Вернуть':'Отменить');
     if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
     if(action.effort)window.SportBotExtra?.effortNote?.(action.effort,box,ui);
