@@ -882,7 +882,7 @@ function heardText(t){
  if(halfTurn(chat,m,CTX))return;
  if(whenceTurn(chat,m,CTX))return;
  if(rulesOwn(chat,m)&&rulesTurn(chat,m,CTX))return;   // голосом тоже сначала правила (07.12.2026): Haiku — только если они не поняли
- if((knowAsk(chat,m)||baseAsk(chat,m)||beside(chat,m))&&svcTurn(chat,m,CTX))return;
+ if((knowAsk(chat,m)||baseAsk(chat,m)||beside(chat,m)||MealBot.pillSaid(m))&&svcTurn(chat,m,CTX))return;   // «пропустил таблетку» голосом — та же справка, что текстом (28.12.2026)
  if(!askTurn(chat,m,CTX))turn(chat,t,CTX,m);
 }
 function listen(){

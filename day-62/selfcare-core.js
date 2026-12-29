@@ -67,6 +67,33 @@ function score(values){
  const a=values.filter(finite);if(!a.length)return null;
  return {positive:a.reduce((s,v)=>s+Math.max(0,v),0)/a.length,negative:a.reduce((s,v)=>s+Math.max(0,-v),0)/a.length};
 }
+/* Подъём ночи из трекера (Астамур 28.12.2026): сначала слова человека (sleep.up), потом конец последней фазы сна, потом
+   выключение трекера (sleep.w) — его забывают выключить. Фазы (sleep.seg) не меняются: сон, пробуждения и бодрствование
+   считаются до подъёма, полоса на графике — вся. Минуты — от полуночи дня подъёма, вечер накануне отрицательный; отсчёт
+   от конца ночи, чтобы перевод часов её не сдвинул. Трекер отдал только часы или ночь записана словами — один кусок сна.
+   own — подъём только по трекеру. late — нужна вторая строка под сном: слова человека расходятся с трекером или трекер выключен
+   позже подъёма, от 15 минут. */
+function minOf(t){const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(t||'');return m?m[1]*60+ +m[2]:null;}
+function hmOf(x){x=((Math.round(x)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');}
+function asleep(rows,from,to){return rows.reduce((n,r)=>r.k==='A'?n:n+Math.max(0,Math.min(to,r.to)-Math.max(from,r.from)),0);}
+function night(sl){
+ if(!sl)return null;
+ const seg=String(sl.seg||'').split(',').map(t=>({k:t.charAt(0),s:+t.slice(1)})).filter(r=>/[ARCD]/.test(r.k)&&r.s>0),phases=seg.length>0;
+ const bed=minOf(sl.b),raw=sl.w||sl.wake;let off=minOf(raw);
+ if(off===null){if(!phases)return null;off=(bed||0)+seg.reduce((n,r)=>n+r.s,0)/60;}
+ if(!phases&&bed!==null)seg.push({k:'C',s:((off-bed+1440)%1440||1440)*60});
+ let left=seg.reduce((n,r)=>n+r.s,0);
+ const start=off-left/60,rows=seg.map(r=>({k:r.k,from:off-left/60,to:off-(left-=r.s)/60}));
+ const deep=rows.filter(r=>r.k!=='A'),first=deep.length?deep[0].from:start,end=deep.length?deep[deep.length-1].to:off;
+ let up=minOf(sl.up);
+ if(up!==null){if(up-off>720)up-=1440;else if(off-up>720)up+=1440;if(up<=first)up=null;}
+ const said=up!==null,wake=said?up:end,cut=rows.filter(r=>r.from<wake).map(r=>({k:r.k,from:r.from,to:Math.min(r.to,wake)}));
+ const sum=k=>cut.reduce((n,r)=>r.k===k?n+r.to-r.from:n,0),a=cut.findIndex(r=>r.k!=='A'),z=cut.map(r=>r.k!=='A').lastIndexOf(true);
+ const R=sum('R'),C=sum('C'),D=sum('D');
+ return {phases,rows,start,first,end,off,wake,said,w:said||deep.length?hmOf(wake):raw,own:deep.length?hmOf(end):raw,late:Math.abs((said?end:off)-wake)>=15,
+  asl:phases?R+C+D:finite(sl.min)?Math.max(0,sl.min-asleep(rows,wake,end)):0,A:sum('A'),R,C,D,
+  wk:cut.filter((r,i)=>r.k==='A'&&i>a&&i<z&&r.to-r.from>=5).length,bed:off-start,till:wake-start};
+}
 function mood(db,date){
  const c=db.selfCare,d=db.days[date]||{},samples=[];
  const push=(id,time,values,source)=>{const s=score(values);if(s)samples.push({id,time:time||'',source,...s});};
@@ -90,7 +117,7 @@ function mood(db,date){
    const lo=stepped?(was||m).lo:1,hi=stepped?(was||m).hi:7;
    return magnitude(cp[k],lo,hi,mapping(c,'metric:'+k,m.neg!=null?m.neg:['anx','sleepy'].includes(k),lo,hi));
   });
-  const wake=i===0&&d.sleep&&d.sleep.src&&d.sleep.src!=='manual'&&(d.sleep.w||d.sleep.wake);
+  const wake=i===0&&d.sleep&&d.sleep.src&&d.sleep.src!=='manual'&&night(d.sleep)?.w;
   push('section:'+s.k,cp.tm==='m'&&cp.time?cp.time:wake||cp.time||'',v,s.t);
  });
  const old={};(d.now||[]).forEach((x,i)=>{if(!x.k||!finite(x.v))return;const m=db.nowCfg?.sc?.find(m=>m.k===x.k);const k=x.t||('unknown'+i);(old[k]||(old[k]=[])).push(magnitude(x.v,0,(m?.w?.length||5)-1,mapping(c,'legacy:'+x.k,!!m?.neg,0,4)));});
@@ -212,6 +239,6 @@ function activity(c,date){
    .map(p=>({id:p.id,title:String(p.title||'Тренировка').slice(0,160),start:p.start,minutes:p.minutes,note:String(p.note||'').slice(0,2000),status:String(p.status||'planned')}));}catch(e){}}
  return {plans,workouts,goal:plans.reduce((n,x)=>n+x.minutes,0),minutes:workouts.reduce((n,x)=>n+x.duration/60,0),connected};
 }
-const api={clamp,finite,copy,uid,iso,init,rememberPlan,plan,scheduled,mindGoal,dayData,readDay,magnitude,mood,addCheckin,saveSectionCheckin,editSection,sectionScales,addEntry,appendEntry,diaryProgress,addPractice,mindMinutes,progress,validTime,activity,sportDay:null,sportPlans:null};
+const api={clamp,finite,copy,uid,iso,init,rememberPlan,plan,scheduled,mindGoal,dayData,readDay,magnitude,mood,addCheckin,saveSectionCheckin,editSection,sectionScales,addEntry,appendEntry,diaryProgress,addPractice,mindMinutes,progress,validTime,night,asleep,hmOf,minOf,activity,sportDay:null,sportPlans:null};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.HappyCare=api;
 })(typeof window!=='undefined'?window:globalThis);

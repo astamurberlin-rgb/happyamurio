@@ -2,6 +2,7 @@
 // Бот Day, новые умения пачками (day-bot/more-*.js): match узнаёт свои фразы и не берёт чужие (ловушки). Claude · 19.12.2026
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const dir = path.join(__dirname, '..', 'day-bot');
+globalThis.HappyCare = require('../selfcare-core.js'); globalThis.DayLive = require(path.join(dir, 'live.js'));   // часы во фразе more-night.js сверяет их разбором, как на странице
 for (const f of fs.readdirSync(dir).filter(f => /^more-.+\.js$/.test(f))) {
   test('бот Day: новые умения ' + f, () => {
     const M = require(path.join(dir, f));
