@@ -265,7 +265,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0, t
   }
   // Дни разговоров о ночи: «сегодня», «вчера», «3 дня назад».
   function isoDay(when){return js('isoOf')(new DemoDate(DemoDate.now()-(when==='сегодня'?0:when==='вчера'?1:parseInt(when))*864e5));}
-  /* Набор --night (night.json): {at} — который час, {came} — ночь пришла из трекера, {open} — открыл чат, {say}, {to} и {press} — как в --reply.
+  /* Набор --night (night.json): {at} — который час, {came} — ночь пришла из трекера, {reload} — страницу открыли заново, {open} — открыл чат, {say}, {to} и {press} — как в --reply.
      bot — что есть в ответе, not — чего в нём нет, night — подъём и пометка о вопросе в сохранённых данных. */
   if(nightly){
     const said=()=>thread.children.filter(n=>n.className.includes('dc-msg')&&!n.className.includes('dc-mine'));
@@ -273,6 +273,12 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0, t
       if(step.at){const [h,m]=step.at.split(':').map(Number);offset=((h-14)*60+m)*60000;}
       const where=id+' · шаг '+(i+1)+' · '+(step.say||step.press||(step.came?'пришла ночь':step.open?'открыл чат':'')),shown=new Set(step.press==='Отменить'?[]:said());
       if(step.came){for(const [when,name] of Object.entries(step.came)){const e=js('day')(isoDay(when)),was=e.sleep;e.sleep=structuredClone(nightly.nights[name]||name);js('slWords')(e,was);}js('saveNow()');continue;}
+      // Страницу закрыли и открыли: дневник собран из сохранённого, чат новый и ничего не помнит (29.12.2026).
+      if(step.reload){
+        const kept=JSON.parse(fs.readFileSync(statePath,'utf8')),fresh=c.DayDocs.build(Object.fromEntries(Object.entries(kept).map(([name,box])=>[name,Object.entries(box).map(([id,value])=>({id,value}))])),{}).db;
+        for(const k of ['days','selfCare'])c.DB[k]=JSON.parse(JSON.stringify(fresh[k]||{}));
+        js('HappyCare.init(DB,todayISO())');thread.replaceChildren();js(read('day-bot/chat.js'));continue;
+      }
       // Дела мимо чата: чашка на главном экране, завтрак из Meal, тренировка из Sport.
       if(step.shot||step.meal||step.sport){
         for(const [when,t] of Object.entries(step.shot||{})){const e=js('day')(isoDay(when));((e.taps||={}).coffee||=[]).push({t,n:1,id:'s'+t});}

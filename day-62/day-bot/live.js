@@ -1313,7 +1313,7 @@
     ownNone:'Не нашёл «%s» среди твоих шкал, тегов и счётчиков.', cook:'Еда, продукты и рецепты в Meal.', train:'Тренировки и упражнения в Sport.', howDel:'Назови отметку, например «удали отметку %s», или скажи «удали последнюю запись».', howFix:'Скажи, что поменять, например «%s не %a, а %b».',
     tracker:'Данные из %s.', byHand:'Записано с твоих слов.', has:'%n Твои слова записать в заметку дня?', toNote:'В заметку дня', keepNight:'Хорошо, оставил как есть.',
     bed:'Отбой %b. Скажи, во сколько был подъём, и запишу сон.', rise:'Подъём %r. Какая оценка у шкалы «%s»? Время поставлю вместе с ней.',
-    goodNight:'Спокойной ночи!', bedNow:' Утром скажи, например, «лёг в %b, встал в 8», и запишу сон.',
+    goodNight:'Спокойной ночи!', bedNow:' Утром скажи, например, «встал в 8», и запишу сон.',
     noLast:'Записей пока нет.', noLastNight:'Прошлым вечером и ночью записей нет.', last:'Последняя запись: %d, %t, %e.',
     sportOff:'Расписание приходит из Happy Sport, а связи с ним сейчас нет. Проверь её в настройках.', sportNone:'В плане на ближайшие две недели тренировок нет. План ведёт Sport.',
     next:'Следующая тренировка: %p.', week:'На %w запланировано %n:', weekNone:'На %w тренировок в плане нет.', plans:'%d в плане:', wasOn:'Отметки за %d', plansNone:'%d в плане ничего нет. Day видит расписание тренировок и практик, других планов у него нет.',
@@ -1401,6 +1401,23 @@
     ]);
   }
 
+  /* Отбой, названный вечером или ночью, лежит в дневнике до подъёма: утром «встал в 8» найдёт его, даже если Day закрывали или открыли
+     на другом устройстве («Да» Астамура, 29.12.2026). Одно место, DB.selfCare.bed = {date — чья это ночь, t, eve — вечер накануне}:
+     пишется вечером и ночью, утренний отбой только поправляет уже записанный;
+     новый отбой заменяет прежний, записанная ночь его убирает, чужой день не читается. Не сохранилось — помнит открытый чат, как раньше. */
+  const bedNear = t => t >= '19:00' || t < '05:00';
+  function keepBed(bed) {
+    const care = DB.selfCare, old = care?.bed;
+    if (!care || !bed && !old || !DayData.signedIn() || RO) return;
+    if (bed) care.bed = bed; else delete care.bed;
+    if (!saveNow()) { if (old) care.bed = old; else delete care.bed; }
+  }
+  function keptBed(date) {
+    const b = DB.selfCare?.bed;
+    if (!b || !/^\d\d:\d\d$/.test(b.t || '') || !(b.date === date || b.eve === date && date === todayISO()) || night(b.date)) return null;
+    return {date:b.date, bed:b.t, hours:{bed:{t:b.t, sure:true}}, ...(b.eve ? {eve:b.eve} : {})};
+  }
+
   const RUN = {
     as(a, api) { api.submit(api.pastDay(a.text) || a.text); },   // после полуночи «сегодня» — прошедший день
     sleep(a, api, raw, ctx) {
@@ -1413,7 +1430,7 @@
       // «Лёг в 23:30», «ложусь спать» вечером — уже следующая ночь, она стоит за завтрашним числом: утром «встал в 8» найдёт этот отбой (28.12.2026).
       const eve = a.bed && !a.rise && !a.on && !a.page && a.day !== 'yesterday' && a.bed >= '19:00' && a.bed <= nowHM();
       const date = a.page || (eve ? isoAdd(today, 1) : null) || (a.on ? (a.bed ? today : a.on) : null) || (a.day === 'yesterday' || (a.rise && a.rise > nowHM() && !(a.fix && nowHM() >= '05:00')) || (!a.rise && a.bed < (nowHM() < '05:00' ? '19:00' : '12:00') && a.bed > nowHM()) ? isoAdd(today, -1) : today);
-      let said = memo.night && (memo.night.date === date || memo.night.eve === date) ? memo.night : {};   // «лёг в 23:30» — «встал в 8» в тот же вечер: речь о прошлой ночи
+      let said = memo.night && (memo.night.date === date || memo.night.eve === date) ? memo.night : keptBed(date) || {};   // «лёг в 23:30» — «встал в 8» в тот же вечер: речь о прошлой ночи
       // Утром «встал в семь», а вечером «лёг в одиннадцать» — это уже следующая ночь.
       if (a.bed && !a.rise && !said.bed && a.bed >= '19:00' && a.bed <= nowHM()) said = {};
       // «Проснулся в четыре» после «встал в восемь» — ночью или после дневного сна: записанный подъём им не заменяем. Поправка — «нет, встал в девять», близкий час или более позднее утро («проснулся в четыре» — «встал в восемь»).
@@ -1442,6 +1459,7 @@
       if (both) ({bed, rise} = both);
       if (!bed && c && !tracked && c.b) bed = c.b;   // «встал в восемь», а ночь со слов уже записана: отбой в ней прежний
       memo.night = {date, bed, rise, hours:bed && rise ? {bed:{t:bed, sure:true}, rise:{t:rise, sure:true}} : hours, ...(eve ? {eve:today} : {})};
+      if (a.bed && !rise && !tracked && !a.page && !a.on && a.day !== 'yesterday' && date >= today && bedNear(a.bed) && (bedNear(nowHM()) || keptBed(date))) keepBed({date, t:a.bed, ...(eve ? {eve:today} : {})});
       if (tracked) {
         if (!a.rise || !globalThis.DayNight) { known(); return; }
         // Подъём назван, а ночь уже есть в трекере: ставим сразу, отбой остаётся по трекеру. Не вышло — бот уже попросил другое время.
@@ -1451,14 +1469,14 @@
       }
       if (bed && rise) {
         // Прошлая ночь тоже сразу: дата стоит в ответе, рядом «Отменить» (Астамур, 24.12.2026).
-        if (saveNight(api, date, lasting(bed, rise) || 1440, bed, rise)) { if (a.fix) restOf(api, a, raw, null); else afterSleep(api, date, ctx, a, raw); }
+        if (saveNight(api, date, lasting(bed, rise) || 1440, bed, rise)) { if (DB.selfCare?.bed?.date === date || DB.selfCare?.bed?.eve === date) keepBed(null); if (a.fix) restOf(api, a, raw, null); else afterSleep(api, date, ctx, a, raw); }
         return;
       }
       // «Ложусь спать»: сначала остальное из фразы, потом «Спокойной ночи!». Кому сон приносит трекер, тому слова о нём не нужны.
       if (a.bed === nowHM() && (eve || a.bed < '05:00')) {
         const worn = [today, isoAdd(today, -1)].some(d => { const n = night(d); return n && !byHand(n); });
         const left = (a.rest || '').split(', ').filter(x => !/^(?:(?:ну|вот|ладно|всем|и|все) )*(?:все|ладно|хорошо|пока|до завтра|(?:спокойной|доброй) ночи)$/u.test(flat(x))).join(', ');
-        const bye = () => api.bubble(SAY.goodNight + (worn ? '' : fill(SAY.bedNow, {b:bed})));
+        const bye = () => api.bubble(SAY.goodNight + (worn ? '' : SAY.bedNow));
         restOf(api, {...a, rest:left}, raw, null);
         if (left) setTimeout(bye, 0); else bye();
         return;
