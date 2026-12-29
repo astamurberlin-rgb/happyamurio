@@ -423,12 +423,25 @@
     if (!slept || !up && !deeds.some(timed) || deeds.some(x => JUST.test(flat(x))) || !deeds.some(x => api.taps(x) || api.ownIn(x))) return '';
     return deeds.map(x => up && !timed(x) && api.taps(x) ? 'в ' + up + ' ' + x : x).join(', ');
   }
+  /* «Проснулся в три ночи», «встал в 5 попить воды», «проснулся в 5 и снова уснул» (29.12.2026): пробуждение среди ночи, а не подъём, —
+     оценку шкалы «Подъём» не спрашиваем. Дальше фраза идёт с «просыпался» и «вставал»: дела из неё пишутся, а в дневник — слова человека.
+     Подъём или его оценка названы отдельно («потом встал в 8», «тяжело») — обычный путь. '' — фраза не об этом. */
+  const GOT_UP = /(^|[^а-яё])(проснул|встал|поднял)(ся|ась|а)?(?![а-яё])/giu, TO_DRINK = / (?:в туалет|(?:по|вы)пить (?:воды|водички|водицы)|(?:воды|водички) попить|попить|за водой) /;
+  function midnight(raw) {
+    const text = String(raw == null ? '' : raw), q = ' ' + flat(text) + ' ', ups = [...text.matchAll(GOT_UP)];
+    if (ups.length !== 1 || /\?\s*$/.test(text) || / (?:подъем\S*|вставать|тяжел\S*|легк\S*|трекер\S*|лег|легла|до) /.test(q)) return '';
+    const at = WOKE.exec(flat(partsOf(text).find(p => p.search(GOT_UP) >= 0) || '').replace(HEAD, '') + ' '), up = at && (at[1] || at[3]) ? riseOf(at[1] || at[3])?.rise || '' : '';
+    const night = / (?:ночью|среди ночи|посреди ночи) /.test(q) || / ночи /.test(q) && !!up && up < '05:00', early = night || !!up && up <= '06:00';
+    if (!(night && ups[0][2].toLowerCase() === 'проснул' || early && (TO_DRINK.test(q) || SLEPT_ON.test(q)))) return '';
+    return text.replace(GOT_UP, (all, pre, verb, end = '') => pre + {проснул:'просыпал', встал:'вставал', поднял:'поднимал'}[verb.toLowerCase()] + end);
+  }
   /* true — ответили, false — фраза идёт обычным путём. */
   function hears(raw, api) {
     if (DayLive.aside(raw)) return false;   // «жена забыла выключить трекер»
     const did = woke(raw, api);
     if (did) { api.say(did, raw); return true; }
-    const a = match(raw);
+    const a = match(raw), woken = !a && !(SLEPT_ON.test(flat(raw)) && nightOf(todayISO())) && midnight(raw);
+    if (woken) { api.say(woken, raw); return true; }
     if (!a) return false;
     if (isMark(a.mark)) return false;
     if (a.kind === 'night_ask') return api.live(DayLive.first(a.say), raw) !== false;
