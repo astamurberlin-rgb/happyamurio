@@ -2963,7 +2963,8 @@ var MealBot=(function(){
     }
     if(actRx(C.repeat_question).test(t))return askHTML(S);
     if(actRx(C.pause).test(t)||a.kind==='meal'&&actRx(C.meal_pause).test(t)) return p(esc(C.wait_answer))+askHTML(S);
-    var pendingChange=actRx(C.pending_replace).exec(t);
+    var pendingChange=actRx(C.pending_replace).exec(t), swap=!pendingChange&&actRx(C.pending_swap).exec(t);
+    if(swap) pendingChange=[t,swap[1]||swap[2],swap[3]];   // «замени суп на борщ», «не суп, а борщ», пока бот ждёт, какой суп (29.12.2026)
     if(pendingChange&&S.pend.length===1){
       var q=a.q,l=q.line,oldWords=tokensOf(pendingChange[1]),id=l.fid||(l.alts||[])[0];
       if(id&&headOk(id,oldWords)||oldWords.some(function(w){return String(l.spoken||l.name||'').split(' ').some(function(x){return sim(norm(w),norm(x))>=1.8})})){
@@ -5233,6 +5234,8 @@ var MealBot=(function(){
         x.g=keepG(x,w.q,w.u); x.q=w.q; x.u=w.u; delete x.tap; touch();
         return p('Поправил:')+'<div class="mlRows">'+row({fid:x.fid,q:x.q,u:x.u,g:x.g,name:''},true,x.t||'')+'</div>' }
     }
+    /* «замени гречку на картошку»: после «на» слово ещё не переведено словарём (29.12.2026) */
+    if(SP&&(!n||!(n.fid||n.alts.length))){ var known=understand(fixes(nrm(SP.prepare(to)))).lines[0]; if(known&&(known.fid||known.alts.length)) n=known }
     if(!n||!(n.fid||n.alts.length)){ missLog('нет в базе',to,to); return p('В базе нет «'+esc(to)+'» — запись «'+esc(what)+'» оставил, а это добавил в список недостающего.') }
     if(n.explicit){ x.q=n.q; x.u=n.u }
     var recent=lastAdd(S), ad=recent&&recent.item===x?recent:{item:x,date:cd(),line:{fid:x.fid,q:x.q,u:x.u,g:x.g,alts:n.alts,name:n.name}}, nf=n.fid||n.alts[0];
