@@ -856,7 +856,7 @@ var MealBot=(function(){
     /* «сыр, бутерброд с сыром 100 г»: второй сыр — часть бутерброда, а хлеб там не назван вовсе, его посчитал бот */
     function inDish(b,a){
       var w=b.main[b.main.length-1], at=saidAt(w), k=at[at.length-1]; if(!at.length) return false;
-      while(k&&(ss[k-1]==='и'||onlyAdj(ss[k-1])||kindOf(ss[k-1])==='F')) k--;
+      while(k&&ss[k-1]!=='|'&&(ss[k-1]==='и'||onlyAdj(ss[k-1])||kindOf(ss[k-1])==='F')) k--;
       return /^со?$/.test(ss[k-1]||'')||at.length<2&&same(w,a.main[a.main.length-1]);
     }
     function byBot(l){ return !l.count&&!l.range&&!l.inc&&!l.split&&!l.fromDish&&!l.waste&&(!l.explicit||!!l.usual||!!l.sameAs||!!(l.comp&&l.comp.ok&&l.approx)) }
