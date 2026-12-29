@@ -137,9 +137,10 @@ var MealSpeech=(function(){
     if(r&&hit.meat) r.meat=hit.meat;
     return r;
   }
-  /* часть блюда, как она названа в базе: «в сливочном соусе» — «Соус белый (основа) со сливками» */
-  function partAs(text){
-    var t=nz(text), hit=((D&&D.composite_part_as)||[]).filter(function(x){ return new RegExp(x.said).test(t) })[0];
+  /* часть блюда, как она названа в базе: «в сливочном соусе» — «Соус белый (основа) со сливками».
+     alone — у части свой вес, и она уже отдельная еда («гречка 200 г с индейкой 100 г»): только правила с пометкой alone */
+  function partAs(text,alone){
+    var t=nz(text), hit=((D&&D.composite_part_as)||[]).filter(function(x){ return (!alone||x.alone)&&new RegExp(x.said).test(t) })[0];
     return hit?t.replace(new RegExp(x_said(hit)),hit.search):text;
   }
   function x_said(h){ return h.said }

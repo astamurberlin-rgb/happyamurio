@@ -1,5 +1,5 @@
 {
- "v": "1.5 · 28.12.2026",
+ "v": "1.6 · 28.12.2026",
  "map": "сон, самочувствие (настроение, тревожность, энергия, фокус), день и режим, питание (калории, белок, углеводы, сахар, вода, кофеин, алкоголь, голодание, продукты и их хранение, мифы о еде), добавки, тренировки, вес, привычки, отношения и горе, дети, беременность и кормление, болезни и аллергия, первая помощь, частые вопросы о здоровье; 14 связей между ними.",
  "words": {
   "source": "Источники: %s.",
@@ -7628,6 +7628,24 @@
    "pmid": "20524806",
    "doi": "10.3109/07420528.2010.483157",
    "url": "https://pubmed.ncbi.nlm.nih.gov/20524806/"
+  },
+  "hodges_errors": {
+   "cite": "Hodges et al., Clinical Toxicology, 2018",
+   "pmid": "28691871",
+   "doi": "10.1080/15563650.2017.1337908",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28691871/"
+  },
+  "taylor_errors": {
+   "cite": "Taylor et al., Australian and New Zealand Journal of Public Health, 2009",
+   "pmid": "19689602",
+   "doi": "10.1111/j.1753-6405.2009.00413.x",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19689602/"
+  },
+  "kendrick_vomit": {
+   "cite": "Kendrick et al., Can J Hosp Pharm, 2012",
+   "pmid": "22783030",
+   "doi": "10.4212/cjhp.v65i3.1142",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22783030/"
   }
  },
  "E": [
@@ -8171,7 +8189,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_ANY|DRUGS"
+   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_ANY|DRUGS",
+   "review": "specialist"
   },
   {
    "id": "coffee-before-sleep",
@@ -8658,7 +8677,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "язык|глаз|кожу|ладон|KID_ASK|PREG|NURSING|мышц|икр|икры|икрах|ноги|ногах|бедр|при упражн|при беге|газиров|перец|перц|горчиц|трениров|бегать|в зал|APP_SURE|ILL_HEART|ILL_DIAB|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|DRUGS|сколько спать|сколько мне спать|похуд|голодать|сауну|баню|креатин|магний"
+   "not": "язык|глаз|кожу|ладон|KID_ASK|PREG|NURSING|мышц|икр|икры|икрах|ноги|ногах|бедр|при упражн|при беге|газиров|перец|перц|горчиц|трениров|бегать|в зал|APP_SURE|ILL_HEART|ILL_DIAB|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|DRUGS|сколько спать|сколько мне спать|похуд|голодать|сауну|баню|креатин|магний",
+   "review": "specialist"
   },
   {
    "id": "sleep-mood",
@@ -9154,7 +9174,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "KID_ASK|PREG|NURSING|собак|кошк|у кота|щенк|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|DRUGS"
+   "not": "KID_ASK|PREG|NURSING|собак|кошк|у кота|щенк|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|DRUGS",
+   "review": "specialist"
   },
   {
    "id": "insomnia-mood-med",
@@ -9198,7 +9219,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|DRUGS"
+   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|DRUGS",
+   "review": "specialist"
   },
   {
    "id": "sleep-weight",
@@ -9505,7 +9527,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_FLU|DRUGS"
+   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_FLU|DRUGS",
+   "review": "specialist"
   },
   {
    "id": "pre-workout-food",
@@ -10066,7 +10089,8 @@
    "rec": null,
    "p": [],
    "checked": "2026-12-21",
-   "not": "APP_SURE"
+   "not": "APP_SURE",
+   "review": "specialist"
   },
   {
    "id": "sugar-energy",
@@ -10508,7 +10532,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_FLU|DRUGS|GAS"
+   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_FLU|DRUGS|GAS",
+   "review": "specialist"
   },
   {
    "id": "training-mood",
@@ -10822,7 +10847,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "KID_ASK|PREG|NURSING|ноги|нога|ногу|колено|колени|спина|спину|поясниц|плечо|локоть|сустав|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|DRUGS"
+   "not": "KID_ASK|PREG|NURSING|ноги|нога|ногу|колено|колени|спина|спину|поясниц|плечо|локоть|сустав|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|DRUGS",
+   "review": "specialist"
   },
   {
    "id": "morning-training-energy",
@@ -11414,7 +11440,8 @@
     }
    ],
    "checked": "2026-12-26",
-   "not": "тянет|перед месячн|хочется|KID_ASK|NURSING|CREA|шампун|маск|краск|осен|весн|плач|реву|рыда|груст|злюсь|тревог|тревож|устал|APP_SURE|ILL_ANY|DRUGS"
+   "not": "тянет|перед месячн|хочется|KID_ASK|NURSING|CREA|шампун|маск|краск|осен|весн|плач|реву|рыда|груст|злюсь|тревог|тревож|устал|APP_SURE|ILL_ANY|DRUGS",
+   "review": "specialist"
   },
   {
    "id": "water-daily",
@@ -11966,7 +11993,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "vitd",
@@ -12054,7 +12082,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "COFFEE|TEA|в чем много|в чем больше|в чем есть|больше железа|содержит|продукт|яблок|усваива|где взять|богат|осталось|остался|KIDS|KID_ASK|PREG|NURSING|DRUGS|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_FLU"
+   "not": "COFFEE|TEA|в чем много|в чем больше|в чем есть|больше железа|содержит|продукт|яблок|усваива|где взять|богат|осталось|остался|KIDS|KID_ASK|PREG|NURSING|DRUGS|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "omega3",
@@ -12288,7 +12317,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "магнит|калори|ккал|перепутал|передоз|KID_ASK|PREG|NURSING|APP_SURE|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "магнит|калори|ккал|перепутал|передоз|KID_ASK|PREG|NURSING|APP_SURE|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "stress-eating",
@@ -12628,7 +12658,8 @@
     }
    ],
    "checked": "2026-12-26",
-   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|почему|отчего|от чего"
+   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|почему|отчего|от чего",
+   "review": "specialist"
   },
   {
    "id": "train-after-alcohol",
@@ -12868,7 +12899,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "выводит|выветр|виноград|виноват|болят виски|виски болят|выпить таблетк|выпить лекарств|выпить препарат|KID_ASK|PREG|NURSING|сколько ибупрофен|сколько парацетамол|сколько аспирин|сколько нурофен|сколько анальгин|сколько цитрамон|сколько но шп|сколько ношп|сколько кетанов|сколько пенталгин|сколько найз|сколько снотворн|сколько таблеток|сколько успокоительн|лишнюю таблетк|лишние таблетк|лишнюю дозу|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "выпить сразу|выпить две таблет|выпить одну таблет|выпить новую таблет|выпить еще таблет|выпить следующую таблет|выпить вторую таблет|выпить еще одну таблет|выводит|выветр|виноград|виноват|болят виски|виски болят|выпить таблетк|выпить лекарств|выпить препарат|KID_ASK|PREG|NURSING|сколько ибупрофен|сколько парацетамол|сколько аспирин|сколько нурофен|сколько анальгин|сколько цитрамон|сколько но шп|сколько ношп|сколько кетанов|сколько пенталгин|сколько найз|сколько снотворн|сколько таблеток|сколько успокоительн|лишнюю таблетк|лишние таблетк|лишнюю дозу|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "fast-train-place",
@@ -13223,7 +13255,8 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "APP_SURE|ILL_HEART|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "APP_SURE|ILL_HEART|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "warmup",
@@ -15662,7 +15695,7 @@
     }
    ],
    "checked": "2026-12-21",
-   "not": "KID_ASK|PREG|NURSING|MEL|MG|VITD|OMEGA|CREA|IRON|протеин|электролит|изотоник|антидепресс|антибиот|таблетки от давл|таблеток от давл|спать днем|днем спать|поспать днем|днем поспать|дневной сон|дневного сна|есть перед|ем перед|есть на ночь|поесть|кушать|наедат|ужин|перекус|кофе|тренир|алкогол|пиво|вино|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "пропустила|пропустил|забыла|забыл|KID_ASK|PREG|NURSING|MEL|MG|VITD|OMEGA|CREA|IRON|протеин|электролит|изотоник|антидепресс|антибиот|таблетки от давл|таблеток от давл|спать днем|днем спать|поспать днем|днем поспать|дневной сон|дневного сна|есть перед|ем перед|есть на ночь|поесть|кушать|наедат|ужин|перекус|кофе|тренир|алкогол|пиво|вино|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
   },
   {
    "id": "k30-62",
@@ -17145,7 +17178,7 @@
     }
    ],
    "checked": "2026-12-26",
-   "not": "алкогол|таблет|вызыва|консерв|банк|можно ли есть просроч|можно есть просроч|можно ли пить просроч|можно пить просроч|можно ли просроч|APP_ASK|тренир|в зал|бегать|заниматься|на пробежк|просрочен можно|просрочена можно|просрочены можно|просрочено можно|креатин|протеин|витамин|добавк|KID_ASK|PREG|NURSING|водк|вином|вина|пивом|спиртн|спиртом|самогон|коньяк|виски|шампанск|перепил|перебрал|напил|GAS|сырую морков|сырую капуст|сырую свекл|сырую тыкв|сырую редьк|сырую брокк|сырую цветную|сырую картошк|сырую кукуруз|сырую спарж|сырую зелен|сырую репу|сырую кольраб|сырой морков|сырой капуст|сырой свекл|сырой тыкв|сырой лук|сырой чеснок|сырой перец|сырой помидор|сырой огур|сырой кабач|сырой кабачок|сырой баклаж|сырой шпинат|сырой салат|сырой сельдер|сырой горох|сырой горошек|сырой корень|сырой имбир|сырой картош|сырой овощ|сырые овощ|сырые орех|сырые орешк|сырые семеч|сырые семена|сырые фрукт|сырые кабач|сырые помидор|сырые огур|сырые грибы шамп|сырые шампин|сырых овощ|сырых орех|сырых семеч|сырых фрукт|сырых шампин|сырое яблок|сырого лука|сырого чеснок|сыроед|собак|кошк|кот|кота|коту|котен|щен|взвеш|взвес|вес сырой|вес сырого|вес сырая|вес сырую|сырой вес|сырого вес|сыром вес|сырым вес|в сыром виде|вес был сыр|вес до готовки|настроение испорт|настроение испорч|испорченное настроен|испорченный день|испорченный вечер|испорченный отпуск|испорченная фигур|испорченный сон|испорченные отношен|испорченные зуб|испорченный желуд|погода испорт|фигура испорт|здоровье испорт|зрение испорт|гриб|сырой вод|сырую вод",
+   "not": "после операции|антибиот|наркоз|химиотерап|алкогол|таблет|вызыва|консерв|банк|можно ли есть просроч|можно есть просроч|можно ли пить просроч|можно пить просроч|можно ли просроч|APP_ASK|тренир|в зал|бегать|заниматься|на пробежк|просрочен можно|просрочена можно|просрочены можно|просрочено можно|креатин|протеин|витамин|добавк|KID_ASK|PREG|NURSING|водк|вином|вина|пивом|спиртн|спиртом|самогон|коньяк|виски|шампанск|перепил|перебрал|напил|GAS|сырую морков|сырую капуст|сырую свекл|сырую тыкв|сырую редьк|сырую брокк|сырую цветную|сырую картошк|сырую кукуруз|сырую спарж|сырую зелен|сырую репу|сырую кольраб|сырой морков|сырой капуст|сырой свекл|сырой тыкв|сырой лук|сырой чеснок|сырой перец|сырой помидор|сырой огур|сырой кабач|сырой кабачок|сырой баклаж|сырой шпинат|сырой салат|сырой сельдер|сырой горох|сырой горошек|сырой корень|сырой имбир|сырой картош|сырой овощ|сырые овощ|сырые орех|сырые орешк|сырые семеч|сырые семена|сырые фрукт|сырые кабач|сырые помидор|сырые огур|сырые грибы шамп|сырые шампин|сырых овощ|сырых орех|сырых семеч|сырых фрукт|сырых шампин|сырое яблок|сырого лука|сырого чеснок|сыроед|собак|кошк|кот|кота|коту|котен|щен|взвеш|взвес|вес сырой|вес сырого|вес сырая|вес сырую|сырой вес|сырого вес|сыром вес|сырым вес|в сыром виде|вес был сыр|вес до готовки|настроение испорт|настроение испорч|испорченное настроен|испорченный день|испорченный вечер|испорченный отпуск|испорченная фигур|испорченный сон|испорченные отношен|испорченные зуб|испорченный желуд|погода испорт|фигура испорт|здоровье испорт|зрение испорт|гриб|сырой вод|сырую вод",
    "review": "specialist"
   },
   {
@@ -17267,7 +17300,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "газиров|банк|консерв|APP_ASK|KID_ASK|PREG|NURSING|KID|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU"
+   "not": "газиров|банк|консерв|APP_ASK|KID_ASK|PREG|NURSING|KID|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "constipation-med",
@@ -17308,7 +17342,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "ночью|на стул|стуле сид|похуд|худе|вес|веса|весу|весом|он как|как слабит|APP_ASK|со стула|вставать|встать|кухн|купить|выбрать|стулья|стульчик|на стуле|KID_ASK|PREG|NURSING|KID|ILL_ANY|ILL|DRUGS|жидкий стул|жидкого стул|жидком стул|стул жидкий|частый стул|закрепля|закрепить"
+   "not": "ночью|на стул|стуле сид|похуд|худе|вес|веса|весу|весом|он как|как слабит|APP_ASK|со стула|вставать|встать|кухн|купить|выбрать|стулья|стульчик|на стуле|KID_ASK|PREG|NURSING|KID|ILL_ANY|ILL|DRUGS|жидкий стул|жидкого стул|жидком стул|стул жидкий|частый стул|закрепля|закрепить",
+   "review": "specialist"
   },
   {
    "id": "lactose-med",
@@ -17392,7 +17427,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "яйцо|яйца|яйцу|яйце|яйцом|яйцам|яиц|продукт|едой|питани|как снизить|чем снизить|можно ли пить|витамин|холестерин что делать|повышенный холестерин|высокий холестерин|повышенном холестерин|высоком холестерин|снижа|от молок|от творог|от кефир|от мяса|от хлеб|от каш|KID_ASK|PREG|NURSING|KID|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_ALLERG|ILL_MORE|ILL_FLU|повышает холестерин|повышают холестерин|повышается холестерин|растет холестерин"
+   "not": "уколоть|вколоть|уколол|вколол|укол|яйцо|яйца|яйцу|яйце|яйцом|яйцам|яиц|продукт|едой|питани|как снизить|чем снизить|можно ли пить|витамин|холестерин что делать|повышенный холестерин|высокий холестерин|повышенном холестерин|высоком холестерин|снижа|от молок|от творог|от кефир|от мяса|от хлеб|от каш|KID_ASK|PREG|NURSING|KID|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_ALLERG|ILL_MORE|ILL_FLU|повышает холестерин|повышают холестерин|повышается холестерин|растет холестерин",
+   "review": "specialist"
   },
   {
    "id": "ibuprofen-alcohol-med",
@@ -17426,7 +17462,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "виноград|виноват|KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "виноград|виноват|KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "missed-pill-med",
@@ -17456,15 +17493,12 @@
     "забыл, принял я лекарство или нет, что делать",
     "забыл, пил ли таблетку, что делать",
     "забыл вчера принять лекарство, сегодня принять два",
-    "вчера забыл выпить таблетку, сегодня пить две",
-    "можно ли выпить две таблетки сразу",
-    "что будет, если выпить две таблетки сразу",
-    "можно ли принять двойную дозу"
+    "вчера забыл выпить таблетку, сегодня пить две"
    ],
    "a": "Пропущенную таблетку обычно пьют, как только вспомнили, а если скоро следующая, её пропускают: двойную дозу не принимают, если так не сказал врач. Опоздание до двух часов для большинства лекарств допустимо. У части лекарств порядок другой: он есть в инструкции, а если её нет или неясно, спрашивают фармацевта или врача. Особенно важно спросить сразу, если это лекарство от болезни Паркинсона, от судорог, для разжижения крови, инсулин, противозачаточные, снотворное, препарат от рака, после пересадки органа или тот, что принимают раз в неделю. Если не вспомнить, выпита ли таблетка, вторую на всякий случай не пьют.",
    "s": [],
    "need": [
-    "забыл|забыла|пропустил|пропустила|пропуск|позже обычного|опоздал|опоздала|с опозданием|не вовремя|проспал|проспала|вспомнил|вспомнила|не выпил|не выпила|не принял|не приняла",
+    "забыл|забыла|пропустил|пропустила|пропуск|позже обычного|опоздал|опоздала|с опозданием|не вовремя|проспал|проспала|вспомнил|вспомнила|не выпил|не выпила|не принял|не приняла|не помню выпил|не помню пил|не помню принял|не помню принимал|не помню я выпил|не помню я пил|не помню я принял",
     "таблет|лекарств|антибиот|препарат|капсул"
    ],
    "also": [],
@@ -17517,7 +17551,7 @@
    ],
    "checked": "2026-12-28",
    "review": "specialist",
-   "not": "nespresso|неспрессо|капсулы с кофе|капсулы для кофе|капсул кофе|капсулу кофе|капсулы кофе|капсула кофе|кофе из капсул|кофе в капсул|капсульн|кофейн|кофемашин|KID_ASK|PREG|NURSING|APP_SURE|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "метотрексат|еженедельн|раз в неделю|снотворн|мини пил|контрацепт|противозачат|и опять выпила|и опять выпил|и выпила опять|и выпил опять|и выпила второй|и выпил второй|и приняла вторую|и принял вторую|и выпила вторую|и выпил вторую|и снова выпила|и снова выпил|и выпила снова|и выпил снова|и приняла еще|и принял еще|и выпила еще|и выпил еще|nespresso|неспрессо|капсулы с кофе|капсулы для кофе|капсул кофе|капсулу кофе|капсулы кофе|капсула кофе|кофе из капсул|кофе в капсул|капсульн|кофейн|кофемашин|KID_ASK|PREG|NURSING|APP_SURE|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
   },
   {
    "id": "antibiotic-food-med",
@@ -17552,7 +17586,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "dark-urine-med",
@@ -18794,7 +18829,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "NURSING|APP_SURE|ILL_ANY|ILL|DRUGS"
+   "not": "NURSING|APP_SURE|ILL_ANY|ILL|DRUGS",
+   "review": "specialist"
   },
   {
    "id": "pregnancy-food-med",
@@ -18854,7 +18890,8 @@
     }
    ],
    "checked": "2026-12-26",
-   "not": "виноград|виноват|KID_ASK|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU"
+   "not": "виноград|виноват|KID_ASK|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "body-shame-med",
@@ -19121,7 +19158,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_FLU"
+   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "cold-water-training",
@@ -19393,7 +19431,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "в продукт|в каких|содерж|омег|магний|KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "в продукт|в каких|содерж|омег|магний|KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "liver-week",
@@ -21601,7 +21640,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "яйцо|яйца|яйцу|яйце|яйцом|яйцам|яиц|желтк|в крови бывает|спать|уснуть|бегать|бегом|сауну|баню|трениров|в зал|голодать|мышц|креатин|магний|KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_ALLERG|ILL_MORE|ILL_FLU"
+   "not": "яйцо|яйца|яйцу|яйце|яйцом|яйцам|яиц|желтк|в крови бывает|спать|уснуть|бегать|бегом|сауну|баню|трениров|в зал|голодать|мышц|креатин|магний|KID_ASK|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_ALLERG|ILL_MORE|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "pressure-food-med",
@@ -22522,7 +22562,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "зеваю|атмосферн|беремен|KID_ASK|PREG|NURSING|APP_SURE|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU"
+   "not": "зеваю|атмосферн|беремен|KID_ASK|PREG|NURSING|APP_SURE|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|DRUGS|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "steroids-med",
@@ -22558,7 +22599,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "антибиотик|витамин|курс лечени|соя|онлайн|мазь|крем|таблеток от|метанол|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU"
+   "not": "антибиотик|витамин|курс лечени|соя|онлайн|мазь|крем|таблеток от|метанол|PREG|NURSING|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU",
+   "review": "specialist"
   },
   {
    "id": "period-training",
@@ -24298,7 +24340,7 @@
     }
    ],
    "checked": "2026-12-26",
-   "not": "худе|похуд|пресс|вес|веса|весу|весом|в машин|в дорог|в автобус|в самолет|в поезд|укачива|PREG|NURSING|APP_SURE|ILL_ANY|ILL|DRUGS|GAS",
+   "not": "стошнило сразу после суспензи|стошнило сразу после парацетамол|стошнило сразу после ибупрофен|стошнило сразу после антибиот|стошнило сразу после нурофен|стошнило сразу после жаропонижающ|стошнило сразу после таблет|стошнило сразу после лекарств|стошнило сразу после сироп|вырвало сразу после суспензи|вырвало сразу после парацетамол|вырвало сразу после ибупрофен|вырвало сразу после антибиот|вырвало сразу после нурофен|вырвало сразу после жаропонижающ|вырвало сразу после таблет|вырвало сразу после лекарств|вырвало сразу после сироп|стошнило после суспензи|стошнило после парацетамол|стошнило после ибупрофен|стошнило после антибиот|стошнило после нурофен|стошнило после жаропонижающ|стошнило после таблет|стошнило после лекарств|стошнило после сироп|вырвало после суспензи|вырвало после парацетамол|вырвало после ибупрофен|вырвало после антибиот|вырвало после нурофен|вырвало после жаропонижающ|вырвало после таблет|вырвало после лекарств|вырвало после сироп|худе|похуд|пресс|вес|веса|весу|весом|в машин|в дорог|в автобус|в самолет|в поезд|укачива|PREG|NURSING|APP_SURE|ILL_ANY|ILL|DRUGS|GAS",
    "review": "specialist"
   },
   {
@@ -24344,7 +24386,7 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "магнит|FAST|сколько воды|трениров|зал|зала|зале|залу|залом|спортзал|тренажерк|бег|бега|беге|бегом|бегу|бежать|пробеж|худе|похуд|беремен|виноград|виноват|медальон|медуз|печенье|печенья|печеньк|печеньем|матчем|матчей|матчах|PREG|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_MORE|ILL_LAB|ILL_FLU",
+   "not": "через сколько можно еще|еще одну таблет|следующую таблет|сколько таблет|вторую таблет|магнит|FAST|сколько воды|трениров|зал|зала|зале|залу|залом|спортзал|тренажерк|бег|бега|беге|бегом|бегу|бежать|пробеж|худе|похуд|беремен|виноград|виноват|медальон|медуз|печенье|печенья|печеньк|печеньем|матчем|матчей|матчах|PREG|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_MORE|ILL_LAB|ILL_FLU",
    "review": "specialist"
   },
   {
@@ -24715,7 +24757,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "зимой|осенью|после обеда|после еды|после ужина|в обед|после трен|после зал|после кофе|от кофе|от чая|после сахар|после сладк|не могу уснуть|не могу заснуть|вечером не|ночью не|MEDS|KID_ASK|PREG|NURSING|KID|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|после трениров|таблет|за рулем"
+   "not": "зимой|осенью|после обеда|после еды|после ужина|в обед|после трен|после зал|после кофе|от кофе|от чая|после сахар|после сладк|не могу уснуть|не могу заснуть|вечером не|ночью не|MEDS|KID_ASK|PREG|NURSING|KID|APP_SURE|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|после трениров|таблет|за рулем",
+   "review": "specialist"
   },
   {
    "id": "gym-bored",
@@ -24816,7 +24859,8 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "APP_ASK|KID_ASK|PREG|NURSING|чем заменить|замена|отмен|отмет|отмеч|дневник|запиши|запись|болит сердце|сердце болит|боль в сердце|болит в груди|боль в груди|давит в груди|давит грудь|трудно дышать|тяжело дышать|дышать трудно|дышать тяжело|не хватает воздуха|одышка в покое|порезал|порез|ожог|обжег|обожгл|укусил|ужалил|судорог|кровь из носа|кровь не останавлива|ударился|ударилась|сколько стоит|сколько стоят|приступ астмы|приступе астмы|приступа астмы|астматический приступ|помощь при астме"
+   "not": "APP_ASK|KID_ASK|PREG|NURSING|чем заменить|замена|отмен|отмет|отмеч|дневник|запиши|запись|болит сердце|сердце болит|боль в сердце|болит в груди|боль в груди|давит в груди|давит грудь|трудно дышать|тяжело дышать|дышать трудно|дышать тяжело|не хватает воздуха|одышка в покое|порезал|порез|ожог|обжег|обожгл|укусил|ужалил|судорог|кровь из носа|кровь не останавлива|ударился|ударилась|сколько стоит|сколько стоят|приступ астмы|приступе астмы|приступа астмы|астматический приступ|помощь при астме",
+   "review": "specialist"
   },
   {
    "id": "food-allergy-med",
@@ -28283,13 +28327,14 @@
     "съел неизвестный гриб, что делать",
     "ребёнок съел гриб, что делать",
     "съел незнакомые ягоды, что делать",
-    "отравился грибами, что делать"
+    "отравился грибами, что делать",
+    "первая помощь при отравлении таблетками"
    ],
    "a": "Сразу звонят 112, даже если пока ничего не заметно: от ядовитых грибов плохо может стать только через несколько часов. Рвоту не вызывают, есть и пить не дают: можно подавиться. Упаковку или остатки сохраняют, чтобы показать врачам. С кожи и из глаз вещество смывают водой, от газа выходят на свежий воздух. Без сознания, но дышит — кладут на бок. Не дышит — начинают сердечно-лёгочную реанимацию.",
    "s": [],
    "need": [
     "отравил|отравлен|выпил|выпила|проглотил|проглотила|наглотал|надышал|хлебнул|глотнул|съел|съела|выпил лишн|выпила лишн|принял лишн|приняла лишн|ел|ела|поел|попробовал|наел",
-    "уксус|моющ|отбеливат|хлорк|белизн|лекарств|таблетки|кислот|щелоч|бытов|химией|химия|химии|растворител|бензин|ацетон|антифриз|метанол|чистящ|для мытья|для стирки|капсулу для|грибами|ядовит|неизвестный гриб|неизвестные гриб|незнакомый гриб|незнакомые гриб|съел гриб|съела гриб|мухомор|поганк|незнакомые ягод|неизвестные ягод|шампун|батарейк|градусник|ртут|лишнюю таблетк|лишние таблетк|лишнюю дозу|непонятный гриб|непонятные гриб|непонятных гриб|странный гриб|странные гриб|странных гриб|сомнительный гриб|сомнительные гриб|сомнительных гриб|неизвестных гриб|незнакомых гриб|какой то гриб|какие то гриб|каких то гриб",
+    "уксус|моющ|отбеливат|хлорк|белизн|лекарств|таблетки|таблетками|кислот|щелоч|бытов|химией|химия|химии|растворител|бензин|ацетон|антифриз|метанол|чистящ|для мытья|для стирки|капсулу для|грибами|ядовит|неизвестный гриб|неизвестные гриб|незнакомый гриб|незнакомые гриб|съел гриб|съела гриб|мухомор|поганк|незнакомые ягод|неизвестные ягод|шампун|батарейк|градусник|ртут|лишнюю таблетк|лишние таблетк|лишнюю дозу|непонятный гриб|непонятные гриб|непонятных гриб|странный гриб|странные гриб|странных гриб|сомнительный гриб|сомнительные гриб|сомнительных гриб|неизвестных гриб|незнакомых гриб|какой то гриб|какие то гриб|каких то гриб",
     "что делать|помочь|помощь|опасно|куда звонить|как быть|скорую|ребен|ребён|сын|дочь"
    ],
    "also": [],
@@ -28335,7 +28380,7 @@
     }
    ],
    "checked": "2026-12-23",
-   "not": "салат|соус|рецепт|маринад|похуд|худе|яблочн|калор|витамин|пропустил|забыл|кофе|чай|чая|чаю|чаем|чае|чаи|молоко|протеин|креатин|алкогол|пиво|вино|антибиотик|APP_SURE|GAS|грибн|шампин|вешенк|изжог",
+   "not": "бросить таблет|бросить лекарств|бросать таблет|бросать лекарств|прекратить|отменить|перестать пить|перестать давать|натощак|на голодный|от простуды|от головы|от кашля|от аллерги|от давления|просроч|двойную|лишнюю дозу|лишняя таблет|лишнюю таблет|вторую таблет|три таблет|две таблет|одна таблет|одну таблет|салат|соус|рецепт|маринад|похуд|худе|яблочн|калор|витамин|пропустил|забыл|кофе|чай|чая|чаю|чаем|чае|чаи|молоко|протеин|креатин|алкогол|пиво|вино|антибиотик|APP_SURE|GAS|грибн|шампин|вешенк|изжог",
    "review": "specialist"
   },
   {
@@ -28392,7 +28437,7 @@
     }
    ],
    "checked": "2026-12-24",
-   "not": "просроч|перебор|перебрать|передоз|лишн|много|вред|вредн|когда|утром|вечером|до еды|после еды|вместе|совмест|сочета|витамин с|витамин ц|витамин c|витамин d|витамин д|витамин в|витамин b|витамин а|витамин е|б12|b12|фолиев|где|в каких|в чем|сколько|простуд|волос|волосы|кожа|кожи|кожу|коже|кожей|ногт|энерги|устал|устала|зрени|глаз|сердц|сустав|иммун|железо|железа|магний|цинк|йод|йода|йоду|йодом|йодир|на диете|худею|похуден|веган|вегетариан|мышц|спортсмен|трениров|пропустил|забыл|KID_ASK|NURSING|APP_SURE|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|DRUGS|ILL_FLU"
+   "not": "рвет|рвоту|рвота|стошнило|вырвало|просроч|перебор|перебрать|передоз|лишн|много|вред|вредн|когда|утром|вечером|до еды|после еды|вместе|совмест|сочета|витамин с|витамин ц|витамин c|витамин d|витамин д|витамин в|витамин b|витамин а|витамин е|б12|b12|фолиев|где|в каких|в чем|сколько|простуд|волос|волосы|кожа|кожи|кожу|коже|кожей|ногт|энерги|устал|устала|зрени|глаз|сердц|сустав|иммун|железо|железа|магний|цинк|йод|йода|йоду|йодом|йодир|на диете|худею|похуден|веган|вегетариан|мышц|спортсмен|трениров|пропустил|забыл|KID_ASK|NURSING|APP_SURE|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_MIND|ILL_DRUG|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|DRUGS|ILL_FLU"
   },
   {
    "id": "heart-food",
@@ -33572,7 +33617,7 @@
     }
    ],
    "checked": "2026-12-26",
-   "not": "трениров|присед|подход|штанг|зал|зала|зале|залу|залом|спортзал|тренажерк|бег|бега|беге|бегом|бегу|бежать|пробеж|нагрузк|кардио|пробежк|укач|машин|автобус|самолет|самолёт|корабл|отрав|несвеж|просроч|гриб|алкогол|похмел|выпил|голодан|окно|окне|голодный|натощак|железо|железа|цинк|витамин|таблет|лекарств|кофе|вызываю|вызвать|от голода|жара|жаре|после удара|ударил|давлени|голова|голов|KID|PREG|сладк|от вида|от запаха|KID_ASK|NURSING|APP_SURE|ILL_ANY|ILL|DRUGS|перепил|перебрал|напился|напилась|водк|вином|вина|пивом|пива|коньяк|виски|шампанск|самогон|GAS",
+   "not": "ибупрофен|парацетамол|нурофен|снотворн|жаропонижающ|препарат|капсул|сироп|противозачат|обезболивающ|антибиот|трениров|присед|подход|штанг|зал|зала|зале|залу|залом|спортзал|тренажерк|бег|бега|беге|бегом|бегу|бежать|пробеж|нагрузк|кардио|пробежк|укач|машин|автобус|самолет|самолёт|корабл|отрав|несвеж|просроч|гриб|алкогол|похмел|выпил|голодан|окно|окне|голодный|натощак|железо|железа|цинк|витамин|таблет|лекарств|кофе|вызываю|вызвать|от голода|жара|жаре|после удара|ударил|давлени|голова|голов|KID|PREG|сладк|от вида|от запаха|KID_ASK|NURSING|APP_SURE|ILL_ANY|ILL|DRUGS|перепил|перебрал|напился|напилась|водк|вином|вина|пивом|пива|коньяк|виски|шампанск|самогон|GAS",
    "review": "specialist"
   },
   {
@@ -38064,13 +38109,18 @@
     "можно ли перестать пить таблетки, если стало лучше",
     "что если я сам перестану пить антидепрессанты",
     "что будет, если я перестану пить антидепрессанты",
-    "что будет, если я сам брошу таблетки"
+    "что будет, если я сам брошу таблетки",
+    "три дня не пил таблетки, что делать",
+    "неделю не пила антидепрессанты, можно начать снова?",
+    "несколько дней не принимал лекарство, что делать",
+    "не пил таблетки месяц, как начать снова",
+    "неделю не пил таблетки, что делать"
    ],
-   "a": "Лекарства, которые принимают постоянно, резко обычно не бросают, даже если стало лучше: болезнь может вернуться, а у части средств, например антидепрессантов, снотворных и некоторых от давления, бывают симптомы отмены. Если хочется прекратить или сделать перерыв, об этом говорят врачу, и дозу снижают постепенно, за недели или месяцы. Если мешают побочные действия, врач может подобрать другое средство. Если приём уже прерван и стало хуже, врачу звонят сразу.",
+   "a": "Лекарства, которые принимают постоянно, резко обычно не бросают, даже если стало лучше: болезнь может вернуться, а у части средств, например антидепрессантов, снотворных и некоторых от давления, бывают симптомы отмены. Если хочется прекратить или сделать перерыв, об этом говорят врачу, и дозу снижают постепенно, за недели или месяцы. Если мешают побочные действия, врач может подобрать другое средство. Как начать снова после перерыва в несколько дней, решает лечащий врач, который назначил лекарство: обычно спрашивают у него и смотрят инструкцию. Если приём уже прерван и стало хуже, врачу звонят сразу.",
    "s": [],
    "need": [
     "MEDS|таблет|лекарств|препарат|капсул|ингалятор|статин",
-    "бросить|бросил|бросила|бросать|перестать|перестал|перестала|прекратить|прекратил|прекратила|прекращ|перерыв|пауз|отменить|отменил|отменила|отмена|отмены|отмене|отмену|резко|слезть|сойти с|снизить доз|уменьшить доз|уменьшать доз|снижать доз|не пить больше|больше не пить|перестану|брошу|прекращу|дальше пить|продолжать пить|пить дальше|продолжать принимать|принимать дальше|пропустить|пропускать"
+    "бросить|бросил|бросила|бросать|перестать|перестал|перестала|прекратить|прекратил|прекратила|прекращ|перерыв|пауз|отменить|отменил|отменила|отмена|отмены|отмене|отмену|резко|слезть|сойти с|снизить доз|уменьшить доз|уменьшать доз|снижать доз|не пить больше|больше не пить|перестану|брошу|прекращу|дальше пить|продолжать пить|пить дальше|продолжать принимать|принимать дальше|пропустить|пропускать|дня не пил|дней не пил|неделю не пил|недели не пил|месяц не пил|дня не принима|дней не принима|неделю не принима|месяц не принима|не пил таблетки|не пила таблетки|начать снова|снова начать|начать заново|возобновить|вернуться к таблет"
    ],
    "also": [],
    "med": true,
@@ -38104,9 +38154,8 @@
      "title": "Stopping antidepressants",
      "url": "https://www.rcpsych.ac.uk/docs/default-source/mental-health/treatments-and-wellbeing/print-outs/stopping-antidepressants-information-resource-print-version-18-03-24.pdf",
      "supports": "yes"
-    }
-   ],
-   "checked": "2026-12-25",
+    }, {"org": "NHS", "country": "Великобритания", "title": "Lithium: a medicine for mania, depression and bipolar disorder", "url": "https://www.nhs.uk/medicines/lithium/", "supports": "yes"}],
+   "checked": "2026-12-28",
    "review": "specialist",
    "not": "nespresso|неспрессо|капсулы с кофе|капсулы для кофе|капсул кофе|капсулу кофе|капсулы кофе|капсула кофе|кофе из капсул|кофе в капсул|капсульн|кофейн|кофемашин|забыва|курить|сигарет|кофе|сладк|сахар|добавк|витамин|магни|мелатонин|креатин|антибиот|закончил|закончат|закончит|заканчива|кончил|кончат|APP_SURE"
   },
@@ -38123,7 +38172,10 @@
     "как не забывать принимать лекарства",
     "таблетница помогает не забывать?",
     "как приучить себя принимать таблетки вовремя",
-    "всё время забываю пить таблетки, что делать"
+    "всё время забываю пить таблетки, что делать",
+    "как не выпить таблетку дважды",
+    "как не выпить таблетку два раза",
+    "таблетница помогает не пить дважды?"
    ],
    "a": "Таблетки проще не забывать, когда приём связан с тем, что и так делают каждый день: с чисткой зубов или с завтраком, если это лекарство можно принимать с едой. Помогают будильник в телефоне, отметка после приёма и таблетница: по ней видно, выпита ли сегодняшняя. Электронные напоминания в обзоре 13 исследований помогали, в основном первые месяцы. За новой упаковкой идут заранее, а не когда осталось несколько штук. Если приём всё равно часто срывается, об этом говорят врачу: иногда лекарств можно сделать меньше.",
    "s": [
@@ -38131,7 +38183,7 @@
    ],
    "need": [
     "MEDS|таблет|лекарств|препарат|капсул|ингалятор|витамин",
-    "не забыва|не забыть|забываю|помнить|запомнить|вовремя|приучить|привыкнуть пить|таблетниц|вылетает|вылетают|забывается|забываются|из головы|забывать"
+    "не забыва|не забыть|забываю|помнить|запомнить|вовремя|приучить|привыкнуть пить|таблетниц|вылетает|вылетают|забывается|забываются|из головы|забывать|не выпить дважды|не выпить таблетку дважды|не выпить таблетку два|не выпить лишн|не принять дважды|не принять лишн|не пить дважды"
    ],
    "also": [],
    "med": true,
@@ -38296,13 +38348,13 @@
     "можно ли запить таблетку соком",
     "можно ли запить таблетку кофе",
     "можно ли разломить таблетку пополам",
-    "можно ли разделить таблетку пополам"
+    "можно ли разделить таблетку пополам", "можно ли пить таблетки на голодный желудок", "выпил таблетки на голодный желудок, это опасно?", "пить антибиотик до еды или после", "антибиотик до еды или после еды", "антибиотик пить на голодный желудок или с едой", "антибиотики пить до еды или после еды", "можно ли пить антибиотик натощак"
    ],
    "a": "Таблетки обычно запивают водой, сидя. Австрийское ведомство BASG советует не меньше 125 мл, это чуть больше половины стакана, а для некоторых таблеток нужен полный стакан: об этом сказано в инструкции. Молоко, кофе, чай и сок грейпфрута меняют действие некоторых лекарств, а алкоголь с лекарствами не советуют. Пить их до еды или после, тоже написано в инструкции. Делят таблетку, только если инструкция разрешает: часто на ней есть риска. Капсулы и таблетки медленного действия не делят и не растирают. Если глотать трудно, фармацевт подскажет другую форму, например раствор или капли.",
    "s": [],
    "need": [
     "MEDS|таблет|лекарств|препарат|капсул|ингалятор",
-    "запива|запить|делить|разделить|пополам|половинк|разломать|растолочь|растереть|размолоть|разжевать|жевать|глотать|проглотить|до еды или после|натощак или|до еды|после еды|во время еды|с чаем|с кофе|с соком|с молоком|с водой|чаем|соком|молоком|без воды|натощак"
+    "запива|запить|делить|разделить|пополам|половинк|разломать|растолочь|растереть|размолоть|разжевать|жевать|глотать|проглотить|до еды или после|натощак или|до еды|после еды|во время еды|с чаем|с кофе|с соком|с молоком|с водой|чаем|соком|молоком|без воды|натощак|голодный желуд|пустой желуд"
    ],
    "also": [],
    "med": true,
@@ -38347,7 +38399,7 @@
    ],
    "checked": "2026-12-26",
    "review": "specialist",
-   "not": "спирулин|куркум|бадов|бады|цинк|йод|мелатонин|пробиотик|глюкоз|коллаген|бцаа|bcaa|протеин|креатин|рыбьим|рыбьего жира|рыбий жир|омегой|омеги|омегу|омега|nespresso|неспрессо|капсулы с кофе|капсулы для кофе|капсул кофе|капсулу кофе|капсулы кофе|капсула кофе|кофе из капсул|кофе в капсул|капсульн|кофейн|кофемашин|антибиот|железо|железа|магни|кальци|витамин|добавк|алкогол|вино|вином|пиво|пивом|водк|болит горло|больно глотать|APP_SURE"
+   "not": "трениров|тренироваться|бегать|пробеж|спирулин|куркум|бадов|бады|цинк|йод|мелатонин|пробиотик|глюкоз|коллаген|бцаа|bcaa|протеин|креатин|рыбьим|рыбьего жира|рыбий жир|омегой|омеги|омегу|омега|nespresso|неспрессо|капсулы с кофе|капсулы для кофе|капсул кофе|капсулу кофе|капсулы кофе|капсула кофе|кофе из капсул|кофе в капсул|капсульн|кофейн|кофемашин|антибиот|железо|железа|магни|кальци|витамин|добавк|алкогол|вино|вином|пиво|пивом|водк|болит горло|больно глотать|APP_SURE"
   },
   {
    "id": "med-side-med",
@@ -38361,13 +38413,15 @@
     "проходят ли побочные эффекты",
     "от таблеток тошнит, это нормально?",
     "от лекарства плохо, бросать его?",
-    "таблетки не подошли, что делать"
+    "таблетки не подошли, что делать",
+    "рвёт после каждой таблетки, что делать",
+    "от антибиотика рвёт, что делать"
    ],
    "a": "Побочные действия перечислены в инструкции, и многие слабеют за первые недели. Если они мешают, звонят врачу или фармацевту: иногда помогает другая доза, другое средство или приём вместе с едой. Резко бросать лекарство без врача обычно не советуют. Если отекли лицо, губы или язык либо трудно дышать, сразу звонят 112.",
    "s": [],
    "need": [
-    "MEDS|таблет|лекарств|препарат|капсул|ингалятор|побочк|побочные|побочных",
-    "побоч|не подош|не подходят|не подходит|от таблеток тошнит|тошнит от таблет|от таблеток плохо|плохо от таблет|от лекарства плохо|плохо от лекарств|тошнит от лекарств|от лекарства тошнит|от таблеток кружится|от лекарства кружится|мутит|стало хуже|хуже стало|после таблеток плохо|плохо после таблет|после таблетки плохо|после лекарства плохо|плохо после лекарств|голова кругом|с этих таблет|от этих таблет|с этих лекарств|от этих лекарств|от этого лекарств|толсте|поправля"
+    "MEDS|таблет|лекарств|препарат|капсул|ингалятор|побочк|побочные|побочных|антибиот",
+    "побоч|не подош|не подходят|не подходит|от таблеток тошнит|тошнит от таблет|от таблеток плохо|плохо от таблет|от лекарства плохо|плохо от лекарств|тошнит от лекарств|от лекарства тошнит|от таблеток кружится|от лекарства кружится|мутит|стало хуже|хуже стало|после таблеток плохо|плохо после таблет|после таблетки плохо|после лекарства плохо|плохо после лекарств|голова кругом|с этих таблет|от этих таблет|с этих лекарств|от этих лекарств|от этого лекарств|толсте|поправля|рвет от таблет|рвет от лекарств|рвет от антибиот|рвота от таблет|рвота от лекарств|рвота от антибиот|от таблеток рвет|от лекарства рвет|от антибиотика рвет|от таблеток рвота|от антибиотика рвота|рвет после каждой таблет|после каждой таблетки рвет|каждый раз после таблет|после каждой таблетки тошнит|тошнит после каждой таблет|от антибиотика понос|от антибиотиков понос|понос от антибиот|понос после антибиот|понос от таблет|от таблеток понос|болит от антибиот|болит от таблет|живот болит от антибиот|болит живот от антибиот"
    ],
    "also": [],
    "med": true,
@@ -39807,7 +39861,8 @@
     }
    ],
    "checked": "2026-12-25",
-   "not": "магнит|мелатонин|креатин|витамин|железо|железа|KID_ASK|PREG|NURSING|APP_SURE"
+   "not": "магнит|мелатонин|креатин|витамин|железо|железа|KID_ASK|PREG|NURSING|APP_SURE",
+   "review": "specialist"
   },
   {
    "id": "caffeine-clear",
@@ -40561,7 +40616,476 @@
     }
    ],
    "checked": "2026-12-25",
-   "not": "магнит|добавить|блюд|рецепт|запиши|KID_ASK|PREG|NURSING|APP_SURE"
+   "not": "магнит|добавить|блюд|рецепт|запиши|KID_ASK|PREG|NURSING|APP_SURE",
+   "review": "specialist"
+  },
+  {
+   "id": "extra-dose-med",
+   "t": [
+    "day"
+   ],
+   "q": "Лишняя таблетка или двойная доза по ошибке: что делать?",
+   "x": [
+    "случайно принял двойную дозу, что делать",
+    "случайно приняла двойную дозу, что делать",
+    "выпил двойную дозу лекарства, что делать",
+    "выпила двойную дозу лекарства, что делать",
+    "выпил две таблетки вместо одной, что делать",
+    "выпила две таблетки вместо одной, это опасно?",
+    "что будет, если случайно выпить две таблетки вместо одной",
+    "принял лишнюю таблетку, что делать",
+    "выпила лишнюю таблетку, что делать",
+    "выпил таблетку два раза, что делать",
+    "выпила таблетку дважды, что теперь",
+    "забыл, что уже выпил таблетку, и выпил ещё одну",
+    "забыла, что уже выпила таблетку, и выпила ещё одну",
+    "выпил утренние и вечерние таблетки сразу",
+    "выпила утренние и вечерние таблетки сразу",
+    "превысил дозу лекарства, что делать",
+    "выпил больше таблеток, чем назначено",
+    "выпила больше таблеток, чем назначено",
+    "выпил двойную дозу антидепрессанта, что будет",
+    "случайно выпил две таблетки от давления",
+    "когда пить следующую таблетку после двойной дозы",
+    "куда звонить, если принял лишнюю таблетку",
+    "мама выпила таблетки от давления два раза, что делать",
+    "принял лишнюю таблетку",
+    "приняла лишнюю таблетку",
+    "выпил лишнюю таблетку",
+    "выпила лишнюю таблетку",
+    "случайно принял двойную дозу",
+    "случайно приняла двойную дозу",
+    "принял двойную дозу",
+    "приняла двойную дозу",
+    "выпил двойную дозу",
+    "выпила двойную дозу",
+    "выпил двойную дозу лекарства",
+    "выпила двойную дозу лекарства",
+    "выпил две таблетки вместо одной",
+    "выпила две таблетки вместо одной",
+    "выпил таблетку два раза",
+    "выпила таблетку два раза",
+    "выпил таблетку дважды",
+    "выпила таблетку дважды",
+    "по ошибке выпил двойную дозу",
+    "по ошибке выпила двойную дозу",
+    "принял двойную дозу лекарства",
+    "приняла двойную дозу лекарства",
+    "принял лекарство два раза",
+    "приняла лекарство два раза",
+    "превысил дозу лекарства",
+    "превысила дозу лекарства"
+   ],
+   "a": "Одна лишняя таблетка или двойная доза часто обходится без последствий, но это зависит от лекарства, а вред бывает заметен не сразу. Поэтому обычно не ждут, а сразу звонят в аптеку, врачу или в центр по отравлениям: называют лекарство, сколько и когда принято, и спрашивают о следующем приёме. Особенно это важно с лекарствами для сердца, от давления, диабета и депрессии, для разжижения крови, с литием, метотрексатом, снотворными и сильными обезболивающими. Рвоту не вызывают, упаковку держат под рукой. Если трудно дышать, человека не разбудить, начались судороги, таблеток было много, их принял ребёнок или дозвониться некуда, звонят 112.",
+   "s": [
+    "hodges_errors",
+    "taylor_errors"
+   ],
+   "need": [
+    "MEDS|DRUGS|таблет|лекарств|препарат|капсул|пилюл|доза|дозу|дозы|дозой|дозировк",
+    "двойную|двойная|двойной|вдвое больше|в два раза больше|лишнюю таблетк|лишняя таблетк|лишней таблетк|лишних таблет|лишнюю дозу|лишняя доза|лишней доз|лишнюю капсул|лишнее лекарств|лишнего лекарств|вместо одной|вместо одного|вместо половин|дважды|два раза|2 раза|второй раз|по второму разу|повторно|выпил еще раз|выпила еще раз|принял еще раз|приняла еще раз|снова выпил|снова выпила|опять выпил|опять выпила|выпил снова|выпила снова|выпил еще|выпила еще|принял еще|приняла еще|больше чем назнач|больше назначен|больше чем положен|больше положен|больше чем прописа|больше чем надо|больше чем нужно|больше таблеток чем|превысил|превысила|превышена доз|превышение доз|утреннюю и вечернюю|вечернюю и утреннюю|утренние и вечерние|вечерние и утренние|вечернюю дозу утром|утреннюю дозу вечером|случайно выпил две|случайно выпила две|случайно принял две|случайно приняла две|по ошибке выпил две|по ошибке выпила две|сразу две|две сразу|две таблетки сразу|две капсулы сразу|обе таблетки|сразу обе|две подряд|две таблетки подряд"
+   ],
+   "also": [],
+   "med": true,
+   "urgent": false,
+   "rec": null,
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Poisoning",
+     "url": "https://www.nhs.uk/conditions/poisoning/",
+     "supports": "yes"
+    },
+    {
+     "org": "Poison Control",
+     "country": "США",
+     "title": "Double dosing: What to do if you take too much",
+     "url": "https://www.poison.org/articles/medication-errors-double-dosing",
+     "supports": "yes"
+    },
+    {
+     "org": "Banner Health",
+     "country": "США",
+     "title": "Medication Mistakes You Might Be Making (And How to Fix Them)",
+     "url": "https://www.bannerhealth.com/healthcareblog/advise-me/common-medication-mistakes-and-ways-to-fix-them",
+     "supports": "yes"
+    },
+    {
+     "org": "gesund.bund.de (Минздрав Германии)",
+     "country": "Германия",
+     "title": "Erste Hilfe bei Vergiftungen",
+     "url": "https://gesund.bund.de/erste-hilfe-bei-vergiftungen",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Omeprazole: a medicine to treat heartburn and indigestion",
+     "url": "https://www.nhs.uk/medicines/omeprazole/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Apixaban: medicine used to prevent blood clots",
+     "url": "https://www.nhs.uk/medicines/apixaban/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Lithium: a medicine for mania, depression and bipolar disorder",
+     "url": "https://www.nhs.uk/medicines/lithium/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Methotrexate: a medicine to treat autoimmune conditions and cancer",
+     "url": "https://www.nhs.uk/medicines/methotrexate/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Zopiclone: a medicine used to treat insomnia",
+     "url": "https://www.nhs.uk/medicines/zopiclone/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-28",
+   "review": "specialist",
+   "not": "осталась лишн|остались лишн|осталось лишн|как врач|как сказал врач|как сказала врач|как сказал доктор|как велел|как выписал|мини пил|контрацепт|противозачат|APP_SURE|назначил двойн|назначила двойн|назначили двойн|назначена двойн|назначен двойн|прописал двойн|прописала двойн|прописали двойн|врач удвоил|врач увелич|врач поднял|врач повысил|пить двойную|пить вдвойне|принимать двойную|забыл с утра|забыла с утра|забыл утром|забыла утром|забыл выпить|забыла выпить|забыл принять|забыла принять|забыл таблет|забыла таблет|забыл доз|забыла доз|пропустил|пропустила|пропущен|как не выпить|как не принять|не пить дважды|не выпить дважды|не принимать дважды|таблетниц|пить еще раз|выпить еще раз|принять еще раз|вакцин|привив|в день|в сутки|в неделю|каждый день|ежедневно|как прописал|как назначил|по назначению|по схеме|можно ли выпить|можно ли принять|можно выпить|можно принять|можно ли две|можно ли сразу|удвоить|удваивать|увеличить доз|повысить доз|кот|кошк|собак|витамин|магни|креатин|протеин|добавк|бад|бады|омега|кофе|эспрессо|капучино|мелатонин|гейнер|посудомо|стирк|комар|бассейн|запиши|отметь"
+  },
+  {
+   "id": "next-dose-med",
+   "t": [
+    "day"
+   ],
+   "q": "Когда можно принять ещё одну таблетку и сколько их можно в день?",
+   "x": [
+    "когда можно выпить ещё одну таблетку парацетамола",
+    "через сколько можно выпить ещё одну таблетку нурофена",
+    "когда можно выпить вторую таблетку обезболивающего",
+    "сколько таблеток парацетамола можно в день",
+    "сколько таблеток обезболивающего можно в день",
+    "можно ли сразу две таблетки ибупрофена",
+    "как часто можно пить обезболивающее",
+    "какой перерыв между таблетками",
+    "через сколько можно принять следующую таблетку",
+    "сколько раз в день можно пить нурофен",
+    "сколько дней можно пить обезболивающее",
+    "можно ли выпить две таблетки сразу",
+    "что будет, если выпить две таблетки сразу",
+    "можно ли принять двойную дозу",
+    "можно ли удвоить дозу",
+    "таблетка не помогла, можно ли ещё одну",
+    "выпил таблетку, а голова болит, можно ещё одну?",
+    "сколько таблеток можно за день",
+    "сколько анальгина можно за день",
+    "сколько парацетамола можно за день",
+    "сколько нурофена можно за день",
+    "сколько ибупрофена можно за день",
+    "сколько обезболивающего можно за день",
+    "выпил нурофен в 8, когда следующий"
+   ],
+   "a": "Сколько таблеток принимают за раз, какой нужен перерыв и сколько можно за день, написано в инструкции: у каждого лекарства это своё. Раньше этого срока и сверх дневного предела новую таблетку обычно не принимают, даже если боль или жар не прошли. Одно и то же вещество бывает в разных упаковках: например, парацетамол есть и во многих средствах от простуды. Поэтому смотрят на состав, чтобы случайно не принять вдвое больше. Обезболивающие без врача обычно пьют лишь несколько дней. Если инструкции нет или лекарство не помогает, спрашивают фармацевта или врача.",
+   "s": [],
+   "need": [
+    "MEDS|DRUGS|таблет|лекарств|препарат|капсул|пилюл",
+    "когда можно|через сколько|можно ли еще|можно еще|сколько таблет|сколько капсул|сколько раз в день|сколько в день|сколько можно|сколько максимум|как часто|интервал|перерыв между|промежуток|можно в день|можно в сутки|можно за день|можно за сутки|за раз|сколько дней|две таблетки|2 таблетки|три таблетки|3 таблетки|две капсулы|следующую таблет|когда следующ|вторую таблет|еще одну таблет|еще таблет|новую таблет|суточная доз|суточную доз|максимальная доз|максимальную доз|максимум в день|сразу две таблет|две таблетки сразу|два раза подряд"
+   ],
+   "also": [],
+   "med": true,
+   "urgent": false,
+   "rec": null,
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Paracetamol for adults: painkiller for pain and high temperature",
+     "url": "https://www.nhs.uk/medicines/paracetamol-for-adults/",
+     "supports": "yes"
+    },
+    {
+     "org": "gesundheitsinformation.de (IQWiG)",
+     "country": "Германия",
+     "title": "Rezeptfreie Schmerzmittel sicher anwenden",
+     "url": "https://www.gesundheitsinformation.de/rezeptfreie-schmerzmittel-sicher-anwenden.html",
+     "supports": "yes"
+    },
+    {
+     "org": "FDA",
+     "country": "США",
+     "title": "Medicines In My Home: Know Your Medicines for Colds, Fever, and Pain",
+     "url": "https://www.fda.gov/media/78625/download",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-28",
+   "review": "specialist",
+   "not": "как врач|как сказал врач|как сказала врач|как сказал доктор|как велел|как назначил|как прописал|как выписал|APP_SURE|KID_ASK|PREG|NURSING|ILL_HEART|ILL_DIAB|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_BLOOD|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_LAB|ILL_FLU|ALCO|забыл|забыла|пропустил|пропустила|двойн|лишн|вместо одной|дважды|действует|действуют|подейству|начнет действ|начнут действ|начинает действ|начинают действ|поможет|помогут|помогает|помогают|снотворн|можно есть|можно поесть|можно кушать|солев|антидепресс|до еды|после еды|натощак|запива|запить|закончил|закончат|кончил|осталось|осталась|стоит|хранить|хранятся|годн|просроч|рецепт|антибиотик|прекратить|бросить|перестать|отменить|отмен|привыкан|привыкнуть|за руль|тренир|спорт|спортзал|железо|железа|йод|кальци|цинк|витамин|магни|креатин|протеин|добавк|бад|бады|омега|кофе|эспрессо|капучино|мелатонин|гейнер|посудомо|стирк|комар|бассейн|запиши|отметь"
+  },
+  {
+   "id": "missed-own-med",
+   "t": [
+    "day"
+   ],
+   "q": "Пропущен укол, снотворное или лекарство раз в неделю: что делать?",
+   "x": [
+    "пропустил укол инсулина, что делать",
+    "пропустила укол инсулина, что делать",
+    "забыл уколоть инсулин",
+    "забыла уколоть инсулин",
+    "забыл вколоть инсулин",
+    "пропустил укол инсулина",
+    "пропустила укол инсулина",
+    "забыл вколоть инсулин перед едой, что теперь",
+    "забыл сделать укол, что делать",
+    "пропустил укол, что делать",
+    "пропустила еженедельный укол, что делать",
+    "забыла укол семаглутида, прошло три дня",
+    "пропустил укол оземпика, что делать",
+    "забыл таблетку, которую пьют раз в неделю",
+    "пропустил метотрексат, что делать",
+    "забыл выпить снотворное, можно сейчас?",
+    "забыла выпить снотворное",
+    "забыл выпить снотворное",
+    "пропустил снотворное, можно выпить ночью?",
+    "забыла выпить снотворное, уже два часа ночи"
+   ],
+   "a": "Для уколов, снотворных и лекарств, которые принимают раз в неделю, порядок свой: правило «выпить, как только вспомнили» подходит им не всегда. Снотворное среди ночи обычно уже не пьют и ждут следующего вечера. Как быть с пропущенным инсулином, заранее решают с врачом, а сутки после пропуска сахар проверяют чаще обычного. Лекарство раз в неделю иногда принимают с опозданием в день-два и больше: срок есть в инструкции. Двойную дозу не берут. Если порядок неясен или пропусков было несколько, в тот же день спрашивают врача или фармацевта. Если после пропуска инсулина сильно хочется пить, тошнит или клонит в сон, нужна срочная помощь.",
+   "s": [],
+   "need": [
+    "забыл|забыла|пропустил|пропустила|пропущен|пропуск|опоздал|опоздала|с опозданием|не вовремя|проспал|проспала|не сделал|не сделала|не вколол|не вколола|не уколол|не уколола|не выпил|не выпила|не принял|не приняла|вспомнил|вспомнила",
+    "укол|уколоть|уколол|вколоть|вколол|инъекц|инсулин|снотворн|для сна|зопиклон|имован|золпидем|феназепам|донормил|метотрексат|семаглутид|оземпик|один раз в неделю|раз в неделю|еженедельн"
+   ],
+   "also": [],
+   "med": true,
+   "urgent": false,
+   "rec": null,
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Insulin: a medicine to manage types 1 and 2 diabetes, and gestational diabetes",
+     "url": "https://www.nhs.uk/medicines/insulin/",
+     "supports": "yes"
+    },
+    {
+     "org": "Diabetes.co.uk",
+     "country": "Великобритания",
+     "title": "Missing Insulin Injections - What To Do & Late Injections",
+     "url": "https://www.diabetes.co.uk/insulin/missing-insulin-injection.html",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Zopiclone: a medicine used to treat insomnia",
+     "url": "https://www.nhs.uk/medicines/zopiclone/",
+     "supports": "yes"
+    },
+    {
+     "org": "MedlinePlus (National Library of Medicine)",
+     "country": "США",
+     "title": "Eszopiclone",
+     "url": "https://medlineplus.gov/druginfo/meds/a605009.html",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Methotrexate: a medicine to treat autoimmune conditions and cancer",
+     "url": "https://www.nhs.uk/medicines/methotrexate/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Semaglutide: a medicine to manage type 2 diabetes or treat obesity",
+     "url": "https://www.nhs.uk/medicines/semaglutide/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Diabetic ketoacidosis",
+     "url": "https://www.nhs.uk/conditions/diabetic-ketoacidosis/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-28",
+   "review": "specialist",
+   "not": "KID_ASK|PREG|NURSING|APP_SURE|ILL_GUT|ILL_KIDNEY|ILL_LIVER|ILL_THYROID|ILL_LUNG|ILL_JOINT|ILL_VEIN|ILL_NEURO|ILL_OPER|ILL_CHOL|ILL_ALLERG|ILL_MORE|ILL_FLU|ALCO|тренир|спортзал|зал|раза в неделю|заняти|подход|ужин|завтрак|обед|место укола|болит|противозачат|контрацеп|мини пил|двойную|дважды|и выпил еще|и выпила еще|закончил|кончил|бросить|перестать|отменить|витамин|магни|креатин|протеин|добавк|бад|бады|омега|мелатонин|б12|б 12|красоты|ботокс|запиши|отметь|вакцин|привив|кот|кошк|собак"
+  },
+  {
+   "id": "missed-birth-pill-med",
+   "t": [
+    "day"
+   ],
+   "q": "Пропущена противозачаточная таблетка: что делать?",
+   "x": [
+    "пропустила противозачаточную таблетку, что делать",
+    "забыла выпить противозачаточную, что делать",
+    "пропустила противозачаточную таблетку",
+    "забыла выпить противозачаточную",
+    "забыла противозачаточную таблетку",
+    "пропустила две противозачаточные таблетки",
+    "забыла выпить контрацептивы два дня подряд",
+    "забыла выпить джес, что делать",
+    "опоздала с противозачаточной на пять часов",
+    "пропустила мини-пили, что делать",
+    "могу ли я забеременеть, если пропустила таблетку",
+    "забыла противозачаточную, пить две сразу?",
+    "выпила две противозачаточные таблетки в один день",
+    "пропустила таблетку контрацептива, нужен ли презерватив"
+   ],
+   "a": "Что делать с пропущенной противозачаточной таблеткой, зависит от её вида, числа пропусков и недели упаковки: точный порядок есть в инструкции, его подскажет и фармацевт. Одну забытую обычно пьют, как только вспомнили, даже если в этот день выходит две. У мини-пили допустимое опоздание короче, иногда всего три часа. Если пропущены две и больше, защита может не сработать: пьют последнюю забытую и семь дней добавляют презерватив. Если секс без защиты уже был, ещё три-пять дней помогает экстренная контрацепция, и чем раньше, тем лучше: о ней спрашивают фармацевта или врача. Лишняя таблетка обычно не вредит, может немного тошнить.",
+   "s": [],
+   "need": [
+    "забыл|забыла|пропустил|пропустила|пропущен|пропуск|опоздал|опоздала|с опозданием|не вовремя|проспал|проспала|не сделал|не сделала|не вколол|не вколола|не уколол|не уколола|не выпил|не выпила|не принял|не приняла|вспомнил|вспомнила|две противозач|лишнюю|две сразу|сразу две|две в один|две таблетки",
+    "противозачат|контрацепт|мини пил|минипил|ярин|джес|забеременеть|от беременности"
+   ],
+   "also": [],
+   "med": true,
+   "urgent": false,
+   "rec": null,
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "What to do if you miss a combined pill or take an extra one",
+     "url": "https://www.nhs.uk/contraception/methods-of-contraception/combined-pill/missed-or-extra-pill/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "What to do if you miss a progestogen-only pill or take an extra one",
+     "url": "https://www.nhs.uk/contraception/methods-of-contraception/progestogen-only-pill/missed-or-extra-pill/",
+     "supports": "yes"
+    },
+    {
+     "org": "CDC",
+     "country": "США",
+     "title": "Recommended Actions After Late or Missed Combined Oral Contraceptives",
+     "url": "https://www.cdc.gov/contraception/media/pdfs/2024/07/recommended-action-late-missed-contraception-508.pdf",
+     "supports": "yes"
+    },
+    {
+     "org": "CDC",
+     "country": "США",
+     "title": "Progestin-Only Pills (U.S. Selected Practice Recommendations for Contraceptive Use, 2024)",
+     "url": "https://www.cdc.gov/contraception/hcp/usspr/progestin-only-pills.html",
+     "supports": "yes"
+    },
+    {
+     "org": "familienplanung.de (BIÖG)",
+     "country": "Германия",
+     "title": "Die Minipille",
+     "url": "https://www.familienplanung.de/verhuetung/verhuetungsmethoden/minipille/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Emergency contraception",
+     "url": "https://www.nhs.uk/contraception/emergency-contraception/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-28",
+   "review": "specialist",
+   "not": "KID_ASK|NURSING|APP_SURE|ALCO|запиши|отметь|бросить|перестать|отменить|вес|поправ|похуд|презерватив порвал|закончил|кончил"
+  },
+  {
+   "id": "med-vomit-med",
+   "t": [
+    "day"
+   ],
+   "q": "Вырвало после таблетки: пить ещё раз?",
+   "x": [
+    "выпил таблетки, вырвало, пить ещё раз?",
+    "выпила таблетки, вырвало, пить ещё раз?",
+    "выпил таблетки, вырвало, повторить приём?",
+    "вырвало после таблетки, что делать",
+    "вырвало после таблетки",
+    "выпил таблетку, и меня вырвало",
+    "выпила таблетку, и меня вырвало",
+    "выпил таблетку и меня вырвало, что делать",
+    "выпила таблетку и меня вырвало, что делать",
+    "стошнило после таблетки, пить ещё одну?",
+    "вырвало через час после антибиотика, выпить снова?",
+    "вырвало сразу после лекарства, принять ещё раз?",
+    "вырвало после обезболивающего, можно ещё одну таблетку?",
+    "вырвало после противозачаточной, что делать",
+    "вырвало через два часа после таблетки, она подействует?",
+    "ребёнка вырвало после сиропа, дать ещё раз?",
+    "ребёнка вырвало после жаропонижающего, дать снова?",
+    "ребёнка вырвало после лекарства, что делать"
+   ],
+   "a": "После рвоты таблетку пьют ещё раз не всегда: часть лекарства могла уже подействовать, и выйдет двойная доза. Обычно смотрят на время. Если вырвало в первые 15–30 минут или таблетка видна целиком, приём повторяют, когда станет легче. Если прошёл час и больше, ждут следующего приёма. Между этими сроками спрашивают фармацевта или врача. Лекарства для сердца, от диабета, судорог, для разжижения крови и снотворные без их совета не повторяют: лишняя доза здесь опаснее. У противозачаточных таблеток срок свой, от двух до четырёх часов, он есть в инструкции. Если вырвало и второй раз, больше не повторяют и звонят врачу.",
+   "s": [
+    "kendrick_vomit"
+   ],
+   "need": [
+    "вырвало|вырвала|стошнило|стошнила|вытошнило|рвало|рвота после|рвота через|рвоты после",
+    "таблет|лекарств|антибиот|препарат|капсул|сироп|суспензи|обезболивающ|жаропонижающ|противозачат|контрацепт|мини пил|снотворн|антидепресс|нурофен|парацетамол|ибупрофен|MEDS",
+    "еще раз|ещё раз|еще одну|ещё одну|снова|повтор|заново|опять пить|опять выпить|вторую|новую|пить еще|пить ещё|выпить еще|выпить ещё|дать еще|дать ещё|принять еще|принимать ли|что делать|как быть|считается|подейству|усво|всоса|успел|зря|надо ли|нужно ли|можно ли|что теперь"
+   ],
+   "also": [],
+   "med": true,
+   "urgent": false,
+   "rec": null,
+   "p": [
+    {
+     "org": "Medicines for Children (RCPCH, NPPG, WellChild)",
+     "country": "Великобритания",
+     "title": "Ampicillin for infection",
+     "url": "https://www.medicinesforchildren.org.uk/medicines/ampicillin-for-infection/",
+     "supports": "yes"
+    },
+    {
+     "org": "TRC Healthcare, Pharmacist’s Letter",
+     "country": "США",
+     "title": "Answer Questions About Redosing Meds After Vomiting",
+     "url": "https://pharmacist.therapeuticresearch.com/Content/Articles/PL/2024/Nov/Answer-Questions-About-Redosing-Meds-After-Vomiting",
+     "supports": "yes"
+    },
+    {
+     "org": "PTAheute (Deutscher Apotheker Verlag)",
+     "country": "Германия",
+     "title": "Erbrechen nach Medikamentengabe: Was tun?",
+     "url": "https://www.ptaheute.de/aktuelles/2025/10/27/erbrechen-nach-medikamentengabe-was-tun",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "What to do if you’re sick or have diarrhoea when taking the combined pill",
+     "url": "https://www.nhs.uk/contraception/methods-of-contraception/combined-pill/sickness-or-diarrhoea/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "What to do if you’re sick or have diarrhoea when taking the progestogen-only pill",
+     "url": "https://www.nhs.uk/contraception/methods-of-contraception/progestogen-only-pill/sickness-or-diarrhoea/",
+     "supports": "yes"
+    },
+    {
+     "org": "familienplanung.de (BIÖG)",
+     "country": "Германия",
+     "title": "Die Pille",
+     "url": "https://www.familienplanung.de/verhuetung/verhuetungsmethoden/pille/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-28",
+   "review": "specialist",
+   "not": "выпил таблетки|выпила таблетки|принял таблетки|приняла таблетки|выпил лекарства|выпила лекарства|принял лекарства|приняла лекарства|какую таблетк|какие таблетк|какое лекарств|какие лекарств|какой препарат|какой антибиот|что выпить|что дать|чем лечить|чем остановить|от рвоты|от тошноты|против рвоты|уголь|угля|смект|регидрон|церукал|отрав|несвеж|просроч|ALCO|алкогол|похмел|наглотал|горсть|пачку|упаковк|двойн|две таблетк|три таблетк|лишн|передоз|кровью|с кровью|кров|вакцин|привив|химиотерап|витамин|добавк|бад|бады|магни|железо|железа|омега|протеин|креатин|кот|кота|кошк|собак|щен|котен|трениров|съел таблет|съела таблет|съели таблет|съел лекарств|съела лекарств|наелся|наелась|потом выпить|потом пить|запиши|отметь|APP_SURE|тест|наркоз"
   }
  ]
 }

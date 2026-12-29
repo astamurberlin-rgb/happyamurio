@@ -156,7 +156,7 @@ var MealBotLive=(function(){
     /* «съел яблоко, это полезно» — без замечания это уже не вопрос */
     var bare=commas(rules(D.clean.filter(function(r){ return r.first }),' '+t+' ')); if(bare!==commas(t)&&/[а-я]{3,}/.test(bare)){ s=bare; t=nrm(bare) }
     if(D.ask&&rx(D.ask).test(t)){ var a=commas(rules(D.clean.filter(function(r){ return r.ask }),' '+t+' ')); return a===commas(t)?s:a }
-    var c=commas(rules(D.clean,' '+carve(notSo(t))+' ',hour));
+    var c=commas(rules(D.clean,' '+carve(notSo(washed(t)))+' ',hour));
     /* правила про вес: числа словами и цифрами — одно и то же */
     var n=numbers?nrm(numbers(c)):c, w=commas(rules(D.weights,' '+n+' '));
     var l=left(w); if(l!==commas(n)) c=l;
@@ -235,11 +235,39 @@ var MealBotLive=(function(){
     hit=D.bare.filter(function(b){ return rx(b[0]).test(w[0]) })[0]; return hit?{ask:hit[1],word:w[0]}:null;
   }
 
+  /* ── таблетка без названия и болезнь: не еда и не добавка ──
+     «Запил таблетку чаем», «выпил кофе с таблеткой» — напиток записать, а лекарства ведёт Day. Раньше Meal искал добавку «чаем», а «диабет» уходил в
+     недостающие продукты (28.12.2026). Названия лекарств знает база (HappyKnow.drug) */
+  function drug(w){ var K=typeof window!=='undefined'&&window.HappyKnow; return rx('(?:^|\\s)'+data().aside.pill+'(?=\\s|$)').test(w)||!!(K&&K.drug&&K.drug(w)) }
+  function pillOnly(b){
+    var A=data().aside;
+    return !!A.pill&&drug(b)&&(' '+b.replace(/[–—-]/g,' ')+' ').replace(rx(A.pill_for,'g'),' ').trim().split(/\s+/).every(function(w){ return rx(A.pill_word).test(w)||drug(w) });
+  }
+  function illOnly(b){ var K=typeof window!=='undefined'&&window.HappyKnow, x=K&&K.terms&&!/аллерг|непереносимост|нельзя|запретил/.test(b)?K.terms(b):null; return !!x&&!x.did }
+  /* «запил таблетку зеленым чаем» → «выпил таблетку, выпил зеленый чай»; «таблетку с кофе» и «кофе с таблеткой» — так же */
+  function washed(t,pills){   // pills — только то, что выпито с таблеткой
+    var A=data().aside; if(!A||!A.drinks||!/ с |запил/.test(t)) return t;
+    function drink(s){
+      var w=s.split(' '), last=w.pop(), to=A.drinks[last]; if(!to||w.length>1) return A.drunk_from[w[0]]&&w.length===1?A.drunk_from[w[0]]+' '+last:'';
+      return !w.length?to:/(?:ым|им)$/.test(w[0])?w[0].slice(0,-1).replace(/ы$/,'ый').replace(/и$/,'ий')+' '+to:/[ое]й$/.test(w[0])&&/у$/.test(to)?w[0].slice(0,-2)+(/ей$/.test(w[0])?'юю':'ую')+' '+to:'';
+    }
+    var pill='((?:(?:эту|свою|свои|одну|две|обе|все) )?[а-я]+(?: (?:от|для) [а-я]+)?)', with_='((?:[а-я]+ )?[а-я]+)(?=$|[\\s,.!])';
+    t=t.replace(rx('(^|[\\s,])запил([аи]?) '+pill+' '+with_,'g'),function(all,a,g,x,y){ var d=drug(x)&&drink(y); return d?a+'выпил'+g+' '+x+', выпил'+g+' '+d:all })
+      .replace(rx('(^|[\\s,])(?:вы)?пил([аи]?) '+pill+' (?:вместе )?с '+with_,'g'),function(all,a,g,x,y){ var d=drug(x)&&drink(y); return d?a+'выпил'+g+' '+x+', выпил'+g+' '+d:all })
+      .replace(rx('((?:^|[\\s,])(?:(?:вы|за|до)?пил|съел|поел)[аи]? [^,.;!?]+?) (?:вместе )?с ([а-я]+)(?=$|[\\s,.!])','g'),function(all,a,x){ return drug(x)&&!drug(a)?a+', выпил '+x.replace(/кой$/,'ку').replace(/ками$/,'ки').replace(/ством$/,'ство').replace(/ом$/,''):all });
+    return pills?t:t.replace(rx('(^|[\\s,])запил([аи]?) '+with_,'g'),function(all,a,g,y){ var d=drink(y); return d?a+'выпил'+g+' '+d:all });
+  }
+
+  /* «выпил таблетку с кофе, это нормально» — о таблетке отвечает справка, а кофе — запись: что выпито вместе с ней */
+  function pillDrinks(text){ var t=nrm(text), w=washed(t,true); return w===t?[]:w.split(/[,.;!?]+/).map(function(c){ return c.trim() }).filter(function(c){ return /^(?:вы)?пил[аи]? /.test(c)&&!drug(c) }) }
+
   /* ── что не про еду ── */
   function clauses(t){ return t.split(/(\s*(?:[;!?\n]|[,.](?!\d))+\s*|\s(?:и|а|но|потом|затем)\s)/) }   // «37,5» — одно число
-  function asideKind(c){
+  /* calm — в фразе нет вопроса: «у меня гипертония, сколько соли можно» — болезнь тут условие вопроса */
+  function asideKind(c,calm){
     var A=data().aside, F=data().future, b=c.trim().replace(rx(A.lead),'').trim();
     if(F&&rx(F.match).test(c)&&!rx(F.not).test(c)) return 'later';
+    if(b&&calm&&(pillOnly(b)||illOnly(c))) return 'body';
     if(!b||rx(A.not).test(b)) return null;
     if(rx(A.body).test(b)&&!/\d\s?(?:г|гр|грамм[а-я]*|мл|л|кг)(?:\s|$)/.test(b)) return 'body';
     return rx(A.day).test(b)?'day':rx(A.sport).test(b)?'sport':null;
@@ -270,11 +298,14 @@ var MealBotLive=(function(){
         hit=true; t=t.slice(0,o.index)+' '+ate; if(rest.length){ out.later.push(verb+' '+rest.join(' и ')); if(!rx(F.far).test(t)) out.soon.push(rest.join(' и ')) } }
     }
     bits=clauses(' '+t+' ');
+    var after=false;
+    var calm=!/\?/.test(text)&&!bits.some(function(x,n){ return n%2===0&&rx(D.aside.ask).test(x.trim()+' ') });
     for(var i=0;i<bits.length;i+=2){
-      var c=bits[i].trim(), k=c?asideKind(c):null;
+      var c=bits[i].trim(), k=c?asideKind(c,calm):null;
+      if(!k&&c&&i&&out.later.length&&!keep.length&&(rx(F.then).test(c)||rx(F.then).test(bits[i-1].trim()+' ')||after&&/^\s*(?:и|,)\s*$/.test(bits[i-1]))&&!rx(D.aside.eaten).test(c.replace(/\d.*/,''))&&food(c)){ hit=after=true; out.later.push(c.replace(lead,'')); if(!rx(F.far).test(t)) out.soon.push(c.replace(lead,'')); continue }   // «сначала съем салат, потом суп» — и суп ещё не съеден
       if(k==='body'){ hit=true; out.day.push(c.replace(lead,'')); when=timeOf(c,when,numbers); continue }
-      if(k==='later'&&rx(D.future.bare).test(c)){ hit=true; out.later.push(c.replace(lead,'')); continue }   // «через час буду обедать» — еда ещё не названа
-      if(k&&food((k==='later'?c.replace(rx(D.future.match),' '):c.replace(rx(D.aside.lead),'')).replace(rx(D.aside.strip,'g'),' '))===(k==='later')){
+      if(k==='later'&&(rx(F.bare).test(c)||rx(F.supplement).test(c))){ hit=true; out.later.push(c.replace(lead,'')); continue }   // «через час буду обедать» — еда ещё не названа
+      if(k&&food((k==='later'?c.replace(rx(D.future.match),' '):c.replace(rx(D.aside.lead),'')).replace(rx(D.aside.strip,'g'),' '),k==='later')===(k==='later')){
         hit=true; out[k].push(c.replace(lead,'')); if(k==='later'&&!rx(F.far).test(t)) out.soon.push(c.replace(rx(F.match),' '));
         var w=rx(D.aside.wake).exec(numbers?nrm(numbers(hourWords(c))):hourWords(c)); if(w&&+w[1]<24){ out.wake=+w[1]*60+(+w[2]||0); out.woke=!keep.length }
         if(k!=='later') when=timeOf(c,when,numbers);
@@ -561,6 +592,9 @@ var MealBotLive=(function(){
     if((m=is('lead'))) flat=flat.slice(m[0].length);
     if((m=is('nod'))) flat=flat.slice(m[0].length);
     if(/^[\s?!.…]*\?[\s?!.…]*$/.test(t0)) return A.inbox?null:{text:T.here_text};   // одно «?» — «ты тут?»
+    /* «каша» — какая? — «300», «каша 300 г» — какая? — «запиши половину»: вес того, о чём вопрос. Раньше бот спрашивал «300 — чего?» (28.12.2026) */
+    if(!q&&A.pending&&!A.inbox&&A.asks('pick')&&(m=is('part_only',flat.replace(rx(T.ate_edge,'g'),''))||is('bare_grams',flat.replace(rx(T.ate_edge,'g'),'')))){
+      var kg=/^\d/.test(m[1])?A.weigh(parseFloat(m[1].replace(',','.')),null,/^м/.test(m[2]||'')):A.weigh(null,/^пол/.test(m[1])?.5:m[1]==='треть'?1/3:.25); if(kg) return {html:kg} }
     if(!/[а-яa-z]/.test(t)&&(!/^\d+(?:,\d+)?$/.test(t)||A.pending)) return null;
     function is(k,s){ return rx(T[k].replace(/\{who\}/g,T.who)).exec(s==null?flat:s) }
     function fill(s,v){ return String(s).replace(/\{([a-z0-9]+)\}/g,function(_,k){ return v[k]!=null?v[k]:'' }) }
@@ -683,7 +717,7 @@ var MealBotLive=(function(){
       var fresh=A.last(), base=A.topic(), just=!!fresh&&A.wrote(), about=!!fresh&&base.charAt(0)==='@', sayRows=function(text,l,sum){ return {html:A.p(A.esc(text))+(sum?A.total(l):'')+A.rows(l)} };
       if(is('wrote_what')) return fresh?sayRows(Y.wrote_last,fresh.items):say(Y.sure_no);
       if(just&&is('undo_it')) return {text:T.undo_text};
-      if(fresh&&A.fresh()&&(is('drop_it')||just&&is('not_mine'))) return {text:just&&fresh.items.length>1&&!is('drop_one')?T.undo_text:T.drop_text};
+      if(fresh&&A.fresh()&&(is('drop_it')||just&&(is('not_mine')||is('not_said')))) return {text:just&&fresh.items.length>1&&!is('drop_one')?T.undo_text:T.drop_text};
       /* сразу после записи — о ней самой, а не новая еда (карта ситуаций 43, 48, 49, 51, 220). Раньше бот искал продукт «половину»,
          на «это муж съел» отвечал «не съедено тобой», а запись оставалась, «не сегодня, а вчера» не понимал (25.12.2026) */
       if(just&&!q&&A.fresh()){
@@ -864,6 +898,8 @@ var MealBotLive=(function(){
       if((m=is('refine'))){ var pend=A.asked(m[1]); if(pend) return {text:nrm(pend).split(' ').map(function(w){ return w.length>3&&w.slice(0,Math.max(4,m[1].length-1))===m[1].slice(0,Math.max(4,m[1].length-1))?m[1]:w }).join(' ')+' '+m[2]} }
       return null;
     }
+    /* «лапша быстрого приготовления вредная?» — тот же вопрос, что «вредна ли лапша…» (28.12.2026) */
+    if(q&&(m=is('harm'))){ var hq=(m[2]==='вредн'?{'ый':'вреден','ая':'вредна','ое':'вредно','ые':'вредны'}:{'ый':'полезен','ая':'полезна','ое':'полезно','ые':'полезны'})[m[3]]+' ли '+m[1]+'?'; if(A.knows(hq)&&(A.sure(hq)||!A.knows(raw))) return {text:hq} }
     if((m=is('compare'))&&!/\d|(?:^|\s)(?:съел|ел|поел|выпил|пил|взял|купил|запиши|добавь|был)[аио]?(?=\s|$)/.test(t)&&A.food(m[1])&&A.food(m[2])&&!A.knows(raw)) return {text:'сравни '+m[1]+' и '+m[2]};
     var note=remarkOf(raw); if(note) return note;
     /* «кефир или йогурт» — что записать, спросит сам дневник; рядом кнопка «Сравнить состав» (карта ситуаций 100) */
@@ -882,6 +918,9 @@ var MealBotLive=(function(){
       /* «говядина 160 г», через полчаса «варёная говядина» — вторая порция; поправка позже — только прямая: «нет, варёная», «говядина была варёная» (Астамур, 23.12.2026) */
       if(st&&st.name&&!st.fix&&A.ago&&(A.ago()>SOON||A.twice())) st=null;
       var stf=st&&A.state&&A.state(st); if(stf) return stf;
+      /* «это с костью и с кожей» — то же, что «это с костью»; «вычти тарелку 250», «тарелка весит 250» — «минус тарелка 250» (28.12.2026) */
+      if(!q&&is('with_bone')) return {text:'это с костью'};
+      if(!q&&la.items.length===1&&(m=is('tare_after',t))) return {text:'минус тарелка '+m[1]};
       if(la.items.length>1&&!la.dish&&!la.one&&A.wrote()&&A.another&&is('again_all')) return A.another(la.items,la.date);
       /* «бутерброд с сыром», потом «ещё два»; «рис с курицей 300 г», потом «ещё 100 г» — блюдо целиком; вчерашнее блюдо — вчера же */
       var more='плюс еще '+(la.date===A.date(0)?'':A.when(la.date)+' на '+({am:'завтрак',pm:'обед',dn:'ужин',sn:'перекус'})[la.sec]+' ');
@@ -1428,6 +1467,13 @@ var MealBotLive=(function(){
     for(var i=0;i<T.without.length;i++) if((m=rx(T.without[i]).exec(t))) return {what:m[1],plain:i===0};
     return null;
   }
+  /* «нет, только рыба», «макароны не ел, только сыр» — what: что осталось, not: чего не было; иначе null */
+  function only(raw){
+    var D=data(), T=D&&D.turn; if(!T||typeof raw!=='string'||/\d|\?/.test(raw)) return null;
+    var t=nrm(raw).replace(/[!.,;:…—–]+/g,' ').replace(/\s+/g,' ').trim(), m; while((m=t.replace(rx(T.only_tail),''))!==t) t=m;
+    for(var i=T.only.length-1;i>=0;i--) if((m=rx(T.only[i]).exec(t))) return i?{not:m[1],what:m[2].split(' и ')}:{what:m[1].split(' и ')};
+    return null;
+  }
   /* «бородинский», «минеральная», «горький» — какая еда стоит за словом, когда она сама не названа: «хлеб», «вода», «шоколад»; '' — ни за каким */
   function kindHome(w,ml){ var D=data(), H=D&&D.kind_home||{}, of=function(F){ return Object.keys(F||{}).filter(function(k){ return rx(F[k]).test(w) })[0] }; return of(H.foods)||ml&&of(H.poured)||'' }   // ml — вес в миллилитрах: «красное 150 мл» — вино
   /* Ребёнок до трёх лет: «сыну год», «внучке 9 месяцев», «грудничку», но не «сыну год назад запретили орехи» и не «сыну год, что мне поесть».
@@ -1440,6 +1486,6 @@ var MealBotLive=(function(){
     if(rx(K.adult).test(t)||!said.some(function(r){ return r.test(t) })) return null;
     return {text:t,rest:ask.test(t)?said.reduce(function(x,r){ return x.replace(r,' ') },t).replace(ask,' ').replace(/\s+/g,' ').trim():null};
   }
-  return {data:data,name:name,small:small,moment:moment,refines:refines,agree:agree,kindHome:kindHome,notKind:notKind,joined:joined,no:no,without:without,lacks:lacks,remark:remark,fits:fits,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,made:made,ready:ready,state:state,aside:aside,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
+  return {data:data,name:name,small:small,moment:moment,refines:refines,agree:agree,kindHome:kindHome,notKind:notKind,joined:joined,no:no,without:without,only:only,lacks:lacks,remark:remark,fits:fits,mix:mix,clean:clean,bare:bare,unweighed:unweighed,cooking:cooking,made:made,ready:ready,state:state,aside:aside,pillDrinks:pillDrinks,turn:turn,story:story,scan:scan,split:split,sorts:sorts,unquote:unquote,late:late,sortAsk:sortAsk,sortSaid:sortSaid,soon:SOON};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=MealBotLive;

@@ -26,7 +26,7 @@ const records=(summary,at=5000)=>Object.keys(summary.days).map(date=>({id:date,v
 function dayWith(summary,cp){
  let rows=records(summary);
  const c=vm.createContext({DB:{days:{[D]:{cp:cp||{}}},sections:[{k:'wake',t:'Утро'},{k:'am',t:'Завтрак'},{k:'pm',t:'Обед'},{k:'dn',t:'Ужин'}]},
-  MEAL_SECS:['am','pm','dn'],MEAL_SEEN:false,todayISO:()=>D,SelfCare:{checkinTime:()=>null},HappyFood:F,
+  MEAL_SECS:['am','pm','dn'],MEAL_SEEN:false,todayISO:()=>D,SelfCare:{checkinTime:()=>null},HappyCare:require('../selfcare-core.js'),HappyFood:F,
   DayData:{signedIn:()=>true,store:{neighbor:(app,name)=>{assert.deepEqual([app,name],['meal','summary']);return {newer:false,all:()=>JSON.parse(JSON.stringify(rows))}}}}});
  c.feed=next=>{rows=records(next,6000);return vm.runInContext('syncMeal()',c)};
  vm.runInContext(between(day,'var MEAL_SUMMARY=null;','function paintMealSet(){'),c);
