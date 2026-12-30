@@ -33,7 +33,10 @@ img{display:block;max-width:100%}button{font:inherit;color:inherit;background:no
 .board{position:relative;width:max-content;max-width:calc(100% - 32px);margin:clamp(20px,5vh,56px) auto 0 clamp(16px,5vw,84px);background:var(--navy);color:#fdf3da;padding:18px 26px 17px;text-align:center;box-shadow:inset 0 0 0 4px var(--navy),inset 0 0 0 6px var(--gold)}
 .board h1{font-size:clamp(38px,6.4vw,84px);line-height:1}.board p{margin-top:9px;font-size:clamp(15px,1.5vw,19px);color:#f0e2c0}
 @media(max-width:700px){.board{margin-inline:auto}}
-.time{position:absolute;left:50%;bottom:26px;translate:-50% 0;display:flex;align-items:center;gap:12px;background:#173a5ee6;color:#fdf3da;padding:6px 20px;border-radius:99px;font-size:15px}
+.niz{position:absolute;left:50%;bottom:26px;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:100%}@media(max-width:700px){.niz{flex-direction:column}}
+.osm{display:inline-flex;align-items:center;gap:10px;width:auto;min-height:50px;padding:0 18px 1px 22px;background:var(--navy);color:#fdf3da;font-size:18px;font-weight:600;box-shadow:inset 0 0 0 2px var(--navy),inset 0 0 0 3.5px var(--gold)}.osm svg{flex:none;color:var(--gold)}.osm[hidden]{display:none}
+#pano.plav{transition:opacity .5s}#pano.tiho{opacity:0}
+.time{display:flex;align-items:center;gap:12px;background:#173a5ee6;color:#fdf3da;padding:6px 20px;border-radius:99px;font-size:15px}
 .time[hidden]{display:none}
 input[type=range]{appearance:none;-webkit-appearance:none;width:min(42vw,220px);height:44px;margin:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#a9d0dc,#f0b98a 55%,#2f4a68)}
@@ -215,7 +218,8 @@ details.po li{padding:6px 0 6px 16px;position:relative}details.po li::before{con
 <header id="verh">
 <picture class=""><source media="(max-aspect-ratio:4/5)" srcset="img/verh-den-t.webp"><img src="img/verh-den-w.webp" alt="Гостиница и старый дом со стороны прохода" fetchpriority="high"></picture><picture class="eve"><source media="(max-aspect-ratio:4/5)" srcset="img/verh-eve-t.webp"><img src="img/verh-eve-w.webp" alt="Вход в гостиницу вечером" fetchpriority="high"></picture>
 <div class="board"><h1>Черноморец</h1><p>Гостиница у моря в Гудауте</p></div>
-<label class="time" for="tm">День<input id="tm" type="range" min="0" max="100" value="0" aria-label="Время суток">Вечер</label>
+<div class="niz"><button class="osm" id="osm" hidden><span>Осмотреться</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.500 12c3-5 6-6.500 9.500-6.500s6.500 1.500 9.500 6.500c-3 5-6 6.500-9.500 6.500s-6.500-1.500-9.500-6.500z"/><circle cx="12" cy="12" r="2.800" fill="currentColor"/></svg></button>
+<label class="time" for="tm">День<input id="tm" type="range" min="0" max="100" value="0" aria-label="Время суток">Вечер</label></div>
 </header>
 <nav aria-label="Разделы"><a href="#mesto">Карта и осмотр</a><a href="#idei">Идеи</a><a href="#dom">Фасады</a><a href="#vhod">Вход и витрины</a><a href="#etazhi">Этажи</a><a href="#lobbi">Лобби и коридоры</a><a href="#nomera">Номера</a><a href="#krysha">Крыша</a><a href="#spa">Спа</a><a href="#voda">Вода</a><a href="#detali">Детали</a><a href="#dvorik">Дворик</a><a href="#taverna">Рыбная таверна</a><a href="#plyazh">Пляж</a><a href="#besedka">Мини-беседка</a><a href="#ryadom">Кофейня и спортбар</a><a href="#mebel">Мебель</a><a href="#vecher">Вечер</a><a href="#razmery">Размеры</a></nav>
 <div class="awn" aria-hidden="true"></div>
@@ -480,6 +484,12 @@ const tm=$('#tm'),eve=$('#verh .eve');
 if(!eve)tm.parentNode.hidden=true;else{const root=document.documentElement,night=()=>root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;
  const mq=matchMedia('(max-aspect-ratio:4/5)');let G=null;const oblozhka=()=>{G?.off();const v=D.h?.[mq.matches?1:0]||D.h?.[0];if(!v)return;const vb=$('#verh .nb')||eve.parentNode.insertBefore(Object.assign(document.createElement('div'),{className:'nb'}),$('.board'));G=ptichi($('#verh picture img'),vb,v,v);put()};
  const put=()=>{eve.style.opacity=tm.value/100;if(G)G.K.col=Chayki.kraski(tm.value/100)};mq.addEventListener('change',oblozhka);if(night())tm.value=100;put();oblozhka();tm.addEventListener('input',put);}
+/* осмотр с главной: тот же вид открывается поверх неё с того же места, поэтому перехода почти не видно. Страницу картинка не держит: палец листает её как обычно */
+{const b=$('#osm'),mt=matchMedia('(max-aspect-ratio:4/5)'),id=()=>mt.matches&&D.p.some(p=>p.id=='glavnaya')?'glavnaya':D.p.some(p=>p.id=='glavnaya-k')?'glavnaya-k':'glavnaya';
+if(b&&D.p?.some(p=>p.gl)&&D.h?.length){b.hidden=false;
+ const vzglyad=()=>{const p=D.p.find(p=>p.id==id()),v=D.h[mt.matches?1:0]||D.h[0],r=$('#verh').getBoundingClientRect(),k=Math.max(r.width/v.w,r.height/v.h),h=v.h*k,f=v.f*v.w*k,W=innerWidth,H=innerHeight;return{y:p.yaw*Math.PI/180,p:Math.atan((r.top+r.height-h+v.y0*h-H/2)/f),f:Math.min(95,Math.max(35,Math.atan(Math.max(W,H)/2/f)*360/Math.PI))}};
+ b.onclick=()=>{const q=$('#pano');let t=0;const on=()=>{clearTimeout(t);q.removeEventListener('gotov',on);q.offsetWidth;q.classList.add('plav');q.classList.remove('tiho');setTimeout(()=>q.classList.remove('plav'),600)};q.classList.remove('plav');q.classList.add('tiho');q.addEventListener('gotov',on);t=setTimeout(on,2500);vid(id(),b,vzglyad)};
+ if(!navigator.connection?.saveData){const z=()=>setTimeout(()=>{if(scrollY<innerHeight)zaranee(id())},1200);document.readyState=='complete'?z():addEventListener('load',z,{once:true})}}}
 
 /* одно место днём и вечером: дневная картинка загружается, когда её попросили */
 // люди на картинке: из близких точек открывается та, что ближе к пальцу; одна подпись за раз
@@ -534,7 +544,7 @@ addEventListener('resize',()=>{if(!L.hidden){mesto();fit()}});
  st.addEventListener('wheel',e=>{e.preventDefault();const[a,b]=at(e);zoom(Math.exp(-e.deltaY*.0022),a,b)},{passive:false})}
 
 /* круговые виды; там, где есть балкон, кружок ведёт к нему: камера подходит, двери открываются, дальше круговой вид снаружи */
-const box=$('#pano');let go=()=>{},vid=()=>{},krupno=()=>{};
+const box=$('#pano');let go=()=>{},vid=()=>{},krupno=()=>{},zaranee=()=>{};
 if(box&&D.p?.length){const cv=$('canvas',box),gl=cv.getContext('webgl2',{antialias:false})||cv.getContext('webgl'),ld=$('.ld',box),bk=$('.bk',box),RD=Math.PI/180;
  let yaw=0,pit=0,fov=innerWidth>1000?92:78,vx=0,vy=0,raf=0,now=null,tick=0,seen=false,marks=[],way=null,turn=0,f1=0,bw=0,bt=0;
  const ways=Object.fromEntries((D.w||[]).flatMap(w=>[[w.a,w],[w.b,w]])),wait=ms=>new Promise(r=>setTimeout(r,ms)),ease=k=>(k=Math.min(1,Math.max(0,k)))*k*k*(k*(6*k-15)+10),near=(a,b)=>a+Math.round((b-a)/(2*Math.PI))*2*Math.PI;
@@ -567,8 +577,8 @@ if(box&&D.p?.length){const cv=$('canvas',box),gl=cv.getContext('webgl2',{antiali
  let wk=null,wn=0;const jobs=new Map();try{wk=new Worker(URL.createObjectURL(new Blob(['onmessage=async e=>{const[n,b]=e.data;try{const q=await createImageBitmap(b);postMessage([n,q],[q])}catch{postMessage([n,0])}}'],{type:'text/javascript'})));wk.onmessage=e=>{const[n,q]=e.data;jobs.get(n)?.(q);jobs.delete(n)};wk.onerror=()=>{wk=null;jobs.forEach(f=>f(0));jobs.clear()}}catch{wk=null}
  const bmp=b=>(wk?new Promise(r=>{jobs.set(++wn,r);wk.postMessage([wn,b])}):Promise.resolve(0)).then(q=>q||createImageBitmap(b)),img=u=>get(u).then(bmp).catch(()=>pic(u));
  const pack=(w,j)=>`pano/${w.a}/k${j}.webp`,kadr=async(w,i)=>{const b=(await get(pack(w,Math.floor(i/w.k))))[i%w.k];return bmp(b).catch(()=>{const u=URL.createObjectURL(b);return pic(u).finally(()=>URL.revokeObjectURL(u))})};
- const faces=(id,my,mute)=>{let n=0;return Promise.all(T.map(f=>img(`pano/${id}/${f}.webp`).then(i=>{if(my==tick&&!mute)ld.textContent=`Загружается, ${++n} из 6`;return i})))};
- const load=async(p,my)=>{ld.textContent='Загружается';try{const sm=await pic('img/krugom-melko.webp');if(my!=tick)return;up(T.map((_,i)=>{const q=document.createElement('canvas');q.width=q.height=256;q.getContext('2d').drawImage(sm,i*256,p.s*256,256,256,0,0,256,256);return q}));nebo(p,my);const big=await faces(p.id,my);if(my!=tick)return;up(big);ld.textContent='';warm(p,my)}catch{if(my==tick)ld.textContent='Не загрузилось, откройте место ещё раз'}};
+ const faces=(id,my,mute)=>{let n=0;const L=D.p.find(p=>p.id==id)?.gl&&get(`pano/${id}/k0.webp`);return Promise.all(T.map((f,j)=>(L?L.then(b=>bmp(b[j])):img(`pano/${id}/${f}.webp`)).then(i=>{if(my==tick&&!mute)ld.textContent=`Загружается, ${++n} из 6`;return i})))};
+ const load=async(p,my)=>{ld.textContent='Загружается';try{const sm=await pic('img/krugom-melko.webp');if(my!=tick)return;up(T.map((_,i)=>{const q=document.createElement('canvas');q.width=q.height=256;q.getContext('2d').drawImage(sm,i*256,p.s*256,256,256,0,0,256,256);return q}));nebo(p,my);const big=await faces(p.id,my);if(my!=tick)return;up(big);ld.textContent='';box.dispatchEvent(new Event('gotov'));warm(p,my)}catch{box.dispatchEvent(new Event('gotov'));if(my==tick)ld.textContent='Не загрузилось, откройте место ещё раз'}};
  /* пока человек осматривается, подгружаются кадры прохода и то, что за дверью */
  const warm=async(p,my)=>{const w=ways[p.id];if(!w)return;const m=Math.ceil(w.t.length/w.k),L=Array.from({length:m},(_,j)=>pack(w,p.id==w.a?j:m-1-j));L.push(...T.map(f=>`pano/${p.id==w.a?w.b:w.a}/${f}.webp`));const one=async()=>{while(L.length&&my==tick)await get(L.shift()).catch(()=>{})};await Promise.all([one(),one()])};
  const place=p=>{now=p;$('.gd1',box).textContent=p.t;box.dispatchEvent(new CustomEvent('mesto',{detail:p}));marks.forEach(m=>m.e.remove());
@@ -576,7 +586,9 @@ if(box&&D.p?.length){const cv=$('canvas',box),gl=cv.getContext('webgl2',{antiali
   marks=p.to.map(([i,yw,pt])=>add(yw,pt,'go',D.p.find(q=>q.id==i).t,()=>go(i)));const w=ways[p.id],out=w&&p.id==w.a;if(w)marks.push(add(...(out?w.ka:w.kb),'krug',out?w.la:w.lb,()=>walk(w,!out)));bk.hidden=!w||out;if(!bk.hidden){bk.textContent=w.lb;bk.onclick=()=>walk(w,true)}
   /* табличка, которая попала бы на кнопку возврата, прячется, пока её не отведут */
   const q=bk.getBoundingClientRect();bw=bk.hidden?0:q.width+12;bt=box.getBoundingClientRect().bottom-q.top+6;marks.forEach(m=>{m.w=m.e.offsetWidth;m.h=m.e.offsetHeight})};
- go=id=>{const p=D.p.find(p=>p.id==id)||D.p[0],my=++tick,w=ways[p.id];if(f1){fov=f1;f1=0}for(const u of store.keys())if(![p.id,w?.a,w?.b].includes(u.split('/')[1])){store.delete(u);have.delete(u)}way=null;zm=null;turn++;box.classList.remove('idet');yaw=(box.clientHeight>box.clientWidth&&p.yp||p.yaw)*RD;pit=(p.pitch||0)*RD;vx=vy=0;place(p);if(gl)load(p,my);else ld.textContent='Этот телефон не показывает круговые виды';ask()};
+ zaranee=id=>get(`pano/${id}/k0.webp`).catch(()=>{});
+ /* v: откуда начать взгляд, {y,p,f}; угол зрения потом вернётся к обычному (f1) */
+ go=(id,v)=>{const p=D.p.find(p=>p.id==id)||D.p[0],my=++tick,w=ways[p.id];if(f1){fov=f1;f1=0}for(const u of store.keys())if(![p.id,w?.a,w?.b].includes(u.split('/')[1])){store.delete(u);have.delete(u)}way=null;zm=null;turn++;box.classList.remove('idet');yaw=(box.clientHeight>box.clientWidth&&p.yp||p.yaw)*RD;pit=(p.pitch||0)*RD;vx=vy=0;if(v){v=v();yaw=v.y;pit=v.p;f1=fov;fov=v.f;if(!still)box.addEventListener('gotov',()=>setTimeout(()=>{if(my==tick&&!way)look(yaw,0,f1||fov,2600)},500),{once:true})}place(p);if(gl)load(p,my);else ld.textContent='Этот телефон не показывает круговые виды';ask()};
  /* плавный поворот; палец или мышь его останавливает */
  const look=(y,p,f,ms)=>new Promise(r=>{const id=++turn,y0=yaw,p0=pit,f0=fov;let t0=0;const s=t=>{if(id!=turn)return r(false);t0||=t;const k=ease((t-t0)/ms);yaw=y0+(y-y0)*k;pit=p0+(p-p0)*k;fov=f0+(f-f0)*k;ask();t-t0<ms?requestAnimationFrame(s):r(true)};requestAnimationFrame(s)});
  const walk=async(w,back)=>{if(way||!gl)return;const my=++tick,n=w.t.length,B=D.p.find(p=>p.id==(back?w.a:w.b)),Y=near(w.y*RD,yaw),f0=f1||fov,fw=Math.min(f0,84),turned=Math.abs(Y-yaw)+Math.abs(pit),tr=Math.min(1500,350+turned*700),c=Math.cos(Y),s=Math.sin(Y),ring=new Map();
@@ -706,7 +718,7 @@ const km=$('#km');if(km&&D.m){const M=D.m,kp=$('.kp',km),cv=$('canvas',kp),c2=cv
  {const pn=$('#pano'),vc=$('.vc',km),nk=$('.nk',pn),lens=v=>{vc.hidden=!v||pol;card.hidden=v&&!pol};let ot=null,so=false,pol=false,Y0=0,tut='';
   const nazad=()=>{krupno(false);pn.hidden=true;km.classList.remove('vid','pol');lens(false);if(pol){pol=false;scrollTo({top:Y0,behavior:'instant'})}pts.forEach(p=>p.b.classList.toggle('tut',!!tut&&p.id==tut));if(so){ot?.focus?.({preventScroll:true});return}
    const p=pts.find(p=>p.id&&p.id==tut);if(p){if(p.fl&&!p.ul&&p.fl!=floor){floor=p.fl;load('e'+floor);act=-1;karta()}const[x,y]=scr(p.X,p.Y);if(s<4||x<30||y<30||x>W-70||y>H-60)lec(p.X,p.Y,Math.max(s,6));p.b.focus({preventScroll:true})}dirty=true;upr();ask();okolo()};
-  vid=(i,from)=>{if(!D.p.some(p=>p.id==i))return;if(pn.hidden){ot=from||document.activeElement;so=!!from&&!km.contains(from);{const r=kp.getBoundingClientRect();pol=so||innerWidth<1000||r.top<40||r.bottom>innerHeight+60}Y0=scrollY;km.classList.toggle('pol',pol)}pn.hidden=false;km.classList.add('vid');lens(true);$('span',nk).textContent=so?'Назад':'Карта';if(pol)krupno(true);go(i);nk.focus({preventScroll:true})};
+  vid=(i,from,v)=>{if(!D.p.some(p=>p.id==i))return;if(pn.hidden){ot=from||document.activeElement;so=!!from&&!km.contains(from);{const r=kp.getBoundingClientRect();pol=so||innerWidth<1000||r.top<40||r.bottom>innerHeight+60}Y0=scrollY;km.classList.toggle('pol',pol)}pn.hidden=false;km.classList.add('vid');lens(true);$('span',nk).textContent=so?'Назад':'Карта';if(pol)krupno(true);go(i,v);nk.focus({preventScroll:true})};
   nk.onclick=nazad;pn.addEventListener('mesto',e=>{const p=e.detail;$('.gd1',pn).style.left=nk.offsetLeft+nk.offsetWidth+'px';tut=p.r&&!(M.g||[]).some(g=>g[0]==p.id)?p.r:p.id;
    vc.replaceChildren(el('h3','',p.t),el('p','',uz(p.c||'')));const h=M.h.find(h=>(h.pan||'').split(' ').some(i=>i&&(i==p.id||i==p.r)));if(h)vc.append(kartinki(h));const z=el('div','ks'),b=el('button','btn','Вернуться к карте');b.onclick=nazad;z.append(b);vc.append(z)});
   addEventListener('keydown',e=>{if(e.key!='Escape'||pn.hidden||!L.hidden)return;e.stopImmediatePropagation();if(pn.classList.contains('big')&&!pol)krupno(false);else nazad()},true)}
