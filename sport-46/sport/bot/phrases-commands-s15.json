@@ -386,5 +386,8 @@
 {"n":"S15-384","phrase":"пробежал десятку минут","state":"none","expect":{"kind":"record","exerciseId":"running","sets":[{"reps":null,"seconds":600,"distance":null,"type":"main"}]}},
 {"n":"S15-385","phrase":"подтянулся десяточку","state":"none","expect":{"kind":"record","exerciseId":"pull-up","sets":[{"reps":10,"seconds":null,"distance":null,"type":"main"}]}},
 {"n":"S15-386","phrase":"муж гулял час","state":"none","expect":{"kind":"s11_say","what":"alien"}},
-{"n":"S15-387","phrase":"жена ходила час","state":"none","expect":{"kind":"s11_say","what":"alien"}}
+{"n":"S15-387","phrase":"жена ходила час","state":"none","expect":{"kind":"s11_say","what":"alien"}},
+{"n":"S15-389","phrase":"таймер на 2 или 3 минуты","state":"none","expect":{"kind":"ask","question":"Таймер: 2 или 3 минуты?"}},
+{"n":"S15-390","phrase":"перерыв 60 или 90 секунд","state":"active","expect":{"kind":"ask","question":"Перерыв: 60 или 90 секунд?"}},
+{"n":"S15-392","phrase":"отдых 40 секунд или минуту","state":"active","expect":{"kind":"ask","question":"Перерыв: 40 секунд или 1 минута?"}}
 ]}
