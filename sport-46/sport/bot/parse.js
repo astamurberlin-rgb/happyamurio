@@ -1096,6 +1096,7 @@ function apply(state,action,ctx){
    if(!action.exerciseId){state.reply='Какое упражнение?';return state;}
    if(action.needs==='exercise'){state.reply='Какое упражнение?';return state;}
    log();state.pending=null;
+   if(action.restBefore){const u=state.undo.length;apply(state,action.restBefore,ctx);state.undo.length=u;state.reply=null;}   // «отдых 3 минуты, присед 100 на 5»: перерыв — у прошлого подхода (31.12.2026)
    if(!state.active){state.active={exercises:[],startedByBot:true};}
    let ei=-1;for(let i=state.active.exercises.length-1;i>=0;i--)if(state.active.exercises[i].id===action.exerciseId){ei=i;break;}
    if(ei<0){state.active.exercises.push({id:action.exerciseId,sets:[]});ei=state.active.exercises.length-1;}

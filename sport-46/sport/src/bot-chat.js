@@ -417,7 +417,7 @@
    case 'empty':return;
    case 'record':{
     if(!action.exerciseId||action.needs==='exercise'){pending={field:'exercise',values:action.sets?.[0]||{}};bubble(r.askExercise);return;}
-    remember();pending=null;
+    remember();pending=null;if(action.restBefore&&state.active)change(action.restBefore,context());
     const sets=record(action),lines=[[action,sets]];let next=action.next;lastRec=next?null:{exerciseId:action.exerciseId,count:sets.length};
     while(next){if(next.kind==='record')lines.push([next,record(next)]);else change({...next,next:null},context());next=next.next;}   // остаток цепочки пишет этот цикл, а не BOT.apply
     persist();render();fold(true);
@@ -427,6 +427,8 @@
     if(past.length)hint(box,'Вес — как в прошлый раз'+(lines.length>1?': '+past.map(([a])=>nameOf(a.exerciseId)).join(', '):'')+'.');
     if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
     for(let x=action.next;x;x=x.next)if(x.kind==='rest'&&x.between>1&&x.seconds)hint(box,'Отдых между подходами '+clock(x.seconds)+'.');   // «два по 5, отдых между ними полторы минуты» (23.12.2026)
+    if(action.restBefore)hint(box,'Перерыв перед подходом '+clock(action.restBefore.seconds)+'.');   // «отдых 3 минуты, присед 100 на 5» (31.12.2026)
+    for(let x=action.next;x;x=x.next)if(x.led)hint(box,'Перерыв после подхода '+clock(x.seconds)+'.');
     if(action.effort)window.SportBotExtra?.effortNote?.(action.effort,box,ui);
     window.SportBotExtra?.settingsNote?.(lines,box,ui);   // скорость, наклон, сопротивление, стиль плавания — в заметку (22.12.2026)
     withUndo(box,'Отменить');
@@ -534,7 +536,7 @@
     const targets=si>=0?[si]:e.sets.map((_,i)=>i);                 // нет отмеченных — всем подходам, как в плане
     for(const i of targets){const s=e.sets[i];if(typeof changePlayerRest==='function'&&si>=0)changePlayerRest(ei,i,n);s.restSeconds=n;s.restDone=false;}
     state.lastRestSeconds=n;lastIndex=ei;persist();render();
-    const box=bubble('Перерыв '+clock(n));line(box,nameOf(e.id)+(si>=0?' · после подхода '+(si+1):' · '+setsWord(targets.length)));withUndo(box,'Отменить');return;
+    const box=bubble('Перерыв '+clock(n));line(box,nameOf(e.id)+(si>=0?' · после подхода '+(si+1):' · '+setsWord(targets.length)));withUndo(box,'Отменить');later(action.later);if(action.note)bubble(action.note);return;
    }
    default:{
     // умения задания 2 (19.12.2026): обработчики в src/bot-extra-*.js, по kind действия

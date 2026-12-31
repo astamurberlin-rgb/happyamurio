@@ -130,7 +130,21 @@ function rest(text,s,P,ctx,h,id){
   return rec;
  }
  if(!alone&&/ (трениров\S*|добав\S*|начн\S*|начин\S*|запус\S*|созда\S*|собер\S*|запланир\S*) /.test(' '+hn+' '))return null;   // запуск тренировки — plan()
+ // «отдых 3 минуты, присед 100 на 5»: перерыв назван первым, подход за ним терялся (31.12.2026)
+ if(!alone&&!hn&&/\d|минут/.test(after)&&(h.named(after)||/\d\s*(?:на|по|[xх×]|кг|раз|повтор)/.test(norm(after,h)))){
+  if(/(?:^|[^а-я])(?:после)?завтра(?![а-я])|(?:^|[^а-я])(?:буду|собираюсь|планирую|хочу|надо|нужно|осталось|остался|следующ[а-я]+)(?![а-я])/.test(after))return {kind:'rest',seconds:sec,exerciseId:null,note:'Это на будущее, в тренировку не записал. Сделаешь — скажи, и запишу.'};
+  const at=h.exerciseIn(tail),on=at&&at!=='rest'?at:null,more=h.parseRest(after,h.named(after)?null:on||id);
+  if(more?.kind==='record'&&more.exerciseId)return leadRest(more,sec,on,ctx);
+  if(more?.kind==='notFound'&&/\d (?:на|по|x|х|кг|раз|повтор\S*) ?\d*/.test(norm(after,h))||more?.kind==='ask'&&more.pending?.field==='exercise')return {kind:'rest',seconds:sec,exerciseId:on,later:[{...more,said:after}]};
+ }
  return {kind:'rest',seconds:sec,exerciseId:h.exerciseIn(s)};
+}
+/* перерыв раньше подхода: он стоит после прошлого отмеченного подхода; такого нет — после названного */
+function leadRest(rec,sec,on,ctx){
+ const list=ctx.active?.exercises||[],e=on?list.findLast(x=>x.id===on):list[ctx.lastExerciseIndex]||null;
+ if(e?.sets.some(x=>x.done))return {...rec,restBefore:{kind:'rest',seconds:sec,exerciseId:e.id}};
+ let r=rec;while(r.next)r=r.next;
+ r.next={kind:'rest',seconds:sec,exerciseId:null,led:true};return rec;
 }
 function pauseResume(s,p){
  if(/\d/.test(s))return null;
