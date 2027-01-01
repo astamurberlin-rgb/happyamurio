@@ -1,0 +1,199 @@
+{
+ "about": "Пачка S16 (commands-s16.js), 01.01.2027. Фразы придуманы.",
+ "cases": [
+  {
+   "n": "S16-1",
+   "phrase": "и ещё раз столько же",
+   "state": "active",
+   "expect": {
+    "kind": "record",
+    "fromLast": true
+   }
+  },
+  {
+   "n": "S16-2",
+   "phrase": "повтори ещё раз столько же",
+   "state": "active",
+   "expect": {
+    "kind": "record",
+    "fromLast": true
+   }
+  },
+  {
+   "n": "S16-3",
+   "phrase": "ещё столько же",
+   "state": "active",
+   "expect": {
+    "kind": "record",
+    "fromLast": true
+   }
+  },
+  {
+   "n": "S16-4",
+   "phrase": "сегодня у меня грудь и бицепс, поехали",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": "tpl-chest"
+   }
+  },
+  {
+   "n": "S16-5",
+   "phrase": "сделал ещё подход такой же",
+   "state": "active",
+   "expect": {
+    "kind": "record",
+    "fromLast": true
+   }
+  },
+  {
+   "n": "S16-6",
+   "phrase": "последний не дожал, девять",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "value": 9
+   }
+  },
+  {
+   "n": "S16-7",
+   "phrase": "десятый не пошёл, девять",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "value": 9
+   }
+  },
+  {
+   "n": "S16-8",
+   "phrase": "последний раз не смог, вышло семь",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "value": 7
+   }
+  },
+  {
+   "n": "S16-9",
+   "phrase": "это вчера было",
+   "state": "active",
+   "expect": {
+    "kind": "s11_say",
+    "what": "otherday"
+   }
+  },
+  {
+   "n": "S16-10",
+   "phrase": "потянул 140 на 2",
+   "state": "active",
+   "expect": {
+    "kind": "ask"
+   }
+  },
+  {
+   "n": "S16-11",
+   "phrase": "толкнул 80",
+   "state": "active",
+   "expect": {
+    "kind": "notFound",
+    "name": "толчок"
+   }
+  },
+  {
+   "n": "S16-12",
+   "phrase": "взял на грудь 60 на 3",
+   "state": "active",
+   "expect": {
+    "kind": "notFound",
+    "name": "взятие на грудь"
+   }
+  },
+  {
+   "n": "S16-13",
+   "phrase": "пилатес час",
+   "state": "active",
+   "expect": {
+    "kind": "notFound",
+    "name": "пилатес"
+   }
+  },
+  {
+   "n": "S16-14",
+   "phrase": "ролики час",
+   "state": "active",
+   "expect": {
+    "kind": "notFound",
+    "name": "ролики"
+   }
+  },
+  {
+   "n": "S16-15",
+   "phrase": "катался на роликах час",
+   "state": "active",
+   "expect": {
+    "kind": "notFound",
+    "name": "ролики"
+   }
+  },
+  {
+   "n": "S16-16",
+   "phrase": "растяжка пятнадцать минут, почти сел на шпагат",
+   "state": "active",
+   "expect": {
+    "kind": "notFound",
+    "name": "растяжка"
+   }
+  },
+  {
+   "n": "S16-17",
+   "phrase": "закончила на сегодня",
+   "state": "none",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S16-18",
+   "phrase": "начинаю тренировку на грудь и трицепс",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": "tpl-chest"
+   }
+  },
+  {
+   "n": "S16-19",
+   "phrase": "сегодня грудь и трицепс, начинаем",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": "tpl-chest"
+   }
+  },
+  {
+   "n": "S16-20",
+   "phrase": "ролики час, жим 60 на 10",
+   "state": "active",
+   "expect": {
+    "kind": "record",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S16-21",
+   "phrase": "покажи ролик жима",
+   "state": "active",
+   "expect": {
+    "kind": "s9_video"
+   }
+  },
+  {
+   "n": "S16-22",
+   "phrase": "ролик для пресса 10 раз",
+   "state": "active",
+   "expect": {
+    "kind": "record"
+   }
+  }
+ ]
+}
