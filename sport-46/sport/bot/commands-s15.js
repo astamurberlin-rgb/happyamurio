@@ -1150,7 +1150,8 @@ function runFix(t,ctx){
 /* названо другое упражнение: подход переезжает в него; «тяга в наклоне» без снаряда — та, что была в прошлый раз */
 function moved(x,ctx){
  if(/\d/.test(bot.clean(x))||bot.tokenize(bot.clean(x)).some(k=>k.n!=null))return null;
- const r=named(x,ctx)?null:inner(x,{...ctx,pending:null}),id=named(x,ctx)||r?.pending?.record?.exerciseId||null;
+ const r=named(x,ctx)?null:inner(x,{...ctx,pending:null}),own=!(last(current(ctx))?.weight>0)&&!/штанг|гантел|гир|тренаж|смит/.test(x),said=named(x,ctx)||r?.pending?.record?.exerciseId||null;
+ const id=own&&W().exercises.find(k=>k.loadedId===said&&k.id)?.id||said;   // «ой, это приседания были» после 20 без веса — приседания своим весом (01.01.2027)
  return id&&id!==current(ctx).id?{kind:'edit',target:'last',changes:{},exerciseId:id}:null;
 }
 /* «не на 8, а на 10» — повторы, а не «8 кг на 10»; «ой, 75», «на самом деле 75», «я ошибся, 75» — поправка последнего подхода */
