@@ -46,7 +46,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(300)
 
         def send(text, wait):
-            page.fill(field, text)
+            page.fill(field, text, timeout=4000)
             page.click(button)
             page.wait_for_timeout(wait)
             return page.evaluate("""([all,mine])=>{const n=[...document.querySelectorAll(all)],i=n.findLastIndex(x=>x.classList.contains(mine));
@@ -62,7 +62,11 @@ with sync_playwright() as p:
                 continue
             now.clear()
             now["n"] = x["n"]
-            got = send(x["q"], 330)
+            try:
+                got = send(x["q"], 330)
+            except Exception:   # фраза увела из чата (кончилась тренировка) — открываем снова
+                got = ["<чат закрылся>"]
+                page.evaluate("app=>app==='day'?go('day-chat'):SportBotChat.open()", app)
             out[x["n"]] = {"q": x["q"], "shown": got, "body": now.get("body")}
     b.close()
 name = "shown" if mode == "pokazat" else "bodies"

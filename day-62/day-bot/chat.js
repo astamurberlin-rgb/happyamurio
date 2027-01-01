@@ -1816,6 +1816,15 @@
     if (pending) pending.underFact = true;
     showStart(fact, thread.lastElementChild, 24);
   }
+  /* Ответ на «Записать это в дневник?» словами (01.01.2027): «не два часа, а час» правит фразу и спрашивает о новой,
+     «убери каток, мы не пошли» — не пишем. Раньше бот предлагал записать и саму поправку. */
+  function diaryFix(answer, prior) {
+    const last = prior?.diary; if (!last) return false;
+    const said = DaySpeech.clean(answer), m = /^(?:(?:ой|нет|точнее|вернее) )*не (.+?) а (.+)$/u.exec(said.replace(/,/g, ' ').replace(/\s+/g, ' ')), own = last.own.toLowerCase().replace(/ё/g, 'е');
+    if (m && own.includes(m[1])) { const at = own.indexOf(m[1]), text = last.own.slice(0, at) + m[2] + last.own.slice(at + m[1].length), {date} = last; pending = null; bubble('Поправил: «' + text + '»'); offerDiary(date, text); if (pending) pending.fixed = true; return true; }
+    if (/^(?:(?:нет|ой|лучше|а) )*(?:убери|удали|сотри|не (?:надо|нужно)|не записывай|не пиши)(?: |$)/u.test(said) && (/(?:^| )не (?:пошли|пошел|пошла|поехали|стали|стал|стала|было|был|получилось|состоял\S+)(?: |$)/u.test(said) || said.split(' ').slice(1).some(w => w.length > 3 && own.includes(w.slice(0, 4))))) { pending = null; bubble('Фраза осталась в чате.'); return true; }
+    return false;
+  }
   function offerDiary(date, own, done = () => {}) {
     const owner = DayData.account.current()?.uid;
     ask('Записать это в дневник?', [
@@ -1826,6 +1835,7 @@
       }},
       {name:'Нет', run:() => { bubble('Фраза осталась в чате.'); done(); }}
     ]);
+    if (pending) pending.diary = {date, own};
   }
   /* Личный вопрос о здоровье («почему у меня третий день болит голова», «холестерин 6,2 это плохо?», «сколько мелатонина
      мне пить»): диагнозов и доз бот не называет, отвечает общий текст shared/happy-know.js — «к врачу» (карта ситуаций 135–137,
@@ -5768,6 +5778,7 @@
     // дорога (guide.js) идёт дальше без слов человека: прежний вопрос закрыт, его пилюли гаснут
     settle(){pending = null; turn++; thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });}};
   /* MORE_API: дописывать ниже */
+  MORE_API.period = text => periodAsk(text, 'read');
   /* Живая речь (day-bot/live.js, карта ситуаций, Астамур 23.12.2026: «исправляй, и ты можешь это без меня делать»). Модуль узнаёт
      вопрос, просьбу или замечание, которые бот предлагал записать в дневник, и отвечает; чаще всего — той же просьбой в словах,
      которые бот уже понимал (submit с again: блокноты и сам live.js второй раз не спрашиваются). Здесь — всё, что ему нужно от чата. */
@@ -6137,7 +6148,7 @@
     if (!S?.on('day')) return;
     const mine = said, news = since(mine), long = S.long(text), session = chatSession;
     const half = long ? unheard(news, DayScaleWords.halfHeard) : [], old = half.length ? half : unheard(news);
-    if (!old.length || !ownRu || savingQuantity || DayChatText.isCommand(text) || DayScaleWords.inDistress(text)) return;
+    if (pending?.fixed || !old.length || !ownRu || savingQuantity || DayChatText.isCommand(text) || DayScaleWords.inDistress(text)) return;
     const drop = nodes => { if (nodes.includes(pending?.box)) pending = null; for (const n of nodes) n.remove(); };
     return S.look({app:'day', text, old, part:!!half.length || news.length > old.length, account:DayData.account, drop,
       names:() => [...DB.metrics.map(m => m.t), ...DB.sections.flatMap(s => s.tags || []), ...DayChatMarks.counters().map(c => c.t)],
@@ -6355,7 +6366,7 @@
         // «Что ещё отметим?» — просьба о наблюдении («заведи наблюдение на месяц») это не отметка и не запись дневника.
         if (!prior.textReply) try { if (moreSay(answer, true) || !DayScaleWords.inDistress(answer) && moreSay(answer, 'app')) return; } catch (e) { bubble(e.message); return; }
       }
-      else { try { if (DayScaleWords.period.streak.test(DaySpeech.clean(answer)) && periodAsk(answer) || DayScaleWords.offTopic.early.test(DaySpeech.clean(answer)) && offTopic(answer) || relate(answer) || !DayScaleWords.inDistress(answer) && moreSay(answer, 'app') || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (diaryFix(answer, prior) || DayScaleWords.period.streak.test(DaySpeech.clean(answer)) && periodAsk(answer) || DayScaleWords.offTopic.early.test(DaySpeech.clean(answer)) && offTopic(answer) || relate(answer) || !DayScaleWords.inDistress(answer) && moreSay(answer, 'app') || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
