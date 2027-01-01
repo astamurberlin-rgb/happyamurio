@@ -714,8 +714,9 @@
     if (!/(?:^| )(?:[а-я]{3,}(?:л|ла|ли|лся|лась)|зарядка|медитация|йога|душ|растяжка|дыхание|упражнения)(?= |$)/u.test(did) || /(?:^| )(?:был[аои]?|стал[аои]?|снизил\S*|не|\S*устал\S*|спал\S*|выспал\S*|проснул\S*|встал\S*|поел\S*|съел\S*|\S*ужинал\S*|\S*обедал\S*|\S*завтракал\S*|перекусил\S*)(?= |$)/u.test(did)) return false;
     const said = DayLive.first(m[1]), timed = said?.kind === 'timed';
     // «Работал три часа, тревога четыре»: часы уже записаны вместе со шкалой, второй раз не отправляем
-    if (timed ? countPart(m[1], todayISO(), DayChatMarks.sections(todayISO())) : readable(m[1]) || ownMark(m[1])) return false;
-    if (timed) submit(m[1], null, false, SHOWN); else offerRest(saidWhole || answer);
+    if (timed ? countPart(m[1], todayISO(), DayChatMarks.sections(todayISO())) : readable(m[1]) || ownMark(m[1]) || missedPill(m[1], m[1], todayISO(), false) || missedPart(m[1], m[1], todayISO(), false)) return false;   // «забыл выпить таблетку» уже в заметке дня, «пропустил тренировку» — «не отмечаю»
+    if (timed) submit(m[1], null, false, SHOWN);
+    else if (!/в дневник\?/u.test(pending?.prompt || '')) offerRest(saidWhole || answer);   // «мама звонила, тревога 4»: разбор частей уже спросил
     return true;
   }
   function offerRest(text) {
@@ -2309,8 +2310,14 @@
         const where = !!tag?.groups?.some(g => g.elsewhere);
         if (tag?.groups?.length && (x === dated || !where)) return {kind:'tag', text:x, where, direct:!where && tag.groups.every(g => g.choices.length === 1 && !g.confirm), name:tag.groups[0].choices?.[0]?.tag};
       }
-      return {kind:'text', text:part};
+      // «Плохо спал, выпил таблетку, тревога 3»: шкала пишется, даже если соседнее дело в тег не ложится
+      const scale = mixedPart(dated, own ? null : place, sections, current, yesterday);
+      return scale?.kind === 'scale' ? scale : {kind:'text', text:part};
     });
+    /* «Болит голова, выпил таблетку»: своего тега лекарства нет, а рядом сказано то, чего в разделах нет. Вопрос «какое лекарство» терял эту часть,
+       поэтому вся фраза предлагается в дневник (проба сайта 01.01.2027). */
+    const unnamed = p => p.pill && p.kind === 'tag' && !p.direct;
+    if (plan.some(unnamed) && plan.some(p => p.kind === 'text')) return plan.map(p => unnamed(p) ? {kind:'text', text:p.text} : p);
     // «Забыл выпить таблетку, погулял», а тега прогулки нет: в заметку идёт вся фраза, иначе второе дело терялось молча.
     const skipped = plan.find(p => p.pill && p.skip);
     if (skipped && plan.some(p => p.kind === 'text')) skipped.skip = {...skipped.skip, part:saidWhole || saidDay || saidOwn || answer};
@@ -2647,7 +2654,7 @@
           for (const p of nights) liveSay({...p.action, ...dayOfPart(p), ...(slept && left ? {part:true} : {})}, p.text);
           if (!left || late.length || nights.length && !slept) { done(); return; }
           const own = forDiary, day = plan.find(p => p.now && p.kind === 'text')?.now || date;
-          ask(DayScaleWords.mixed.rest, [
+          ask(plan.every(p => p.kind === 'text') ? 'Записать это в дневник?' : DayScaleWords.mixed.rest, [
             {name:'Да',run:() => {
               if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
               DayChatText.diary(day,own,{ask,bubble,button});
