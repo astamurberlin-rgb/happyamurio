@@ -947,7 +947,7 @@ const reps=(t,ctx)=>/^(?:(?:а|ну|и|скажи)[\s,]+)*сколько\s+(?:я
    x — где кончается сделанное и начинается вопрос (HappyKnow.beside): «жим 60 на 10 сколько отдыхать», «пробежал 5 км, как быстрее восстановиться»
    теряли вопрос, «жим 60 на 10, это много?» — и подход (карта ситуаций, 228; 24.12.2026). Тогда в ответе ещё know — как спросить об этом базу
    знаний, и name — упражнение для вопроса без названия */
-const BESIDE=[[/^(?:а |и |ну )*сколько (?:(?:мне|теперь|надо|нужно|лучше|минут|секунд) )*(?:отдыха(?!л)|отдохну|ждать)/,d=>d.sets?.some(s=>s.reps||s.weight)?'сколько отдыхать между подходами':'сколько отдыхать между тренировками'],
+const BESIDE=[[/^(?:а |и |ну )*(?:сколько|что|как) (?:лучше|надо|нужно|правильно|полезнее)$/,(d,said)=>d.rest||/(?:^|\s)(?:отдых|отдохн|перерыв)[а-я]*(?:\s+\S+){1,4}$/.test(said)?'сколько отдыхать между подходами':''],[/^(?:а |и |ну )*сколько (?:(?:мне|теперь|надо|нужно|лучше|минут|секунд) )*(?:отдыха(?!л)|отдохну|ждать)/,d=>d.sets?.some(s=>s.reps||s.weight)?'сколько отдыхать между подходами':'сколько отдыхать между тренировками'],
  [/(?:^| )(?:можно|нужно|стоит|надо|нормально|вредно|опасно) (?:ли )?(?:\S+ ){0,2}?(?:завтра|каждый день|ежедневно|снова|опять|подряд)(?: |$)/,()=>'можно ли тренироваться каждый день'],
  [/(?:^| )сколько раз в неделю(?! (?:я|мы|у меня|был|получ|выход|занимал|тренировал|бегал|дела))/,()=>'сколько раз в неделю тренироваться'],[/(?:^| )сколько калорий/,()=>'сколько калорий сжигает бег'],[/(?:^| )как (?:\S+ )?прогрессировать(?: |$)/,()=>'как прогрессировать'],
  [/(?:^| )(?:съесть|поесть|есть|выпить|пить) (?:\S+ )?после$|^(?:а |и |ну )*(?:что|чего) (?:(?:мне|теперь|лучше|бы|можно) )*(?:съесть|поесть)$/,()=>'что съесть после тренировки'],
@@ -974,7 +974,7 @@ bot.factAsk=(text,ctx,x)=>{
   const kind=bot.parse(text,ctx).kind;if(kind==='record'||kind==='notFound')return {fact:x.did,ask:x.ask.replace(/^(?:а|и|ну)\s+/i,''),know:'',name:'',last:false};
  }
  if(d){
-  const q=low(x.bare||x.ask).replace(/[?.!,…]+/g,' ').trim(),b=BESIDE.find(z=>z[0].test(q)),name=d.exerciseId?nameOf(ctx,d.exerciseId):'',last=!!d.last,know=b?b[1](d):d.rest?'сколько отдыхать между подходами':'';
+  const q=low(x.bare||x.ask).replace(/[?.!,…]+/g,' ').trim(),b=BESIDE.find(z=>z[0].test(q)),name=d.exerciseId?nameOf(ctx,d.exerciseId):'',last=!!d.last,know=b?b[1](d,low(x.did)):d.rest?'сколько отдыхать между подходами':'';
   if(name&&/(?:^| )(?:какие|что за) (?:\S+ )?мышцы|(?:^| )что (?:он|она|оно|это) (?:качает|прокачивает|тренирует)/.test(q))return {fact:x.did,ask:'какие мышцы работают '+name,last};
   return {fact:x.did,ask:x.ask.replace(/^(?:а|и|ну)\s+/i,''),know:know&&x.about?x.about+', '+know:know,name:name.toLowerCase().split(/[\s,(]/)[0],last};   // «у меня гипертония, сколько отдыхать»: базу спрашиваем вместе с болезнью, норма для здорового тут не ответ (25.12.2026)
  }
@@ -1284,6 +1284,11 @@ function ageless(t){
 
 /* «отдых две или три минуты», «таймер на 2 или 3 минуты» — из двух названных чисел бот не выбирает: подход пишет, о перерыве спрашивает (31.12.2026).
    Промежуток «минуты две-три» понимается, как раньше, большим числом. */
+function restAsk(t,ctx){   // «отдых две или три минуты, сколько лучше?» — вопрос: перерыв не ставится, отвечает база (01.01.2027)
+ if(ctx.pending||!asks(t)||!/(?<![а-я])или(?![а-я])/.test(t)||/осталось|остал[а-я]* /.test(t)||re('подход[а-я]*|повтор[а-я]*|раз|кг|кило[а-я]*|таймер[а-я]*').test(t))return null;
+ const m=new RegExp('^(?:(?:а|ну|и|сколько|лучше|мне|надо|нужно|стоит|можно|как|между подходами)[\\s,]+)*(?:отдых|отдыхать|отдохнуть|перерыв|пауза)[\\s,]+(.*)$').exec(t);
+ return m&&new RegExp('(?:'+N()+'|минут[ауы])(?:\\s*(?:минут[а-я]*|мин|секунд[а-я]*|сек))?\\s+или\\s+(?:'+N()+E+'|минуту)').test(m[1])&&!named(m[1],ctx)?question('сколько отдыхать между подходами'):null;
+}
 const FEW={1:'одн[ау]|минут[ау]',1.5:'полторы|минут[ау] тридцать',2:'две|два',3:'три',4:'четыре',5:'пять',10:'десять',20:'двадцать',30:'тридцать',40:'сорок',60:'шестьдесят',90:'девяносто'};
 function twoRests(t,ctx){
  t=t.replace(/(?<![а-я])полминуты(?![а-я])/g,'30 секунд');
@@ -1321,7 +1326,7 @@ function stop(t,ctx){
 /* Шаги по порядку. Второе значение — какие уже узнанные команды прежних пачек шаг может перебить; true — фраза узнаётся целиком,
    сверять не с чем. Остальные шаги берут только то, что прежние пачки не поняли или приняли за подход. */
 const WEAK=['refuse','offer','help','ask','notFound','record','plan','empty'];
-const STEPS=[[chosen,true],[stop,true],[twoRests,true],[relevel,true],[ended,true],[levels,true],[planned,true],[instead,true],[alien,true],[thenMore,true],[together,['s12_past']],[manyDays,true],[(t,ctx)=>{const r=dated(t,ctx);return r?.kind==='s12_past'&&atHour(t,ctx)||r;},true],[ahead,true],[beside,true],[atHour,['s12_past']],[best,true],[again,['history','s10_status']],[canYou,['s2_setDone','remove','undo','history','s4_dynamics','s4_schedule','s10_status']],[cancel,['undo']],[notMe,['remove']],[notYet,['record','notFound','ask','copy']],[retime,['edit']],[reps,['s10_status']],[ways,['s10_status','s11_say']],[waiting,true],[here,true],[agree,true],[much,true],[wrong,true],[oops,['edit','s9_metrics']],[(t,ctx)=>total(t,{...ctx,plain:true}),['copy']],[how,true],[loaded,[]],[relative,['edit']],[row,[]],[was,['edit']],[closed,true],[meter,['s8_pulse','s9_metrics']],[brief,true],[feeling,true],[pain,[]],[when,['edit','s9_metrics','rest','editTime']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[olden,['s15_last']],[past,['s3_addPast']],
+const STEPS=[[chosen,true],[stop,true],[restAsk,true],[twoRests,true],[relevel,true],[ended,true],[levels,true],[planned,true],[instead,true],[alien,true],[thenMore,true],[together,['s12_past']],[manyDays,true],[(t,ctx)=>{const r=dated(t,ctx);return r?.kind==='s12_past'&&atHour(t,ctx)||r;},true],[ahead,true],[beside,true],[atHour,['s12_past']],[best,true],[again,['history','s10_status']],[canYou,['s2_setDone','remove','undo','history','s4_dynamics','s4_schedule','s10_status']],[cancel,['undo']],[notMe,['remove']],[notYet,['record','notFound','ask','copy']],[retime,['edit']],[reps,['s10_status']],[ways,['s10_status','s11_say']],[waiting,true],[here,true],[agree,true],[much,true],[wrong,true],[oops,['edit','s9_metrics']],[(t,ctx)=>total(t,{...ctx,plain:true}),['copy']],[how,true],[loaded,[]],[relative,['edit']],[row,[]],[was,['edit']],[closed,true],[meter,['s8_pulse','s9_metrics']],[brief,true],[feeling,true],[pain,[]],[when,['edit','s9_metrics','rest','editTime']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[olden,['s15_last']],[past,['s3_addPast']],
  [recordAsk,['s10_status']],[wish,[]],[division,[]],[paces,['edit']],[bodyOnly,[]],[muscles,[]],[growth,[]],[lastTime,['s10_status','history','s11_say']],[period,['s10_status','s2_setDone','s3_counter']],[agenda,['schedule']],[thatDay,['history']],[openDay,['s4_schedule','s2_setDone','s10_status','history']],[rule,t=>/фунт|паунд/.test(t)?['s6_metric']:[]],[daily,['s4_repeat']],
  [programs,['s9_goals','s3_createProgram','schedule']],[pick,['s9_describe']],[others,['s12_past']],[vague,[]]];
 const keep=(r,ctx)=>{const e=current(ctx),s=last(e);if(r.kind==='nextWeight'&&s?.weight>0)nextUp={id:e.id,weight:Math.round((s.weight+r.delta)*100)/100,after:e.sets.filter(x=>x.done).length};return r;};
