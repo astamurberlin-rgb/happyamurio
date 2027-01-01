@@ -634,7 +634,7 @@ var MealBot=(function(){
     /* записанное раньше справочник не вытесняет: «чернослив» остаётся черносливом, а не «Чернослив, обезвоженный…, свежий», «тунец» после консервированного — консервированным.
        Сушёное, названное словом, — как раньше: были «сушёные грибы», сказано «грибы» — обычные (29.12.2026) */
     var keep=!loose(ids[0],fw)&&(!DRIEDW.test(norm(FOODS[ids[0]].n))||saidPlain(ids[0]));
-    var ok=ids.filter(function(x){ return !DRYW.test(norm(FOODS[x].n))&&headOk(x,fw)&&!(keep&&loose(x,fw)) })[0]; if(!ok) return;
+    var ok=ids.filter(function(x){ return !DRYW.test(norm(FOODS[x].n))&&!/обезвож/.test(norm(FOODS[x].n))&&headOk(x,fw)&&!(keep&&loose(x,fw)) })[0]; if(!ok) return;
     l.fid=ok; l.alts=[ok].concat(ids.filter(function(x){ return x!==ok })); l.st='ok'; l.picked=true; l.g=gramsFor(ok,l.q,l.u);
   }
   /* обычная мера подставляется только в новой диктовке и после ответа на вопрос; в поправках и заменах («перепиши капучино на кефир») количество остаётся прежним */

@@ -33,7 +33,7 @@ test('состояние, день по счёту, отрезок для рас
   assert.deepEqual(O.rangeOf(o, '2026-12-19'), {kind: 'dates', from: '2026-12-02', to: '2026-12-19'});
   assert.deepEqual(O.rangeOf(o, '2027-01-10'), {kind: 'dates', from: '2026-12-02', to: '2026-12-30'});
   assert.equal(O.rangeOf(o, '2026-11-30'), null);
-  assert.equal(O.caption(o, '2026-12-19T16:20', '2026-12-19'), 'Идёт · день 18 из 29 · до 30 дек, 9:00');
+  assert.equal(O.caption(o, '2026-12-19T16:20', '2026-12-19'), 'Идёт · день 18 из 29 · до 30 дек' + (new Date().getFullYear() === 2026 ? '' : ' 2026') + ', 9:00');
 });
 test('о каком наблюдении речь: идущее, иначе ближайшее, иначе последнее', () => {
   const db = {observations: [
