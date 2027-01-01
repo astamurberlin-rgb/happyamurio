@@ -427,6 +427,16 @@
       let rows = pool.length ? pool : rowsOf(scope);
       if (!rows.length && result.location) { rows = rowsOf(sections); wide = true; }
       if (!rows.length) { bubble('В этом разделе нет настроенных тегов.'); return; }
+      // Лекарств среди тегов нет: чужие теги кнопками не ставим, названное лекарство предлагаем создать (проба сайта 01.01.2027)
+      if (!pool.length) {
+        ask((date === todayISO() ? '' : ruDate(date) + ' · ') + D.which, [{name:D.skip, run:() => bubble(D.left)}]);
+        pending.reply = text => {
+          const name = DaySpeech.without(DaySpeech.clean(text), ['это','был','была','было','выпил','выпила','принял','приняла','таблетку','лекарство','ну','просто']);
+          if (!name || /\d|\?/u.test(text) || name.split(' ').length > 3 || /^(?:да|нет|не|пропус|отмен|хватит|остав)/u.test(name) || readable(text)) return false;
+          offerNewTag(date, result, sections, {w:name}, nowSectionKey(date, sections)); return true;
+        };
+        return;
+      }
       const ordered = [...rows.filter(r => r.tag === last), ...rows.filter(r => r.tag !== last && named.has(r.tag)),
         ...rows.filter(r => r.tag !== last && !named.has(r.tag))];
       const targets = new Map();
@@ -704,7 +714,7 @@
     if (!lastSaved || lastSaved === before || DayLive.asks(answer)) return false;
     // «Утром тревога была 4, сейчас 2»: утреннее записано, вторая оценка той же шкалы за тот же день — отдельно
     // Шкала в обеих частях одна и та же: «встал в 7, сейчас энергия 3» записано целиком, второй раз не отправляем
-    const both = /(?:^|\s)([а-яё]+) (?:был[ао]? )?([1-5]), (сейчас \1 ([1-5]))[.!]?$/iu.exec(DayLive.reword(answer));
+    const both = /(?:^|\s)([а-яё]+) (?:был[ао]? )?([1-5]), (сейчас \1(?: ([1-5]))?)[.!]?$/iu.exec(DayLive.reword(answer));
     if (both && (both[2] !== both[4] || /утр|дн[её]м|вечер|ноч|обед/iu.test(answer)) && !/(?:вчера|понедельник|вторник|сред[ау]|четверг|пятниц|суббот|воскресень|назад|\d\s+(?:январ|феврал|март|апрел|ма[яй]|июн|июл|август|сентябр|октябр|ноябр|декабр))/iu.test(answer)) { submit('в разделе ' + both[3], null, false, SHOWN); return true; }
     const ONE = '(?:тревог|тревожност|энерги|мотиваци)[а-яё]*\\s+(?:(?:на|сейчас|теперь|стал[аои]?)\\s+)?(?:[1-5]|один|одна|два|две|три|четыре|пять|единичк[ауе]|единиц[ауе])(?:\\s+из\\s+(?:5|пяти))?';
     const line = answer.trim(), SCALES = ONE + '(?:\\s*,\\s*(?:а\\s+|и\\s+)?' + ONE + ')*';
@@ -2334,17 +2344,20 @@
     const place = route.targets[0] || null, yesterday = hints[0] === 'yesterday', current = DayChatMarks.current();
     const day = hints[0] ? w.dates[hints[0]][0] + ' ' : '';
     const plan = [];
+    let beside = false;
     for (const part of parts) {
       const dated = DaySpeech.dateHints(part, w).length ? part : day + part;
       const own = DaySpeech.target(clean(part), sections, w).targets.length || w.now.some(h => DaySpeech.has(clean(part), h));
       let item = mixedPart(dated, own ? null : place, sections, current, yesterday);
       if (!item && liveOn() && isNot(part) && undone(part, date)) item = {kind:'not', text:part};   // «не выпил кофе, тревога слегка»: тревогу не теряем (28.12.2026)
       if (!item) item = missedPart(part, dated, date, yesterday);
+      // «Помедитировал 10 минут, тревога три, энергия четыре»: обе шкалы пишем, о медитации спросит besideScale
+      if (!item && liveOn() && parts.length > 2 && DayLive.first(part)?.kind === 'timed') { beside = true; continue; }
       if (!item) return null;
       plan.push(item);
     }
     // «Вчера выпил таблетку, умылся»: вопрос «какое лекарство» касается одной части, остальные отмечаем (28.12.2026).
-    return plan.some(p => p.kind === 'scale') && plan.some(p => p.kind !== 'scale') || liveOn() && plan.some(p => p.dose) && plan.some(p => !p.dose) ? plan : null;
+    return plan.some(p => p.kind === 'scale') && (plan.some(p => p.kind !== 'scale') || beside) || liveOn() && plan.some(p => p.dose) && plan.some(p => !p.dose) ? plan : null;
   }
   // Названная часть дня идёт сейчас?
   const readTime = ([, from, to], now) => { const m = now ? +now.slice(0, 2) * 60 + +now.slice(3) : -1; return m >= from && m < to; };
