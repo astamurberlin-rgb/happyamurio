@@ -1716,7 +1716,9 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     </section>
     <section class="happy-section" data-happy-section="developer" hidden><h2 class="happy-heading">Для разработчика</h2>
     <label class="happy-app-link" for="devActivityPage"><span class="happy-app-name">Страница «Активность»</span><input class="happy-switch" id="devActivityPage" type="checkbox" role="switch"></label>
-    <div id="devDayBotRow" hidden><label class="happy-app-link" for="devDayBot"><span class="happy-app-name">Бот дня</span><input class="happy-switch" id="devDayBot" type="checkbox" role="switch"></label></div>
+    <div id="devDayBotRow" hidden><label class="happy-app-link" for="devDayBot"><span class="happy-app-name">Бот дня</span><input class="happy-switch" id="devDayBot" type="checkbox" role="switch"></label>
+    <label class="happy-app-link" for="devDaySecond"><span class="happy-app-name">Amurio (Haiku)</span><input class="happy-switch" id="devDaySecond" type="checkbox" role="switch"></label>
+    <p class="happy-note">Проба на этом устройстве, нужен включённый «Бот дня». Что правила бота не поняли, читает Amurio на Haiku (платно): уходят сама фраза и названия отметок, записи не уходят. Пускает только аккаунт владельца.</p></div>
     <div class="eyebrow"><span>Выгрузка</span></div>
     <div class="happy-card"><div class="happy-actions"><button class="happy-button" id="expJson">Выгрузить дневник</button><button class="happy-button" id="expCsv">Выгрузить CSV</button></div><p class="happy-note">Весь дневник Day одним файлом. На телефоне выбери «Сохранить в Файлы». Загружать его обратно не нужно: дневник хранится в аккаунте и приходит на устройство сам.</p></div>
     <div class="eyebrow"><span>Из трекеров</span></div>
@@ -1926,6 +1928,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./shared/happy-knowledge-ru.js?v=62.43"></script>
 <script src="./shared/happy-knowledge.js?v=62.43"></script>
 <script src="./shared/happy-know.js?v=62.43"></script>
+<script src="./shared/happy-second.js?v=62.43"></script>
 <script src="./shared/happy-measurements.js?v=62.3"></script>
 <script src="./shared/happy-screens.js?v=62.15"></script>
 <script src="./shared/happy-privacy.js?v=61.6"></script>

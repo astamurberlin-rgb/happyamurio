@@ -282,10 +282,13 @@
  /* ---------- разговор ---------- */
  let asked=null;   // прошлый вопрос о записях
  function say(text,shown=text){
-  turn++;lockChoices();bubble(shown,true);
+  window.HappySecond?.next();   // прошлую фразу ещё читает Haiku — её прежний ответ встаёт на место
+  const open=!!pending;turn++;lockChoices();const mine=bubble(shown,true);
   // беда — раньше любых подходов, вопросов и «остановись и отдохни», по всей фразе: текст по её виду с номером и первые шаги (карта ситуаций 219)
   const help=helpText(text);if(help){showStart(bubble(help));return;}
   if(pillSaid(text))return;
+  const whole=text;try{tell();}finally{if(!open)second(whole,mine);}
+  function tell(){
   text=BOT.goOn?.(text)||text;
   const K=window.HappyKnow;let x=K?.beside?.(text);if(!x?.about&&!x?.sick&&K?.medical?.(text))x=null;   // жалоба или анализ — вопрос рядом с подходом не разбираем
   let two=BOT.factAsk?.(text,context(),x);   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
@@ -295,6 +298,21 @@
    if(done&&!two.last)hear(two.fact);if(two.know==null||!besideKnow(text,two,x))hear(two.ask);if(done&&two.last)hear(two.fact);return;
   }
   const from=thread.lastElementChild;hear(text);painLine(text,from);
+  }
+ }
+ /* Второй слой (Астамур, «Только непонятые», 28.12.2026): правила фразу не поняли — её читает Haiku, показывает бот (shared/happy-second.js).
+    Открытый вопрос бота, помощь и справка сюда не попадают. Части фразы, которые уже записаны, второй раз не пишем. */
+ const UNREAD=/^(?:Я записываю подходы|Ничего не записал|В справочнике нет|Не понял|Не разобрал|Этого я пока не знаю|Здесь только тренировки)/;
+ const since=from=>{const all=[...thread.children];return all.slice(all.indexOf(from)+1);};
+ const unread=nodes=>nodes.filter(n=>n.classList.contains('sc-msg')&&UNREAD.test(n.textContent)).flatMap(n=>n.scOptions?[n,n.scOptions]:[n]);
+ function second(text,mine){
+  const S=window.HappySecond,news=since(mine),old=unread(news);
+  if(!S||!old.length||pending||queue.length)return;
+  S.look({app:'sport',text,old,part:news.length>old.length,account:window.SportData?.account,names:()=>[],
+   wait:t=>bubble(t),alive:()=>mine.parentNode===thread,drop:nodes=>{for(const n of nodes)n.remove();},
+   help:(kind,raw)=>{const k=window.HappyKnow.card('crisis','sport','ru',{help:kind,raw});if(k)showStart(bubble([k.title,...k.lines].join('\n\n')));},
+   card:(id,raw)=>{const k=window.HappyKnow.card(id,'sport','ru',{raw});if(k)fact(k);},
+   say:phrase=>{const last=thread.lastElementChild;hear(phrase);const fresh=since(last),lost=unread(fresh);for(const n of lost)n.remove();return fresh.length>lost.length;}});
  }
  /* Подход записан, рядом вопрос: свои записи, технику и замену показывает Sport сам, остальное — база знаний. Не знает и она — так и говорит,
     но без «Ничего не записал»: подход-то записан */

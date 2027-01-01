@@ -182,6 +182,14 @@
       "contract": true
     },
     {
+      "name": "happy-second.js",
+      "reference": "shared/happy-second.js",
+      "apps": [
+        "day",
+        "sport"
+      ]
+    },
+    {
       "name": "happy-settings-developer.js",
       "reference": "shared/happy-settings-developer.js",
       "apps": [

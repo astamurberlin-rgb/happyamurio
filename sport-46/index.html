@@ -3726,6 +3726,7 @@ body.hcsOn .hcsHost>.grip{visibility:hidden}
    --sc-pill-bg — до записи в дизайн-систему. */
 #sport-chat,.sc-compose{--sc-pill-bg:rgba(255,255,255,.06)}
 .sc-options{align-self:stretch;display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--happy-space-8);margin-top:calc(var(--happy-space-8) - var(--happy-space-chat-messages))}
+.sc-options[hidden],.sc-msg[hidden]{display:none}
 .sc-options button{position:relative;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--happy-space-8);max-width:100%;min-height:var(--happy-size-tag);margin:0;padding:var(--happy-space-4) var(--happy-space-chat-bubble-x);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--sc-pill-bg);-webkit-backdrop-filter:blur(var(--happy-blur-glass));backdrop-filter:blur(var(--happy-blur-glass));color:var(--happy-ink);font:inherit;font-size:var(--happy-type-chat-message-size);font-weight:400;line-height:20px;text-align:left;overflow-wrap:anywhere}
 .sc-options button::before{content:'';flex:none;width:var(--happy-size-icon);height:var(--happy-size-icon);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4.5v7a4 4 0 0 0 4 4h9'/%3E%3Cpath d='M14.5 11.5l4 4-4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4.5v7a4 4 0 0 0 4 4h9'/%3E%3Cpath d='M14.5 11.5l4 4-4 4'/%3E%3C/svg%3E") center/contain no-repeat}
 .sc-options button.sc-undo::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/%3E%3C/svg%3E")}
@@ -10421,6 +10422,10 @@ function sportSettingsLayout(html){
  const section=(id,title,children)=>{if(!children.length)return null;const s=document.createElement('section');s.className='happy-section';s.dataset.happySection=id;if(title){const h=document.createElement('h2');h.className='happy-heading';h.textContent=title;s.append(h)}s.append(...children);return s};
  const out=document.createElement('div');out.className='happy-settings';if(header)out.append(header);
  if(typeof SportSample!=='undefined'){const c=SportSample.card();if(c)groups.developer.push(...c)}   // пример Amurio (25.11.2026)
+ if(window.HappySecond){   // второй слой бота: непонятое читает Haiku (01.01.2027, shared/happy-second.js)
+  const row=document.createElement('div');row.innerHTML='<div class="happy-app-link"><span class="happy-app-name">Amurio (Haiku)</span><input class="happy-switch" type="checkbox" role="switch" data-sport-second aria-label="Amurio (Haiku)"'+(HappySecond.on('sport')?' checked':'')+'></div><p class="happy-note">Проба на этом устройстве. Что правила бота не поняли, читает Amurio на Haiku (платно): уходит сама фраза, записи не уходят. Пускает только аккаунт владельца.</p>';
+  groups.developer.push(...row.children);
+ }
  const dev=section('developer','Для разработчика',groups.developer);
  if(dev){dev.hidden=!sportDevVisible;const hide=document.createElement('div');hide.className='happy-actions';const b=document.createElement('button');b.type='button';b.className='happy-button';b.dataset.settingsDeveloper='hide';b.textContent='Скрыть раздел';hide.append(b);const note=document.createElement('p');note.className='happy-note';note.textContent='Выгрузка дневника файлом и перенос истории Strong. Открывается долгим нажатием на строку версии.';dev.insertBefore(note,dev.children[1]||null);dev.append(hide);}
  const version=document.createElement('section');version.className='happy-section';version.dataset.happySection='version';version.append(...groups.version);
@@ -10438,6 +10443,7 @@ function sportSettingsLayout(html){
  document.addEventListener('pointermove',e=>{if(target&&Math.hypot(e.clientX-startX,e.clientY-startY)>12)cancel();},true);
  for(const type of ['pointerup','pointercancel','scroll'])document.addEventListener(type,cancel,true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-settings-developer="toggle"]'))e.preventDefault();});
+ document.addEventListener('change',e=>{if(!e.target.matches?.('[data-sport-second]'))return;HappySecond.set('sport',e.target.checked);toast(e.target.checked?'Amurio включён':'Amurio выключен');});
  document.addEventListener('click',e=>{if(!e.target.closest?.('[data-settings-developer="hide"]'))return;sportDevToggle(false);render();});
 })();
 
@@ -17605,6 +17611,77 @@ if(typeof module==='object'&&module.exports)module.exports=api;
 root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);
 
+/* Второй слой ботов Day и Sport (Астамур, 28.12.2026: «Только непонятые»). Правила бота фразу не поняли — её один раз читает Haiku на нашем
+ * сервере (supabase/functions/meal-bot-model, mode "second") и говорит, что показать: помощь при беде, карточку базы, ясную фразу для бота.
+ * Тексты, записи и счёт — у бота. Ничего не подошло, нет связи, входа или доступа — остаётся прежний ответ бота.
+ * Уходит сама фраза и названия отметок человека, записи не уходят. Понятые фразы телефон не покидают.
+ * Выключен, пока его не включили в «Для разработчика»; сервер пускает только аккаунт владельца.
+ *
+ * on(app), set(app, да) — переключатель на этом устройстве.
+ * look(o) — разобрать фразу: o.app, o.text, o.names() — названия отметок, o.account — вход (token, current), o.old — облачка прежнего ответа,
+ *   o.part — часть фразы бот уже записал: Haiku может добавить помощь, карточку или вопрос, но не ещё одну запись,
+ *   o.wait(текст) — облачко ожидания, o.alive() — переписка та же, o.drop(облачка) — убрать насовсем,
+ *   o.help(вид, текст), o.card(номер, текст), o.say(фраза) — да, если бот её понял.
+ * next() — человек пишет дальше: прежний ответ возвращается на место. Помощь при беде покажем и после этого.
+ * — Claude со слов Астамура · 01.01.2027 */
+(function(root){'use strict';
+var FN='https://geqziziycpclhnucnsyx.supabase.co/functions/v1/meal-bot-model',LIMIT=600,WAIT=9000,cur=null;
+var SAY={wait:'Разбираюсь…',heard:'Понял так: «%s»'};
+function key(app){return 'happy-'+app+'-amurio'}
+function on(app){try{return root.localStorage.getItem(key(app))==='1'}catch(e){return false}}
+function set(app,yes){try{if(yes)root.localStorage.setItem(key(app),'1');else root.localStorage.removeItem(key(app))}catch(e){}}
+function uid(a){var c=a&&a.current&&a.current();return c&&c.uid||''}
+function localNow(){var d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,19)}
+function hide(nodes,yes){nodes.forEach(function(n){n.hidden=yes})}
+function card(all,i){return {n:i+1,a:all[i].a||'Срочно: звонить в скорую.'}}
+
+async function ask(o){
+ var B=root.HappyKnowledge,at=null;
+ try{at=await o.account.token()}catch(e){}
+ if(!at)return null;
+ var all=B.titles(),at0=function(id){return all.findIndex(function(e){return e.id===id})},hit=B.find(o.text,true);
+ var body={mode:'second',app:o.app,text:o.text,now:localNow(),v:B.version(),names:o.names(),titles:all.map(function(e){return e.q}),cards:B.top(o.text).map(function(x){return card(all,at0(x.id))})};
+ if(hit)body.found=at0(hit.id)+1;
+ var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},WAIT);
+ try{
+  var r=await root.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify(body),signal:stop.signal}),j=await r.json();
+  if(r.status!==200||!j.result)return null;
+  // «Сколько спать» — норма здорового: при болезни, беременности и о ребёнке такую карточку не показываем
+  var c=j.result.card?all[j.result.card-1]:null;
+  return {help:j.result.help||'',card:c&&!(B.adultOnly&&B.adultOnly(c.id,o.text))?c.id:'',say:String(j.result.say||'')};
+ }catch(e){return null}finally{clearTimeout(timer)}
+}
+// «выпил магний, сколько магния было сегодня?» — только вопрос, когда запись уже сделал сам бот
+function question(say){var q=say.split(/,\s+|[.!]\s+/).pop();return /\?\s*$/.test(q)?q:''}
+
+function look(o){
+ if(!on(o.app)||!root.HappyKnowledge||!root.fetch||!o.old.length||o.text.length>LIMIT||!/[а-яё]/i.test(o.text))return null;
+ next();
+ var pain=root.HappyKnow&&root.HappyKnow.pain?root.HappyKnow.pain(o.text):'',who=uid(o.account),me={late:false};
+ hide(o.old,true);
+ var wait=o.wait(SAY.wait+(pain?'\n\n'+pain:''));
+ me.back=function(){if(me.late)return;me.late=true;o.drop([wait]);hide(o.old,false)};
+ cur=me;
+ return ask(o).then(function(r){
+  if(!o.alive()||uid(o.account)!==who)return 'gone';
+  if(r&&r.help){if(!me.late){me.late=true;o.drop([wait].concat(o.old))}o.help(r.help,o.text);return 'help'}
+  if(me.late)return 'late';
+  var say=r?o.part?question(r.say):r.say:'',done=false;
+  if(say){
+   wait.textContent=SAY.heard.replace('%s',function(){return say});
+   done=o.say(say);
+  }
+  if(!done&&!(r&&r.card)){me.back();return 'none'}
+  me.late=true;o.drop(done?o.old:[wait].concat(o.old));
+  if(r.card)o.card(r.card,o.text);
+  if(pain)o.wait(pain);
+  return done?r.card?'both':'say':'card';
+ }).catch(function(){if(o.alive())me.back();return 'none'}).finally(function(){if(cur===me)cur=null});
+}
+function next(){if(cur){cur.back();cur=null}}
+root.HappySecond={on:on,set:set,look:look,next:next,SAY:SAY};
+})(typeof window!=='undefined'?window:globalThis);
+
 /* Amurio Sport · словарь бота записи подходов (русский). Данные (обычный JSON) в обёртке JS: приложение читает файл сразу и без сети.
    Один словарь для правил (bot/parse.js) и будущей модели. Новое слово, мера, ошибка распознавания — сюда, не в код
    (задание 1, 12.12.2026, раздел 4.10 и уроки Meal 9.2). Основы слов (stems) сравниваются с началом слова фразы:
@@ -23452,10 +23529,13 @@ window.HappyChatSelect={attach:attach};
  /* ---------- разговор ---------- */
  let asked=null;   // прошлый вопрос о записях
  function say(text,shown=text){
-  turn++;lockChoices();bubble(shown,true);
+  window.HappySecond?.next();   // прошлую фразу ещё читает Haiku — её прежний ответ встаёт на место
+  const open=!!pending;turn++;lockChoices();const mine=bubble(shown,true);
   // беда — раньше любых подходов, вопросов и «остановись и отдохни», по всей фразе: текст по её виду с номером и первые шаги (карта ситуаций 219)
   const help=helpText(text);if(help){showStart(bubble(help));return;}
   if(pillSaid(text))return;
+  const whole=text;try{tell();}finally{if(!open)second(whole,mine);}
+  function tell(){
   text=BOT.goOn?.(text)||text;
   const K=window.HappyKnow;let x=K?.beside?.(text);if(!x?.about&&!x?.sick&&K?.medical?.(text))x=null;   // жалоба или анализ — вопрос рядом с подходом не разбираем
   let two=BOT.factAsk?.(text,context(),x);   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
@@ -23465,6 +23545,21 @@ window.HappyChatSelect={attach:attach};
    if(done&&!two.last)hear(two.fact);if(two.know==null||!besideKnow(text,two,x))hear(two.ask);if(done&&two.last)hear(two.fact);return;
   }
   const from=thread.lastElementChild;hear(text);painLine(text,from);
+  }
+ }
+ /* Второй слой (Астамур, «Только непонятые», 28.12.2026): правила фразу не поняли — её читает Haiku, показывает бот (shared/happy-second.js).
+    Открытый вопрос бота, помощь и справка сюда не попадают. Части фразы, которые уже записаны, второй раз не пишем. */
+ const UNREAD=/^(?:Я записываю подходы|Ничего не записал|В справочнике нет|Не понял|Не разобрал|Этого я пока не знаю|Здесь только тренировки)/;
+ const since=from=>{const all=[...thread.children];return all.slice(all.indexOf(from)+1);};
+ const unread=nodes=>nodes.filter(n=>n.classList.contains('sc-msg')&&UNREAD.test(n.textContent)).flatMap(n=>n.scOptions?[n,n.scOptions]:[n]);
+ function second(text,mine){
+  const S=window.HappySecond,news=since(mine),old=unread(news);
+  if(!S||!old.length||pending||queue.length)return;
+  S.look({app:'sport',text,old,part:news.length>old.length,account:window.SportData?.account,names:()=>[],
+   wait:t=>bubble(t),alive:()=>mine.parentNode===thread,drop:nodes=>{for(const n of nodes)n.remove();},
+   help:(kind,raw)=>{const k=window.HappyKnow.card('crisis','sport','ru',{help:kind,raw});if(k)showStart(bubble([k.title,...k.lines].join('\n\n')));},
+   card:(id,raw)=>{const k=window.HappyKnow.card(id,'sport','ru',{raw});if(k)fact(k);},
+   say:phrase=>{const last=thread.lastElementChild;hear(phrase);const fresh=since(last),lost=unread(fresh);for(const n of lost)n.remove();return fresh.length>lost.length;}});
  }
  /* Подход записан, рядом вопрос: свои записи, технику и замену показывает Sport сам, остальное — база знаний. Не знает и она — так и говорит,
     но без «Ничего не записал»: подход-то записан */
