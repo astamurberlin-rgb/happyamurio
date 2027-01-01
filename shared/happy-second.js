@@ -8,7 +8,8 @@
  * look(o) — разобрать фразу: o.app, o.text, o.names() — названия отметок, o.account — вход (token, current), o.old — облачка прежнего ответа,
  *   o.part — часть фразы бот уже записал: Haiku может добавить помощь, карточку или вопрос, но не ещё одну запись,
  *   o.wait(текст) — облачко ожидания, o.alive() — переписка та же, o.drop(облачка) — убрать насовсем,
- *   o.help(вид, текст), o.card(номер, текст), o.say(фраза) — да, если бот её понял.
+ *   o.help(вид, текст), o.card(номер, текст), o.say(фраза, да) — понял ли её бот; «да» — запись уже сделана, и «Не понял вопрос» под ней остаётся.
+ * long(текст) — рассказ длиннее восьми слов: его отдают и тогда, когда бот ответил, что писать нечего.
  * next() — человек пишет дальше: прежний ответ возвращается на место. Помощь при беде покажем и после этого.
  * — Claude со слов Астамура · 01.01.2027 */
 (function(root){'use strict';
@@ -53,11 +54,17 @@ function look(o){
   if(!o.alive()||uid(o.account)!==who)return 'gone';
   if(r&&r.help){if(!me.late){me.late=true;o.drop([wait].concat(o.old))}o.help(r.help,o.text);return 'help'}
   if(me.late)return 'late';
-  var say=r?o.part?question(r.say):r.say:'',done=false;
+  var say=r?o.part?question(r.say):r.say:'',done=false,asked=false;
   if(say){
    wait.textContent=SAY.heard.replace('%s',function(){return say});
-   done=o.say(say);
+   // запись и вопрос — по очереди, как сказанные отдельно: вместе бот иногда отвечал на вопрос, а запись терял
+   var q=question(say),fact=q&&say.slice(0,say.length-q.length).replace(/[\s,.!]+$/,'');
+   if(/^когда /i.test(q))asked=o.say(q);   // «прогулялся, а до этого когда выходил» — ответ о прошлом разе, а не о том, что записали сейчас
+   done=q?!!fact&&o.say(fact):o.say(say);
+   if(q&&!asked)asked=o.say(q,done&&!r.card);
+   done=done||asked;
   }
+  if(asked)r.card='';   // на свой вопрос бот ответил из записей — соседняя справка лишняя
   if(!done&&!(r&&r.card)){me.back();return 'none'}
   me.late=true;o.drop(done?o.old:[wait].concat(o.old));
   if(r.card)o.card(r.card,o.text);
@@ -66,5 +73,6 @@ function look(o){
  }).catch(function(){if(o.alive())me.back();return 'none'}).finally(function(){if(cur===me)cur=null});
 }
 function next(){if(cur){cur.back();cur=null}}
-root.HappySecond={on:on,set:set,look:look,next:next,SAY:SAY};
+function long(text){return (String(text).match(/[а-яё]+/gi)||[]).length>8}   // рассказ, а не короткий вопрос
+root.HappySecond={on:on,long:long,set:set,look:look,next:next,SAY:SAY};
 })(typeof window!=='undefined'?window:globalThis);

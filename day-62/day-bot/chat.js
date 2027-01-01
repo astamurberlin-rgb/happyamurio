@@ -6041,19 +6041,22 @@
     // Беду решает вся фраза, а не кусок, который submit передаёт сам себе (shared/happy-knowledge.js: hear).
     const last = thread.lastElementChild, B = globalThis.HappyKnowledge, run = () => take(text, null, false, null);
     globalThis.HappySecond?.next();   // прошлую фразу ещё читает Haiku — её прежний ответ встаёт на место
-    const open = quoted || pending && !pending.idle && !pending.hello && !pending.offer && !DayScaleWords.unheard.test(pending.prompt || ''), before = said;
+    const open = quoted || pending?.flow || pending?.textReply, before = said;
     parsing = true;
     try { return B?.hear ? B.hear(text, run) : run(); } finally { parsing = false; painLine(text, last); if (!open && said !== before) secondLook(text); }
   }
   /* Второй слой (Астамур, «Только непонятые», 28.12.2026): правила фразу не поняли — её читает Haiku, показывает бот (shared/happy-second.js).
      Ответ на вопрос бота, просьба записать в дневник, помощь и справка сюда не попадают. Что уже записано, второй раз не пишем. */
   const since = box => { const all = Array.from(thread.children); return all.slice(all.indexOf(box) + 1); };
-  const unheard = nodes => nodes.filter(n => n.matches('.dc-msg:not(.dc-mine)') && DayScaleWords.unheard.test(n.textContent)).flatMap(n => n.dcOptions ? [n, n.dcOptions] : [n]);
+  const unheard = (nodes, what = DayScaleWords.unheard) => nodes.filter(n => n.matches('.dc-msg:not(.dc-mine)') && what.test(n.textContent)).flatMap(n => n.dcOptions ? [n, n.dcOptions] : [n]);
   function secondLook(text) {
-    const S = globalThis.HappySecond, mine = said, news = since(mine), old = unheard(news), session = chatSession;
-    if (!S || !old.length || !ownRu || savingQuantity || DayChatText.isCommand(text) || DayScaleWords.inDistress(text)) return;
+    const S = globalThis.HappySecond;
+    if (!S?.on('day')) return;
+    const mine = said, news = since(mine), long = S.long(text), session = chatSession;
+    const half = long ? unheard(news, DayScaleWords.halfHeard) : [], old = half.length ? half : unheard(news);
+    if (!old.length || !ownRu || savingQuantity || DayChatText.isCommand(text) || DayScaleWords.inDistress(text)) return;
     const drop = nodes => { if (nodes.includes(pending?.box)) pending = null; for (const n of nodes) n.remove(); };
-    return S.look({app:'day', text, old, part:news.length > old.length, account:DayData.account, drop,
+    return S.look({app:'day', text, old, part:!!half.length || news.length > old.length, account:DayData.account, drop,
       names:() => [...DB.metrics.map(m => m.t), ...DB.sections.flatMap(s => s.tags || []), ...DayChatMarks.counters().map(c => c.t)],
       wait:line => bubble(line), alive:() => session === chatSession,
       help(kind, raw) {
@@ -6061,12 +6064,13 @@
         if (k) { linksCtx = null; ownLanguage(bubble([k.title, ...k.lines].join('\n\n') + '\n\nТвои слова пока в чате.', false, true), raw); }
       },
       card(id, raw) { const k = window.HappyKnow.card(id, 'day', 'ru', {raw}); if (k) { linksCtx = null; sayFact(k); } },
-      say(phrase) {
+      say(phrase, rest) {
         const from = thread.lastElementChild, kept = pending, whole = saidWhole, at = turn;
         pending = null; saidWhole = text;
         try { submit(phrase, null, false, SHOWN); } finally { saidWhole = whole; }
         if (savingQuantity) return true;   // счётчик пишется — ответ появится следом
-        const fresh = since(from), lost = unheard(fresh);
+        // «Не нашёл «Магний» среди твоих шкал…» на вопрос — ответ, а не «не понял»
+        const fresh = since(from), lost = rest ? [] : unheard(fresh).filter((n, i, all) => !/\?$/.test(phrase) || !/^Не нашёл «/.test((n.matches('.dc-msg') ? n : all[i - 1]).textContent));
         if (fresh.length > lost.length) { if (lost.includes(pending?.box)) pending = null; for (const n of lost) n.remove(); return true; }
         for (const n of fresh) n.remove();
         pending = kept;   // не понял и так: прежний вопрос «Записать это в дневник?» снова ждёт ответа
