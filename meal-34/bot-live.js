@@ -159,6 +159,7 @@ var MealBotLive=(function(){
       var w=list.match(/\d+/g).map(num), left=num(n)-w.reduce(function(a,c){ return a+c },0);
       return left>0&&(together||pcs.length>1||w.length>1||/панц/.test(list))?b+' '+out(left)+' г':x });
     s=s.replace(rx('^вместе со? ([а-я]{3,}) (?:я )?(?:съел|съела|поел|поела|ел|ела) (?=[а-я])'),function(x,w){ return rx(A.not_food).test(w)?x:w+', ' });
+    s=s.replace(rx('^(?:мы )?по(ужин|обед|завтрак)а(?:л|ла|ли) (?:вместе )?со? '+A.people+'(?=\\s*[,:])'),'$1');
     s=s.replace(rx('(^|\\s)вместе со? '+A.people+'(?=\\s*(?:[,.;!]|$)|\\s)'),'$1');
     s=s.replace(rx('(^|\\s)вместе (?=со? (?!'+A.waste+'))'),'$1');
     s=s.replace(rx('^((?:.*[,;] ?)?)(\\d) ([а-я]{3,}) со? (([а-я]{3})[а-я]+)[ ,]+(\\5[а-я]*) по (?:(\\d{1,3})'+G+'|(?:1 |одной |одному )?('+A.spoon+'))(?: (?:на )?кажд[а-я]+)?[.! ]*$'),function(x,b,n,dish,w,st,food,g,sp){
