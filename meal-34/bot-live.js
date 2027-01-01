@@ -154,6 +154,13 @@ var MealBotLive=(function(){
     function num(x){ return parseFloat(String(x).replace(',','.')) }
     function out(v){ return String(Math.round(v*10)/10).replace('.',',') }
     s=s.replace(rx(A.taken),'');
+    /* «авокадо 200 г вместе с косточкой, косточка 40 г, кожура 30 г» — 130 г; «вместе с мамой», «вместе с котлетой» — просто «с» */
+    s=s.replace(rx('^((?:.*[,;] ?)?[а-я]{3,}(?: [а-я]{3,})?)((?: \\d+ (?:штук[аи]?|шт))?,?) (\\d{2,4})'+G+' (вместе )?со? '+A.waste+'((?:[ ,]+(?:и )?'+A.waste+' \\d{1,3}'+G+')+)[.! ]*$'),function(x,b,pcs,n,together,list){
+      var w=list.match(/\d+/g).map(num), left=num(n)-w.reduce(function(a,c){ return a+c },0);
+      return left>0&&(together||pcs.length>1||w.length>1||/панц/.test(list))?b+' '+out(left)+' г':x });
+    s=s.replace(rx('^вместе со? ([а-я]{3,}) (?:я )?(?:съел|съела|поел|поела|ел|ела) (?=[а-я])'),function(x,w){ return rx(A.not_food).test(w)?x:w+', ' });
+    s=s.replace(rx('(^|\\s)вместе со? '+A.people+'(?=\\s*(?:[,.;!]|$)|\\s)'),'$1');
+    s=s.replace(rx('(^|\\s)вместе (?=со? (?!'+A.waste+'))'),'$1');
     s=s.replace(rx('^((?:.*[,;] ?)?)(\\d) ([а-я]{3,}) со? (([а-я]{3})[а-я]+)[ ,]+(\\5[а-я]*) по (?:(\\d{1,3})'+G+'|(?:1 |одной |одному )?('+A.spoon+'))(?: (?:на )?кажд[а-я]+)?[.! ]*$'),function(x,b,n,dish,w,st,food,g,sp){
       return b+(rx(A.bread).test(dish)?'хлеб '+50*n+' г':n+' '+dish)+', '+food+' '+(sp?n+' '+(/^ч/.test(sp)?'чайные ложки':'ложки'):out(n*num(g))+' г') });
     for(k=0;k<3;k++) s=s.replace(rx('(^|[,;] ?|\\sи )((?:[а-я]{2,} ){1,3})(\\d{2,4})('+G+') со? ((?:[а-я]+(?:ой|ей|ым|им|ыми|ими) )?)([а-я]{2,}(?:ом|ем|ой|ей|ью|ами|ями)|авокадо|киви|манго|пюре)((?:, ?[а-я]{3,})?) (\\d{2,4})('+G+')'+END),function(x,b,food,n,g1,adj,w,again,m,g2){
