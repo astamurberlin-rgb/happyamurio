@@ -1304,9 +1304,17 @@ function twoRests(t,ctx){
 }
 /* «стоп» — просьба остановиться, как «стоп тренировка» и «погоди», а не «Остановка прыжка на батуте»; занимаются этим упражнением — оно (31.12.2026) */
 const STOP=/^(?:(?:ну|так|эй|а|бот)[\s,.!]+)*(?:стоп|стой(?:те)?|остановись|остановитесь)(?:[\s,.!]+(?:стоп|стой(?:те)?|остановись|остановитесь|пожалуйста))*[\s.!]*$/;
+/* «стоп, хватит на сегодня», «стоп, я устал»: «стоп» — только вступление, понимается остальное; остальное не команда — пауза (01.01.2027) */
+function halted(t,ctx){
+ const m=/^((?:(?:ну|так|эй|вс[её])[\s,.!]+)*)стоп(?:[\s,.!—–-]+(.*))?$/.exec(t);if(!m||digits(t)||/батут|прыж|остановк/.test(t))return null;
+ const r=inner(t,ctx);if((r.exerciseId||r.pending?.record?.exerciseId)!=='tramp-stop')return null;
+ const rest=(m[2]||m[1]).replace(/^[\s,.!]+|[\s,.!]+$/g,'');if(!rest)return {kind:'pause'};
+ const as=bot.parse(rest,ctx);return /^(?:refuse|offer|notFound|empty)$/.test(as.kind)&&!as.question?{kind:'pause'}:as;
+}
 function stop(t,ctx){
  if(ctx.active?.exercises?.some(e=>e.id==='tramp-stop'))return null;
  if(STOP.test(t))return {kind:'pause'};
+ const more=halted(t,ctx);if(more)return more;
  return !ctx.pending&&last(current(ctx))&&new RegExp('^стоп[\\s,.!—–-]+(?:на\\s+)?'+N()+E).test(t)?bot.parse(t.replace(/^стоп/,'стой'),ctx):null;   // «стоп, 6 раз» — поправка, как «стой, 6 раз»
 }
 
