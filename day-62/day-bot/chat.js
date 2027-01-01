@@ -698,6 +698,19 @@
     const date = todayISO(), sections = DayChatMarks.sections(date), current = DayChatMarks.current();
     return /\?\s*$/u.test(text) || !!DayLive.first(text) || text.split(DayScaleWords.join).map(p => p.trim()).filter(Boolean).some(p => mixedPart(p, null, sections, current, false) || countPart(p, date, sections));
   }
+  /* «Помедитировал десять минут, тревога три» (проба сайта 01.01.2027): шкала записана, а дело рядом терялось молча. Понятное боту он разбирает следом,
+     об остальном говорит, что не разобрал. */
+  function besideScale(answer, before) {
+    if (!lastSaved || lastSaved === before || DayLive.asks(answer)) return false;
+    const m = /^([^,]{4,}),\s*(?:и\s+|а\s+)?((?:тревог|тревожност|энерги|мотиваци)[а-яё]*\s+(?:(?:на|сейчас|теперь|стал[аои]?)\s+)?(?:[1-5]|один|одна|два|две|три|четыре|пять|единичк[ауе]|единиц[ауе]))(?:\s+из\s+(?:5|пяти))?\s*[.!]?$/iu.exec(answer);
+    if (!m) return false;
+    const did = DaySpeech.without(DaySpeech.clean(m[1]), ['сейчас','сегодня','вчера','утром','днем','вечером','ночью','уже','потом','вот','ну','так','в общем','короче','итак']);
+    if (!/(?:^| )(?:[а-я]{3,}(?:л|ла|ли|лся|лась)|зарядка|медитация|йога|душ|растяжка|дыхание|упражнения)(?= |$)/u.test(did) || /(?:^| )(?:был[аои]?|стал[аои]?|снизил\S*|не|\S*устал\S*|\S*спал\S*|выспал\S*|проснул\S*|встал\S*|поел\S*|съел\S*|\S*ужинал\S*|\S*обедал\S*|\S*завтракал\S*|перекусил\S*)(?= |$)/u.test(did)) return false;
+    const timed = DayLive.first(m[1])?.kind === 'timed';
+    if (!timed && (readable(m[1]) || ownMark(m[1]))) return false;
+    if (timed) submit(m[1], null, false, SHOWN); else offerRest(saidWhole || answer);
+    return true;
+  }
   function offerRest(text) {
     const owner = DayData.account.current()?.uid;
     ask(DayScaleWords.mixed.rest, [{name:'Да', run:() => {
@@ -6211,7 +6224,7 @@
       // «Ой, кофе»: разбору пауза мешает, а в дневник идёт вся фраза.
       const plain = neighborRule(answer) || DayChatText.isCommand(answer) ? {text:answer} : DayLive.plainly(DayLive.ago(DayLive.pauses(answer), nowHM(), dayNow), {   // «Съел борщ. Компот.» — целиком в Meal, «Вчера запиши в дневник. …» — слово в слово
         now:nowHM(), own:ownMark, place:text => DaySpeech.target(DaySpeech.clean(text), DB.sections, DayScaleWords).targets.length > 0, today:!home || home.date === todayISO()});
-      const start = DayLive.lead(plain.text);
+      const start = plain.text === answer && DayChatText.isCommand(answer) ? DayLive.lead(plain.text) : DayLive.reword(DayLive.lead(plain.text), DayChatMarks.sections(todayISO()).some(s => (s.tags || []).some(t => /^прогулк/iu.test(t))));
       if (start !== answer) {
         if (!shown) showPhrase(answer, quote);
         const counted = saidPills;
@@ -6238,10 +6251,11 @@
     if (prior) prior.left = null;
     if (lastSaved !== seenSaved) { seenSaved = lastSaved; savedTurn = turn; }   // запись появилась после прошлой фразы
     if (!again) baseCard = null;
-    const fact = lastFact;
+    const fact = lastFact, prevSaved = lastSaved;
     hear(answer, text, chosen, again, prior, quote, asked, left, shown, trouble);
     if (lastSaved?.kind === 'text' && lastSaved !== noted) { const box = lastBox(); if (box) keep(box, lastSaved); }
     if (again || !calm) return;
+    if (fromPerson && !quote && !trouble && !savingQuantity && besideScale(answer, prevSaved)) return;
     if (baseCard && lastFact === fact) factAbove(answer);   // справку уже дали — вторая не нужна
     // «Откуда это?», «объясни проще» — о справке: вопрос под ней ждёт дальше.
     const aside = prior?.underFact && !prior.done && (globalThis.HappyKnowledge?.whence?.(answer) || ['source', 'simpler'].includes(DayLive.first(answer)?.kind));

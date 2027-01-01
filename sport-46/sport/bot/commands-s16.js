@@ -38,6 +38,8 @@ bot.parse=(text,ctx)=>{
  if((m=PARTS.exec(t))&&new RegExp('(?:^|[\\s,])(?:'+START+'|тренировку)(?:[\\s,]|$)').test(t)){
   const list=m[1].split(/\s+и\s+|,\s*|\s*\+\s*/),q=list.find(x=>{const r=inner('начинаю тренировку на '+x,{...ctx,pending:null});return r.kind==='startProgram'&&r.templateId;});
   return inner(q?'начинаю тренировку на '+q:'начать тренировку',ctx);}
+ // «чем бы мне присед подменить, он надоел»; про боль не трогаем — там отвечает база
+ if((m=/^(?:а\s+|ну\s+)?чем\s+(?:(?:бы|мне|можно|лучше)\s+)*([а-я]+(?:\s+[а-я]+){0,2}?)\s+(?:подменить|сменить|заменить)(?:[\s,]+(?:он|она|они|мне)?\s*(?:уже\s+)?(?:надоел[аи]?|наскучил[аи]?|приел[а-я]*))?$/.exec(t)))return inner('чем заменить '+m[1],ctx);
  if(!ctx?.active&&OVER.test(t)&&/сегодня|тренир/.test(t))return inner('закончил тренировку',ctx);
  return inner(text,ctx);
 };
