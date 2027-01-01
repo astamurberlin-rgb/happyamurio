@@ -1836,8 +1836,15 @@
      «убери каток, мы не пошли» — не пишем. Раньше бот предлагал записать и саму поправку. */
   function diaryFix(answer, prior) {
     const last = prior?.diary; if (!last) return false;
-    const said = DaySpeech.clean(answer), m = /^(?:(?:ой|нет|точнее|вернее) )*не (.+?) а (.+)$/u.exec(said.replace(/,/g, ' ').replace(/\s+/g, ' ')), own = last.own.toLowerCase().replace(/ё/g, 'е');
-    if (m && own.includes(m[1])) { const at = own.indexOf(m[1]), text = last.own.slice(0, at) + m[2] + last.own.slice(at + m[1].length), {date} = last; pending = null; bubble('Поправил: «' + text + '»'); offerDiary(date, text); if (pending) pending.fixed = true; return true; }
+    const said = DaySpeech.clean(answer), flat = said.replace(/,/g, ' ').replace(/\s+/g, ' ').trim(), own = last.own.toLowerCase().replace(/ё/g, 'е');
+    const again = (date, text, note) => { pending = null; bubble(note); offerDiary(date, text); if (pending) pending.fixed = true; return true; };
+    const LEAD = '^(?:(?:ой|нет|точнее|вернее|только|а) )*', no = new RegExp(LEAD + 'не (.+?) а (.+)$', 'u').exec(flat), yes = new RegExp(LEAD + '(.+?) а не (.+)$', 'u').exec(flat);
+    const old = no ? no[1] : yes?.[2], fresh = no ? no[2] : yes?.[1];
+    const at = old ? (' ' + own).indexOf(' ' + old) : -1;   // слово целиком, у длинного можно другое окончание: «час» — не «часто», «велосипед» — «велосипеде»
+    if (at >= 0 && /^[а-я]*/u.exec(own.slice(at + old.length))[0].length <= (old.length > 4 ? 2 : 0)) { const text = last.own.slice(0, at) + fresh + last.own.slice(at + old.length); return again(last.date, text, 'Поправил: «' + text + '»'); }
+    const day = new RegExp(LEAD + '(?:это )?(?:(?:все )?(?:было|случилось) )?(вчера|позавчера)(?: (?:было|случилось))?$', 'u').exec(flat);
+    if (day) { const date = isoAdd(todayISO(), day[1] === 'вчера' ? -1 : -2); return again(date, last.own, 'Запись будет за ' + ruDate(date) + '.'); }
+    if (/^(?:нет|ой|а) (?:(?:я|мы|это|все|так) )*не (?:было|был[аи]?|\S+(?:л|ла|ли|лся|лась|лись))$/u.test(flat)) { pending = null; bubble('Фраза осталась в чате.'); return true; }
     if (/^(?:(?:нет|ой|лучше|а) )*(?:убери|удали|сотри|не (?:надо|нужно)|не записывай|не пиши)(?: |$)/u.test(said) && (/(?:^| )не (?:пошли|пошел|пошла|поехали|стали|стал|стала|было|был|получилось|состоял\S+)(?: |$)/u.test(said) || said.split(' ').slice(1).some(w => w.length > 3 && own.includes(w.slice(0, 4))))) { pending = null; bubble('Фраза осталась в чате.'); return true; }
     return false;
   }
