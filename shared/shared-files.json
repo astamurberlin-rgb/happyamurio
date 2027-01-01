@@ -453,6 +453,7 @@
       "reference": "shared/happy-chat-select.js",
       "apps": [
         "day",
+        "meal",
         "sport"
       ]
     },
@@ -461,6 +462,7 @@
       "reference": "shared/happy-chat-select.css",
       "apps": [
         "day",
+        "meal",
         "sport"
       ]
     }

@@ -1015,7 +1015,7 @@ html.happy-kb-under .mlComp{transition:bottom var(--happy-motion-switch) ease}
 html.happy-kb body.chatOn .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body:not(.chatOn) .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-16))}
 .mlComp .mlSug{margin:0 2px 8px}
-.mlCompRow{display:flex;align-items:flex-end;gap:8px;padding:6px;border-radius:28px;
+.mlCompRow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding:6px;border-radius:28px;
   background:linear-gradient(180deg,rgba(86,205,252,.8),rgba(40,178,248,.8));border:1px solid rgba(255,255,255,.55);   /* полупрозрачная: переписка видна за ней (19.12.2026) */
   box-shadow:var(--happy-shadow-chat-composer);backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);-webkit-backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3)}
 .mlCB{flex:none;width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;
@@ -1654,6 +1654,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <link rel="stylesheet" href="collections.css?v=34.114">
 <link rel="stylesheet" href="meal-periods.css?v=34.114">
 <link rel="stylesheet" href="bot-replacement.css?v=34.114">
+<link rel="stylesheet" href="shared/happy-chat-select.css?v=34.114">
 <link rel="stylesheet" href="chat-gestures.css?v=34.114">
 <style>
 #mlList.draftGroup{padding:0;overflow:hidden}
@@ -1766,7 +1767,6 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
   <div class="screen mlSheet" data-screen="chat">
     <div class="grip" data-grip aria-label="Закрыть"><i></i></div>
     <div class="top"><h1 id="chatTitle" hidden>Рецепт</h1></div>
-    <div class="mlSelHead" id="chatSelHead" hidden><button type="button" class="mlSecText" id="chatSelClear">Очистить переписку</button><button type="button" class="mlSecText" id="chatSelDone">Готово</button></div>
     <div class="mlChat" id="mlChat" data-happy-kb-end role="log" aria-live="polite"></div>
   </div>
 
@@ -2368,7 +2368,6 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <!-- строка ввода диалога: вне прокрутки, как полоса «Подобрано» -->
 <div class="mlComp" id="mlComp" data-happy-kb-bar>
   <div class="mlSug" id="mlSug" aria-label="Подсказки"></div>
-  <div class="mlSelBar" id="chatSelBar" hidden><button type="button" class="mlSelCopy" id="chatSelCopy" aria-label="Копировать" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button><span class="mlSelN" id="chatSelN">Выбрано: 0</span><button type="button" class="mlSecText mlSelPickAll" id="chatSelAll" aria-pressed="false">Выбрать всё</button><button type="button" class="mlSelBin" id="chatSelDel" aria-label="Удалить выбранные" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7M10 11v6M14 11v6"/></svg></button></div>
   <div class="mlCompRow">
     <button class="mlCB mlCam" id="mlCam" aria-label="Фото еды"><svg viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.7L9.8 4.5h4.4l1.6 2h1.7A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.6" r="3.3"/></svg></button>
     <div class="mlField">
@@ -4219,12 +4218,13 @@ function msgHTML(m){
     return html?'<div class="mlMsg bot"'+msgAttrs(m)+'><div class="mlB">'+html+'</div></div>':'';
   }
   if(m.kind==='photo') return '<div class="mlMsg me"'+msgAttrs(m)+'><div class="mlB ph"><img src="'+escH(m.img)+'" alt="Фото еды"></div></div>';
-  return '<div class="mlMsg me'+(m.live?' live':'')+'"'+msgAttrs(m)+'><div class="mlB">'+
+  return '<div class="mlMsg me'+(m.live?' live':'')+'"'+msgAttrs(m)+'><div class="mlB">'+(m.ref?MealReply.block(m.ref):'')+
     (m.kind==='voice'?'<span class="k">'+MICI+(m.live?'слушаю':'голос')+'</span>':'')+'<span class="tx">'+escH(m.text)+'</span></div></div>';
 }
 var HELLO={meal:'Привет, давай запишем еду.',
   recipe:'Подскажу рецепт или соберу твой. Спроси: «быстрый завтрак с творогом» — или продиктуй состав: «салат: огурец 150 г, помидоры 200 г, ложка масла».'};
 function renderChat(options){
+  if(window.MealReply) MealReply.note();   // что записало новое сообщение (chat-reply.js)
   var rec=D.kind==='recipe', n=rec?D.draft.lines.length:D.lines.length, live=D.msgs.some(function(m){ return m.live });
   var hello='<div class="mlMsg bot"><div class="mlB">'+((!rec&&typeof MealBot!=='undefined'&&MealBot.hello?MealBot.hello(D):'')||HELLO[D.kind])+'</div></div>';
   var activeAsk=!rec&&D.bot&&D.bot.ask;
@@ -4250,6 +4250,7 @@ function renderChat(options){
   box.innerHTML=markup;
   if(window.MealReplacement) MealReplacement.mount(box,replacing&&activeAsk.id);
   if(window.MealChatGestures) MealChatGestures.rendered();
+  if(window.MealReply) MealReply.rendered();
   if(window.MealChatAppear) MealChatAppear.rendered(box,D);   // новый ответ бота печатается по буквам
   if(!rec) chatKeepSoon();
   if(keep){box.scrollTop=top;return}
@@ -4271,9 +4272,12 @@ function chatKeep(){
     .filter(function(el){ return !el.querySelector('.mlDots')&&!el.classList.contains('live') });
   var keep=list.map(function(el){
     var c=el.cloneNode(true);
+    c.querySelectorAll('button.hcsRef').forEach(function(x){ var d=document.createElement('div'); d.className='hcsRef'; d.innerHTML=x.innerHTML; x.replaceWith(d) });
     c.querySelectorAll('button.mlHead').forEach(function(x){ var d=document.createElement('div'); d.className='mlHead'; d.innerHTML=x.innerHTML; x.replaceWith(d) });   // название и вес записи остаются
     c.querySelectorAll('button,form,input,select,textarea,img,video,audio,.mbChips,.draftTrashRail,[data-bot]').forEach(function(x){ x.remove() });
-    [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(x){ [].slice.call(x.attributes).forEach(function(at){ if(/^data-(?!at$)|^aria-(expanded|pressed)$|^inert$/.test(at.name)) x.removeAttribute(at.name) }) });   // старое не отзывается на нажатия
+    [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(x){ [].slice.call(x.attributes).forEach(function(at){ if(/^data-(?!(?:at|rec)$)|^aria-(expanded|pressed)$|^inert$/.test(at.name)) x.removeAttribute(at.name) }) });   // старое не отзывается на нажатия
+    c.className=c.className.replace(/\bhcs\w+/g,'').replace(/\s+/g,' ').trim(); c.removeAttribute('style');
+    var rec=MealReply.rec(el); if(rec) c.setAttribute('data-rec',rec);   // ответить на запись можно и после перезагрузки
     c.classList.add('past'); return c.outerHTML;
   }).filter(function(h){ return h.replace(/<[^>]+>/g,'').trim() }).slice(-CHAT_KEEP);
   while(keep.length&&keep.join('').length>CHAT_KEEP_MAX) keep.shift();
@@ -4323,7 +4327,7 @@ function rowHTML(l,est){
 }
 function respond(m){
   if(D.kind==='recipe') return respondRecipe(m);
-  if(typeof MealBot!=='undefined'&&MealBot.on()) return matchOnce(function(){ return MealBot.reply(D,m) });   // бот: уверенное записывает сам, об остальном спрашивает (bot.js)
+  if(typeof MealBot!=='undefined'&&MealBot.on()) return matchOnce(function(){ return MealReply.answer(m,function(x){ return MealBot.reply(D,x) }) });   // бот: уверенное записывает сам, об остальном спрашивает (bot.js)
   var res=parseText(chatText()), cur=res.lines, prev=D.lines, add=[], fix=[];
   cur.forEach(function(l,i){
     if(i<prev.length){ l.from=D.src[i]; if(sigOf(l)!==sigOf(prev[i])) fix.push(l) }
@@ -4358,7 +4362,7 @@ function botSay(html,delay,label){
 }
 function sendText(){
   var t=TA.value.trim(); if(!t) return;
-  var m={id:'m'+(++D.seq),who:'me',kind:'text',text:t};
+  var m=MealReply.take({id:'m'+(++D.seq),who:'me',kind:'text',text:t});
   D.msgs.push(m);
   TA.value=''; syncInput(true);
   var cookWait=function(){ return typeof HappyCookingLibrary!=='undefined'&&HappyCookingLibrary.state==='loading' };   // справочник «как готовить» ещё читается (cooking-library.js)
@@ -4372,7 +4376,7 @@ function sendText(){
     }
     setTimeout(resume,200);return;
   }
-  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // Amurio (Haiku) — только с переключателем разработчика (amurio.js)
+  if(!m.ref&&!m.about&&window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // Amurio (Haiku) — только с переключателем разработчика (amurio.js)
   botSay(respond(m),420);
 }
 function goMatch(){
@@ -7512,7 +7516,7 @@ function jrNoteTxt(){
 <script src="catalog-preview.js?v=34.114"></script>
 <script src="collections.js?v=34.114"></script>
 
-<script src="bot-replacement.js?v=34.114"></script><script src="chat-voice.js?v=34.114"></script><script src="chat-gestures.js?v=34.114"></script><script src="chat-appear.js?v=34.114"></script><script src="bot-journal.js?v=34.114"></script>
+<script src="bot-replacement.js?v=34.114"></script><script src="chat-voice.js?v=34.114"></script><script src="shared/happy-chat-select.js?v=34.114"></script><script src="chat-reply.js?v=34.114"></script><script src="chat-gestures.js?v=34.114"></script><script src="chat-appear.js?v=34.114"></script><script src="bot-journal.js?v=34.114"></script>
 <script>/* Amurio (Haiku) — переключатель в «Для разработчика» (11.12.2026): включён — грузится amurio.js, выключен — бот на правилах */
 (function(){var K='meal-amurio',SRC='amurio.js?v=34.114';
 function on(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}

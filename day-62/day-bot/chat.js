@@ -6641,22 +6641,6 @@
       change:row=>{quoted=row;}
     }
   });
-  /* Из выбора можно выйти, ничего не удаляя и не копируя (Астамур, 23.12.2026): снята последняя галочка — выбор закрыт;
-     провёл слева направо — тоже. «Готово» сверху работает как раньше. Делается здесь, а не в общем файле: он один с Sport. */
-  if(picking){
-    const atEnd=()=>thread.scrollHeight-thread.scrollTop-thread.clientHeight<4;
-    const leave=end=>{if(picking.on())picking.stop();if(end)thread.scrollTop=thread.scrollHeight;};   // был виден конец переписки — он и остаётся над строкой ввода
-    chat.addEventListener('click',()=>{if(!picking.on())return;const end=atEnd();
-      setTimeout(()=>{if(!picking.on()||!thread.querySelector('.hcsPick'))leave(end);},0);},true);
-    let from=null;
-    thread.addEventListener('pointerdown',e=>{from=picking.on()?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;},{passive:true});
-    thread.addEventListener('pointermove',e=>{
-      if(!from||e.pointerId!==from.id)return;
-      const dx=e.clientX-from.x,dy=Math.abs(e.clientY-from.y);
-      if(dx>=56&&dx>dy*2){from=null;leave(atEnd());}   // 56 — как у свайпа времени (--happy-size-chat-time)
-    },{passive:true});
-    for(const type of ['pointerup','pointercancel'])thread.addEventListener(type,()=>{from=null;},{passive:true});
-  }
   // Клавиатура открылась, а до этого был виден конец переписки — держим последнее сообщение над строкой ввода.
   // (Общий код клавиатуры делает то же, но в Day экран сжимается раньше, чем он успевает это заметить.)
   let stickToEnd=false;
