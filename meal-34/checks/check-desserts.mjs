@@ -124,7 +124,9 @@ assert.ok(MealDesserts.infoHTML(haribo).includes('Великобритания')
 assert.ok(!MealDesserts.infoHTML(pasquier).includes('Отметки проверки')&&!MealDesserts.infoHTML(pasquier).includes('portion_energy_kj'),'Meal 31.1: флаги проверки — в данных, не в карточке');
 assert.ok(MealDesserts.infoHTML(foods.find(f=>f.id==='hmdessert:label:kyivbkk-french-eclair-ua')).includes('Украина'),'регион этикетки Украины назван');
 for(const f of foods)for(const x of f.composition.fields)assert.ok(x.sourceQualifier&&x.sourceQualifier.estimated?x.source.includes('FDC 172711')&&x.source.includes('оценка по близкому продукту'):x.source.startsWith('Happy Meal · Десерты 1.2 · '),'источник поля — версия из файла или сама оценка: '+f.id+' '+x.key);
-assert.equal(MealDesserts.footer(haribo),'Каталог «Десерты» · ChatGPT, 12 ноября','подпись — автор и дата из файла');
+// год виден, когда он не текущий: в 2026-м «ноября», с 2027-го «ноября 2026»
+const YEAR=new Date().getFullYear()===2026?'':' 2026';
+assert.equal(MealDesserts.footer(haribo),'Каталог «Десерты» · ChatGPT, 12 ноября'+YEAR,'подпись — автор и дата из файла');
 assert.ok(MealDesserts.settingsHTML().includes('103 записей')&&MealDesserts.settingsHTML().includes('Библиотека десертов 1.2'));
 assert.equal(MealDesserts.status(),'ok');
 
