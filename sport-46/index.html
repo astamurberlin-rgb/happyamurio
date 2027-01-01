@@ -21142,6 +21142,19 @@ function division(t,ctx){
 /* «Жим ногами на семёрке из семи, 12 раз» — седьмое деление тренажёра, а не 7 кг (28.12.2026) */
 const NOUNS={единичк:1,двойк:2,тройк:3,четверк:4,пятерк:5,шестерк:6,семерк:7,восьмерк:8,девятк:9,десятк:10},NOUN='('+Object.keys(NOUNS).join('|')+')(?:[аеуи]|ой)';
 const onScale=t=>!/ из /.test(t)?t:t.replace(new RegExp(B+'(?:на\\s+)?'+NOUN+'\\s+из\\s+'+N()+E,'g'),(m,w)=>'уровень '+NOUNS[w]).replace(new RegExp('('+SCALE+'\\s+'+N()+'|'+N()+'\\s+'+SCALE+')\\s+из\\s+'+N()+E,'g'),'$1');
+/* «Жим ногами 7 из 7, 12 раз»: «7 из 7» у тренажёра похоже на деление, но слова «уровень» нет — бот спрашивает и до ответа ничего не пишет.
+   Раньше отвечал «Не разобрал числа» или писал 7 кг (01.01.2027) */
+function maybeLevel(t,ctx){
+ if(ctx.pending||asks(t)||new RegExp(SCALE).test(t)||/(?:кг|кило|тяжело|легко|оценк|rpe|рпе|усили|\d\s*(?:x|х|×|\*)\s*\d)/.test(t))return null;
+ const m=new RegExp(B+'(?:на\\s+)?('+N()+')\\s+из\\s+('+N()+')'+E+'(?!\\s*(?:подход|повтор|раз|трениров|упражнен|мин|км))').exec(t);if(!m||/(?:подход|повтор|раз)[а-я]*\s*$/.test(t.slice(0,m.index))&&!/\d\s*(?:подход|повтор|раз)[а-я]*\s*$/.test(t.slice(0,m.index)))return null;
+ const a=num(m[1]),of=num(m[2]);if(!(a>=1&&a<=of&&of<=30&&Number.isInteger(a)))return null;
+ const rest=(t.slice(0,m.index)+' , '+t.slice(m.index+m[0].length)).replace(/\s*,[\s,]*/g,', ').replace(/^[\s,]+|[\s,]+$/g,'');
+ const r=inner(rest,ctx),id=r.kind==='record'&&(r.exerciseId||current(ctx)?.id),name=id&&(ctx.library.find(e=>e.id===id)||{}).name||'';
+ if(!id||cardio(ctx,id)||!/^(?:machine|cable)|тренаж|блок/i.test(id+' '+name)&&!/тренаж[её]р/i.test(name)||!r.sets.length||r.sets.some(s=>!(s.reps>0))||bot.tokenize(bot.clean(rest)).filter(k=>k.n!=null).length>2)return null;
+ if(!r.exerciseId&&!current(ctx))return null;
+ const yes=t.slice(0,m.index)+'уровень '+a+t.slice(m.index+m[0].length);
+ return either(a+' из '+of+' — это уровень на тренажёре?',['Да, уровень '+a,'да|ага|угу|да уровень(?: '+a+')?|уровень(?: '+a+')?|да это уровень|верно|конечно',yes],['Нет',LEAVE+'|не уровень|это не уровень','ничего не надо']);
+}
 /* поправка деления: «семёрки не было, было шесть», «нет, уровень 6» — в заметке, а не в повторах */
 function relevel(t,ctx){
  if(ctx.pending||asks(t)||!last(current(ctx)))return null;
@@ -22149,7 +22162,7 @@ function ageless(t){
 /* Шаги по порядку. Второе значение — какие уже узнанные команды прежних пачек шаг может перебить; true — фраза узнаётся целиком,
    сверять не с чем. Остальные шаги берут только то, что прежние пачки не поняли или приняли за подход. */
 const WEAK=['refuse','offer','help','ask','notFound','record','plan','empty'];
-const STEPS=[[chosen,true],[relevel,true],[ended,true],[levels,true],[planned,true],[instead,true],[alien,true],[thenMore,true],[together,['s12_past']],[manyDays,true],[(t,ctx)=>{const r=dated(t,ctx);return r?.kind==='s12_past'&&atHour(t,ctx)||r;},true],[ahead,true],[beside,true],[atHour,['s12_past']],[best,true],[again,['history','s10_status']],[canYou,['s2_setDone','remove','undo','history','s4_dynamics','s4_schedule','s10_status']],[cancel,['undo']],[notMe,['remove']],[notYet,['record','notFound','ask','copy']],[retime,['edit']],[reps,['s10_status']],[ways,['s10_status','s11_say']],[waiting,true],[here,true],[agree,true],[much,true],[wrong,true],[oops,['edit','s9_metrics']],[(t,ctx)=>total(t,{...ctx,plain:true}),['copy']],[how,true],[loaded,[]],[relative,['edit']],[row,[]],[was,['edit']],[closed,true],[meter,['s8_pulse','s9_metrics']],[brief,true],[feeling,true],[pain,[]],[when,['edit','s9_metrics','rest','editTime']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[olden,['s15_last']],[past,['s3_addPast']],
+const STEPS=[[chosen,true],[relevel,true],[ended,true],[levels,true],[maybeLevel,true],[planned,true],[instead,true],[alien,true],[thenMore,true],[together,['s12_past']],[manyDays,true],[(t,ctx)=>{const r=dated(t,ctx);return r?.kind==='s12_past'&&atHour(t,ctx)||r;},true],[ahead,true],[beside,true],[atHour,['s12_past']],[best,true],[again,['history','s10_status']],[canYou,['s2_setDone','remove','undo','history','s4_dynamics','s4_schedule','s10_status']],[cancel,['undo']],[notMe,['remove']],[notYet,['record','notFound','ask','copy']],[retime,['edit']],[reps,['s10_status']],[ways,['s10_status','s11_say']],[waiting,true],[here,true],[agree,true],[much,true],[wrong,true],[oops,['edit','s9_metrics']],[(t,ctx)=>total(t,{...ctx,plain:true}),['copy']],[how,true],[loaded,[]],[relative,['edit']],[row,[]],[was,['edit']],[closed,true],[meter,['s8_pulse','s9_metrics']],[brief,true],[feeling,true],[pain,[]],[when,['edit','s9_metrics','rest','editTime']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[olden,['s15_last']],[past,['s3_addPast']],
  [recordAsk,['s10_status']],[wish,[]],[division,[]],[paces,['edit']],[bodyOnly,[]],[muscles,[]],[growth,[]],[lastTime,['s10_status','history','s11_say']],[period,['s10_status','s2_setDone','s3_counter']],[agenda,['schedule']],[thatDay,['history']],[openDay,['s4_schedule','s2_setDone','s10_status','history']],[rule,t=>/фунт|паунд/.test(t)?['s6_metric']:[]],[daily,['s4_repeat']],
  [programs,['s9_goals','s3_createProgram','schedule']],[pick,['s9_describe']],[others,['s12_past']],[vague,[]]];
 const keep=(r,ctx)=>{const e=current(ctx),s=last(e);if(r.kind==='nextWeight'&&s?.weight>0)nextUp={id:e.id,weight:Math.round((s.weight+r.delta)*100)/100,after:e.sets.filter(x=>x.done).length};return r;};
