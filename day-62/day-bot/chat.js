@@ -2352,7 +2352,7 @@
       if (!item && liveOn() && isNot(part) && undone(part, date)) item = {kind:'not', text:part};   // «не выпил кофе, тревога слегка»: тревогу не теряем (28.12.2026)
       if (!item) item = missedPart(part, dated, date, yesterday);
       // «Помедитировал 10 минут, тревога три, энергия четыре»: обе шкалы пишем, о медитации спросит besideScale
-      if (!item && liveOn() && parts.length > 2 && DayLive.first(part)?.kind === 'timed') { beside = true; continue; }
+      if (!item && liveOn() && parts.length > 2 && !/(?<![а-яё])(?:был|стал|сейчас|теперь)/iu.test(answer) && DayLive.first(part)?.kind === 'timed' && !countPart(part, date, sections)) { beside = true; continue; }
       if (!item) return null;
       plan.push(item);
     }
