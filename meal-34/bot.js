@@ -604,6 +604,8 @@ var MealBot=(function(){
           alt=(l.alts||[]).filter(function(x){ return x!==id&&FOODS[x]&&(had?own(FOODS[x],l.u):SP.weight(FOODS[x],l.u))&&headOk(x,fw0) })[0];
       if(alt){ l.alts=[alt].concat(l.alts.filter(function(x){ return x!==alt })); l.fid=alt; l.st='ok'; id=alt; f=FOODS[alt]; l.g=gramsFor(id,l.q,l.u) }
     }
+    /* «семечки 20 штук», «чипсы 10 штук»: веса штуки у продукта нет, общие 100 г давали 2 кг семечек — спросить вес одной. «Люля-кебаб 2 штуки» — по 100 г, как раньше (проба сайта, 01.01.2027) */
+    if(l.explicit&&l.u==='шт'&&!c.each&&(l.q>=5||/чипс|семе[чн]|сухар|изюм|крекер|гренк|попкорн|кукурузн|орех|ягод|креветк|соломк|снек|корнишон|инжир суш|палочк|крылья|крылыш/i.test(f.n||f.name||''))&&!(f.por&&f.por['шт'])&&!(f.own&&f.own['шт'])&&!SP.group(f,'шт')){ l.count=l.q; l.countU=null; l.explicit=false; if(byPiece(l)) return }
     if(l.explicit&&l.u&&l.u!=='г'&&l.u!=='шт'&&!SP.weight(f,l.u)){
       if(l.u==='кусок'&&own(f,'ломтик')){ l.u='ломтик';   /* кусок — ломтик только своей мерой продукта (хлеб, сыр, колбаса); общий ломтик 30 г не берётся — спросить один раз */
         l.g=gramsFor(id,l.q,l.u) }
