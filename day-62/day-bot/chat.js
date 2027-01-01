@@ -2232,12 +2232,52 @@
     }
     return scaleNeedsSection(dated, sections, current, yesterday) ? {kind:'scale', text:dated, asks:true} : null;
   }
+  // То же, когда своего тега лекарства нет: слова человека — в заметку дня, как «пропустил таблетку» одной фразой (01.01.2027).
+  function missedPill(part, dated, date, yesterday) {
+    const w = DayScaleWords, M = w.mixed, said = DaySpeech.clean(part);
+    if (!M.forgot.test(said) && !M.skipped.test(said) && !w.skip.verb.test(said)) return null;
+    const pill = DayTagSpeech.doseKey(DaySpeech.without(said, [...w.skip.fillers, ...w.skip.verbs, ...M.not, 'забыл', 'забыла', ...Object.values(w.dates).flat()]));
+    if (!pill) return null;
+    const miss = missedPart(part, dated, date, yesterday);
+    return {...(miss || {kind:'state', state:null, skip:{dated:(yesterday ? w.dates.yesterday[0] + ' ' : '') + 'пропустил ' + pill.said, part}}), pill:true};
+  }
   // «Забыл выпить таблетку», «таблетку пропустил», «лекарство не принял» среди других дел: что стоит в записях про этот тег.
   function missedPart(part, dated, date, yesterday) {
     const w = DayScaleWords, M = w.mixed, said = DaySpeech.clean(part);
     if (!M.forgot.test(said) && !M.skipped.test(said)) return null;
     const state = tagState(DaySpeech.without(DaySpeech.clean(dated), liveOn() ? [...w.skip.verbs, ...M.not] : M.not), date, yesterday);
     return state && {kind:'state', state, refused:M.skipped.test(said), skip:w.skip.verb.test(said) ? {dated, part} : null};
+  }
+  /* Лекарство рядом с другим делом, и обычный план такую фразу не читает: «вечером умылся, выпил таблетку» (умывание стоит утром),
+     «еду на работу, выпил таблетку», «вчера забыл выпить таблетку, умылся». Раньше слова двух дел склеивались в новый тег
+     «Умылся таблетка» или вся фраза уходила в дневник. Каждое дело идёт своим обычным путём (01.01.2027). */
+  function pillPlan(answer, date, sections, hints) {
+    const w = DayScaleWords, clean = DaySpeech.clean, whole = clean(answer);
+    if (!liveOn() || answer.includes('?') || w.blocked.test(whole) || hints.length > 1 || !['today', 'yesterday', undefined].includes(hints[0])) return null;
+    const parts = answer.split(w.join).map(p => p.trim()).filter(Boolean);
+    if (parts.length < 2 || parts.length > 4) return null;
+    const route = DaySpeech.target(whole, sections, w);
+    if (route.targets.length > 1 || (route.targets.length && !route.targets[0])) return null;
+    const place = route.targets[0] || null, yesterday = hints[0] === 'yesterday', current = DayChatMarks.current(), day = hints[0] ? w.dates[hints[0]][0] + ' ' : '';
+    const plan = parts.map(part => {
+      const dated = DaySpeech.dateHints(part, w).length ? part : day + part, said = clean(part), M = w.mixed;
+      if (notToday(dated)) return {kind:'text', text:part};
+      if (M.skipped.test(said) || w.skip.verb.test(said)) {
+        return missedPill(part, dated, date, yesterday) || {kind:'text', text:part};
+      }
+      const own = DaySpeech.target(said, sections, w).targets.length || w.now.some(h => DaySpeech.has(said, h)), text = !own && place ? dated + ' ' + (place.w || place.t) : dated;
+      for (const x of text === dated ? [dated] : [text, dated]) {
+        const tag = DayTagSpeech.parse(x, sections, current);
+        if (tag?.nameNeeded) return {kind:'tag', text:x, direct:!!doseTag(tag.location ? [tag.location] : sections), pill:true};
+        const where = !!tag?.groups?.some(g => g.elsewhere);
+        if (tag?.groups?.length && (x === dated || !where)) return {kind:'tag', text:x, where, direct:!where && tag.groups.every(g => g.choices.length === 1 && !g.confirm), name:tag.groups[0].choices?.[0]?.tag};
+      }
+      return {kind:'text', text:part};
+    });
+    // «Забыл выпить таблетку, погулял», а тега прогулки нет: в заметку идёт вся фраза, иначе второе дело терялось молча.
+    const skipped = plan.find(p => p.pill && p.skip);
+    if (skipped && plan.some(p => p.kind === 'text')) skipped.skip = {...skipped.skip, part:saidWhole || saidDay || saidOwn || answer};
+    return plan.some(p => p.pill) ? plan : null;
   }
   function mixedPlan(answer, date, sections, hints) {
     const w = DayScaleWords, M = w.mixed, clean = DaySpeech.clean, whole = clean(answer);
@@ -2526,7 +2566,7 @@
     }
     // Галочка и шкала в одной фразе (пилот Олега, 18.12.2026): каждая часть идёт своим обычным путём.
     if (!scalesOnly && !piece && !onlyAsks) {
-      const plan = countPlan(answer, date, sections, hints, true) || (!retry && mixedPlan(answer, date, sections, hints)) || countPlan(answer, date, sections, hints);
+      const plan = countPlan(answer, date, sections, hints, true) || (!retry && mixedPlan(answer, date, sections, hints)) || countPlan(answer, date, sections, hints) || (!retry && pillPlan(answer, date, sections, hints));
       if (plan) {
         lastCounter = null;
         const turned = saidLate, place = p => plan.indexOf(p) + (turned && p.now ? plan.length : 0);   // порядок, в котором это сказано
@@ -2552,10 +2592,18 @@
           return done === 'later';
         });
         const finish = () => {
-          for (const p of late) {
-            if (p.kind === 'state') { if (!(p.skip && skipTag(p.skip.dated, clock, p.skip.part))) sayTagState(p.state, p.refused); }
+          // «Вечером умылся, выпил таблетку»: два вопроса подряд — второй после ответа на первый, иначе он терялся (01.01.2027).
+          const runLate = list => { for (const [i, p] of list.entries()) {
+            const open = pending, more = list.slice(i + 1);
+            if (p.kind === 'state') { if (!(p.skip && skipTag(p.skip.dated, clock, p.skip.part))) p.state && sayTagState(p.state, p.refused); }
             else say(p, () => {});
-          }
+            if (p.where && more.length && pending && pending !== open) {
+              const go = () => { if (DayData.account.current()?.uid === owner) runLate(more); };
+              for (const o of pending) { const run = o.run; o.run = () => { run(); go(); }; }
+              return;
+            }
+          } };
+          runLate(late);
           let left = rest;
           for (const p of plan) if (p.kind === 'not' && !notDone(p.text, p.now || date)) left = true;
           const slept = nights.length && nights.every(p => p.action.kind === 'slept_for' && !DayLive.lastNight({...p.action, ...dayOfPart(p)}));   // «Спал 5 часов, весь день хотелось есть»: сон записан, остальное — вопросом
@@ -3327,6 +3375,11 @@
       if (names.some(n => DaySpeech.has(said, n))) return false;
       if (DaySpeech.dateHints(said, DayScaleWords).length) return false;
     }
+    // «Умылся, сил больше, чем вчера»: сравнение — рассказ, а не имя новой отметки; спросим о дневнике (01.01.2027).
+    const tale = liveOn() && /(?<![а-яё])чем (?:вчера|обычно|раньше|позавчера|на прошлой|в прошл)/iu.test(saidWhole || saidDay || saidOwn || answer);
+    const than = piece => tale && /(?:^| )(?:больше|меньше|лучше|хуже|легче|тяжелее|выше|ниже|спокойнее|бодрее)(?: |$)/u.test(DaySpeech.clean(piece));
+    const told = found.unknown.filter(than), whole = saidWhole || saidDay || saidOwn || answer;
+    if (told.length) found.unknown = found.unknown.filter(piece => !than(piece));
     const owner = DayData.account.current()?.uid;
     // «Погулял, но устал»: «но» — связка, а не начало имени (28.12.2026).
     if (liveOn()) found.unknown = found.unknown.map(piece => piece.replace(/^(?:но|а|зато|однако)\s+(?=\S)/iu, ''));
@@ -3341,6 +3394,7 @@
       }
       // «Кофе не пил, гулял», «умылся, забыл выпить таблетку»: несделанное новой отметкой не предлагаем.
       if (liveOn()) found.unknown = found.unknown.filter(piece => !(isNot(piece) && notDone(piece, date)) && !missed(piece, date));
+      if (told.length && !found.unknown.length) { offerDiary(date, whole); return; }
       if (!found.unknown.length) return;
       const section = place && DB.sections.some(s => s.k === place.k) ? place : null;
       const create = piece => createFlow({name:name(piece), value:null, date, section, original:piece, scaleFirst:false, tagAllowed:true});
@@ -3355,8 +3409,8 @@
 
   // «Умылся, пропустил таблетку», «умылся, таблетку забыл» — как эта часть, сказанная отдельно.
   function missed(piece, date) {
-    const past = date !== todayISO(), dated = (past ? DayScaleWords.dates.yesterday[0] + ' ' : '') + piece, miss = missedPart(piece, dated, date, past);
-    if (miss && !(miss.skip && skipTag(dated, new Date(), piece))) sayTagState(miss.state, miss.refused);
+    const past = date !== todayISO(), dated = (past ? DayScaleWords.dates.yesterday[0] + ' ' : '') + piece, miss = missedPart(piece, dated, date, past) || missedPill(piece, dated, date, past);
+    if (miss && !(miss.skip && skipTag(miss.skip.dated, new Date(), piece)) && miss.state) sayTagState(miss.state, miss.refused);
     return !!miss;
   }
 
@@ -3914,15 +3968,34 @@
   }
 
   /* «Не умывался», «не пил кофе» (08.12.2026): тег или счётчик назван с «не» — ничего не пишем и говорим это. Галочку смотрим за названный день. */
-  function notDone(answer, date = spokenDate(DaySpeech.dateHints(answer, DayScaleWords)[0])) {
+  function notDone(answer, date = spokenDate(DaySpeech.dateHints(answer, DayScaleWords)[0]), solo = false) {
     const all = undone(answer, date);
     if (!all) return false;
+    if (solo && liveOn() && all.length === 1 && all[0].tap && tapNotDone(all[0].tap, answer, date)) return true;
     // Галочка уже стоит — говорим, что в записях, а не «не отмечаю».
     for (const x of all.filter(x => x.on.length)) sayTagState({tag:x.name, place:null, named:[], on:x.on, sections:DayChatMarks.sections(date), date});
     const none = all.filter(x => !x.on.length).map(x => x.name);
     if (!none.length) return true;
     const name = none.length > 1 ? none.slice(0, -1).join('», «') + '» и «' + none.at(-1) : none[0];
     bubble(DayScaleWords.text.notDoneSay.replace('%s', name));
+    return true;
+  }
+  /* «Не пил кофе», а чашки за этот день записаны: бот говорил «не отмечаю», и чашка оставалась. Теперь спрашивает, убрать ли;
+     сам ничего не убирает (01.01.2027). «Больше не пил кофе», «после обеда не пил» — не о записанных. */
+  function tapNotDone(counter, answer, date) {
+    const count = () => (DB.days[date]?.taps?.[counter.k] || []).length, n = count(), owner = DayData.account.current()?.uid;
+    if (!n || counter.mealCounterId || DayChatMarks.available(date) || /(?:^| )(?:больше|потом|затем|после|с (?:утра|обеда|вечера)|утром|днем|вечером|ночью)(?: |$)/u.test(DaySpeech.clean(answer))) return false;
+    const drop = k => () => {
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      if (count() !== n) { bubble('Записи уже изменились. Ничего не убираю.'); return; }
+      const receipt = DayChatMarks.removeTap(date, counter, k), box = bubble('Сохранено · ' + ruDate(date)), line = document.createElement('strong');
+      line.textContent = counter.t + ' −' + receipt.removed + ' · стало ' + receipt.total;
+      box.append(line); lastCounter = null;
+      button(box, 'Отменить', () => { try { receipt.undo(); box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + counter.t; } catch (e) { bubble(e.message); } });
+    };
+    ask('«' + counter.t + '» ' + (date === todayISO() ? 'сегодня' : ruDate(date)) + ' — ' + n + '. Убрать?', [
+      ...(n > 1 ? [{name:'Убрать 1', also:['последний', 'один', 'убери один', 'убери последний'], run:drop(1)}, {name:'Убрать все', also:['все', 'да', 'убери', 'убери все'], run:drop(n)}] : [{name:'Убрать', also:['да', 'убери'], run:drop(1)}]),
+      {name:'Оставить', also:['нет', 'не надо', 'оставь'], run:() => bubble('Хорошо, запись осталась.')}]);
     return true;
   }
   // Что названо с «не»: [{name, on}] или null, если это не своя отметка. Ничего не говорит.
@@ -3947,11 +4020,21 @@
       const taps = DayChatMarks.counters().filter(c => nameScore(m ? m[1] : tail[1], c.t) > 0);
       // «Не работал»: тег с временем.
       const item = taps.length === 1 ? taps[0] : !taps.length && liveOn() ? DayQuantity.durationQuestion('сколько ' + said, DB.counters || []) : null;
-      return item ? {name:item.t, on:[]} : null;
+      return item ? {name:item.t, on:[], tap:taps[0] || null} : null;
     };
     // «Не работал и не гулял» — об обоих сразу.
     const parts = liveOn() && /^(?:(?:еще|пока|так и) )*не /u.test(spoken) ? spoken.split(/ (?:и )?(?:(?:еще|пока|так и) )*(?=не )/u).filter(x => /^(?:.* )?не /u.test(x)) : [], all = parts.length > 1 && parts.length < 5 ? parts.map(find) : [find(spoken)];
     return all.some(x => !x) ? null : all;
+  }
+  /* «Не выпил таблетку, потому что погулял»: рассказ о пропуске с причиной, а не вопрос к врачу — то же, что «не выпил таблетку, забыл».
+     Самочувствие и страх в причине («потому что тошнит») остаются «к врачу» (01.01.2027). */
+  const SKIP_WHY = /^((?:(?:я|сегодня|вчера|опять|снова|утром|днем|вечером) )*)(?:не (?:выпил|принял|пил|принимал)[аи]?|пропустил[аи]?|забыл[аи]? (?:выпить|принять)) (.+?) (?:потому что|так как|ведь) (.+)$/u;
+  const BODY_WHY = /(?:^| )(?:тошн|рвот|вырвал|бол[ьие]|забол|плох|хуж|кружи|аллерг|врач|доктор|побоч|беремен|давлен|сердц|температур|бою|страш|опас|вредн|сып|зуд|понос|живот|желуд|печен|алкогол|пьян|выпивал|пил|бросил|бросаю|решил|надоел|не хочу|не помога|смысл)/u;
+  function skipWhy(answer) {
+    if (!liveOn() || answer.includes('?')) return false;
+    const m = SKIP_WHY.exec(DaySpeech.clean(answer));
+    if (!m || BODY_WHY.test(m[3]) || globalThis.HappyKnowledge?.health?.(m[3]) || !DayTagSpeech.doseKey(m[2])) return false;
+    return skipTag((/вчера/u.test(m[1]) ? 'вчера ' : '') + 'пропустил ' + m[2], undefined, saidWhole || answer);
   }
   /* «Лекарство сегодня точно пропустил» (Астамур, 19.12.2026). Свой тег пропуска («Пропустил лекарство», «Пропуск лекарства») —
      отмечаем его. Нет такого тега — слова человека в заметку дня, а тег не отмечается: в «Связях» день виден без галочки.
@@ -6215,6 +6298,7 @@
     if (fromPerson && !prior?.textReply && !place) {
       try { if (globalThis.DayNight && !DayChatText.isCommand(answer) && !WRITES.test(answer) && DayNight.hears(answer, NIGHT_API)) return; } catch (e) { bubble(e.message); return; }
       if (!prior?.reply) baseStory(answer);
+      try { if (!prior?.reply && skipWhy(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (!prior?.reply && (!medicalAsk(answer) && sickAsk(answer) || baseFirst(answer))) return; } catch (e) { bubble(e.message); return; }
       // «Съел банан, выпил таблетку дважды», «встал в 7, случайно выпил две таблетки»: разбор по частям отвечал о еде и подъёме, а о лишней дозе предлагал тег. Сначала справка (29.12.2026)
       try { if ((!prior?.reply || prior.idle) && medicineRule(answer, true)) return; } catch (e) { bubble(e.message); return; }
@@ -6245,7 +6329,7 @@
       try { if (appInfo(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (skipTag(answer, undefined, saidWhole && saidWhole.split(DayScaleWords.join).filter(Boolean).length < 2 ? saidWhole : null)) return; } catch (e) { bubble(e.message); return; }   // в заметку — слова человека
       // «Не пил кофе, работал три часа»: сделанное не теряем, фразу разберём по частям.
-      try { if (!(fromPerson && [countPlan, mixedPlan].some(plan => plan(answer, todayISO(), DayChatMarks.sections(todayISO()), DaySpeech.dateHints(answer, DayScaleWords)))) && notDone(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (!(fromPerson && [countPlan, mixedPlan].some(plan => plan(answer, todayISO(), DayChatMarks.sections(todayISO()), DaySpeech.dateHints(answer, DayScaleWords)))) && notDone(answer, undefined, true)) return; } catch (e) { bubble(e.message); return; }
       // Новые умения пачками (day-bot/more-*.js, решение Астамура 19.12.2026): модуль узнаёт свою фразу (match) и делает (run).
       try { if (moreSay(answer)) return; } catch (e) { bubble(e.message); return; }
       // Свой блокнот по названию (05.12.2026): «запиши в сны: …», «какие у меня блокноты».
