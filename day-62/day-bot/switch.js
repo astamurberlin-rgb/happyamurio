@@ -15,10 +15,17 @@
   var row=document.getElementById('devDayBotRow'),box=document.getElementById('devDayBot');
   if(row)row.hidden=!allowed();
   if(box)box.checked=on();
+  var second=document.getElementById('devDaySecond');
+  if(second)second.checked=!!window.HappySecond&&HappySecond.on('day');
   var fab=document.getElementById('fab'),home=document.querySelector('[data-screen="day"].on');
   if(fab&&home)fab.setAttribute('aria-label',on()?'Открыть чат дня':'Отметить самочувствие голосом');
  }
  document.addEventListener('change',function(e){
+  if(e.target&&e.target.id==='devDaySecond'&&window.HappySecond){   // второй слой: непонятое читает Haiku (01.01.2027)
+   HappySecond.set('day',e.target.checked);
+   if(typeof window.toast==='function')window.toast(e.target.checked?'Amurio включён':'Amurio выключен');
+   return;
+  }
   if(!e.target||e.target.id!=='devDayBot')return;
   set(e.target.checked);
   if(typeof window.toast==='function')window.toast(e.target.checked?'Бот дня включён: круглая кнопка на главной открывает чат':'Бот дня выключен');

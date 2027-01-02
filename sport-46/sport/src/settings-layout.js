@@ -74,6 +74,10 @@ function sportSettingsLayout(html){
  const section=(id,title,children)=>{if(!children.length)return null;const s=document.createElement('section');s.className='happy-section';s.dataset.happySection=id;if(title){const h=document.createElement('h2');h.className='happy-heading';h.textContent=title;s.append(h)}s.append(...children);return s};
  const out=document.createElement('div');out.className='happy-settings';if(header)out.append(header);
  if(typeof SportSample!=='undefined'){const c=SportSample.card();if(c)groups.developer.push(...c)}   // пример Amurio (25.11.2026)
+ if(window.HappySecond){   // второй слой бота: непонятое читает Haiku (01.01.2027, shared/happy-second.js)
+  const row=document.createElement('div');row.innerHTML='<div class="happy-app-link"><span class="happy-app-name">Amurio (Haiku)</span><input class="happy-switch" type="checkbox" role="switch" data-sport-second aria-label="Amurio (Haiku)"'+(HappySecond.on('sport')?' checked':'')+'></div><p class="happy-note">Что правила бота не поняли, читает Amurio на Haiku (платно): уходит сама фраза, записи не уходят. Пускает только аккаунт владельца.</p>';
+  groups.developer.push(...row.children);
+ }
  const dev=section('developer','Для разработчика',groups.developer);
  if(dev){dev.hidden=!sportDevVisible;const hide=document.createElement('div');hide.className='happy-actions';const b=document.createElement('button');b.type='button';b.className='happy-button';b.dataset.settingsDeveloper='hide';b.textContent='Скрыть раздел';hide.append(b);const note=document.createElement('p');note.className='happy-note';note.textContent='Выгрузка дневника файлом и перенос истории Strong. Открывается долгим нажатием на строку версии.';dev.insertBefore(note,dev.children[1]||null);dev.append(hide);}
  const version=document.createElement('section');version.className='happy-section';version.dataset.happySection='version';version.append(...groups.version);
@@ -91,5 +95,6 @@ function sportSettingsLayout(html){
  document.addEventListener('pointermove',e=>{if(target&&Math.hypot(e.clientX-startX,e.clientY-startY)>12)cancel();},true);
  for(const type of ['pointerup','pointercancel','scroll'])document.addEventListener(type,cancel,true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-settings-developer="toggle"]'))e.preventDefault();});
+ document.addEventListener('change',e=>{if(!e.target.matches?.('[data-sport-second]'))return;HappySecond.set('sport',e.target.checked);toast(e.target.checked?'Amurio включён':'Amurio выключен');});
  document.addEventListener('click',e=>{if(!e.target.closest?.('[data-settings-developer="hide"]'))return;sportDevToggle(false);render();});
 })();
