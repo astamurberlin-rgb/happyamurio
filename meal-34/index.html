@@ -7,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Meal">
-<title>Happy Meal · Update 34.114</title>
+<title>Happy Meal · Update 34.115</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-meal-20261125-banana-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-meal-20261125-banana-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-meal-20261125-banana-glass-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="./app-icons/happy-meal-20261125-banana-glass-167.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/happy-meal-20261125-banana-glass-180.png?v=34.114">
-<link rel="manifest" href="./manifest.webmanifest?v=34.114">
+<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/happy-meal-20261125-banana-glass-180.png?v=34.115">
+<link rel="manifest" href="./manifest.webmanifest?v=34.115">
 <style id="happy-colors-inline">/* HAPPY_COLORS_START */
 /* Happy — общие цвета и размеры трёх приложений (✱ design tokens).
    ФАЙЛ СОБРАН ИЗ design-system/tokens.json командой node scripts/build-tokens.mjs. Руками не править: править tokens.json.
@@ -126,6 +126,15 @@
   --happy-time-draft-pill-bg:rgba(255,255,255,.95);
   --happy-drum-band:rgba(255,255,255,.22);
   --happy-wheel-band:rgba(255,255,255,.22);
+  --happy-chat-menu-fade:.22;
+  --happy-chat-menu-fade-mine:.12;
+  --happy-chat-menu-dim:.5;
+  --happy-chat-low-glass:rgba(255,255,255,.3);
+  --happy-chat-low-bubble:74%;
+  --happy-chat-low-dark:.26;
+  --happy-chat-low-light:.4;
+  --happy-chat-low-grip:rgba(255,255,255,.85);
+  --happy-guide-ring:#fff;
   --happy-select-divider:color-mix(in srgb, var(--happy-ink) 14%, transparent);
   --happy-select-hover:color-mix(in srgb, var(--happy-ink) 12%, transparent);
   --happy-select-pressed:color-mix(in srgb, var(--happy-ink) 18%, transparent);
@@ -270,6 +279,14 @@
   --happy-size-chat-fade:44px;
   --happy-size-chat-time:56px;
   --happy-size-chat-check:24px;
+  --happy-size-chat-menu-w:236px;
+  --happy-size-chat-menu-row:52px;
+  --happy-size-chat-reply-arrow:32px;
+  --happy-size-chat-quote-line:3px;
+  --happy-size-chat-low-rise:40px;
+  --happy-size-chat-low-melt:60px;
+  --happy-size-chat-low-head:30px;
+  --happy-size-guide-ring:2px;
   --happy-size-typing-dot:7px;
   --happy-size-save-arc-w:132px;
   --happy-size-save-arc-h:106px;
@@ -297,11 +314,14 @@
   --happy-shadow-sheet:0 -16px 48px rgba(0,0,0,.2);
   --happy-shadow-chat-mine:0 8px 20px rgba(4,40,80,.14);
   --happy-shadow-chat-composer:0 10px 28px rgba(4,40,80,.26);
+  --happy-shadow-chat-low-grip:0 1px 6px rgba(0,40,90,.35);
+  --happy-shadow-guide-ring:0 0 0 5px rgba(255,255,255,.2), 0 0 26px 4px rgba(255,255,255,.42);
   --happy-shadow-select:inset 0 0 0 1px rgba(255,255,255,.28), 0 18px 40px rgba(0,0,0,.28);
   /* размытие */
   --happy-blur-glass:12px;
   --happy-blur-tab-bar:18px;
   --happy-blur-chat-composer:16px;
+  --happy-blur-chat-low:18px;
   --happy-blur-mic-hold:2px;
   /* движение */
   --happy-motion-switch:.18s;
@@ -309,6 +329,8 @@
   --happy-motion-sheet:.42s;
   --happy-ease-sheet:cubic-bezier(.25,.8,.25,1);
   --happy-motion-toast:.2s;
+  --happy-motion-chat-low-fit:.26s;
+  --happy-motion-guide-ring:1.7s;
   --happy-motion-theme-open:.24s;
   --happy-press-scale:.985;
   --happy-motion-day-bg:26s;
@@ -378,7 +400,7 @@
   --happy-type-save-arc-line:1;
 }
 /* HAPPY_COLORS_END */</style>
-<link rel="stylesheet" href="./shared/happy-colors.css?v=34.114">
+<link rel="stylesheet" href="./shared/happy-colors.css?v=34.115">
 <style>
 :root{
   --base:var(--happy-base);
@@ -993,7 +1015,7 @@ html.happy-kb-under .mlComp{transition:bottom var(--happy-motion-switch) ease}
 html.happy-kb body.chatOn .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body:not(.chatOn) .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-16))}
 .mlComp .mlSug{margin:0 2px 8px}
-.mlCompRow{display:flex;align-items:flex-end;gap:8px;padding:6px;border-radius:28px;
+.mlCompRow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding:6px;border-radius:28px;
   background:linear-gradient(180deg,rgba(86,205,252,.8),rgba(40,178,248,.8));border:1px solid rgba(255,255,255,.55);   /* полупрозрачная: переписка видна за ней (19.12.2026) */
   box-shadow:var(--happy-shadow-chat-composer);backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);-webkit-backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3)}
 .mlCB{flex:none;width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;
@@ -1551,40 +1573,40 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 @media(prefers-reduced-motion:reduce){.happy-switch,.happy-switch::after{transition:none}}
 /* HAPPY_SHARED_STYLE_END */
 </style>
-<link rel="stylesheet" href="report.css?v=34.114">
-<link rel="stylesheet" href="user-products.css?v=34.114">
-<script src="name-fixes.js?v=34.114"></script><script src="food-libraries.js?v=34.114"></script><script src="cooking-library.js?v=34.114"></script><script src="recipes-library.js?v=34.114"></script>
-<script src="portions.js?v=34.114"></script>
-<script src="sources.js?v=34.114"></script>
-<script src="./shared/meal-products-model.js?v=34.114"></script>
-<script src="./shared/happy-energy-ring.js?v=34.114"></script>
-<script src="./shared/happy-account.js?v=34.114"></script>
-<script src="./shared/happy-input.js?v=34.114"></script>
-<script src="./shared/happy-period.js?v=34.114"></script>
-<script src="./shared/happy-scroll-lock.js?v=34.114"></script>
-<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.114"><script src="./shared/happy-keyboard.js?v=34.114"></script>
-<script src="./shared/happy-select.js?v=34.114"></script>
-<script src="./shared/happy-store.js?v=34.114"></script>
-<script src="./shared/happy-app-links.js?v=34.114"></script>
-<script src="./shared/happy-sport-summary.js?v=34.114"></script>
-<script src="./shared/happy-food.js?v=34.114"></script>
-<script src="./shared/happy-journal.js?v=34.114"></script>
-<script src="./shared/happy-knowledge-ru.js?v=34.114"></script><script src="./shared/happy-knowledge.js?v=34.114"></script><script src="./shared/happy-know.js?v=34.114"></script>
-<script src="./shared/happy-measurements.js?v=34.114"></script>
-<script src="./shared/happy-screens.js?v=34.114"></script>
-<script src="./shared/happy-welcome.js?v=34.114"></script>
-<script src="./shared/happy-i18n.js?v=34.114"></script>
-<script src="./shared/happy-person.js?v=34.114"></script>
-<script src="./shared/happy-goals.js?v=34.114"></script>
-<script src="meal-docs.js?v=34.114"></script>
-<script src="meal-data.js?v=34.114"></script>
-<link rel="stylesheet" href="./shared/happy-measurements.css?v=34.114">
-<link rel="stylesheet" href="./shared/happy-period.css?v=34.114">
-<link rel="stylesheet" href="./shared/happy-screens.css?v=34.114">
-<link rel="stylesheet" href="./shared/happy-theme-picker.css?v=34.114">
-<link rel="stylesheet" href="catalog.css?v=34.114">
-<link rel="stylesheet" href="./shared/food-counters.css?v=34.114">
-<link rel="stylesheet" href="release-notes.css?v=34.114">
+<link rel="stylesheet" href="report.css?v=34.115">
+<link rel="stylesheet" href="user-products.css?v=34.115">
+<script src="name-fixes.js?v=34.115"></script><script src="food-libraries.js?v=34.115"></script><script src="cooking-library.js?v=34.115"></script><script src="recipes-library.js?v=34.115"></script>
+<script src="portions.js?v=34.115"></script>
+<script src="sources.js?v=34.115"></script>
+<script src="./shared/meal-products-model.js?v=34.115"></script>
+<script src="./shared/happy-energy-ring.js?v=34.115"></script>
+<script src="./shared/happy-account.js?v=34.115"></script>
+<script src="./shared/happy-input.js?v=34.115"></script>
+<script src="./shared/happy-period.js?v=34.115"></script>
+<script src="./shared/happy-scroll-lock.js?v=34.115"></script>
+<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.115"><script src="./shared/happy-keyboard.js?v=34.115"></script>
+<script src="./shared/happy-select.js?v=34.115"></script>
+<script src="./shared/happy-store.js?v=34.115"></script>
+<script src="./shared/happy-app-links.js?v=34.115"></script>
+<script src="./shared/happy-sport-summary.js?v=34.115"></script>
+<script src="./shared/happy-food.js?v=34.115"></script>
+<script src="./shared/happy-journal.js?v=34.115"></script>
+<script src="./shared/happy-knowledge-ru.js?v=34.115"></script><script src="./shared/happy-knowledge.js?v=34.115"></script><script src="./shared/happy-know.js?v=34.115"></script>
+<script src="./shared/happy-measurements.js?v=34.115"></script>
+<script src="./shared/happy-screens.js?v=34.115"></script>
+<script src="./shared/happy-welcome.js?v=34.115"></script>
+<script src="./shared/happy-i18n.js?v=34.115"></script>
+<script src="./shared/happy-person.js?v=34.115"></script>
+<script src="./shared/happy-goals.js?v=34.115"></script>
+<script src="meal-docs.js?v=34.115"></script>
+<script src="meal-data.js?v=34.115"></script>
+<link rel="stylesheet" href="./shared/happy-measurements.css?v=34.115">
+<link rel="stylesheet" href="./shared/happy-period.css?v=34.115">
+<link rel="stylesheet" href="./shared/happy-screens.css?v=34.115">
+<link rel="stylesheet" href="./shared/happy-theme-picker.css?v=34.115">
+<link rel="stylesheet" href="catalog.css?v=34.115">
+<link rel="stylesheet" href="./shared/food-counters.css?v=34.115">
+<link rel="stylesheet" href="release-notes.css?v=34.115">
 <style id="meal-settings-structure">/* Update 26: единая структура настроек — скрытый раздел для разработчика и долгое нажатие на версию */[data-happy-appearance-slot]{margin:0 0 18px}
 .happy-section[data-happy-section="developer"][hidden]{display:none}.happy-version.happy-version-pressing{opacity:.6}.happy-measurement-tabs{display:flex;gap:4px;padding:4px;border:1px solid #ffffff60;background:#ffffff16;border-radius:24px;margin:8px 0 20px}.happy-measurement-tabs button{flex:1;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:10px 8px;border-radius:20px;cursor:pointer}.happy-measurement-tabs button[aria-pressed=true]{background:#fffffff0;color:var(--hs-seg-ink,#5c4598);font-weight:600}.happy-journal-content[hidden],.meal-measurements[hidden]{display:none!important}.meal-measurements{padding-bottom:24px}
 /* Meal 34.11 (лаборатория 24.11): без входа — полоска «Войди, чтобы записывать» над микрофоном, как в Day; цвет — микрофона Meal или темы */
@@ -1628,11 +1650,12 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 #happy-appearance-dialog .ha-error{background:var(--ha-glass);color:var(--ha-ink);font-weight:700}
 #happy-appearance-dialog #happy-appearance-help,#happy-appearance-dialog legend{background:var(--ha-glass);padding:8px 10px;border-radius:10px}
 </style>
-<link rel="stylesheet" href="supplements.css?v=34.114">
-<link rel="stylesheet" href="collections.css?v=34.114">
-<link rel="stylesheet" href="meal-periods.css?v=34.114">
-<link rel="stylesheet" href="bot-replacement.css?v=34.114">
-<link rel="stylesheet" href="chat-gestures.css?v=34.114">
+<link rel="stylesheet" href="supplements.css?v=34.115">
+<link rel="stylesheet" href="collections.css?v=34.115">
+<link rel="stylesheet" href="meal-periods.css?v=34.115">
+<link rel="stylesheet" href="bot-replacement.css?v=34.115">
+<link rel="stylesheet" href="shared/happy-chat-select.css?v=34.115">
+<link rel="stylesheet" href="chat-gestures.css?v=34.115">
 <style>
 #mlList.draftGroup{padding:0;overflow:hidden}
 .draftSection{position:relative;margin:0;border-radius:0}
@@ -1692,10 +1715,10 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .chatFoods .pendingQuestion .mrSearch{margin:12px 0 0}
 .phraseSearch{margin:12px 2px 0}
 </style>
-<link rel="stylesheet" href="./shared/happy-design.css?v=34.114">
-<link rel="stylesheet" href="design-rules.css?v=34.114"><script>/* HAPPY-APPEARANCE-PAINT 21.11.2026: выбранная тема до первой отрисовки (экран загрузки со смайликом). Копию пишет shared/happy-appearance.js; потом он же её обновляет. 24.11.2026: и цвет полоски браузера (theme-color) — верх фона темы. */(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('happy-'+d.dataset.happyAppearanceApp+'-appearance-paint-v1')||'null');if(!p||p.version!==1||typeof p.css!=='string'||!p.css)return;var s=document.createElement('style');s.id='happy-appearance-skin';s.textContent=p.css;document.head.appendChild(s);if(p.button)d.dataset.happyAppearanceButton=p.button;if(p.id)d.dataset.happyAppearance=p.id;var m=document.querySelector('meta[name=theme-color]');if(m&&/^#[0-9a-f]{6}$/i.test(p.top||'')){m.dataset.base=m.content;m.content=p.top;}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="./shared/happy-design.css?v=34.115">
+<link rel="stylesheet" href="design-rules.css?v=34.115"><script>/* HAPPY-APPEARANCE-PAINT 21.11.2026: выбранная тема до первой отрисовки (экран загрузки со смайликом). Копию пишет shared/happy-appearance.js; потом он же её обновляет. 24.11.2026: и цвет полоски браузера (theme-color) — верх фона темы. */(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('happy-'+d.dataset.happyAppearanceApp+'-appearance-paint-v1')||'null');if(!p||p.version!==1||typeof p.css!=='string'||!p.css)return;var s=document.createElement('style');s.id='happy-appearance-skin';s.textContent=p.css;document.head.appendChild(s);if(p.button)d.dataset.happyAppearanceButton=p.button;if(p.id)d.dataset.happyAppearance=p.id;var m=document.querySelector('meta[name=theme-color]');if(m&&/^#[0-9a-f]{6}$/i.test(p.top||'')){m.dataset.base=m.content;m.content=p.top;}}catch(e){}})();</script></head>
 <body class="loading">
-<script src="meal-account.js?v=34.114"></script>
+<script src="meal-account.js?v=34.115"></script>
 
 <div class="bg"></div><div class="grain"></div>
 
@@ -1744,7 +1767,6 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
   <div class="screen mlSheet" data-screen="chat">
     <div class="grip" data-grip aria-label="Закрыть"><i></i></div>
     <div class="top"><h1 id="chatTitle" hidden>Рецепт</h1></div>
-    <div class="mlSelHead" id="chatSelHead" hidden><button type="button" class="mlSecText" id="chatSelClear">Очистить переписку</button><button type="button" class="mlSecText" id="chatSelDone">Готово</button></div>
     <div class="mlChat" id="mlChat" data-happy-kb-end role="log" aria-live="polite"></div>
   </div>
 
@@ -2315,7 +2337,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="release-link" id="openReleaseHistory"><b>История обновлений</b><small>Что нового в Happy Meal · версии и изменения</small></button></div>
     <p class="note mlCopy">© 2026 Astamur. Все права защищены.</p>
-    <footer class="app-version happy-version" data-app-version="34.114" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Meal · Update 34.114</div><small>Обновлено 28.11.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="34.115" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Meal · Update 34.115</div><small>Обновлено 28.11.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -2346,7 +2368,6 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <!-- строка ввода диалога: вне прокрутки, как полоса «Подобрано» -->
 <div class="mlComp" id="mlComp" data-happy-kb-bar>
   <div class="mlSug" id="mlSug" aria-label="Подсказки"></div>
-  <div class="mlSelBar" id="chatSelBar" hidden><button type="button" class="mlSelCopy" id="chatSelCopy" aria-label="Копировать" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button><span class="mlSelN" id="chatSelN">Выбрано: 0</span><button type="button" class="mlSecText mlSelPickAll" id="chatSelAll" aria-pressed="false">Выбрать всё</button><button type="button" class="mlSelBin" id="chatSelDel" aria-label="Удалить выбранные" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7M10 11v6M14 11v6"/></svg></button></div>
   <div class="mlCompRow">
     <button class="mlCB mlCam" id="mlCam" aria-label="Фото еды"><svg viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.7L9.8 4.5h4.4l1.6 2h1.7A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.6" r="3.3"/></svg></button>
     <div class="mlField">
@@ -2401,9 +2422,9 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <div class="mfBar" id="mfBar" data-happy-kb="menu" role="status" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="supplement-counters.js?v=34.114"></script>
-<script src="counters.js?v=34.114"></script>
-<script src="tap-swipe.js?v=34.114"></script>
+<script src="supplement-counters.js?v=34.115"></script>
+<script src="counters.js?v=34.115"></script>
+<script src="tap-swipe.js?v=34.115"></script>
 <script>
 /* Meal 32: записи хранит общий модуль (meal-data.js). Здесь — только настройки устройства (оформление): они лежат
    в памяти браузера и между устройствами не ходят. */
@@ -4197,12 +4218,13 @@ function msgHTML(m){
     return html?'<div class="mlMsg bot"'+msgAttrs(m)+'><div class="mlB">'+html+'</div></div>':'';
   }
   if(m.kind==='photo') return '<div class="mlMsg me"'+msgAttrs(m)+'><div class="mlB ph"><img src="'+escH(m.img)+'" alt="Фото еды"></div></div>';
-  return '<div class="mlMsg me'+(m.live?' live':'')+'"'+msgAttrs(m)+'><div class="mlB">'+
+  return '<div class="mlMsg me'+(m.live?' live':'')+'"'+msgAttrs(m)+'><div class="mlB">'+(m.ref?MealReply.block(m.ref):'')+
     (m.kind==='voice'?'<span class="k">'+MICI+(m.live?'слушаю':'голос')+'</span>':'')+'<span class="tx">'+escH(m.text)+'</span></div></div>';
 }
 var HELLO={meal:'Привет, давай запишем еду.',
   recipe:'Подскажу рецепт или соберу твой. Спроси: «быстрый завтрак с творогом» — или продиктуй состав: «салат: огурец 150 г, помидоры 200 г, ложка масла».'};
 function renderChat(options){
+  if(window.MealReply) MealReply.note();   // что записало новое сообщение (chat-reply.js)
   var rec=D.kind==='recipe', n=rec?D.draft.lines.length:D.lines.length, live=D.msgs.some(function(m){ return m.live });
   var hello='<div class="mlMsg bot"><div class="mlB">'+((!rec&&typeof MealBot!=='undefined'&&MealBot.hello?MealBot.hello(D):'')||HELLO[D.kind])+'</div></div>';
   var activeAsk=!rec&&D.bot&&D.bot.ask;
@@ -4228,6 +4250,7 @@ function renderChat(options){
   box.innerHTML=markup;
   if(window.MealReplacement) MealReplacement.mount(box,replacing&&activeAsk.id);
   if(window.MealChatGestures) MealChatGestures.rendered();
+  if(window.MealReply) MealReply.rendered();
   if(window.MealChatAppear) MealChatAppear.rendered(box,D);   // новый ответ бота печатается по буквам
   if(!rec) chatKeepSoon();
   if(keep){box.scrollTop=top;return}
@@ -4249,9 +4272,12 @@ function chatKeep(){
     .filter(function(el){ return !el.querySelector('.mlDots')&&!el.classList.contains('live') });
   var keep=list.map(function(el){
     var c=el.cloneNode(true);
+    c.querySelectorAll('button.hcsRef').forEach(function(x){ var d=document.createElement('div'); d.className='hcsRef'; d.innerHTML=x.innerHTML; x.replaceWith(d) });
     c.querySelectorAll('button.mlHead').forEach(function(x){ var d=document.createElement('div'); d.className='mlHead'; d.innerHTML=x.innerHTML; x.replaceWith(d) });   // название и вес записи остаются
     c.querySelectorAll('button,form,input,select,textarea,img,video,audio,.mbChips,.draftTrashRail,[data-bot]').forEach(function(x){ x.remove() });
-    [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(x){ [].slice.call(x.attributes).forEach(function(at){ if(/^data-(?!at$)|^aria-(expanded|pressed)$|^inert$/.test(at.name)) x.removeAttribute(at.name) }) });   // старое не отзывается на нажатия
+    [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(x){ [].slice.call(x.attributes).forEach(function(at){ if(/^data-(?!(?:at|rec)$)|^aria-(expanded|pressed)$|^inert$/.test(at.name)) x.removeAttribute(at.name) }) });   // старое не отзывается на нажатия
+    c.className=c.className.replace(/\bhcs\w+/g,'').replace(/\s+/g,' ').trim(); c.removeAttribute('style');
+    var rec=MealReply.rec(el); if(rec) c.setAttribute('data-rec',rec);   // ответить на запись можно и после перезагрузки
     c.classList.add('past'); return c.outerHTML;
   }).filter(function(h){ return h.replace(/<[^>]+>/g,'').trim() }).slice(-CHAT_KEEP);
   while(keep.length&&keep.join('').length>CHAT_KEEP_MAX) keep.shift();
@@ -4301,7 +4327,7 @@ function rowHTML(l,est){
 }
 function respond(m){
   if(D.kind==='recipe') return respondRecipe(m);
-  if(typeof MealBot!=='undefined'&&MealBot.on()) return matchOnce(function(){ return MealBot.reply(D,m) });   // бот: уверенное записывает сам, об остальном спрашивает (bot.js)
+  if(typeof MealBot!=='undefined'&&MealBot.on()) return matchOnce(function(){ return MealReply.answer(m,function(x){ return MealBot.reply(D,x) }) });   // бот: уверенное записывает сам, об остальном спрашивает (bot.js)
   var res=parseText(chatText()), cur=res.lines, prev=D.lines, add=[], fix=[];
   cur.forEach(function(l,i){
     if(i<prev.length){ l.from=D.src[i]; if(sigOf(l)!==sigOf(prev[i])) fix.push(l) }
@@ -4336,7 +4362,7 @@ function botSay(html,delay,label){
 }
 function sendText(){
   var t=TA.value.trim(); if(!t) return;
-  var m={id:'m'+(++D.seq),who:'me',kind:'text',text:t};
+  var m=MealReply.take({id:'m'+(++D.seq),who:'me',kind:'text',text:t});
   D.msgs.push(m);
   TA.value=''; syncInput(true);
   var cookWait=function(){ return typeof HappyCookingLibrary!=='undefined'&&HappyCookingLibrary.state==='loading' };   // справочник «как готовить» ещё читается (cooking-library.js)
@@ -4350,7 +4376,7 @@ function sendText(){
     }
     setTimeout(resume,200);return;
   }
-  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // Amurio (Haiku) — только с переключателем разработчика (amurio.js)
+  if(!m.ref&&!m.about&&window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // Amurio (Haiku) — только с переключателем разработчика (amurio.js)
   botSay(respond(m),420);
 }
 function goMatch(){
@@ -7132,23 +7158,23 @@ function jrNoteTxt(){
    happy-person.js, happy-goals.js): paintAccount, paintSignIn, askSignIn. */
 
 </script>
-<script src="substances.js?v=34.114"></script>
-<script src="nutrient-norms.js?v=34.114"></script><script src="nutrient-forms.js?v=34.114"></script>
-<script src="widget-image.js?v=34.114"></script><script src="report.js?v=34.114"></script><script src="controls.js?v=34.114"></script><script src="search-names.js?v=34.114"></script><script src="usda-measures.js?v=34.114"></script><script src="usda.js?v=34.114"></script><script src="catalog-offline.js?v=34.114"></script><script src="catalog.js?v=34.114"></script>
-<script src="uzbek.js?v=34.114"></script>
-<script src="desserts.js?v=34.114"></script>
-<script src="preserves.js?v=34.114"></script><script src="game.js?v=34.114"></script><script src="kfct.js?v=34.114"></script><script src="ciqual.js?v=34.114"></script><script src="cofid.js?v=34.114"></script>
-<script src="user-products.js?v=34.114"></script>
-<script src="compare-sheet.js?v=34.114"></script><script src="bot/household-ru.js?v=34.114"></script><script src="bot-speech.js?v=34.114"></script><script src="meal-periods.js?v=34.114"></script><script src="meal-fast.js?v=34.114"></script><script src="bot-live.js?v=34.114"></script><script src="bot.js?v=34.114"></script><script src="bot-steps.js?v=34.114"></script><script src="bot-goals.js?v=34.114"></script><script src="bot-why.js?v=34.114"></script><script src="bot-own-product.js?v=34.114"></script><script src="bot-guide-steps.js?v=34.114"></script><script src="bot-mine.js?v=34.114"></script><script src="bot-more-m1.js?v=34.114"></script><script src="bot-more-m2.js?v=34.114"></script><script src="bot-more-m3.js?v=34.114"></script><script src="bot-more-m4.js?v=34.114"></script><script src="bot-more-m5.js?v=34.114"></script><script src="bot-words.js?v=34.114"></script><script src="meal-inbox.js?v=34.114"></script><script src="meal-measurements.js?v=34.114"></script>
+<script src="substances.js?v=34.115"></script>
+<script src="nutrient-norms.js?v=34.115"></script><script src="nutrient-forms.js?v=34.115"></script>
+<script src="widget-image.js?v=34.115"></script><script src="report.js?v=34.115"></script><script src="controls.js?v=34.115"></script><script src="search-names.js?v=34.115"></script><script src="usda-measures.js?v=34.115"></script><script src="usda.js?v=34.115"></script><script src="catalog-offline.js?v=34.115"></script><script src="catalog.js?v=34.115"></script>
+<script src="uzbek.js?v=34.115"></script>
+<script src="desserts.js?v=34.115"></script>
+<script src="preserves.js?v=34.115"></script><script src="game.js?v=34.115"></script><script src="kfct.js?v=34.115"></script><script src="ciqual.js?v=34.115"></script><script src="cofid.js?v=34.115"></script>
+<script src="user-products.js?v=34.115"></script>
+<script src="compare-sheet.js?v=34.115"></script><script src="bot/household-ru.js?v=34.115"></script><script src="bot-speech.js?v=34.115"></script><script src="meal-periods.js?v=34.115"></script><script src="meal-fast.js?v=34.115"></script><script src="bot-live.js?v=34.115"></script><script src="bot.js?v=34.115"></script><script src="bot-steps.js?v=34.115"></script><script src="bot-goals.js?v=34.115"></script><script src="bot-why.js?v=34.115"></script><script src="bot-own-product.js?v=34.115"></script><script src="bot-guide-steps.js?v=34.115"></script><script src="bot-mine.js?v=34.115"></script><script src="bot-more-m1.js?v=34.115"></script><script src="bot-more-m2.js?v=34.115"></script><script src="bot-more-m3.js?v=34.115"></script><script src="bot-more-m4.js?v=34.115"></script><script src="bot-more-m5.js?v=34.115"></script><script src="bot-words.js?v=34.115"></script><script src="meal-inbox.js?v=34.115"></script><script src="meal-measurements.js?v=34.115"></script>
 
-<script src="./shared/release-notes.js?v=34.114"></script>
-<script src="release-notes.js?v=34.114"></script>
-<script src="./shared/happy-links.js?v=34.114"></script>
-<script src="./app-links.js?v=34.114"></script>
-<script src="./shared/happy-settings-developer.js?v=34.114"></script>
-<script src="./shared/happy-sample.js?v=34.114"></script>
-<script src="./meal-sample.js?v=34.114"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(mealReleases,'Happy Meal · Update 34.114')}catch(e){}</script>
+<script src="./shared/release-notes.js?v=34.115"></script>
+<script src="release-notes.js?v=34.115"></script>
+<script src="./shared/happy-links.js?v=34.115"></script>
+<script src="./app-links.js?v=34.115"></script>
+<script src="./shared/happy-settings-developer.js?v=34.115"></script>
+<script src="./shared/happy-sample.js?v=34.115"></script>
+<script src="./meal-sample.js?v=34.115"></script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(mealReleases,'Happy Meal · Update 34.115')}catch(e){}</script>
 <script id="happy-appearance-module">/* Happy gradient model v1. Color adjustments belong to a stop or one layer, never the page. */
 (function(root){
  'use strict';
@@ -7480,19 +7506,19 @@ function jrNoteTxt(){
 </script>
 <!-- «Настроить тему», как в Sport и Day: общий кусок shared/happy-theme-picker.js вместо «Выбрать оформление»
      (аудит Day 20.11.2026, п. 18: во всех приложениях; Астамур 21.11.2026 03:07 — в Meal вместе с обновлением Day) -->
-<script src="./shared/happy-theme-picker.js?v=34.114"></script>
-<script src="supplement-nutrition.js?v=34.114"></script>
-<script src="supplements-model.js?v=34.114"></script>
-<script src="supplements-store.js?v=34.114"></script>
-<script src="supplements-library.js?v=34.114"></script>
-<script src="supplements-search.js?v=34.114"></script>
-<script src="supplements.js?v=34.114"></script>
-<script src="catalog-preview.js?v=34.114"></script>
-<script src="collections.js?v=34.114"></script>
+<script src="./shared/happy-theme-picker.js?v=34.115"></script>
+<script src="supplement-nutrition.js?v=34.115"></script>
+<script src="supplements-model.js?v=34.115"></script>
+<script src="supplements-store.js?v=34.115"></script>
+<script src="supplements-library.js?v=34.115"></script>
+<script src="supplements-search.js?v=34.115"></script>
+<script src="supplements.js?v=34.115"></script>
+<script src="catalog-preview.js?v=34.115"></script>
+<script src="collections.js?v=34.115"></script>
 
-<script src="bot-replacement.js?v=34.114"></script><script src="chat-voice.js?v=34.114"></script><script src="chat-gestures.js?v=34.114"></script><script src="chat-appear.js?v=34.114"></script><script src="bot-journal.js?v=34.114"></script>
+<script src="bot-replacement.js?v=34.115"></script><script src="chat-voice.js?v=34.115"></script><script src="shared/happy-chat-select.js?v=34.115"></script><script src="chat-reply.js?v=34.115"></script><script src="chat-gestures.js?v=34.115"></script><script src="chat-appear.js?v=34.115"></script><script src="bot-journal.js?v=34.115"></script>
 <script>/* Amurio (Haiku) — переключатель в «Для разработчика» (11.12.2026): включён — грузится amurio.js, выключен — бот на правилах */
-(function(){var K='meal-amurio',SRC='amurio.js?v=34.114';
+(function(){var K='meal-amurio',SRC='amurio.js?v=34.115';
 function on(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
 function load(){if(window.HaikuChat||document.getElementById('amurioJs'))return;var s=document.createElement('script');s.id='amurioJs';s.src=SRC;document.body.append(s)}
 window.MealAmurio={on:on};

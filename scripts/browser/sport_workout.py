@@ -5,7 +5,8 @@ Sport 15.11.2026 (список «Sport: что осталось», пункты 
 вышло, подход отмечен сам; после последнего подхода тренировки перерыва нет; стрелка у названия сворачивает упражнение;
 в «Настроить» один «Перерыв» на упражнение, у упражнения на время — «Большой таймер». Журнал: занятия расписания без
 тренировки — «Пропущено», перенесённое — «Перенесено» на прежнем месте (и «Пропущено» на новом, если и оно прошло без
-тренировки), отменённое не показано; лист занятия — «Перенести» и «Отменить».
+тренировки), отменённое не показано; занятие открывает страницу
+тренировки: у повтора — дни и «Убрать», у разового — «Перенести» и «Отменить».
 Придуманный аккаунт, поддельный сервер, снимки экрана в HAPPY_OUT. — Claude · 16.11.2026"""
 import re
 from common import *
@@ -115,15 +116,22 @@ with sync_playwright() as p:
     out["feed_days"] = page.locator("#page section.feed-daygroup").count()
     page.screenshot(path=SHOTS + "sport_workout-4-journal.png")
 
-    # лист ближайшего занятия: «Перенести» и «Отменить»; «Отменить» — занятие отменено, вернуть можно
+    # занятие открывает страницу тренировки с раскрытым расписанием (решения Астамура 12–15.12.2026), а не лист снизу:
+    # у повтора — строка «Вт · Чт, 19:00» с «Убрать», у разового — «Перенести» и «Отменить»
     next_id = look(page, """()=>{const d=new Date(),to=new Date();to.setDate(to.getDate()+14);const iso=x=>x.toISOString().slice(0,10);
      const o=plannedOccurrences(iso(d),iso(to)).find(o=>o.scheduleId==='s-check'&&o.status==='planned'&&o.start>localNow());return o&&o.id}""")
     look(page, "id=>openOccurrence(id)", next_id)
-    until(page, "()=>!!document.querySelector('.sheet [data-action=occurrence-cancel]')")
-    out["sheet_buttons"] = [page.locator(".sheet [data-action=%s]" % a).count() for a in ("occurrence-move", "occurrence-cancel")]
+    until(page, "()=>!!document.querySelector('.sw.is-open [data-sw-weekly=drop]')")
+    out["series_row"] = " ".join(page.locator(".sw.is-open .sw-series").first.inner_text().split())
     page.screenshot(path=SHOTS + "sport_workout-5-session.png")
-    page.click(".sheet [data-action=occurrence-cancel]")
-    out["cancelled"] = bool(until(page, "id=>{const o=plannedOccurrences(localNow().slice(0,10),'2100-01-01').find(o=>o.id===id);return !o||o.status==='cancelled'}", next_id))
+    once_id = look(page, """t=>{storeSportTemplate({...t,id:'t-once',title:'Разовая проверка'});const d=new Date();d.setDate(d.getDate()+3);const pad=n=>String(n).padStart(2,'0');
+     const s={id:'s-once',templateId:'t-once',mode:'once',startDate:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),time:'18:00',endDate:'',days:[],timeZone:scheduleZone(),minutes:50,note:'',reminder:30,revision:1,archived:false};
+     state.schedules.push(s);persist();const id=occurrenceFor(s,s.startDate).id;openOccurrence(id);return id}""", TEMPLATE)
+    until(page, "()=>!!document.querySelector('.sw.is-open [data-action=sw-cancel]')")
+    out["once_buttons"] = [page.locator(".sw.is-open " + a).count() for a in (".sw-move", "[data-action=sw-cancel]")]
+    page.screenshot(path=SHOTS + "sport_workout-6-once.png")
+    page.click(".sw.is-open [data-action=sw-cancel]")
+    out["cancelled"] = bool(until(page, "id=>!plannedOccurrences(localNow().slice(0,10),'2100-01-01').some(o=>o.id===id&&o.status!=='cancelled')", once_id))
     out["errors"] = errors
 
 checks = [
@@ -150,8 +158,9 @@ checks = [
     ("на экране журнала столько же пометок: «Пропущено» — %d, «Перенесено» — 1" % (len(marks["want"]) - 1), out["tags"] == {"Пропущено": len(marks["want"]) - 1, "Перенесено": 1}),
     ("отменённое занятие (%s) в журнале не показано" % marks["cancelled"], not any(m.endswith(marks["cancelled"] + "T19:00") for m in marks["marks"])),
     ("журнал — лента по дням (связь с Day и Meal включена)", out["feed_days"] >= 1),
-    ("в листе занятия — «Перенести» и «Отменить»", out["sheet_buttons"] == [1, 1]),
-    ("«Отменить» отменяет занятие", out["cancelled"]),
+    ("занятие повтора открывает страницу тренировки, в расписании — «Вт · Чт, 19:00» и «Убрать»: " + out["series_row"], "Вт · Чт, 19:00" in out["series_row"] and "Убрать" in out["series_row"]),
+    ("у разового занятия — «Перенести» и «Отменить»", out["once_buttons"] == [1, 1]),
+    ("«Отменить» убирает разовое занятие", out["cancelled"]),
     ("без ошибок на странице", not errors),
 ]
 sys.exit(finish("sport_workout", out, checks))

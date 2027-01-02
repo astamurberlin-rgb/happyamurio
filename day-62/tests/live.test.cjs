@@ -67,3 +67,5 @@ test('сколько: поправка после счётчика и време
 const WHERE = require('../day-bot/more-where.js'), PLACES = JSON.parse(fs.readFileSync(path.join(__dirname, 'day-bot', 'phrases-more-where.json'), 'utf8')).cases;
 test('вопрос о месте в приложении', () => assert.deepEqual(PLACES.filter(c => (WHERE.match(c.phrase)?.place ?? null) !== (c.expect?.place ?? null)).map(c => c.phrase), []));
 test('имя бота в начале и в конце', () => assert.deepEqual(wrong(D.unname, x => L.unname(x.said)), []));
+// Обороты, где терялись число или дело: обед внутри работы, «была — стала», прогулка (только когда есть такой тег).
+test('фраза пересказывается так, чтобы число не потерялось', () => assert.deepEqual(wrong(D.reword, x => L.reword(x.said, x.walk)), []));

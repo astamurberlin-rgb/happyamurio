@@ -9,7 +9,7 @@
  const R=()=>window.HappySportSpeechData.replies;
  const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
  let eyeSync=()=>{};
- let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0,lastRec=null,lastEdit=null;   // lastEdit — номер подхода, который только что правили; lastRec — что записала прошлая фраза (поправка «там было 40 на 8 и 45 на 5»)
+ let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0,lastRec=null,lastEdit=null,marks=null;   // lastEdit — номер подхода, который только что правили; lastRec — что записала прошлая фраза (поправка «там было 40 на 8 и 45 на 5»)
  const undo=[];
 
  function build(){
@@ -41,7 +41,7 @@
   // фото в чат (Астамур 18.12: «пусть будут, может, у человека вопрос») — только в переписке, в тренировку не пишется; сразу камера, как в Meal
   const photo=form.querySelector('.sc-photo');
   form.querySelector('.sc-cam').addEventListener('click',()=>{window.SportBotVoice?.on()&&window.SportBotVoice.stop();photo.click();});
-  photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f)return;photo.value='';turn++;lockChoices();
+  photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f)return;photo.value='';turn++;lockChoices();marks?.quote(null);
    const box=document.createElement('div');box.className='sc-msg sc-mine sc-pic';const img=document.createElement('img');img.alt='Фото';img.src=URL.createObjectURL(f);box.append(img);thread.append(box);clear.hidden=false;
    img.onload=()=>{thread.scrollTop=thread.scrollHeight;};
    bubble('Фото осталось в переписке. Подход скажи или напиши словами, например «присед 60 на 10».');});
@@ -67,27 +67,14 @@
    skip:'button,a,input,textarea,select,label,.sc-options',
    extra:r=>[r.scOptions],
    open:()=>!root.hidden,
-   clear:()=>{const was=[...thread.childNodes],had=pending;thread.replaceChildren();pending=null;queue=[];greet();
+   clear:()=>{const was=[...thread.childNodes],had=pending;thread.replaceChildren();pending=null;queue=[];picking.quote(null);greet();
     toast('Переписка очищена',()=>{thread.replaceChildren(...was);pending=had;thread.scrollTop=thread.scrollHeight;});},
-   toast:(t,u)=>toast(t,u)
+   toast:(t,u)=>toast(t,u),
+   reply:{form:form.querySelector('.sc-row'),field,mine:r=>r.classList.contains('sc-mine'),change:r=>{quoted=r;},text:quoteText,
+    title:r=>r.classList.contains('sc-mine')?'Ответ себе':r.scAsk||r.scPicks?'Ответ на вопрос':r.scItems?.length||r.scEx?'Про эту запись':'Ответ Amurio Sport',
+    options:r=>(r.scAsk?closed(r.scAsk):r.scPicked)?[]:(r.scPicks||[]).map(x=>({name:x.label,run:()=>{tapped=r;x.run();}}))}
   });
-  /* Из выбора можно выйти, ничего не удаляя и не копируя, как в Day (Астамур, 23.12.2026): снята последняя галочка — выбор закрыт;
-     провёл слева направо — тоже. «Готово» сверху работает как раньше. Делается здесь, а не в общем файле: он один с Day. */
-  if(picking){
-   const atEnd=()=>thread.scrollHeight-thread.scrollTop-thread.clientHeight<4;
-   const leave=end=>{if(picking.on())picking.stop();if(end)thread.scrollTop=thread.scrollHeight;};   // был виден конец переписки — он и остаётся над строкой ввода
-   const check=()=>{if(!picking.on())return;const end=atEnd();
-    setTimeout(()=>{if(!picking.on()||!thread.querySelector('.hcsPick'))leave(end);},0);};   // «Готово» выбор уже закрыло — остаётся вернуть конец переписки (24.12.2026)
-   for(const el of [root,form])el.addEventListener('click',check,true);   // капсула выбора («Снять выбор») — в строке ввода, она вне листа
-   let from=null;
-   thread.addEventListener('pointerdown',e=>{from=picking.on()?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;},{passive:true});
-   thread.addEventListener('pointermove',e=>{
-    if(!from||e.pointerId!==from.id)return;
-    const dx=e.clientX-from.x,dy=Math.abs(e.clientY-from.y);
-    if(dx>=56&&dx>dy*2){from=null;leave(atEnd());}   // 56 — как у свайпа времени (--happy-size-chat-time)
-   },{passive:true});
-   for(const type of ['pointerup','pointercancel'])thread.addEventListener(type,()=>{from=null;},{passive:true});
-  }
+  marks=picking;
  }
  /* Подсказки над строкой, как в Meal: пишешь «жи» — «жим лёжа»; после числа — «кг / раз / мин». Нажал — слово дописано. */
  function words(){
@@ -175,7 +162,11 @@
   let group=box.scOptions;if(!group){group=document.createElement('div');group.className='sc-options';box.scOptions=group;box.after(group);}
   const b=document.createElement('button');b.type='button';b.textContent=text;b.scBox=box;b.addEventListener('click',act);group.append(b);thread.scrollTop=thread.scrollHeight;return b;
  }
- function choices(box,list,pick){const marker=turn;for(const [label,value] of list)button(box,label,()=>{if(marker===turn)pick(value,label);}).dataset.choice='';}
+ function choices(box,list,pick){
+  const marker=box.scMark={turn};
+  box.scPicks=list.map(([label,value])=>({label,run:()=>{box.scPicked=true;pick(value,label);}}));   // те же ответы — в цитате этого вопроса
+  for(const x of box.scPicks)button(box,x.label,()=>{if(marker.turn!==turn)return;marks?.quote(null);x.run();}).dataset.choice='';
+ }
  // кнопки к вопросу бота: числа («10», «8») или значения словами («80 кг», «85 кг» — «Прошлый подход был 85 кг…», 22.12.2026)
  function askChoices(q,ask){
   const f=ask.field,tail=f==='seconds'?' с':'',said=v=>String(v)+(f==='seconds'?' секунд':f==='distance'?' м':'');
@@ -202,8 +193,8 @@
  function nameOf(id){return exercise(id)?.name||id;}
 
  /* ---------- запись ---------- */
- function remember(){undo.push({active:copy(state.active),lastIndex});}
- function restore(snap){lastRec=lastEdit=null;state.active=snap.active;lastIndex=snap.lastIndex;persist();if(!state.active&&view==='active')goto('diary');else render();}
+ function remember(){undo.push(focus?.hidden?focus.before:shot());}
+ function restore(snap){lastRec=lastEdit=null;if(focus)focus.hidden=null;state.active=snap.active;snap.active?.exercises.forEach((e,i)=>e.sets.forEach((x,j)=>keys.set(x,snap.keys[i][j])));lastIndex=snap.lastIndex;persist();if(!state.active&&view==='active')goto('diary');else render();}
  function quiet(){const t=document.querySelector('#toast-root');if(t)t.innerHTML='';}
  function record(action){
   if(!state.active){startWorkout(null);quiet();if(state.active)state.active.botStarted=true;}
@@ -254,7 +245,11 @@
  /* правка, повтор, «убери», «накинул» — та же логика, что в проверке (HappySportBot.apply), на настоящей тренировке */
  function change(action,ctx){
   const model={active:state.active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,undo:[]};
-  BOT.apply(model,action,ctx);
+  if(action.each){   // ответ на запись из нескольких подходов правит их все
+   const from=state.active.exercises[model.lastExerciseIndex],all=action.each;
+   all.forEach((i,k)=>{model.lastExerciseIndex=state.active.exercises.indexOf(from);BOT.apply(model,{...action,index:action.exerciseId?i-k:i},ctx);});
+   Object.assign(model,action.exerciseId?{edited:null}:{edited:all.at(-1),editedCount:all.length,editedAll:all});
+  }else BOT.apply(model,action,ctx);
   for(const e of state.active.exercises)if(!e.name){e.name=nameOf(e.id);e.phase='main';e.notes='';prepareWorkoutExercise(e,true);}
   lastIndex=model.lastExerciseIndex;return model;
  }
@@ -275,17 +270,187 @@
  }
  const undoBtns=[];   // кнопки «Отменить» по порядку действий — для слова «отмени»
  function withUndo(box,text){
-  const n=undo.length;
-  const b=button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);dropOptions(box);line(box,'Отменено');this.disabled=true;});b.classList.add('sc-undo');undoBtns.push(b);
+  const n=undo.length;touched(box,undo.at(-1));
+  const b=button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);dropOptions(box);line(box,'Отменено');this.disabled=true;});b.classList.add('sc-undo');undoBtns.push(b);b.scUndoAt=n;box.scUndo=b;
  }
 
+ /* ---------- ответ на сообщение ----------
+    Как в Day (Астамур, 24.12.2026 и 01.01.2027): подержал сообщение или потянул вправо — ответ относится к нему, а не к последней записи.
+    Каждое облачко записи помнит свои подходы (scItems), вопрос — чего ждёт (scAsk). Слова разбираются так же, как без цитаты: выбранные
+    подходы на время разбора становятся последними в своём упражнении (focus), более поздние отложены и потом встают на место. */
+ const Q={gone:'Этой записи уже нет. Ничего не изменил.',none:'У этого сообщения нет записи. Ничего не изменил.',closed:'Этот вопрос уже закрыт. Ничего не записал.',
+  which:'О каком упражнении речь?',over:'Эта тренировка уже закончена, ответом подход не поправить. Открой её в дневнике. Ничего не изменил.',
+  later:'После этого уже есть другие записи. Ничего не изменил.'};
+ const FIELDS=['weight','reps','seconds','distance'];
+ const SETS=new Set(['edit','copy','remove','nextWeight','s2_removeSet']);   // меняют подходы, которые уже есть
+ const BARE=/^(?:нет[,\s]+)?(?:удали|удалить|убери|убрать|сотри|стереть|вычеркни|отмени|отменить|отмена)(?:\s+(?:это|эту|этот|эти|его|ее|их|все|запись|подход|подходы|пожалуйста))*$|^(?:нет )?(?:я )?(?:это |этого )?(?:я )?не делала?$/;
+ const MANY=/^(?:нет )?(?:не \S+ а )?(?:там |их )?(?:было |сделала? )?(?:только |всего )?(\d+|один|два|три|четыре|пять|шесть) подход(?:а|ов)?(?: было)?$/,COUNT={один:1,два:2,три:3,четыре:4,пять:5,шесть:6};
+ const ASKS=/\?\s*$|^\s*(?:а\s+)?(?:сколько|как|какой|какая|какие|какую|когда|чем|что|почему|зачем|покажи)(?=\s|$)/i;
+ const BACK=/^(?:нет[,\s]+)?(?:отмени|отменить|отмена|верни|вернуть|откати)(?:\s+(?:это|эту|этот|его|ее|их|все|как было|обратно|назад|запись|подход|подходы|исправление|правку|пожалуйста))*$/;
+ const MORE=/(?:^|\s)(?:ещ[её]|потом|затем|следующ\S*|добав\S*|плюс|накинул\S*|сбросил\S*|снизил\S*|повтори\S{0,2}|повтор|теперь)(?=\s|$|,)/i;
+ const FIX=/^\s*(?:нет|не|неа|ой|точнее|вернее|исправь|поправь|там было|ошиб\S*)(?=[\s,.!]|$)/i;
+ const plainText=t=>String(t).toLowerCase().replace(/ё/g,'е').replace(/[.!?…,]+/g,' ').replace(/\s+/g,' ').trim();
+ const keys=new WeakMap();let keyNo=0;
+ const keyOf=x=>{if(!keys.has(x))keys.set(x,++keyNo);return keys.get(x);};
+ function shot(){return {active:copy(state.active),lastIndex,keys:(state.active?.exercises||[]).map(e=>e.sets.map(keyOf))};}
+ const valuesOf=x=>Object.fromEntries(FIELDS.map(k=>[k,x[k]??null]));
+ function place(key){for(const e of state.active?.exercises||[])for(const x of e.sets)if(keys.get(x)===key)return {e,x};return null;}
+ /* что изменила запись: новые и исправленные подходы (was — прежние числа); нет их — упражнения, которых она коснулась */
+ function touched(box,snap){
+  const old=new Map();snap?.active?.exercises.forEach((e,i)=>e.sets.forEach((x,j)=>old.set(snap.keys[i][j],x)));
+  const list=[],ex=[];
+  for(const e of state.active?.exercises||[]){
+   if(!snap?.active?.exercises.some(y=>y.id===e.id))ex.push(e.id);
+   for(const x of e.sets){const was=old.get(keyOf(x));if(x.done&&(!was?.done||FIELDS.some(k=>(was[k]||0)!==(x[k]||0))))list.push({key:keyOf(x),was:was?.done?valuesOf(was):null});}
+  }
+  box.scItems=list;if(!list.length)box.scEx=ex.length?ex:[state.active?.exercises[lastIndex??lastDoneIndex()]?.id].filter(Boolean);
+ }
+ function quoteText(row){
+  const c=row.cloneNode(true);c.querySelectorAll('.hcsRef,small').forEach(x=>x.remove());if(c.querySelector('img'))return 'Фото';
+  const s=[...c.querySelectorAll('strong')].map(x=>x.textContent).filter(x=>x!=='Отменено');
+  return (s.length?s.join(', '):c.textContent).replace(/\s+/g,' ').trim();
+ }
+ let quoted=null,tapped=null,follow=null,focus=null,askBox=null;
+ /* Цитата этой фразы. Без цитаты «нет, 70» сразу после ответа с цитатой — о той же записи. */
+ function takeQuote(text,mine){
+  const tap=!!tapped,row=tapped||quoted,was=follow;tapped=follow=null;
+  if(row){mine.prepend(marks.block(row,row.classList.contains('sc-mine')?'Ты':'Amurio Sport'));marks.quote(null);}
+  else if(!was||!was.isConnected||pending||!FIX.test(text))return null;
+  thread.scrollTop=thread.scrollHeight;return {row:row||was,tap};
+ }
+ function askMade(){
+  if(!pending||askBox?.scAsk?.pending===pending)return;
+  const box=[...thread.querySelectorAll(':scope>.sc-msg:not(.sc-mine)')].at(-1);if(!box)return;
+  const e=about(pending.on),x=e&&[...e.sets].reverse().find(y=>y.done);
+  box.scAsk={pending,key:x&&pending.field!=='exercise'?keyOf(x):null};askBox=box;
+ }
+ // ответ на вопрос бота: без вопроса те же слова значили бы другое
+ const answered=(text,action,ctx)=>{try{return JSON.stringify(BOT.parse(text,{...ctx,pending:null}))!==JSON.stringify(action);}catch{return true;}};
+ function relight(box){if(!box?.isConnected)return;if(box.scMark)box.scMark.turn=turn;box.scOptions?.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=false;});}
+ /* выбранные подходы — последние в упражнении, оно — текущее */
+ function setFocus(list){
+  const at=list.map(place).filter(Boolean),e=at[0]?.e;if(!e)return;
+  const first=e.sets.indexOf(at[0].x),mine=new Set(at.map(y=>y.x)),w=state.active;
+  focus={before:shot(),e,at:w.exercises.indexOf(e),order:[...e.sets],mine,hidden:null};
+  const t=x=>x&&{x,set:w.exercises[x.ei]?.sets[x.si]};focus.timers=[t(w.countdown),t(w.exercisePlayer)];
+  focus.hidden=e.sets.filter((x,i)=>x.done&&i>first&&!mine.has(x));
+  e.sets=e.sets.filter(x=>!focus.hidden.includes(x));
+  lastIndex=focus.at;lastRec={exerciseId:e.id,count:at.length};lastEdit=null;
+ }
+ /* отложенные подходы — на место: сразу за своим прежним соседом; новые остаются последними */
+ function showAll(){
+  const f=focus;if(!f?.hidden)return;
+  const w=state.active,cur=w.exercises[lastIndex],gone=f.hidden;f.hidden=null;
+  const now=t=>t&&{x:t,set:w.exercises[t.ei]?.sets[t.si]},timers=[w.countdown,w.exercisePlayer].map((t,i)=>t&&t===f.timers[i]?.x?f.timers[i]:now(t));
+  if(!w.exercises.includes(f.e)&&gone.length)w.exercises.splice(Math.min(f.at,w.exercises.length),0,f.e);
+  for(const x of gone){
+   let i=f.order.indexOf(x)-1;while(i>=0&&!f.e.sets.includes(f.order[i]))i--;
+   f.e.sets.splice(i<0?0:f.e.sets.indexOf(f.order[i])+1,0,x);
+  }
+  for(const t of timers)if(t?.set)w.exercises.forEach((e,ei)=>{const si=e.sets.indexOf(t.set);if(si>=0){t.x.ei=ei;t.x.si=si;}});
+  lastIndex=cur?w.exercises.indexOf(cur):lastIndex;
+ }
+ // упражнение в самой фразе не названо
+ const unnamed=(text,ctx)=>{try{const a=BOT.parse(text,{...ctx,active:null,lastExerciseIndex:null,lastRecord:null,pending:null});return !(a.exerciseId||a.fromId||a.items);}catch{return true;}};
+ const fixes=a=>a.kind==='edit'||a.kind==='record'&&!!a.dropLast;
+ /* фраза о выбранной записи: «65» и «65 на 8» — поправка, «ещё 65 на 8» — новый подход; вопросы и новые подходы видят тренировку целиком */
+ function inFocus(text,action,ctx){
+  if(!ctx.pending&&focus.mine?.size&&!fixes(action)&&['record','ask','offer','refuse','notFound','empty'].includes(action.kind)&&!/\?\s*$/.test(text)&&!MORE.test(text)&&(unnamed(text,ctx)||action.ask&&action.exerciseId===focus.e.id)){
+   const again=BOT.parse('нет, '+text,ctx);if(fixes(again))action=again;
+  }
+  const n=focus.mine?.size||0,m=n&&MANY.exec(plainText(text)),want=m&&(COUNT[m[1]]||+m[1]);
+  if(want&&want!==n&&want<=20)return [want<n?{kind:'remove',target:'last',count:n-want}:{kind:'copy',count:want-n},ctx];   // «было 2 подхода» о записи из трёх
+  // «3 × 10 · 60 кг» — одна запись: «нет, 65» правит все её подходы; «в последнем 65» и «второй 65» — один
+  if(n>1&&!ctx.pending&&action.kind==='edit'&&action.index==null&&!action.backs&&!action.on&&!/последн/i.test(text)){const done=focus.e.sets.filter(x=>x.done);action={...action,each:[...focus.mine].map(x=>done.indexOf(x))};}
+  // «как его делать?», «чем заменить?» — об упражнении из цитаты
+  if(!ctx.pending&&['ask','offer','refuse','notFound','help'].includes(action.kind)&&ASKS.test(text)&&unnamed(text,ctx)){
+   const e=focus.e||state.active?.exercises[lastIndex],about=e&&BOT.parse(text.replace(/[?.!]+\s*$/,'').replace(/(^|\s)(?:его|ее|её|их|это|этого|этот|эту|он|она|оно)(?=\s|$)/gi,'$1')+' '+nameOf(e.id).toLowerCase()+'?',ctx);
+   if(about&&!['ask','offer','refuse','notFound','help','record','plan','edit','remove'].includes(about.kind)){action=about;}
+  }
+  if(focus.hidden&&!fixes(action)&&!SETS.has(action.kind)||action.index!=null&&!ctx.pending){
+   showAll();const full=context(),next=BOT.parse(text,full);if(next.kind===action.kind)action=next;ctx=full;
+  }
+  return [action,ctx];
+ }
+ const touches=(text,ctx)=>{const a=BOT.parse(text,{...ctx,pending:null});return BARE.test(plainText(text))||SETS.has(a.kind)||a.kind==='record'&&unnamed(text,ctx)||/^[\d\s.,]+$/.test(text);};
+ function run(text,list,act){
+  const was=state.active?.exercises[lastIndex],ends=()=>state.active?.exercises.map(e=>e.sets.filter(x=>x.done).length).join()||'',from=thread.lastElementChild;
+  if(list)setFocus(list);
+  const n=undo.length,before=ends();
+  try{act?act():hear(text);}finally{
+   showAll();const fresh=before!==ends()&&thread.lastElementChild&&since(from).some(b=>b.scItems?.some(i=>!i.was));focus=null;
+   if(undo.length!==n||list){persist();render();fold(true);}
+   const i=was?state.active?.exercises.indexOf(was):-1;if(!fresh&&i>=0)lastIndex=i;   // поправка старого подхода не делает его упражнение текущим
+   lastRec=fresh?lastRec:null;lastEdit=null;
+   follow=since(from).find(b=>b.scItems?.length)||null;
+  }
+ }
+ // ответ отменили или вернули как было — вопрос снова принимает ответ
+ const closed=q=>{const f=q.pending.field,x=q.key!=null&&FIELDS.includes(f)&&place(q.key)?.x;return !!q.done&&undo.length>=q.done&&!(x&&!(x[f]>0));};
+ function aboutRow(text,row,tap){
+  const t=plainText(text),mine=row.classList.contains('sc-mine');let boxes=[row];
+  if(mine){boxes=[];for(let b=row.nextElementSibling;b&&!b.classList.contains('sc-mine');b=b.nextElementSibling)boxes.push(b);}
+  const had=pending,hadBox=askBox;
+  const keep=()=>{if(had&&!pending&&hadBox&&!(hadBox.scAsk&&closed(hadBox.scAsk))&&(hadBox.scAsk?.key==null||place(hadBox.scAsk.key))){pending=had;askBox=hadBox;relight(hadBox);}askMade();};   // другой открытый вопрос ждёт дальше
+  // вопрос бота
+  const pick=!tap&&!row.scPicked&&!(row.scAsk&&closed(row.scAsk))&&row.scPicks?.find(x=>plainText(x.label)===t),q=row.scAsk;
+  if(!mine&&q&&!closed(q)){
+   q.done=0;
+   if(q.key!=null&&!place(q.key)){bubble(state.active?Q.gone:Q.over);return;}
+   if(had!==q.pending)pending=null;
+   pending=q.pending;askBox=row;
+   try{run(text,q.key!=null?[q.key]:null);if(!q.done&&pending===q.pending)relight(row);}finally{if(had!==q.pending&&(!pending||pending===q.pending&&q.done)){pending=null;keep();}else askMade();}
+   return;
+  }
+  if(!mine&&pick){pending=null;turn--;thread.lastElementChild.remove();tapped=row;pick.run();keep();return;}
+  if(!mine&&!tap&&(q||row.scPicks)&&(/^[\d\s]+$/.test(t)||row.scPicks?.some(x=>plainText(x.label)===t))){bubble(Q.closed);return;}
+  // запись
+  const items=boxes.flatMap(b=>b.scItems||[]),live=items.filter((x,i)=>place(x.key)&&items.findIndex(y=>y.key===x.key)===i),ex=boxes.flatMap(b=>b.scEx||[]),undoB=boxes.map(b=>b.scUndo).find(b=>b&&!b.disabled&&b.isConnected);
+  const own=!had||!askBox?.scAsk||live.some(x=>x.key===askBox.scAsk.key);if(!own)pending=null;   // вопрос о другой записи эту фразу не съедает
+  const done=()=>{own?askMade():keep();};
+  if(BACK.test(t)&&live.length&&live.every(x=>x.was)){
+   remember();for(const x of live)Object.assign(place(x.key).x,x.was);persist();render();
+   const box=bubble('Вернул как было');for(const x of live){const p=place(x.key);line(box,BOT.confirmLine({kind:'record',exerciseId:p.e.id,sets:[p.x]},context(),[shownSet(p.x)]));}
+   withUndo(box,'Отменить');follow=box;done();return;
+  }
+  if(!live.length&&(BACK.test(t)||BARE.test(t))&&undoB){
+   if(!undoB.scOwn&&undo.length!==undoB.scUndoAt){bubble(Q.later);done();return;}
+   undoB.click();bubble('Отменено');done();return;
+  }
+  if(!live.length){
+   const ei=ex.length===1?state.active?.exercises.findLastIndex(e=>e.id===ex[0]):-1;
+   if(ei>=0){run(text,null,()=>{lastIndex=ei;focus={mine:null,hidden:null};hear(text);});done();return;}
+   if(ex.length<2&&touches(text,context())){bubble(items.length?state.active?Q.gone:Q.over:Q.none);done();return;}
+   if(row.scAsked!==undefined)asked=row.scAsked;
+   follow=null;plain(text);done();return;
+  }
+  const groups=[...new Set(live.map(x=>place(x.key).e))],of=e=>live.filter(x=>place(x.key).e===e).map(x=>x.key);
+  const go=e=>{
+   if(BARE.test(t))run(text,of(e),()=>{pending=null;answer({kind:'remove',target:'last',count:of(e).length},context());});
+   else run(text,of(e));
+   done();
+  };
+  if(groups.length===1){go(groups[0]);return;}
+  if(BARE.test(t)&&/(?:^| )(?:все|их)(?= |$)/.test(t)){for(const e of groups)if(state.active?.exercises.includes(e))go(e);return;}
+  const full=context(),names=[{...full,pending:null},{...full,active:null,lastExerciseIndex:null,pending:null}].map(c=>{try{const a=BOT.parse(text,c);return a.exerciseId||a.on;}catch{return null;}}),named=!unnamed(text,full);
+  const hit=(named||names[1])&&groups.find(e=>names.includes(e.id));
+  if(hit){go(hit);return;}
+  if(named||!touches(text,full)&&!FIX.test(text)&&!/\?\s*$|^(?:а\s+)?(?:сколько|какой|как|когда)(?=\s)/i.test(text)){plain(text);done();return;}
+  const ask=bubble(Q.which);choices(ask,groups.map(e=>[nameOf(e.id),e]),(e,label)=>{turn++;lockChoices();bubble(label,true);if(state.active?.exercises.includes(e)&&of(e).length)go(e);else bubble(Q.gone);});
+ }
+ const shownSet=x=>{const o={type:x.type};for(const k of FIELDS)o[k]=x[k]>0?x[k]:null;return o;};
+ function plain(text){const from=thread.lastElementChild;hear(text);painLine(text,from);}
  /* ---------- разговор ---------- */
  let asked=null;   // прошлый вопрос о записях
  function say(text,shown=text){
-  turn++;lockChoices();bubble(shown,true);
+  window.HappySecond?.next();   // прошлую фразу ещё читает Haiku — её прежний ответ встаёт на место
+  turn++;lockChoices();const mine=bubble(shown,true),q=takeQuote(text,mine);
   // беда — раньше любых подходов, вопросов и «остановись и отдохни», по всей фразе: текст по её виду с номером и первые шаги (карта ситуаций 219)
   const help=helpText(text);if(help){showStart(bubble(help));return;}
+  if(q){aboutRow(text,q.row,q.tap);return;}   // ответ на выбранное сообщение; Haiku его не читает: цитаты она не видит
   if(pillSaid(text))return;
+  const whole=text;try{tell();}finally{askMade();second(whole,mine);}
+  function tell(){
   text=BOT.goOn?.(text)||text;
   const K=window.HappyKnow;let x=K?.beside?.(text);if(!x?.about&&!x?.sick&&K?.medical?.(text))x=null;   // жалоба или анализ — вопрос рядом с подходом не разбираем
   let two=BOT.factAsk?.(text,context(),x);   // «жим 60 на 10, а сколько было в прошлый раз?» — записать, потом ответить (bot/commands-s15.js)
@@ -295,6 +460,24 @@
    if(done&&!two.last)hear(two.fact);if(two.know==null||!besideKnow(text,two,x))hear(two.ask);if(done&&two.last)hear(two.fact);return;
   }
   const from=thread.lastElementChild;hear(text);painLine(text,from);
+  }
+ }
+ /* Второй слой (Астамур, «Только непонятые», 28.12.2026): правила фразу не поняли — её читает Haiku, показывает бот (shared/happy-second.js).
+    Открытый вопрос бота, помощь и справка сюда не попадают. Части фразы, которые уже записаны, второй раз не пишем. */
+ const UNREAD=/^(?:Я записываю подходы|Ничего не записал|В справочнике нет|Не понял|Не разобрал|Этого я пока не знаю|Здесь только тренировки)/;
+ const since=from=>{const all=[...thread.children];return all.slice(all.indexOf(from)+1);};
+ // писать нечего (план, чужой подход) или такого нет, а фраза длинная: в рассказе мог остаться вопрос или беда — Haiku читает и её, но записать не может
+ const HALF=/^(?:Это не твой подход|Не записываю, пока не сделано|Этого упражнения в прошлых тренировках нет|Прошлых тренировок в журнале нет)/;
+ const unread=(nodes,what=UNREAD)=>nodes.filter(n=>n.classList.contains('sc-msg')&&what.test(n.textContent)).flatMap(n=>n.scOptions?[n,n.scOptions]:[n]);
+ function second(text,mine){
+  const S=window.HappySecond;if(!S?.on('sport'))return;
+  const news=since(mine),half=S.long(text)?unread(news,HALF):[],old=half.length?half:unread(news);
+  if(!old.length||pending||queue.length)return;
+  S.look({app:'sport',text,old,part:!!half.length||news.length>old.length,account:window.SportData?.account,names:()=>[],
+   wait:t=>bubble(t),alive:()=>mine.parentNode===thread,drop:nodes=>{for(const n of nodes)n.remove();},
+   help:(kind,raw)=>{const k=window.HappyKnow.card('crisis','sport','ru',{help:kind,raw});if(k)showStart(bubble([k.title,...k.lines].join('\n\n')));},
+   card:(id,raw)=>{const k=window.HappyKnow.card(id,'sport','ru',{raw});if(k)fact(k);},
+   say:(phrase,rest)=>{const last=thread.lastElementChild;hear(phrase);const fresh=since(last),lost=rest?[]:unread(fresh);for(const n of lost)n.remove();return fresh.length>lost.length;}});
  }
  /* Подход записан, рядом вопрос: свои записи, технику и замену показывает Sport сам, остальное — база знаний. Не знает и она — так и говорит,
     но без «Ничего не записал»: подход-то записан */
@@ -330,8 +513,10 @@
   return true;
  }
  function hear(text){
-  const ctx=context();let action;lastRec=lastEdit=null;
+  let ctx=context(),action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons&&!action.said)action.said=text;   // said — кусок длинной диктовки
+   if(focus)[action,ctx]=inFocus(text,action,ctx);
+   if(ctx.pending&&askBox?.scAsk&&answered(text,action,ctx))askBox.scAsk.done=undo.length+1;
   }catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
   if(action.kind==='s2_removeSet'&&!action.exerciseId&&action.index>0&&(state.active?.exercises[lastIndex]?.sets||[]).filter(s=>s.done).length>=action.index)action={kind:'remove',target:'last',index:action.index-1};   // «убери первый подход» — то же, что «удали первый»
   // фраза записана в базе слово в слово — её ответ раньше своих команд: «что делать при обмороке», «съел неизвестный гриб, что делать»,
@@ -357,7 +542,8 @@
   if(action.kind==='s10_status'&&action.what==='rest'&&!/остал|ещ[её]/i.test(text)&&!(state.active?.countdown?.kind==='rest'&&!state.active.countdown.finished)&&know(sick?text:'сколько отдыхать между подходами',sick))return;
   if(action.eaten&&/\?|(?:^|[,.;!]\s*|\s)(?:что|чем|как|можно|нужно|надо ли|сколько|почему|когда|опасно|вредно)(?=\s|$)/i.test(text)&&know(text,true,true))return;   // «съел хлеб с плесенью, что будет» — вопрос, а не «здесь только тренировки»
   if(action.kind==='s9_source'&&!action.exerciseId&&know(text,false))return;   // «дай источник» сразу после справки — источники этой справки, а не вопрос об упражнении
-  answer(action,ctx);
+  const from=thread.lastElementChild,look=asked;answer(action,ctx);
+  if(look)for(const b of since(from))b.scAsked=look;   // «а присед?» в ответ на этот ответ — о том же вопросе
  }
  /* Слова о беде узнают общие правила Day, Meal и Sport (shared/happy-knowledge.js, карта ситуаций 132–134). Острая жалоба на тренировке
     получает свой текст (healthNote): «кружится голова» словарь бедой не считает. «Больше не могу» посреди тренировки — о подходе, а не о жизни.
@@ -461,7 +647,7 @@
     // что убрано: одно значение, несколько последних, подход в названном упражнении (22.12.2026)
     const rm=model.removed||[],ex=state.active.exercises[lastIndex];
     const gone=!rm.length||!ex?'':rm.length>1?nameOf(ex.id)+' · '+setsWord(rm.length):BOT.confirmLine({kind:'record',exerciseId:ex.id,sets:rm},context(),rm.map(x=>{const o={type:x.type};for(const k of ['weight','reps','seconds','distance'])o[k]=x[k]>0?x[k]:null;return o;}));
-    pending=model.pending||null;persist();render();
+    pending=model.pending||null;if(!focus?.hidden){persist();render();}
     const box=bubble(action.kind==='remove'?'Убрано':action.kind==='nextWeight'?'Готово':action.kind==='copy'||action.answer?'Записано':'Исправлено');
     const at=model.edited!=null?model.edited:action.index,many=model.editedCount>1;
     if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:many?editedLine(model.editedAll,action.on):lastLine(at,action.on)+(at!=null&&action.index!=null?' · подход '+(at+1):''));
@@ -495,7 +681,7 @@
     if(action.picks?.length){choices(q,action.picks.map(([label,said])=>[label,said]),(said,label)=>say(said,label));return;}   // «Уже сделал или только добавить?»
     // «10 или 8?» (проба 12 бесед, 22.12.2026): кнопки — числа, ответ идёт в спрошенное поле
     if(action.values?.length){const u=pending?.field==='seconds'?' с':'';choices(q,action.values.map(v=>[String(v).replace('.',',')+u,v]),v=>say(String(v)+(u?' секунд':''),String(v).replace('.',',')+u));return;}
-    if(action.buttons?.length)choices(q,action.buttons.map(id=>[nameOf(id),id]),(id,label)=>{turn++;lockChoices();bubble(label,true);pending=null;const c={...context(),pending:null,chosenId:id};answer(BOT.parse(action.said,c),c);});
+    if(action.buttons?.length)choices(q,action.buttons.map(id=>[nameOf(id),id]),(id,label)=>{turn++;lockChoices();takeQuote('',bubble(label,true));pending=null;const c={...context(),pending:null,chosenId:id};answer(BOT.parse(action.said,c),c);});
     return;
    }
    case 'notFound':{
@@ -545,7 +731,7 @@
   }
  }
  /* для src/bot-extra-*.js: те же облачка, кнопки и «Отменить», что у записи подходов */
- function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();dropOptions(box);line(box,'Отменено');this.disabled=true;});b.classList.add('sc-undo');undoBtns.push(b);return b;}
+ function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();dropOptions(box);line(box,'Отменено');this.disabled=true;});b.classList.add('sc-undo');undoBtns.push(b);b.scOwn=true;box.scUndo=b;return b;}
  const ui={bubble,line,hint,button,choices,lockChoices,dropOptions,withUndo,undoWith,remember,restore,nameOf,context,close,say:(t,shown)=>say(t,shown),
   save:()=>{persist();render();},replies:R,clock,setsWord,next:()=>{turn++;},answer:a=>answer(a,context())};
 
