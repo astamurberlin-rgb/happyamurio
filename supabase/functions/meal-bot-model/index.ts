@@ -42,7 +42,7 @@ const TEMPERATURE: number | null = null; // Haiku 5.5 не принимает te
 const ALLOWED_USERS = new Set(["26f1cc9a-a1ad-4b9d-bd48-ee75f090ef17"]);
 const JOURNAL_USERS = new Set<string>([]); // тестеры: только журнал разговоров (добавляет Астамур)
 const JOURNAL_TEXT = "2026-12-18"; // версия текста согласия
-const TRIAL_KEY_SHA256 = ""; // прогон пробы закрыт 05.12.2026 после замеров
+const TRIAL_KEY_SHA256 = "71f57cf3747f148d2db594add9d5d3b3168d6a4615e6ca472cd45c40fd412037"; // временный пропуск для прогона 02.01.2027, закроется следующим изменением
 // Ключ копии amurio.app/try/meal-haiku/ (06.12.2026, выбор Астамура): копия пускает к Haiku без второго входа. Ключ виден
 // в коде страницы, поэтому по нему — не больше COPY_PER_DAY разборов в день (≈$0,2), поиск и голос — со своими пределами.
 const COPY_KEY_SHA256 = "9ef2b8f5b7c01e7f47817cc42ed1af1e6992bfdf4ca5467a09242e2077cf2ac9";
