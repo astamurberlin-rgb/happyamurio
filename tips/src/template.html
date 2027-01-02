@@ -199,6 +199,9 @@ body{
 .bar{display:block;height:10px;border-radius:999px;background:var(--none)}
 .bar i{display:block;height:100%;width:var(--w,0%);border-radius:999px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .stack .row-basis{padding-left:10px}
+.bars-title{margin:0;padding:4px 10px 0;font-size:12px;line-height:1.45;color:var(--paper-muted)}
+.brow.is-task{gap:3px;padding:7px 10px}
+.pick-task{font-size:14px;line-height:1.3;color:var(--paper-ink)}
 
 /* Usage card: one row per model × effort. API: bar = dollars on one common scale, ×N against the reference row (×1).
    Subscription: bar and number = how many such tasks fit in a day of the chosen plan, each card on its own scale. */
@@ -343,6 +346,7 @@ button.drow:focus-visible{outline:2px solid #fff;outline-offset:2px}
           <summary>Подробнее о подписке</summary>
           <p><strong>Что значит «в день».</strong> Суточного лимита нет ни у Claude, ни у ChatGPT, ни у Gemini: есть неделя, а на младших тарифах ещё и окно в пять часов. «В день» здесь — неделя, поделённая на семь, около 14% недельной полоски. Проверить на себе просто: посмотри «Использование» утром и вечером.</p>
           <p><strong>Откуда числа.</strong> Сервисы не говорят, сколько задач помещается в лимит. Аналитики SemiAnalysis посчитали, сколько стоил бы по ценам API полный месяц тарифа за $200: в Claude $11 726 на Opus, в ChatGPT $10 474 на Astra 6.3, в Gemini $10 436 на Neon и $10 416 на Helium (3, 14 и 18 декабря 2026). Страница берёт дневную часть и делит её на цену одной задачи. Другие замеры расходятся с этим примерно на четверть, так что это оценка, а не обещание.</p>
+          <p><strong>Акции.</strong> Временные акции в расчёт не входят: праздничная у Claude до 4 января тратит лимит вдвое медленнее, но числа здесь для обычных дней. Втрое больший лимит Astra 6.3 учтён: сотрудник OpenAI назвал его постоянным. Если его всё же уберут, задач на Astra станет втрое меньше. Режим API и цены в тестах акции на лимиты не затрагивают: там плата за объём работы, а не доля подписки.</p>
           <p><strong>Задача здесь большая.</strong> Это задание из теста: модель работает над ним от минуты до часа. Обычный вопрос или мелкая правка тратят в разы меньше. Ориентир самой OpenAI: на Plus за пять часов помещается от 18 до 150 сообщений на Astra 6.3.</p>
           <p><strong>Claude.</strong> Лимит один на чат, Cowork, Claude Code и телефон. Час обычной работы в Claude Code на Ultra берёт около 0,7% недели на Opus и 3% на Fable (замер MulletIQ, ещё с Opus 5.5). Значит, дневной доли хватает примерно на 20 часов Opus или на 2–3 часа Fable. На Max это вдвое меньше, на Pro в десять раз, а Fable там только за кредиты.</p>
           <p><strong>ChatGPT.</strong> Переписка на Instant лимит не тратит, даже с поиском и файлами. Тратят рассуждения, голос, картинки и Codex. На Astra 6.3 лимита втрое больше, чем на 6.2. Поэтому на medium она берёт из него почти столько же, сколько Sol, хотя в API дороже в 2,5 раза.</p>
@@ -352,7 +356,7 @@ button.drow:focus-visible{outline:2px solid #fff;outline-offset:2px}
         </details>
         <details id="effort">
           <summary>Какое усилие брать под задачу</summary>
-          <p><strong>Дизайн и 3D.</strong> Astra 6.3 medium для сайта по эскизу и рабочего прототипа, high для сложной сцены. Готовую картинку делает отдельная модель, они в карточке «Картинки».</p>
+          <p><strong>Дизайн и 3D.</strong> Astra 6.3 medium для сайта по эскизу и рабочего прототипа, high для сложной сцены. Готовую картинку делает отдельная модель: Nano Banana 3 для архитектуры и пейзажа, GPT Image 2.6 для рекламного фото и людей.</p>
           <p><strong>Код.</strong> Opus 5.6 low или medium для понятной правки. Xhigh, если файлов много или причина неясна: в тесте кода это те же 60 баллов, что и на max, но втрое с лишним дешевле. Astra 6.3 medium для второй проверки.</p>
           <p><strong>Долгая задача.</strong> Сначала разбей её на этапы. Astra 6.3 high или Opus 5.6 high, когда много связанных материалов. Max оставь на случай, если обычного усилия не хватило.</p>
           <p><strong>Чертежи и нормы.</strong> Opus 5.6 для листов: находит столько же, сколько Astra 6.3, а лист стоит вшестеро меньше. Astra 6.3 для договора и второй проверки сложного листа. Размеры и действующие нормы проверяй по оригиналу, а не по ответу модели.</p>
@@ -377,7 +381,7 @@ button.drow:focus-visible{outline:2px solid #fff;outline-offset:2px}
             <li>Расход, «API»: цена одной задачи теста в долларах, масштаб общий для всех трёх карточек. Нажми на строку, чтобы сделать её точкой отсчёта ×1.</li>
             <li>Расход, «Подписка»: сколько таких задач помещается в день на выбранном тарифе. Масштаб у каждой карточки свой, поэтому между карточками сравнивай числа, а не длину полосок.</li>
             <li>Порядок: «По цене» — сверху самые затратные, «По уму» — самые сильные, «Цена-качество» — сначала те, у кого в карточке нет варианта умнее за те же деньги или лимит, остальные под чертой. Балл ума — сводный индекс, а не процент верных ответов.</li>
-            <li>Дизайн, 3D и чертежи сняты 02.01.2027 (WebDev Arena 25.12.2026), долгие задачи 25.12.2026, остальное 21.12.2026. Artificial Analysis перешла на версию индекса 5.1, баллы в ней ниже у всех, так что с прошлыми версиями этой страницы их не сравнивай.</li>
+            <li>Дизайн, 3D, чертежи и картинки сняты 02.01.2027 (WebDev Arena 25.12.2026), долгие задачи 25.12.2026, остальное 21.12.2026. Artificial Analysis перешла на версию индекса 5.1, баллы в ней ниже у всех, так что с прошлыми версиями этой страницы их не сравнивай.</li>
             <li>Opus 5.6 и Sonnet 5.6 вышли 21 декабря. Где их ещё не мерили, стоит прошлая версия, она подписана. В офисных документах и долгих задачах у Opus 5.5 балл выше, чем у 5.6, поэтому там стоит 5.5.</li>
             <li>Уровень: лидер, рядом или ниже. Рядом значит не дальше 15% от лидера, а в тестах с баллами Эло не дальше 70 баллов. Уровень ставлю по первому тесту в строке, остальные для справки.</li>
             <li>Совет «брать»: лидер, если только рядом нет модели дешевле его примерно в четыре раза и больше. Уровни и советы поставил Claude по цифрам тестов, это оценка.</li>
@@ -389,7 +393,7 @@ button.drow:focus-visible{outline:2px solid #fff;outline-offset:2px}
             <li>«Договоры и нормы» считаю по Harvey LAB-AA: юридические задания составила компания Harvey, прогоняет их Artificial Analysis. Балл — доля работ, сданных без единой ошибки. Даже у лидера это 17,5 из 100, так что результат всё равно читай сам. На строительных нормах тест не проверяли: это ближайший к ним по типу работы.</li>
             <li>«Чертежи» считаю по CaseVBench компании COXIT: 119 листов, модель должна найти на листе планы, развёртки, выноски, мебель. Это чтение чертежа, а не проектирование. COXIT сама продаёт подсчёт объёмов по чертежам, так что тест не вполне посторонний.</li>
             <li>«Офисные документы» — отчёты, таблицы, презентации: тесты GDPval-AA и AA-Briefcase.</li>
-            <li>«Картинки»: слепое голосование за одну из двух картинок в Artificial Analysis, балл Эло; полоска начинается с 1000. Это отдельные модели, а не чат-модели из колец. Midjourney и Perplexity в таблице нет.</li>
+            <li>«Картинки»: слепое голосование за одну из двух картинок в Artificial Analysis, балл Эло; полоска начинается с 1000. Это отдельные модели, а не чат-модели из колец. Midjourney и Perplexity в таблице нет. Галочки «что брать» в этой карточке стоят не по баллу, а по опыту работы с обеими моделями.</li>
             <li>«Всё остальное» считаю по общему индексу Artificial Analysis.</li>
             <li>Быстрые модели: в каждой карточке одна мера. Цена — 1000 ответов бота по ценам API, если один ответ это 3000 токенов на вход и 300 на выход (расчёт Claude; размышления считаются как выход и увеличивают цену). Первое слово, скорость и ум — замеры Artificial Analysis на самой быстрой настройке модели; нажми на строку, чтобы увидеть другие уровни.</li>
             <li>«Бот Happy» — оценка Claude по этим замерам. Независимых тестов на таких сценариях нет.</li>
@@ -692,7 +696,7 @@ __D3__
     const plan = uPlan.get(r.g);
     const month = r.only && !r.only.includes(plan.id) ? 0 : plan.month[r.model];
     if (!month) return null;
-    return month * DAY_OF_MONTH * (promoOf(r.g) ? r.g.promo.mult : 1) / (r.usd * (r.sub_mult || 1));
+    return month * DAY_OF_MONTH / (r.usd * (r.sub_mult || 1));
   }
   // What the rows are compared by: dollars, or the share of the day one task takes; null = the plan has no such row.
   const uCost = (r) => { if (uMode === "api") return r.usd; const n = perDay(r); return n ? 1 / n : null; };
@@ -925,7 +929,7 @@ __D3__
     if (!same) sum.append(el("span", null, "Под задачи: " + ms[0].short + " сильнее в " + tally[0] + ", " + ms[1].short + " в " + tally[1] + ", почти вровень в " + tally[2] + "."));
     document.getElementById("duel-foot").textContent = "Длина линий пропорциональна числам, яркое число лучше. "
       + (same ? "Тесты под задачи не сняты на каждом усилии, поэтому здесь их нет. " : "Тесты под задачи от выбранного усилия не меняются. У линии подписана та версия модели, которую мерили. Нажми на задачу, чтобы увидеть подробности. ")
-      + "«В день» — расчёт, ±25%. Контекст в API у всех этих моделей одинаковый: 1 млн токенов." + (groups.some(promoOf) ? " Праздничная акция Claude до 4 января учтена." : "");
+      + "«В день» — расчёт, ±25%. Контекст в API у всех этих моделей одинаковый: 1 млн токенов." + (groups.some(promoOf) ? " Числа для обычных дней, без праздничной акции Claude." : "");
   }
 
   // Fast models: each card is one metric (bars, best on top) or a short text list.
@@ -950,6 +954,24 @@ __D3__
     const floor = Number(s.floor) || 0;
     const max = Math.max(...s.rows.map((r) => r.value)) - floor;
     const parts = []; let open = null;
+    const expand = (b, note) => {
+      parts.push({ b, note });
+      b.addEventListener("click", () => { open = open === b ? null : b; parts.forEach((p) => { p.b.setAttribute("aria-expanded", p.b === open ? "true" : "false"); p.note.hidden = p.b !== open; }); });
+    };
+    // Picks by task: working experience, kept apart from the vote score below.
+    if (s.picks) {
+      const pl = el("ul", "rows stack");
+      s.picks.forEach((k) => {
+        const li = el("li"); const b = el("button", "brow is-pick is-task"); b.type = "button"; b.setAttribute("aria-expanded", "false");
+        const nm = el("span", "pick-task", k.task);
+        const who = el("span", "brow-name"); who.append(dot(k.model), document.createTextNode(k.name)); who.insertAdjacentHTML("beforeend", CHECK);
+        const top = el("span", "brow-top"); top.append(who);
+        b.append(top, nm);
+        const note = el("p", "row-basis", k.note); note.hidden = true;
+        li.append(b, note); pl.append(li); expand(b, note);
+      });
+      slide.append(pl, el("p", "bars-title", s.rows_title));
+    }
     const list = el("ul", "rows stack");
     s.rows.slice().sort((a, b) => (s.better === "low" ? a.value - b.value : b.value - a.value)).forEach((r, i) => {
       const li = el("li");
@@ -962,9 +984,7 @@ __D3__
       const bar = el("span", "bar"); bar.setAttribute("aria-hidden", "true"); bar.append(el("i"));
       b.append(top, bar); li.append(b);
       if (r.note) {
-        const note = el("p", "row-basis", r.note); note.hidden = true; li.append(note);
-        parts.push({ b, note });
-        b.addEventListener("click", () => { open = open === b ? null : b; parts.forEach((p) => { p.b.setAttribute("aria-expanded", p.b === open ? "true" : "false"); p.note.hidden = p.b !== open; }); });
+        const note = el("p", "row-basis", r.note); note.hidden = true; li.append(note); expand(b, note);
       } else b.removeAttribute("aria-expanded");
       list.append(li);
     });
