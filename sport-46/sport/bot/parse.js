@@ -499,6 +499,12 @@ function sayValue(k,v,e){
    Фраза переписывается так, как её поняли бы без оборота: «4 подхода отжиманий: 20, 18, 15, 12» → «отжиманий 20, 18, 15, 12».
    Не подошло ничего — фраза идёт как сказана. */
 const SETS_='(?:подход\\S*|сет(?:а|ов|ы)?)',KG_='(?: (?:кг|кило\\S*))?',REPS_='(?: (?:раз\\S*|повтор\\S*))?',ROUND_='круг(?:а|ов|)?';
+/* «3 подхода жима 60 8» — вес и повторы трёх подходов, а не два подхода (02.01.2027); «3 подхода отжиманий 20 15» — два подхода.
+   loaded — бывает и без веса (приседания): вес там число больше 30, столько повторов подряд списком не называют. */
+function weighed(name,ctx){
+ const tk=tokenize(name),own=findOwn(tk,ctx),found=own?null:findRule(tk),id=own?.id||found?.id;
+ return {loaded:!!found?.rule.loadedId,weight:!!id&&metricsOf(lib(ctx,id)?.profile).includes('weight')};
+}
 function reword(text,ctx){
  const from=spelled(tokenize(clean(text)));if(!/\d|минут|секунд/.test(from))return text;
  let t=from,m;const cur=currentExercise(ctx),last=lastDoneSet(cur);
@@ -512,7 +518,13 @@ function reword(text,ctx){
  if(m){const list=m[5].match(/\d+/g);
   // «два подхода жима лёжа 80: 8 и 6» — 80 это вес; «4 подхода отжиманий: 20, 18, 15» — чисел меньше, пишутся названные
   if(!m[4]&&list.length===+m[2]+1&&/\d(?:\s*(?:кг|кило\S*))?\s*[:—–]/.test(text))m[4]=list.shift();
-  if(list.length>=2&&list.length<=+m[2]&&!/^(?:по|на|с|со|в|за|и|а)(?= |$)/.test(m[3]))t=(m[1]&&nameIn(tokenize(m[1].trim()),ctx)==='known'?m[1]:'')+m[3]+' '+list.map(x=>m[4]?m[4]+' кг на '+x:x).join(', ');}
+  const ex=weighed(m[3],ctx);
+  if(ex.loaded&&!m[4]&&list.length>2&&+list[0]>30&&list.slice(1).every(x=>2*x<=+list[0]))m[4]=list.shift();   // «3 подхода приседа 80 8 6»
+  const one=list.length===2&&!m[4]&&(ex.loaded?+list[0]>30:ex.weight);
+  // «3 подхода жима по 8: 60, 65» — по восемь раз, веса свои
+  const swap=m[4]&&(ex.weight||ex.loaded)&&+m[4]<=20&&list.every(x=>+x>=2*m[4]&&+x>30);
+  if(list.length>=2&&list.length<=+m[2]&&!one&&!/^(?:по|на|с|со|в|за|и|а)(?= |$)|(?:^| )(?:по|на|с|со|весом)$/.test(m[3]))
+   t=(m[1]&&nameIn(tokenize(m[1].trim()),ctx)==='known'?m[1]:'')+m[3]+' '+list.map(x=>swap?x+' кг на '+m[4]:m[4]?m[4]+' кг на '+x:ex.loaded?x+' раз':x).join(', ');}
  // «3 подхода жима: 80 на 8, 80 на 6» — записывается каждый названный
  m=new RegExp('^((?:[^\\d,]+ )?)(\\d+) '+SETS_+' ([^\\d,]*?[^\\d, ]),? (\\d+(?:\\.\\d+)?'+KG_+' на \\d+'+REPS_+'(?:(?:, | и |, и | )\\d+(?:\\.\\d+)?'+KG_+' на \\d+'+REPS_+')+)$').exec(t);
  if(m&&!/^(?:по|на|с|со|в|за|и|а)(?= |$)/.test(m[3])&&m[4].match(/ на /g).length<=+m[2])t=m[3]+' '+m[4];
