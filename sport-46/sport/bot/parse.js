@@ -500,10 +500,10 @@ function sayValue(k,v,e){
    Не подошло ничего — фраза идёт как сказана. */
 const SETS_='(?:подход\\S*|сет(?:а|ов|ы)?)',KG_='(?: (?:кг|кило\\S*))?',REPS_='(?: (?:раз\\S*|повтор\\S*))?',ROUND_='(?:круг|раунд)(?:а|ов|)?';
 /* «3 подхода жима 60 8» — вес и повторы трёх подходов, а не два подхода (02.01.2027); «3 подхода отжиманий 20 15» — два подхода.
-   loaded — бывает и без веса (приседания): вес там число больше 30, столько повторов подряд списком не называют. */
+   loaded — бывает и без веса (приседания): вес там число больше 30 или вдвое больше второго. said — вес там только названный (подтягивания). */
 function weighed(name,ctx){
  const tk=tokenize(name),own=findOwn(tk,ctx),found=own?null:findRule(tk),id=own?.id||found?.id;
- return {loaded:!!found?.rule.loadedId,weight:!!id&&metricsOf(lib(ctx,id)?.profile).includes('weight')};
+ return {loaded:!!found?.rule.loadedId,said:!!found?.rule.loadedSaid,weight:!id||metricsOf(lib(ctx,id)?.profile).includes('weight')};   // «тяга»: какая — спросит, но вес у неё есть
 }
 function reword(text,ctx){
  const from=spelled(tokenize(clean(text)));if(!/\d|минут|секунд/.test(from))return text;
@@ -524,16 +524,22 @@ function reword(text,ctx){
  if(m){const list=m[4].match(/\d+/g);if(list.length===+m[2]&&(list.every(x=>+x<=30)||!/жим|станов|тяг/.test(m[3])))t=m[3]+' '+list.join(', ');}
  // «4 подхода отжиманий: 20, 18, 15, 12», «пять подходов жима по 60: 10, 10, 8, 8, 6» — подходы названы по одному
  m=new RegExp('^((?:[^\\d,]+ )?)(\\d+) '+SETS_+' ([^\\d,]*?[^\\d, ])(?:,? (?:по|на|с|с весом) (\\d+(?:\\.\\d+)?)'+KG_+'(?=,? \\d))?,? (\\d+'+KG_+'(?:(?:, | и |, и | )\\d+)+)'+REPS_+'$').exec(t);
- if(m){const list=m[5].match(/\d+/g);
+ if(m){const list=m[5].match(/\d+/g),kg=/ (?:кг|кило)/.test(m[5]),colon=/\d(?:\s*(?:кг|кило\S*))?\s*[:—–]/.test(text),listed=/[^\d\s]\s*[:—–]\s*\d/.test(text);
+  // «3 подхода выпадов 20 кг 10 раз» — вес сказан словом; «… 20 кг 12 10 8» — вес и повторы каждого подхода
+  if(kg&&!m[4]&&list.length>2)m[4]=list.shift();
+  // «3 подхода подтягиваний по 12, 10, 8» — повторы трёх подходов, а не 12 кг
+  const few=!m[4]&&!kg&&!colon&&list.length>2&&list.length===+m[2]&&Math.max(...list)<=30&&Math.max(...list)<2*Math.min(...list);   // «3 подхода жима: 12, 10, 8» — чисел столько же, сколько подходов: это повторы
+  const all=few||m[4]&&!kg&&!m[4].includes('.')&&list.length+1<=+m[2]&&+m[4]<=30&&+m[4]<2*Math.max(...list)&&list.every(x=>+x<=30)&&!colon;
+  if(all&&m[4]){list.unshift(m[4]);m[4]='';}
   // «два подхода жима лёжа 80: 8 и 6» — 80 это вес; «4 подхода отжиманий: 20, 18, 15» — чисел меньше, пишутся названные
-  if(!m[4]&&list.length===+m[2]+1&&/\d(?:\s*(?:кг|кило\S*))?\s*[:—–]/.test(text))m[4]=list.shift();
+  if(!m[4]&&list.length===+m[2]+1&&colon)m[4]=list.shift();
   const ex=weighed(m[3],ctx);
-  if(ex.loaded&&!m[4]&&list.length>2&&+list[0]>30&&list.slice(1).every(x=>2*x<=+list[0]))m[4]=list.shift();   // «3 подхода приседа 80 8 6»
-  const one=list.length===2&&!m[4]&&(ex.loaded?+list[0]>30:ex.weight);
+  if(ex.loaded&&!ex.said&&!m[4]&&list.length>2&&+list[0]>30&&list.slice(1).every(x=>2*x<=+list[0]))m[4]=list.shift();   // «3 подхода приседа 80 8 6»
+  const one=list.length===2&&!m[4]&&!all&&(kg||/^\d+ \d+ раз/.test(m[5]+t.slice(t.lastIndexOf(m[5])+m[5].length))||(ex.said?false:ex.loaded?+list[0]>30||!listed&&+list[0]>=2*list[1]:ex.weight));
   // «3 подхода жима по 8: 60, 65» — по восемь раз, веса свои
   const swap=m[4]&&(ex.weight||ex.loaded)&&+m[4]<=20&&list.every(x=>+x>=2*m[4]&&+x>30);
-  if(list.length>=2&&list.length<=+m[2]&&!one&&!/^(?:по|на|с|со|в|за|и|а)(?= |$)|(?:^| )(?:по|на|с|со|весом)$/.test(m[3]))
-   t=(m[1]&&nameIn(tokenize(m[1].trim()),ctx)==='known'?m[1]:'')+m[3]+' '+list.map(x=>swap?x+' кг на '+m[4]:m[4]?m[4]+' кг на '+x:ex.loaded?x+' раз':x).join(', ');}
+  if(list.length>=2&&list.length<=+m[2]&&!one&&!/^(?:по|на|с|со|в|за|и|а)(?= |$)|(?:^| )(?:по|на|с|со|вес(?:ом)?)$/.test(m[3]))
+   t=(m[1]&&nameIn(tokenize(m[1].trim()),ctx)==='known'?m[1]:'')+m[3]+' '+list.map(x=>swap?x+' кг на '+m[4]:m[4]?m[4]+' кг на '+x:ex.loaded||all?x+' раз':x).join(', ');}
  // «сделал 3 подхода становой 120 кг на 5, 4, 3» — три подхода
  m=new RegExp('^(?:сделал\\S* )?(\\d+) '+SETS_+' ([^\\d,]*?[^\\d, ]),? (?:по |с |с весом )?(\\d+(?:\\.\\d+)?)'+KG_+' на (\\d+(?:(?:, | и |, и )\\d+)+)'+REPS_+'$').exec(t);
  if(m){const list=m[4].match(/\d+/g);if(list.length<=+m[1]&&+m[3]>Math.max(...list))t=m[2]+' '+list.map(x=>m[3]+' кг на '+x).join(', ');}
@@ -579,6 +585,26 @@ function reword(text,ctx){
  if(/^(?:[^\d,]+ )?(?:по|про)?висе(?:л|ла) на (?:турник|перекладин)\S*(?= )/.test(t)&&/\d (?:сек|мин)|минут/.test(t))t=t.replace(/(?:по|про)?висе(?:л|ла) на (?:турник|перекладин)\S*/,'вис на перекладине').replace(/^(вис на перекладине) (\d+ (?:сек\S*|мин\S*)),? (\d+) раза?$/,'$1 $3 подхода по $2');
  return t===from?text:t.trim();
 }
+/* «не делал 3 подхода приседа», «не пробежал три круга» — не сделано: переписывать в подходы нечего (02.01.2027) */
+const UNDONE=/(?:^|[ ,])не (?!(?:менее|более|меньше|больше|хуже|только|считая|спеша|торопясь|тяжело)(?= ))[а-я]+(?: [а-я]+)*:? \d|(?:^|[ ,])не (?:с|до)?(?:делал|успел|смог|стал|буд|получил|осилил|хочу)[^\d]* \d/;
+const LEFT=/^(?:(?:я|сегодня|так|и|еще|пока|ну|опять|снова) )*не (?:[а-я]+ )+\d+ (?:подход|круг|бассейн|раунд)/,DONE_ELSE=/(?:^|[ ,])(?:а|но|только|зато|сделал|успел|записал|вместо)(?= |$)/;
+const undone=text=>UNDONE.test(spelled(tokenize(clean(text))));
+/* «пробежал три круга по стадиону, пресс 20», «табата на скакалке восемь раундов и пресс 20»: круги — не минуты,
+   бег записывается без времени, и о нём бот спросит; соседние упражнения — как обычно (02.01.2027) */
+function laps(text,ctx){
+ const t=spelled(tokenize(clean(text))),gap='(?:,? (?:и|а|потом|затем|плюс)(?= )|,)+ ',none='(?!(?:[^,]* )?не )';
+ const m=new RegExp('^(?:(.+?)'+gap+')?'+none+'((?:[^\\d,]+ )?(?:(?:пробежал|бежал|бегал|проплыл|плавал|проехал|ехал|прош[её]л|прошла|прокатил)\\S*(?: [^\\d,]+)?,? \\d+ (?:круг\\S*|бассейн\\S*)|табат\\S*(?: [^\\d,]+)?,? \\d+ (?:раунд\\S*|круг\\S*))(?: за \\d+ минут\\S*)?(?: [^\\d,]+?)?)(?:'+gap+'(.+))?$').exec(t);
+ if(!m||!m[1]&&!m[3]&&/табат/.test(m[2])||/^\d+ (?:мин|час|сек|км|м(?:етр\S*)?(?: |$))/.test(m[3]||''))return null;
+ const list=[];
+ for(const [i,x] of [m[1],m[2].replace(/,? \d+ (?:круг|бассейн|раунд)\S*(?: за(?= \d))?/,''),m[3]].entries()){
+  if(!x)continue;
+  let r=parse(x,{...ctx,pending:null});if(r.kind==='ask'&&r.pending?.field==='meant')r=r.pending.record;
+  if(i===1&&!r?.ask&&!/\d/.test(x))return null;
+  for(let y=r;y;y=y.next)if(y.kind!=='record'||!y.exerciseId)return null;
+  list.push(r);
+ }
+ return Object.assign(list.reduce((a,b)=>chained(a,b,ctx),null),{laps:true});   // время из прошлого раза сюда не подставлять: оно о другой дистанции
+}
 /* «три круга: отжимания 15, приседания 20», «отжимания 15 и приседания 20, три раза» — у каждого упражнения столько подходов, сколько кругов */
 function rounds(text,ctx){
  const t=spelled(tokenize(clean(text))).replace(/^(?:[^\d,]+ )?кругов(?:ая|ую|ой)(?: тренировк\S*)?,? (?=.*\d+ (?:круг|раунд))/,''),a=new RegExp('^(?:[^\\d,]+ )?(\\d+) '+ROUND_+',? (.+)$').exec(t),b=!a&&new RegExp('^(.+?),? (?:(?:и )?(?:так|все это|всего) )?(\\d+) '+ROUND_+'$').exec(t)||!a&&/^(.+), (?:(?:и )?(?:так|все это|всего) )?(\d+) раза?$/.exec(t);
@@ -590,7 +616,8 @@ function rounds(text,ctx){
  return r;
 }
 function parseSaid(text,ctx={}){
- if(!ctx.spoken&&!ctx.pending&&!ASKED.test(String(text||''))){const r=rounds(text,ctx);if(r)return r;text=reword(text,ctx);}
+ if(!ctx.spoken&&!ctx.pending&&!ASKED.test(String(text||''))){const t=spelled(tokenize(clean(text)));if(UNDONE.test(t)&&LEFT.test(t)&&!DONE_ELSE.test(t.replace(/^.*?не [а-я]+/,'')))return {kind:'s11_say',reply:'Хорошо, не записываю.',what:'not'};}
+ if(!ctx.spoken&&!ctx.pending&&!ASKED.test(String(text||''))&&!undone(text)){const r=laps(text,ctx)||rounds(text,ctx);if(r)return r;text=reword(text,ctx);}
  // «подход 1 85 на 5» — первый подход
  if(!ctx.spoken&&ctx.active)text=String(text||'').replace(/(^|[\s.,;!?])подход\s*№?\s*([1-6])\s*(?:это|был|[-—:])?\s+(?=\d+(?:[.,]\d+)?\s*(?:кг|на|[xх×]|раз))/gi,(m,a,n)=>a+['первый','второй','третий','четвёртый','пятый','шестой'][n-1]+' подход ');
  if(!ctx.spoken)text=String(text||'').replace(/(^|\s)столько же\s*[,:—-]?\s*(?=\d)/gi,'$1тоже ');
