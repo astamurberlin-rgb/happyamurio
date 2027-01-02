@@ -826,7 +826,8 @@ function parseCore(text,ctx={}){
   const p=ctx.pending,said=tokens.filter((t,k)=>t.n!=null&&tokens[k-1]?.t!=='не').map(t=>t.n),big=p.field==='distance'?1000:p.field==='seconds'?60:1;
   if(said.length===1&&(said[0]===p.values[0]||said[0]*big===p.values[0]))return answer({...p,backs:[...p.backs,p.same]},p.values[0]);
  }
- if(ctx.pending&&['reps','seconds','weight','distance'].includes(ctx.pending.field)&&!re('more').test(str)&&new Set(tokens.filter(t=>t.n!=null).map(t=>t.n)).size===1&&!findOwn(tokens,ctx)&&!findRule(tokens)){
+ const resting=/(?:^| )(?:отдых|отдохн|перерыв|пауз)/.test(str);                     // «отдых 2 минуты» — не ответ на «Сколько времени?» (02.01.2027)
+ if(ctx.pending&&!resting&&['reps','seconds','weight','distance'].includes(ctx.pending.field)&&!re('more').test(str)&&new Set(tokens.filter(t=>t.n!=null).map(t=>t.n)).size===1&&!findOwn(tokens,ctx)&&!findRule(tokens)){
   const p=ctx.pending,units=tokens.map(unitOf).filter(Boolean),want={reps:['reps'],seconds:['min','sec','hour'],weight:['weight'],distance:['km','m']}[p.field];
   if(units.every(u=>want.includes(u))){
    const v=readValues(tokens.filter((t,k)=>t.n==null||tokens.findIndex(x=>x.n===t.n)===k),p.field==='seconds'?lib(ctx,currentExercise(ctx)?.id)?.profile||'hold':p.field==='weight'?'load_reps':p.field==='distance'?'distance_time':'reps');
@@ -907,11 +908,18 @@ function parseCore(text,ctx={}){
  // ответ на вопрос бота: голое число (или число с единицей)
  const idle=new Set(W().fillers);
  const nums=tokens.filter(t=>t.n!=null).length,alone=tokens.some(t=>t.n==null&&W().unitAlone[t.t]!=null);
- if(ctx.pending&&(nums===1||(!nums&&alone&&ctx.pending.field==='seconds'))&&tokens.every(t=>t.n!=null||unitOf(t)||idle.has(t.t)||W().unitAlone[t.t]!=null)&&!re('more').test(str)){
+ if(ctx.pending&&(nums===1||(!nums&&alone&&ctx.pending.field==='seconds'))&&tokens.every(t=>t.n!=null||unitOf(t)||idle.has(t.t)||W().unitAlone[t.t]!=null)&&!re('more').test(str)&&!resting){
   const p=ctx.pending;
   if(p.field==='exercise'&&!nums)return {kind:'ask',question:R.askExercise,pending:p};
   if(p.field==='exercise')return {kind:'ask',question:R.askExercise,pending:{...p,number:tokens.find(t=>t.n!=null).n}};
-  const v=readValues(tokens,p.field==='seconds'?lib(ctx,currentExercise(ctx)?.id)?.profile||'hold':'reps');const val=v[p.field]!=null?v[p.field]:tokens.find(t=>t.n!=null)?.n;
+  const v=readValues(tokens,p.field==='seconds'?lib(ctx,currentExercise(ctx)?.id)?.profile||'hold':'reps');
+  // другая мера — не ответ: «400 метров» на «Сколько времени?» идёт в расстояние, «60 кг» на «Сколько раз?» в вес, вопрос остаётся (02.01.2027)
+  const M={weight:'weight',km:'distance',m:'distance',min:'seconds',sec:'seconds',hour:'seconds',reps:'reps'},other=['reps','seconds'].includes(p.field)&&tokens.map(t=>M[unitOf(t)]).find(k=>k&&k!==p.field);
+  if(other){
+   const prof=lib(ctx,currentExercise(ctx)?.id)?.profile,x=metricsOf(prof).includes(other)?readValues(tokens,prof)[other]:null,question=p.field==='seconds'?R.askTime:R.askReps;
+   return x!=null?{kind:'edit',target:p.target||'last',changes:{[other]:x},answer:true,ask:{question,pending:p}}:{kind:'ask',question,pending:p};
+  }
+  const val=v[p.field]!=null?v[p.field]:tokens.find(t=>t.n!=null)?.n;
   if(val==null)return {kind:'ask',question:p.field==='seconds'?R.askTime:R.askReps,pending:p};
   return answer(p,val);
  }
@@ -1289,7 +1297,10 @@ function apply(state,action,ctx){
     // «не 7, а 6 км» — поле по единице, в его мерах (км → метры, минуты → секунды) (22.12.2026)
     const U={weight:['weight',1],reps:['reps',1],km:['distance',1000],m:['distance',1],min:['seconds',60],sec:['seconds',1],hour:['seconds',3600]}[action.unit];
     if(U){s[U[0]]=Math.round(action.to*U[1]*1000)/1000;}
-    else{const k=['weight','reps','seconds','distance'].find(k=>s[k]===action.from)||nearestField(s,action.to);s[k]=action.to;}
+    else{                                                  // число без меры ищется и в минутах, часах, километрах: «велосипед 40 минут», «не 40, а 50» (02.01.2027)
+     const [k,m]=[['weight',1],['reps',1],['seconds',1],['distance',1],['seconds',60],['distance',1000],['seconds',3600]].find(([k,m])=>s[k]!=null&&s[k]===action.from*m)||[nearestField(s,action.to),1];
+     s[k]=Math.round(action.to*m*1000)/1000;
+    }
    }
    else if(action.value!=null)s[nearestField(s,action.value)]=action.value;
    if(action.answer||action.replaced)state.pending=null;
