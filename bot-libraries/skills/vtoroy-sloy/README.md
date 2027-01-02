@@ -26,5 +26,5 @@
 ## Как проверить
 
 - `node bot-libraries/skills/vtoroy-sloy/check-server.mjs` — функция без сети.
-- `scripts/browser/run.sh second_layer` — оба чата, функция подменена.
+- `scripts/browser/run.sh second_layer consent_assistant` — оба чата, функция подменена; второй сценарий — что до разрешения человека фраза не уходит.
 - Правка инструкции: `progon.py sobrat ПАПКА` — что ушло бы к Haiku; `haiku.mjs files ПАПКА` и ответы помощников или `haiku.mjs server ПАПКА`; `haiku.mjs score ПАПКА ответы.json`; `progon.py pokazat ПАПКА` — что увидел бы человек. Другой набор фраз — `PHRASES=файл`. Новую правку сверяй на фразах, записанных до неё.

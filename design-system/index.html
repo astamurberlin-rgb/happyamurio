@@ -765,6 +765,22 @@ html[data-happy-appearance-app="sport"] .ds-shapes .sh-card{border-radius:24px}
 .ds-login button>span{padding:0 19px}
 .ds-login button:active{transform:scale(.985);filter:brightness(.97)}
 
+/* галочки согласия: shared/happy-privacy.css (.hs-agree, .hs-agree-tick, .hs-agree-note, .hs-choices, .hs-permit) */
+.ds-agree{display:grid;gap:18px;margin-top:14px}
+.ds-agree.hs-sheet-body{margin-top:0}
+.ds-agree .hs-agree-tick{display:flex;align-items:flex-start;gap:10px;font-size:16px;font-weight:400;line-height:22px;cursor:pointer}
+.ds-agree .hs-agree-tick+.hs-agree-tick{margin-top:10px}
+.ds-agree .hs-agree-tick input{flex:none;width:20px;height:20px;margin:1px 0;appearance:auto;accent-color:var(--hs-primary)}
+.ds-agree small,.ds-agree .hs-agree-note{display:block;font-size:14px;font-weight:400;line-height:20px;color:rgba(255,255,255,.88)}
+.ds-agree .hs-agree-note{margin-top:12px}
+.ds-agree u{text-underline-offset:3px}
+.ds-agree .hs-login{font-size:16px}
+.ds-agree .hs-btn:disabled{opacity:.52}
+.ds-agree .hs-choices .hs-agree-tick{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);font-weight:600}
+.ds-agree .hs-choices .hs-agree-tick+.hs-agree-tick{margin-top:0}
+.ds-agree .hs-choices~.hs-actions{margin-top:0}
+.ds-agree .ds-switch-row b{display:block;font-weight:600;line-height:22px}
+
 /* ── переключатель: shared/happy-screens.css, один вид во всех приложениях ── */
 .ds-switches{font-size:16px}
 .ds-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:65px;font-weight:600;cursor:pointer}
@@ -983,6 +999,45 @@ html[data-happy-appearance-app="sport"] .ds-mbtn{border-radius:24px}
   </div>
   <p class="ds-spec">Пилюля 48, текст 16 · 600. Это исключение: остальные кнопки — 14. Каждая кнопка «Войти» в аккаунт выглядит так же: на экране входа, в листе «Войди в аккаунт», внизу Настроек у гостя (образец выше — стекло, как «Продолжить с Google»). В полоске для гостя «Войти» — пилюля 36, текст тоже 16. Решено 25.11.</p>
   <p class="ds-src">Код: shared/happy-screens.css · shared/happy-welcome.js</p>
+
+  <h3 id="ds-consent">Галочки согласия (✱&nbsp;checkbox)</h3>
+  <p class="ds-note">Три галочки перед созданием аккаунта: политика, записи о здоровье, возраст (Астамур 02.01.2027). Стоят под полями формы почты, на экране перед Google и на экране «Нужны твои разрешения» у тех, кто вошёл без них. Отметь все три, и кнопка станет яркой.</p>
+  <div class="ds-hs ds-agree">
+   <div>
+    <label class="hs-agree-tick"><input type="checkbox"><span>Я принимаю <u>политику конфиденциальности</u></span></label>
+    <label class="hs-agree-tick"><input type="checkbox"><span>Разрешаю обрабатывать мои <u>записи о здоровье</u> и хранить их в Германии<small>Для дневника: питание, сон, самочувствие, тренировки, замеры, фото и голос</small></span></label>
+    <label class="hs-agree-tick"><input type="checkbox"><span>Мне есть 16 лет</span></label>
+    <p class="hs-agree-note">Идёт тест: фразы и диктовки, которые бот не понял, уходят текстом на разбор. Перед первым разом спросим отдельно.</p>
+   </div>
+   <button type="button" class="hs-btn hs-primary hs-login" disabled>Создать аккаунт</button>
+  </div>
+  <ol class="ds-legend">
+   <li><b>Строка:</b> квадрат 20, до текста 10; текст 16 · 400, высота строки 22; между строками 10. Нажимается вся строка.</li>
+   <li><b>Пояснение под ней и строка о тесте:</b> 14 · 400, высота строки 20, белый 88&nbsp;%; строка о тесте на 12 ниже галочек.</li>
+   <li><b>Подчёркнутые слова</b> открывают политику или лист «Записи о здоровье». Галочку они не ставят.</li>
+   <li><b>Заранее не отмечена ни одна.</b> Пока не отмечены все, кнопки под ними бледные, 52&nbsp;%.</li>
+  </ol>
+  <p class="ds-spec">Квадрат системный, отметка — цвет кнопки <code>--hs-primary</code>: так галочка политики выглядела и раньше. Это исключение, остальные галочки в приложениях — «Белый квадрат» 24.</p>
+
+  <h4 class="ds-h4">Разрешение помощнику и «Разрешения» в профиле</h4>
+  <div class="ds-hs ds-screen">
+   <div class="hs-sheet">
+    <div class="hs-handle-zone"><span class="hs-handle"></span></div>
+    <div class="hs-sheet-head"><p class="hs-sheet-title">Помощник Amurio</p></div>
+    <div class="hs-sheet-body ds-agree">
+     <div class="hs-choices">
+      <label class="hs-agree-tick"><input type="checkbox"><span>Разрешаю отправлять ему мои фразы<small>Набранные и надиктованные, текстом. Их читает Claude, модель компании Anthropic, США.</small></span></label>
+     </div>
+     <div class="hs-actions"><button type="button" class="hs-btn hs-primary" disabled>Включить</button><button type="button" class="hs-btn hs-cancel">Не сейчас</button></div>
+    </div>
+   </div>
+  </div>
+  <div class="ds-switches ds-agree" style="gap:0;margin-top:14px">
+   <label class="ds-switch-row"><span><b>Записи о здоровье</b><small>Сервер в Германии. Дано 2 января</small></span><input type="checkbox" class="happy-switch" role="switch" checked></label>
+   <label class="ds-switch-row"><span><b>Помощник Amurio</b><small>Не дано</small></span><input type="checkbox" class="happy-switch" role="switch"></label>
+  </div>
+  <p class="ds-spec">В листе галочка — строка настроек: 16 · 600, поля сверху и снизу 12, под ней линия белый 18&nbsp;%. Отправку спрашиваем один раз, до первой фразы; «Не сейчас» ничего не ломает. В профиле «Разрешения» — обычные переключатели, под названием — 14 · 400, когда разрешение дано.</p>
+  <p class="ds-src">Код: shared/happy-privacy.js · shared/happy-privacy.css · shared/happy-welcome.js</p>
 
   <h3>Сегментный переключатель</h3>
   <div class="ds-hs"><div class="hs-segment ds-seg" role="group" aria-label="Период">
@@ -2289,6 +2344,7 @@ html[data-happy-appearance-app="sport"] .ds-mbtn{border-radius:24px}
  /* ── живые элементы ── */
  const pick=g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
  document.querySelectorAll('.ds-seg,.ds-chips').forEach(pick);
+ document.querySelectorAll('.ds-agree').forEach(g=>{const b=g.querySelector('.hs-primary'),all=[...g.querySelectorAll('.hs-agree-tick input')];if(b)g.addEventListener('change',()=>{b.disabled=!all.every(i=>i.checked)})});
  document.querySelectorAll('.happy-password-toggle').forEach(t=>t.addEventListener('click',()=>{const i=t.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';t.setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль')}));
 
  function paint(){swatches(TOKENS,$('swatches'));swatches(FIXED,$('swatches-fixed'));ring();bar()}

@@ -220,6 +220,7 @@
   --happy-space-sheet-title:14px;
   --happy-space-sheet-buttons:10px;
   --happy-space-sheet-bottom:28px;
+  --happy-space-sheet-menu:96px;
   --happy-space-drum-cols:12px;
   --happy-space-chat-messages:10px;
   --happy-space-chat-composer-side:14px;
@@ -1987,7 +1988,7 @@ body.hs-sheet-open{overflow:hidden}
 /* Нижнее меню приложения поверх листов (профиль, цели, «Новый замер») — как у листов Sport (Астамур 19.11.2026: «и там
    тоже, и сразу везде»). Низ листа — с запасом под меню. Страница на весь экран (вход) меню по-прежнему закрывает. */
 body.hs-sheet-open:not(.hs-open) .dock{z-index:2147480001!important;opacity:1!important}
-.hs-page-sheet>.hs-scroll,html:not(.happy-kb) body.hs-sheet-open:not(.hs-open) .hs-sheet-body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.hs-page-sheet>.hs-scroll,html:not(.happy-kb) body.hs-sheet-open:not(.hs-open) .hs-sheet-body{padding-bottom:calc(var(--happy-space-sheet-menu) + env(safe-area-inset-bottom))}
 
 /* Cards: 26; Day 22 (lighter feel), Sport 24 (large exercise images) — AGENTS.md section 4. */
 html[data-happy-appearance-app="day"] .hs-group,html[data-happy-appearance-app="day"] .hs-links .happy-app-links{border-radius:22px}
