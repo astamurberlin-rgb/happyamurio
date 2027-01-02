@@ -118,7 +118,7 @@ function rest(text,s,P,ctx,h,id){
  let sec=dur(tail)??bare(tail),alone=false;
  if(sec==null&&/^(?:\d+(?:\.\d+)? )?(?:мин\S*|сек\S*|час\S*|полминуты|полчаса)$|^\d+:\d\d$/.test(hn)){sec=dur(hn);alone=true;}   // «2 минуты отдыха»
  if(!sec)return null;
- if(!alone&&/\d/.test(hn)){                                        // «жим 80 на 8, отдых 2 минуты»
+ if(!alone&&/\d|(?:^| )(?:пробеж|бегал|прошел|прошла|проплы|плавал|проехал)/.test(hn)){                                        // «жим 80 на 8, отдых 2 минуты»
   const rec=h.parseRest(head,id&&!h.named(head)?id:null);
   if(!rec||rec.kind!=='record')return null;
   let r=rec;while(r.next)r=r.next;

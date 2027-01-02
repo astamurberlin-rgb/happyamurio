@@ -278,6 +278,19 @@ function division(t,ctx){
 /* «Жим ногами на семёрке из семи, 12 раз» — седьмое деление тренажёра, а не 7 кг (28.12.2026) */
 const NOUNS={единичк:1,двойк:2,тройк:3,четверк:4,пятерк:5,шестерк:6,семерк:7,восьмерк:8,девятк:9,десятк:10},NOUN='('+Object.keys(NOUNS).join('|')+')(?:[аеуи]|ой)';
 const onScale=t=>!/ из /.test(t)?t:t.replace(new RegExp(B+'(?:на\\s+)?'+NOUN+'\\s+из\\s+'+N()+E,'g'),(m,w)=>'уровень '+NOUNS[w]).replace(new RegExp('('+SCALE+'\\s+'+N()+'|'+N()+'\\s+'+SCALE+')\\s+из\\s+'+N()+E,'g'),'$1');
+/* «Жим ногами 7 из 7, 12 раз»: «7 из 7» у тренажёра похоже на деление, но слова «уровень» нет — бот спрашивает и до ответа ничего не пишет.
+   Раньше отвечал «Не разобрал числа» или писал 7 кг (01.01.2027) */
+function maybeLevel(t,ctx){
+ if(ctx.pending||asks(t)||new RegExp(SCALE).test(t)||/(?:кг|кило|тяжело|легко|оценк|rpe|рпе|усили|\d\s*(?:x|х|×|\*)\s*\d)/.test(t))return null;
+ const m=new RegExp(B+'(?:на\\s+)?('+N()+')\\s+из\\s+('+N()+')'+E+'(?!\\s*(?:подход|повтор|раз|трениров|упражнен|мин|км))').exec(t);if(!m||/(?:подход|повтор|раз)[а-я]*\s*$/.test(t.slice(0,m.index))&&!/\d\s*(?:подход|повтор|раз)[а-я]*\s*$/.test(t.slice(0,m.index)))return null;
+ const a=num(m[1]),of=num(m[2]);if(!(a>=1&&a<=of&&of<=30&&Number.isInteger(a)))return null;
+ const rest=(t.slice(0,m.index)+' , '+t.slice(m.index+m[0].length)).replace(/\s*,[\s,]*/g,', ').replace(/^[\s,]+|[\s,]+$/g,'');
+ const r=inner(rest,ctx),id=r.kind==='record'&&(r.exerciseId||current(ctx)?.id),name=id&&(ctx.library.find(e=>e.id===id)||{}).name||'';
+ if(!id||cardio(ctx,id)||!/^(?:machine|cable)|тренаж|блок/i.test(id+' '+name)&&!/тренаж[её]р/i.test(name)||!r.sets.length||r.sets.some(s=>!(s.reps>0))||bot.tokenize(bot.clean(rest)).filter(k=>k.n!=null).length>2)return null;
+ if(!r.exerciseId&&!current(ctx))return null;
+ const yes=t.slice(0,m.index)+'уровень '+a+t.slice(m.index+m[0].length);
+ return either(a+' из '+of+' — это уровень на тренажёре?',['Да, уровень '+a,'да|ага|угу|да уровень(?: '+a+')?|уровень(?: '+a+')?|да это уровень|верно|конечно',yes],['Нет',LEAVE+'|не уровень|это не уровень','ничего не надо']);
+}
 /* поправка деления: «семёрки не было, было шесть», «нет, уровень 6» — в заметке, а не в повторах */
 function relevel(t,ctx){
  if(ctx.pending||asks(t)||!last(current(ctx)))return null;
@@ -1137,7 +1150,8 @@ function runFix(t,ctx){
 /* названо другое упражнение: подход переезжает в него; «тяга в наклоне» без снаряда — та, что была в прошлый раз */
 function moved(x,ctx){
  if(/\d/.test(bot.clean(x))||bot.tokenize(bot.clean(x)).some(k=>k.n!=null))return null;
- const r=named(x,ctx)?null:inner(x,{...ctx,pending:null}),id=named(x,ctx)||r?.pending?.record?.exerciseId||null;
+ const r=named(x,ctx)?null:inner(x,{...ctx,pending:null}),own=!(last(current(ctx))?.weight>0)&&!/штанг|гантел|гир|тренаж|смит/.test(x),said=named(x,ctx)||r?.pending?.record?.exerciseId||null;
+ const id=own&&W().exercises.find(k=>k.loadedId===said&&k.id)?.id||said;   // «ой, это приседания были» после 20 без веса — приседания своим весом (01.01.2027)
  return id&&id!==current(ctx).id?{kind:'edit',target:'last',changes:{},exerciseId:id}:null;
 }
 /* «не на 8, а на 10» — повторы, а не «8 кг на 10»; «ой, 75», «на самом деле 75», «я ошибся, 75» — поправка последнего подхода */
@@ -1282,10 +1296,117 @@ function ageless(t){
  const rest=t.replace(aged,'$1').replace(/^[\s,.;!]+|[\s,;]+$/g,'');return /\d/.test(rest)?rest:t;
 }
 
+/* То, что сказано рядом с подходом и подходом не становится (проба сайта, 01.01.2027) */
+let walked,rested,laps;
+function aside(t,ctx,told){
+ t=recount(undid(t,ctx),ctx);
+ const tidy=x=>x.replace(/\s+,/g,',').replace(/^(?:[\s,.;]|(?:и|а|потом|затем|дальше)\s)+|(?:[\s,;]|\s(?:и|а|потом))+$/g,'').replace(/,\s*,/g,',');
+ // «прошёл 8 тысяч шагов, отжался 20 раз» — шаги не минуты и не повторы соседа
+ if(/шаг/.test(t)&&!asks(t)&&!/выпад|монстр|резин|фермер/.test(t)){
+  walked=walked||new RegExp('(^|[,.;]\\s*|\\s(?:и|а|потом)\\s+)(?:(?:я|сегодня|ещё|еще|за день|всего|около|примерно|где-то)\\s+)*(?:(?:про)?(?:ш[её]л|шла|шагал[аи]?)\\s+|находил[аи]?\\s+)?(?:(?:за день|всего|около|примерно|где-то|почти)\\s+)*'+N()+'\\s*(?:тыс[а-я.]*\\s+)?шаг(?:ов|а|и)?(?=\\s*(?:[,.;]|$|\\s(?:и|а|потом)\\s))');
+  const rest=tidy(t.replace(walked,'$1'));
+  if(rest!==t&&walked.test(t)&&!/^(?:(?:я|сегодня|долго)\s+)*(?:шагал|ходил|гулял|погулял|прогул|ходьб)[^,;]*$/.test(rest)&&/\d/.test(bot.clean(rest))){told.push('Шаги в тренировке не хранятся, их не записал.');return rest;}
+ }
+ // «отжимания 20, 2 минуты отдыха, пресс 30» — отдых между ними, а не планка и не конец фразы
+ if(/отдыха|перерыва|паузы/.test(t)&&!asks(t)){
+  rested=rested||new RegExp('(,\\s*(?:(?:и|а|потом|затем)\\s+)*)(?:('+N()+')\\s*)?(минут[аыу]?|мин|секунд[аыу]?|сек)\\.?\\s+(?:отдыха|перерыва|паузы)(?=\\s*,\\s*(?:(?:и|а|потом|затем)\\s+)*[а-я][^,]*\\d)','g');
+  t=t.replace(rested,(x,lead,n,unit)=>lead+'отдых '+(n||1)+' '+unit);
+ }
+ // «пробежал 5 км, 12 кругов», «плавал час, 40 бассейнов», «плавание 40 бассейнов за час» — круги не минуты
+ if(/круг|бассейн/.test(t)&&!asks(t)){
+  const go='(?:(?:я|сегодня|утром|вечером)\\s+)*(?:(?:про|с|по)?(?:беж|бег)ал|бег(?![а-я])|пробежк|(?:про)?плавал|проплыл|плавани|(?:про)?ехал|прош[её]л|прошла|ходьб|вело|лыж|(?:про)?катал)';
+  laps=laps||[new RegExp('^('+go+'[^,;:]*(?:\\d\\s*(?:км|м|мин|ч)(?![а-я])|километр|метр|минут|час)[^,;:]*)(?:\\s*,\\s*(?:это\\s+)?|\\s+и\\s+)'+N()+'\\s+(круг|бассейн)(?:ов|а|и)?(?=\\s*(?:[,.;!]|$))'),
+   new RegExp('^('+go+'[^,;:\\d]*?)\\s+'+N()+'\\s+(круг|бассейн)(?:ов|а|и)?\\s+за\\s+(?=[^,;:]*(?:минут|мин|час))')];
+  for(const [i,rx] of laps.entries()){const m=rx.exec(t);if(!m)continue;told.push((m[2]==='круг'?'Круги':'Бассейны')+' отдельно не хранятся, их не записал.');return m[1]+(i?' ':'')+t.slice(m[0].length);}
+ }
+ // «разминка 10 минут, присед 60 на 10», «размялся, потом присед 100 на 5» — рабочий подход; «разминка, жим 40 на 10» — разминочный, как и был
+ const m=/^(?:(?:я|сначала|сперва|сделал[аи]?|была)\s+)*(?:размял(?:ся|ась|ись)(?:\s+[^\s,;.]+\s+мин[а-я]*)?|разминка\s+[^\s,;.]+\s+мин[а-я]*)\s*(?:[,;.]\s*(?:(?:и|а|потом|затем|дальше)\s+)*|\s(?:и|а|потом|затем)\s+(?:потом\s+)?)(?=.*\d)/.exec(t);
+ if(m&&!/разми/.test(t.slice(m[0].length))){told.push('Разминка отдельно не хранится, её не записал.');return t.slice(m[0].length);}
+ // «и следом 8» — ещё подход
+ const e=current(ctx);
+ if(last(e))t=t.replace(/^(?:(?:и|а|ну)\s+)*(?:сразу\s+)?(?:следом|вслед)\s+(?=\S+(?:\s+\S+){0,4}$)/,'потом ');
+ // «бег 5 км», «и следом 2» — тоже километры, а не минуты
+ if(/^потом\s+[^\s]+[\s.!]*$/.test(t)&&last(e)?.distance>=1000&&!last(e).reps&&num(t.replace(/^потом\s+|[\s.!]+$/g,''))>0)t=t.replace(/[\s.!]+$/,'')+' км';
+ // «запиши как фронтальный», «это был наклонный» — вариант того же упражнения
+ const v=last(e)&&/^(?:(?:нет|а|ну|ой)[\s,]+)*(?:(?:запиши|считай|отметь|поставь)(?:\s+(?:его|это))?\s+как|это\s+был[аио]?)\s+(фронтальн|наклонн|румынск|болгарск|гоблет|узк|широк|обратн)([а-я]*)[\s.!]*$/.exec(t);
+ if(v){const own=/^(приседани|жим|тяг|подтягивани|отжимани|выпад)[а-я]*/.exec(low(nameOf(ctx,e.id)||''));if(own)return 'это был '+v[1]+v[2]+' '+own[0];}
+ return t;
+}
+/* Рядом сделанное и несделанное (02.01.2027): «пресс 20, жим не делал» — пресс, «не дошёл до пресса, жим 60 на 8» — жим.
+   Несделанная часть уходит, если названо упражнение, а в остальном есть своё упражнение с числом. */
+const UNDID='не\\s+(?:с)?(?:делал[аи]?|успел[аи]?(?:\\s+сделать)?|стал[аи]?(?:\\s+делать)?|смог(?:ла|ли)?(?:\\s+сделать)?|(?:про|по)?(?:бегал[аи]?|бежал[аи]?|плавал[аи]?|плыл[аи]?|ходил[аи]?)(?=\\s+\\d))',
+ UNDID_END=new RegExp('^(?:(?:я|а|но)\\s+)*(.+?)\\s+(?:(?:сегодня|я|так и)\\s+)*'+UNDID+'(?:\\s+сегодня)?$'),
+ UNDID_HEAD=new RegExp('^(?:(?:я|а|но|сегодня|вчера|позавчера|опять|снова|так и|ещ[её]|в этот раз)\\s+)*(?:'+UNDID+'|решил[аи]?\\s+не\\s+делать|пропустил[аи]?|не\\s+дош(?:[её]л|ла|ли)\\s+до)\\s+(.+)$');
+const COUNTED=/\d|минут|секунд|полчаса|час(?![а-я])/;
+const other=(x,ctx)=>{const id=named(x,{...ctx,active:null});return id&&id!==current(ctx)?.id?id:null;};
+/* То же другими словами: «подтягивания пропустил», «без тяги блока», «на жим сил не хватило», «жим не буду», «завтра приседания» */
+const SKIP_HEAD=/^(?:(?:я|а|но|сегодня|опять)\s+)*(?:без|завтра|(?:не\s+буду|не\s+стану|отменил[аи]?|отложил[аи]?)(?:\s+делать)?)\s+(.+)$/,
+ SKIP_END=/^(?:(?:я|а|но|сегодня)\s+)*(?:(?:на|до)\s+)?(.+?)\s+(?:(?:сегодня|я|решил[аи]?)\s+)*(?:пропустил[аи]?|пропускаю|отменил[аи]?|отменяется|отложил[аи]?|не\s+буду(?:\s+делать)?|(?:уже\s+)?(?:сил|времени|духу)\s+(?:уже\s+)?не\s+хватило|не\s+дош(?:[её]л|ла|ли)|не\s+осилил[аи]?)$/,
+ LINK=/^(?:(?:а|но|и|зато|только|потом)\s+)+/,
+ NOT_SPORT=/^(?:(?:я|а|сегодня|ещ[её]|почти|толком|совсем|с утра|ночью)\s+)*не\s+(?:по|вы|до|на)?(?:ел[аи]?|спал(?:а|и|ся|ась)?|отдыхал[аи]?|отдохнул[аи]?|завтракал[аи]?|обедал[аи]?|ужинал[аи]?|пил[аи]?|кушал[аи]?)(?:\s+(?:с|со|утра|почти|толком|совсем|сегодня|ничего|ещ[её]|ночью|всю|ночь|вчера|нормально))*$/,
+ FIRST_TIME=/^(?:(?:я|а|но)\s+)*(?:раньше|никогда|до этого|ни разу)(?:\s+(?:раньше|так|такое|его|е[её]|их))*\s+не\s+делал[аи]?$/;
+function undid(t,ctx){
+ const only=/^(?:(?:я|сегодня|сделал[аи]?)\s+)*не\s+только\s+(.+?),?\s+(?:но|а)(?:\s+и|\s+ещ[её])\s+(.+)$/.exec(t);if(only&&!asks(t))t=only[1]+', '+only[2];
+ if(!/не\s|пропу|(?:^|[\s,])(?:без|завтра)\s|отмен|отлож/.test(t)||asks(t)||/давно|вместо/.test(t)||/[:;]/.test(t))return t;
+ const own=x=>named(x,{...ctx,active:null}),skipped=x=>{const h=SKIP_HEAD.exec(x)||SKIP_END.exec(x);return h&&!COUNTED.test(h[1])&&!/(?:^|\s)не\s/.test(h[1])&&own(h[1]);};
+ const parts=t.replace(/[\s.!]+$/,'').split(/\s*,\s*(?!\d+\s*(?:,|$))|\.\s+(?=[а-я])|\s+и\s+(?=(?:так\s+и\s+)?не\s)/),kept=[];let gone=0;
+ for(const p of parts){
+  const two=/^(.+)\s+(?:и|а)\s+(.+?)$/.exec(p),tail=two&&UNDID_END.exec(two[2]);
+  if(tail&&COUNTED.test(two[1])&&own(two[1])&&own(tail[1])){kept.push(two[1]);gone++;continue;}
+  const h=UNDID_HEAD.exec(p),e=!h&&UNDID_END.exec(p),what=h?.[1]||e?.[1];
+  if(what&&!(h&&COUNTED.test(what))&&!/(?:^|\s)не\s/.test(what)&&own(what)||skipped(p)||NOT_SPORT.test(p)||kept.length&&FIRST_TIME.test(p)){gone++;continue;}
+  kept.push(p);
+ }
+ const rest=kept.join(', ').replace(LINK,'');
+ return gone&&kept.length&&COUNTED.test(bot.clean(rest))&&!/(?:^|\s)не\s/.test(rest)&&own(kept[0].replace(LINK,''))?rest:t;
+}
+/* «сегодня не делал становую 120 на 5», «решил не делать жим», «пропустил отжимания 20», «планку минуту не делал» — записывать нечего */
+function undidAll(t,ctx){
+ // «жим 60 на 8 отменяется», «чуть не сделал жим 60 на 8», «обычно делаю жим 60 на 8, сегодня нет»
+ if(!ctx.pending&&!asks(t)){const z=t.replace(/[\s.!]+$/,''),c=/^(?:(?:я|сегодня)\s+)*(?:чуть|едва)\s+не\s+(?:с?делал[аи]?)\s+([^,]+)$/.exec(z)||/^([^,]+?)\s+(?:(?:сегодня|я)\s+)*(?:отменяется|отменил[аи]?|отложил[аи]?)$/.exec(z)||/^(?:я\s+)?обычно\s+([^,]+),?\s+(?:а\s+|но\s+)?сегодня\s+(?:нет|пропустил[аи]?|не\s+(?:стал|делал|буду)[аи]?)$/.exec(z);
+  if(c&&/\d/.test(c[1])&&named(c[1],{...ctx,active:null}))return say('Хорошо, не записываю.','undid');}
+ if(ctx.pending||asks(t)||!/не\s|пропустил/.test(t)||/давно|вместо|(?:^|\s)(?:но|зато|только|а)\s/.test(t))return null;
+ const x=t.replace(/[\s.!]+$/,''),h=UNDID_HEAD.exec(x),e=!h&&UNDID_END.exec(x),what=h?.[1]||e?.[1];
+ if(!what||/(?:^|\s)не\s/.test(what)||/,(?!\s*\d)/.test(what)&&!/:/.test(what)||h&&/^(?:\S+\s+)?смог|^не\s+смог/.test(x))return null;
+ const id=named(what,{...ctx,active:null}),round=/(?:^|\s)(?:круг|бассейн|раунд|километр|км(?![а-я]))/.test(what);
+ if(!(id&&!round?id!==current(ctx)?.id:round)||e&&!round&&!/минут|секунд/.test(what))return null;
+ return say('Хорошо, не записываю.','undid');
+}
+/* Поправка числа подходов последнего упражнения (02.01.2027): «не три, а четыре подхода», «подходов было 4», «сделал только два подхода».
+   Лишние с конца убираются, недостающие повторяют последний. «В третьем подходе 6 раз», «третьего подхода не было» — о названном подходе. */
+function recount(t,ctx){
+ const e=current(ctx),s=last(e);if(!s||ctx.pending||asks(t)||!/подход|повтор|раз|третий|второй|перв|четверт|пятый/.test(t))return t;
+ const x=t.replace(/[\s.!]+$/,'').replace(/^(?:(?:нет|ой|стоп|ошибся|ошиблась|точнее|вернее|погоди)[\s,]+)+/,''),fix=x!==t.replace(/[\s.!]+$/,''),n=N(),P='подход(?:а|ов)?',have=e.sets.filter(y=>y.done).length;
+ const ORD='(первый|первого|первом|второй|второго|втором|третий|третьего|третьем|четв[её]ртый|четв[её]ртого|четв[её]ртом|пятый|пятого|пятом)',at=w=>['перв','втор','трет','четв','пят'].findIndex(o=>w.startsWith(o));
+ const full=['первый','второй','третий','четвёртый','пятый'];let m;
+ if(m=new RegExp('^в\\s+'+ORD+'(?:\\s+подходе)?\\s+(?:было\\s+)?('+n+')(?:\\s+(?:раз[а]?|повтор[а-я]*))?$').exec(x))return full[at(m[1])]+' подход был на '+m[2];
+ if(new RegExp('^'+ORD+'(?:\\s+подход(?:а)?)?\\s+(?:не\\s+было|(?:я\\s+)?не\\s+с?делал[аи]?)$').test(x)){m=new RegExp('^'+ORD).exec(x);return at(m[1])<have?'убери '+full[at(m[1])]+' подход':t;}
+ return t;
+}
+function resize(t,ctx){
+ const e=current(ctx),s=last(e);if(!s||ctx.pending||asks(t)||!/подход|повтор|раз/.test(t))return null;
+ const raw=t.replace(/[\s.!]+$/,''),x=raw.replace(/^(?:(?:нет|ой|стоп|ошибся|ошиблась|точнее|вернее|погоди)[\s,]+)+/,''),n='('+N()+')',P='\\s+подход(?:а|ов)?',done=e.sets.filter(y=>y.done),have=done.length;
+ let m=new RegExp('^(?:по\\s+)?'+n+'\\s+(?:повтор[а-я]*|раз[а]?),?\\s+а\\s+не\\s+(?:по\\s+)?'+n+'$').exec(x)||null;
+ if(m){const to=num(m[1]),from=num(m[2]),backs=done.map((y,i)=>y.reps===from?have-1-i:-1).filter(i=>i>=0).reverse();return to>0&&backs.length?{kind:'edit',target:'last',backs,changes:{reps:to}}:null;}
+ let k=null;
+ if(m=new RegExp('^не\\s+'+n+'(?:'+P+')?,?\\s+а\\s+(?:только\\s+)?'+n+'(?:'+P+')?$').exec(x))k=/подход/.test(x)?m[2]:null;
+ else if(m=new RegExp('^'+n+P+',?\\s+а\\s+не\\s+'+n+'(?:'+P+')?$').exec(x))k=m[1];
+ else if(m=new RegExp('^подход(?:а|ов)\\s+(?:было|был|всего|только)(?:\\s+(?:всего|только))?\\s+'+n+'$').exec(x))k=m[1];
+ else if(m=new RegExp('^(?:не\\s+с?делал[аи]?\\s+'+n+P+',?\\s+)(?:а\\s+)?(?:сделал[аи]?\\s+|только\\s+)+'+n+'(?:'+P+')?$').exec(x))k=m[2];
+ else if(m=new RegExp('^(?:(?:я|там|их)\\s+)*(?:(?:сделал[аи]?|было)\\s+)?(?:всего|только|лишь)\\s+'+n+P+'$').exec(x)||new RegExp('^(?:(?:там|их)\\s+)*было\\s+'+n+P+'$').exec(x)||x!==raw&&new RegExp('^'+n+P+'$').exec(x))k=m[1];
+ k=k==null?null:num(k);if(!(k>=1&&k<=12&&k%1===0))return null;
+ return k<have?{kind:'remove',target:'last',count:have-k}:k>have?{kind:'copy',target:'last',count:k-have}:say('Так и записано: подходов — '+have+'.','count');
+}
+/* «сегодня отдыхаю», «ничего не делал, день отдыха» — тренировка с упражнением «Отдых» не начинается */
+function dayOff(t,ctx){
+ if(ctx.active||!/^(?:(?:я|сегодня|а|ну|просто|у меня|весь день|решил[аи]?)[\s,]+)*(?:(?:ничего\s+не\s+делал[аи]?|(?:не\s+тренировал(?:ся|ась)))(?:[\s,.]+(?:просто\s+)?(?:день\s+отдыха|отдыха(?:ю|л|ла)|отдых))?|день\s+отдыха|отдыхаю|без\s+тренировки)(?:\s+сегодня)?[\s.!]*$/.test(t))return null;
+ return say('Хорошо, записывать нечего.','dayOff');
+}
+
 /* Шаги по порядку. Второе значение — какие уже узнанные команды прежних пачек шаг может перебить; true — фраза узнаётся целиком,
    сверять не с чем. Остальные шаги берут только то, что прежние пачки не поняли или приняли за подход. */
 const WEAK=['refuse','offer','help','ask','notFound','record','plan','empty'];
-const STEPS=[[chosen,true],[relevel,true],[ended,true],[levels,true],[planned,true],[instead,true],[alien,true],[thenMore,true],[together,['s12_past']],[manyDays,true],[(t,ctx)=>{const r=dated(t,ctx);return r?.kind==='s12_past'&&atHour(t,ctx)||r;},true],[ahead,true],[beside,true],[atHour,['s12_past']],[best,true],[again,['history','s10_status']],[canYou,['s2_setDone','remove','undo','history','s4_dynamics','s4_schedule','s10_status']],[cancel,['undo']],[notMe,['remove']],[notYet,['record','notFound','ask','copy']],[retime,['edit']],[reps,['s10_status']],[ways,['s10_status','s11_say']],[waiting,true],[here,true],[agree,true],[much,true],[wrong,true],[oops,['edit','s9_metrics']],[(t,ctx)=>total(t,{...ctx,plain:true}),['copy']],[how,true],[loaded,[]],[relative,['edit']],[row,[]],[was,['edit']],[closed,true],[meter,['s8_pulse','s9_metrics']],[brief,true],[feeling,true],[pain,[]],[when,['edit','s9_metrics','rest','editTime']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[olden,['s15_last']],[past,['s3_addPast']],
+const STEPS=[[dayOff,true],[undidAll,true],[resize,true],[chosen,true],[relevel,true],[ended,true],[levels,true],[maybeLevel,true],[planned,true],[instead,true],[alien,true],[thenMore,true],[together,['s12_past']],[manyDays,true],[(t,ctx)=>{const r=dated(t,ctx);return r?.kind==='s12_past'&&atHour(t,ctx)||r;},true],[ahead,true],[beside,true],[atHour,['s12_past']],[best,true],[again,['history','s10_status']],[canYou,['s2_setDone','remove','undo','history','s4_dynamics','s4_schedule','s10_status']],[cancel,['undo']],[notMe,['remove']],[notYet,['record','notFound','ask','copy']],[retime,['edit']],[reps,['s10_status']],[ways,['s10_status','s11_say']],[waiting,true],[here,true],[agree,true],[much,true],[wrong,true],[oops,['edit','s9_metrics']],[(t,ctx)=>total(t,{...ctx,plain:true}),['copy']],[how,true],[loaded,[]],[relative,['edit']],[row,[]],[was,['edit']],[closed,true],[meter,['s8_pulse','s9_metrics']],[brief,true],[feeling,true],[pain,[]],[when,['edit','s9_metrics','rest','editTime']],[failed,['edit','remove']],[fixes,['edit']],[pastFix,['edit','s12_past']],[olden,['s15_last']],[past,['s3_addPast']],
  [recordAsk,['s10_status']],[wish,[]],[division,[]],[paces,['edit']],[bodyOnly,[]],[muscles,[]],[growth,[]],[lastTime,['s10_status','history','s11_say']],[period,['s10_status','s2_setDone','s3_counter']],[agenda,['schedule']],[thatDay,['history']],[openDay,['s4_schedule','s2_setDone','s10_status','history']],[rule,t=>/фунт|паунд/.test(t)?['s6_metric']:[]],[daily,['s4_repeat']],
  [programs,['s9_goals','s3_createProgram','schedule']],[pick,['s9_describe']],[others,['s12_past']],[vague,[]]];
 const keep=(r,ctx)=>{const e=current(ctx),s=last(e);if(r.kind==='nextWeight'&&s?.weight>0)nextUp={id:e.id,weight:Math.round((s.weight+r.delta)*100)/100,after:e.sets.filter(x=>x.done).length};return r;};
@@ -1298,6 +1419,7 @@ bot.parse=function(text,ctx={}){
  const far=onScale(ageless(distance(t)));if(far!==t)text=t=far;
  const left=skipped;skipped=null;const got=taken(t,ctx,left);if(got)return keep(got,ctx);
  const told=[],u=units(agoDay(dayWords(onDial(t)),ctx),told);if(u!==t)text=t=u;
+ const w=aside(t,ctx,told);if(w!==t)text=t=w;
  const x=oneMore(weigh(times(clock(order(short(t,ctx)),ctx),ctx),ctx),ctx).replace(/(?<![а-я])между ними(?![а-я])/g,'между подходами');if(x!==t)text=t=x;
  let r=null;
  for(const [step,over] of STEPS){const x=step(t,ctx,text);if(!x)continue;if(over===true)return keep(x,ctx);r=r||inner(text,ctx);if(WEAK.includes(r.kind)||(typeof over==='function'?over(t):over).includes(r.kind))return keep(x,ctx);}

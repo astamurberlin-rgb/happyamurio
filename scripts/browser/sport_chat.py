@@ -43,6 +43,11 @@ with sync_playwright() as p:
         touch("touchEnd")
         page.wait_for_timeout(200)
 
+    def choose(i=-1):
+        hold(i)
+        page.click("#sport-chat .hcsMenu button:not(.hcsReply)")   # подержал — меню «Ответить» и «Выбрать несколько» (01.01.2027)
+        page.wait_for_timeout(200)
+
     def tap(i):
         page.touchscreen.tap(*at(i))
         page.wait_for_timeout(200)
@@ -64,26 +69,26 @@ with sync_playwright() as p:
 
     drag(300, -90)
     check("свайп влево — время, а не выбор", not picking())
-    hold()
+    choose()
     check("подержал сообщение — выбор, строка ввода спрятана", picking() and not typing())
     check("«Готово» и «Очистить переписку» — не под перепиской, чёрточки под ними нет", page.evaluate(
         """()=>{const q=s=>document.querySelector(s),h=q('#sport-chat .hcsHead').getBoundingClientRect(),g=q('#sport-chat>.grip');return h.height>0
           &&q('#sport-chat .sc-thread').getBoundingClientRect().top>=h.bottom-1&&(getComputedStyle(g).visibility==='hidden'||getComputedStyle(g).display==='none')}"""))
     tap(-1)
     check("снял последнюю галочку — чат обычный", not picking() and typing() and end())
-    hold()
+    choose()
     tap(-2)
     tap(-1)
     check("осталась галочка — выбор открыт", picking())
     drag(100, 160)
     check("свайп слева направо — чат обычный", not picking() and typing() and end())
-    hold()
+    choose()
     drag(300, -150)
     check("свайп влево выбор не закрывает", picking())
     page.click("[data-hcs=done]")
     page.wait_for_timeout(200)
     check("«Готово» — чат обычный", not picking() and typing() and end())
-    hold()
+    choose()
     page.click("[data-hcs=all]")
     page.click("[data-hcs=all]")
     page.wait_for_timeout(200)

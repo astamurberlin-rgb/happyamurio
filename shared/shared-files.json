@@ -8,9 +8,7 @@
         "day",
         "meal",
         "sport"
-      ],
-      "divergent": true,
-      "todo": "эталон = копия Day (23.12.2026): добавлены числа свёрнутого чата Day, кольца «нажми сюда» и ответа на сообщение; Meal и Sport их не используют и получат при своём выпуске"
+      ]
     },
     {
       "name": "happy-account.js",
@@ -180,6 +178,14 @@
         "sport"
       ],
       "contract": true
+    },
+    {
+      "name": "happy-second.js",
+      "reference": "shared/happy-second.js",
+      "apps": [
+        "day",
+        "sport"
+      ]
     },
     {
       "name": "happy-settings-developer.js",
@@ -447,6 +453,7 @@
       "reference": "shared/happy-chat-select.js",
       "apps": [
         "day",
+        "meal",
         "sport"
       ]
     },
@@ -455,6 +462,7 @@
       "reference": "shared/happy-chat-select.css",
       "apps": [
         "day",
+        "meal",
         "sport"
       ]
     }

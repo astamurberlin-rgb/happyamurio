@@ -22,6 +22,7 @@
 import { helpKind, SCHEMA, SYSTEM } from "./prompt.ts";
 import { askModel, costUsd, MODELS, pickModel } from "./models.ts";
 import { KNOW_SCHEMA, knowInput, knowPath, knowResult, knowWhy, scrub } from "./know.ts";
+import { type Second, SECOND_SCHEMA, secondInput, secondResult } from "./second.ts";
 
 const WEB_MODEL = MODELS.haiku; // поиск по нашему списку сайтов — только у Claude
 const KNOW_MODEL = MODELS.haiku; // инструкция know.ts проверена только на Haiku
@@ -29,6 +30,7 @@ const KNOW_MODEL = MODELS.haiku; // инструкция know.ts провере�
 // Нужен ли medium новой форме, покажет прогон на сервере: у помощников low и medium дали поровну (25.12.2026)
 type Effort = "low" | "medium" | "high";
 const KNOW_EFFORT: Effort = "medium";
+const SECOND_EFFORT: Effort = "medium"; // второй слой Day и Sport: на сервере medium понял 77–80 из 86, low 70 (02.01.2027, bot-libraries/skills/vtoroy-sloy/README.md)
 const MAX_TOKENS = 4000; // вместе с размышлением: с прежними 1200 ответ мог бы оборваться
 const MAX_TEXT = 600;
 const MAX_RECORDS = 60;
@@ -230,7 +232,7 @@ async function rpc(name: string, args: unknown) {
 // Журнал пробелов (supabase/amurio_gaps.sql): вопрос без аккаунта и личных подробностей. Не записалось — ответу это не мешает.
 // Haiku не пересказал вопрос — слова человека в журнал не кладём.
 const NOT_TOLD = "(вопрос не пересказан)";
-async function gapAdd(p: { base: unknown; question: string; why: string; way: string; found?: string }): Promise<number | null> {
+async function gapAdd(p: { app?: string; base: unknown; question: string; why: string; way: string; found?: string }): Promise<number | null> {
   if (!callerId) return null;   // прогон пачкой (x-trial-key) — проверочные фразы, а не вопросы людей
   try { return Number(await rpc("amurio_gap_add", { p: { app: "meal", ...p, base: clean(p.base, 40) } })) || null; } catch { return null; }
 }
@@ -260,6 +262,32 @@ async function knowAnswer(b: any, reply: (d: unknown, s?: number) => Response, e
   const gap_id = result && !["help", "own", "card"].includes(result.do)
     ? await gapAdd({ base: b.v, question: result.ask || NOT_TOLD, why: knowWhy(result, q.titles), way: result.do, found: result.text }) : null;
   return reply({ ok: !!result, result, ...(result ? {} : { error: "answer" }), turn_id, gap_id, stop: a.stop, model: a.model, usage: a.raw_usage, cost_usd: cost, ms_model: a.ms });
+}
+
+// Второй слой Day и Sport: фраза, которую правила бота не поняли (second.ts). Слов человека в журнале нет — только исход, время и цена.
+async function secondAnswer(b: any, reply: (d: unknown, s?: number) => Response, effort: Effort = SECOND_EFFORT) {
+  const q = secondInput(b);
+  if (!q) return reply({ error: "invalid" }, 400);
+  const key = Deno.env.get(KNOW_MODEL.keyEnv);
+  if (!key) return reply({ error: "no_model_key", model: KNOW_MODEL.id }, 500);
+  const a = await askModel(KNOW_MODEL, key, { system: q.system, message: q.message, schema: SECOND_SCHEMA, maxTokens: MAX_TOKENS, effort, timeoutMs: 12000 });
+  if (!a.ok) return reply({ error: a.error, status: a.status, detail: a.detail ?? null, ms: a.ms }, 502);
+  const cost = Number(costUsd(KNOW_MODEL, a.usage).toFixed(7));
+  let result: Second | null = null;
+  try { result = secondResult(JSON.parse(a.text), b.text, q.titles.length); } catch { /* не JSON — на телефоне остаётся прежний ответ */ }
+  if (callerId) {
+    try {
+      await rpc("meal_haiku_log", { p: {
+        uid: callerId, via: b.via === "voice" ? "voice" : "chat", phrase: result?.help ? "(тревожная фраза)" : "(непонятая фраза)", local_time: clean(b.now, 40), pending: null,
+        kind: "second_" + b.app, commands: !result ? [] : result.help ? [{ do: "help" }] : [{ do: result.card || result.say ? "found" : "none", card: result.card, say: !!result.say }],
+        reply: "", guarded: 0, cost_usd: cost, ms: a.ms, sent: "",
+      } });
+    } catch { /* журнал не ответил — человеку ответ всё равно нужен */ }
+  }
+  // спросили по нашей теме, а ни карточки, ни своих записей под это нет: пересказ вопроса — в журнал пробелов
+  if (result && !result.help && !result.card && !result.say && result.ask)
+    await gapAdd({ app: b.app, base: b.v, question: result.ask, why: "бот не понял, карточки на эту тему нет", way: "search" });
+  return reply({ ok: !!result, result, ...(result ? {} : { error: "answer" }), stop: a.stop, model: a.model, usage: a.raw_usage, cost_usd: cost, ms_model: a.ms });
 }
 
 async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) => Response) {
@@ -489,6 +517,7 @@ Deno.serve(async (req) => {
   // прогон пробы (ключ x-trial-key) может назвать модель и размышление сам — так их сравнивают без перевыкладки; остальным — BOT_MODEL и наши значения
   const effort: Effort | undefined = who === "trial" && ["low", "medium", "high"].includes(b.effort) ? b.effort : undefined;
   if (b.mode === "know") return knowAnswer(b, reply, effort);
+  if (b.mode === "second") return secondAnswer(b, reply, effort);
   const spec = pickModel(who === "trial" && typeof b.model === "string" ? b.model : Deno.env.get("BOT_MODEL"));
   const key = Deno.env.get(spec.keyEnv);
   if (!key) return reply({ error: "no_model_key", model: spec.id }, 500);

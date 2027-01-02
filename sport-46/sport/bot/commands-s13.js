@@ -37,7 +37,7 @@ function before(id,ctx){
 }
 /* «сделал жим»: что не названо, берётся из прошлого раза; прошлого нет — обычный вопрос «Сколько раз?» */
 function fill(r,ctx){
- const v=before(r.exerciseId,ctx);if(!v||!r.ask||r.ask.values)return r;
+ const v=before(r.exerciseId,ctx);if(!v||!r.ask||r.ask.values||r.laps)return r;
  const own=r.weightFromPast?KEYS.filter(k=>k!=='weight'):KEYS;
  for(const s of r.sets)for(const k of KEYS)if(v.o[k]>0&&!(own.includes(k)&&s[k]>0)&&(k in s||k!=='weight'))s[k]=v.o[k];
  if(r.sets.every(s=>s[r.ask.field]>0||s.distance>0)){delete r.ask;r.weightFromPast=false;r.from=v.from;}
