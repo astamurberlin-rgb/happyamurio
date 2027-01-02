@@ -26,6 +26,8 @@ class Fixture:
         self.link_requests = []
         self.meta = {}      # аккаунт → имя и разрешения; у нового по почте — то, что пришло при регистрации
         self.created = {}   # аккаунт → когда создан
+        self.helped = set() # аккаунты, которым открыт помощник Amurio
+        self.asked = []     # что телефон прислал помощнику
 
     def browser(self, engine, name, uid):
         ctx = engine.new_context(viewport={"width": 393, "height": 852}, locale="ru-RU",
@@ -123,6 +125,14 @@ class Fixture:
         if path == "/auth/v1/logout":
             self.tokens.pop(token, None)
             return route.fulfill(status=204, headers=HDR)
+        if path == "/functions/v1/meal-bot-model":
+            self.asked.append(body)
+            if uid not in self.helped:
+                return reply({"error": "unauthorized"}, 401)
+            if not body:
+                return reply({"error": "text"}, 400)
+            return reply({"ok": True, "result": {"help": "", "card": 0, "say": "сколько кофе было сегодня?" if body.get("app") == "day" else "сколько подходов сегодня",
+                                                 "kind": "food", "commands": [{"op": "add", "product": "гречка варёная", "amount": 150, "unit": "г"}]}})
         if path == "/functions/v1/account-key":
             state = self.states.get(uid, "legacy" if uid in (LEGACY, OTHER_LEGACY) else "active")
             if body == {"action": "begin_empty"}:
@@ -187,6 +197,13 @@ def choose_google(page):
 def ticks(page):
     for name in ("privacyConsent", "healthConsent", "ageConsent"):
         page.check("#happy-screens [name=%s]" % name)
+
+
+def profile(page, app):
+    """Настройки → «Настроить профиль»."""
+    page.click('.tab[data-view=profile]' if app == 'sport' else '.tab[data-go=settings]')
+    page.click("[data-hp=profile]")
+    page.locator("[data-page=profile].hs-in").wait_for()
 
 
 def google(page, app, uid):

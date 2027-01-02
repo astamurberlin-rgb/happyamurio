@@ -3,7 +3,8 @@
 Микрофон в облаке поддельный: Chrome читает звуковой файл, который сценарий собирает сам — тихий «голос» (как с 1–1,5 м),
 кусок 0,9 с сразу после включения микрофона, пауза 1,3 с, кусок 1,0 с, дальше тишина. Распознавание Safari подменено и молчит,
 поэтому фраза уходит в Google (функция подменена). Смотрим, что ушло: начало не обрезано, пауза фразу не разорвала,
-тишины в конце нет, «Слушаю…» — только когда микрофон слышит. Только придуманный аккаунт. Последнее слово — за пробой на iPhone."""
+тишины в конце нет, «Слушаю…» — только когда микрофон слышит. Без разрешения на голос говорит и слушает сам телефон (02.01.2027).
+Только придуманный аккаунт. Последнее слово — за пробой на iPhone."""
 from common import *
 import json as _json, base64, math, random, struct, wave
 
@@ -66,6 +67,8 @@ def fn(route, request):
         return route.fulfill(status=204, headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"})
     body = _json.loads(request.post_data or "{}")
     calls.append({"mode": body.get("mode"), "audio": body.get("audio")})
+    if not body:   # «открыт ли помощник аккаунту»: открыт
+        return route.fulfill(status=400, headers=h, body=_json.dumps({"error": "text"}))
     if body.get("mode") == "stt":
         return route.fulfill(status=200, headers=h, body=_json.dumps({"ok": True, "text": "гречка 150 г", "sec": 4}))
     if body.get("mode") == "spend":
@@ -163,6 +166,27 @@ with sync_playwright() as p:
     check("«Стоп» посреди фразы: живого сообщения нет, в Google не ушло, разговор выключен",
           page.evaluate("()=>!D.msgs.some(m=>m.live)&&!document.body.classList.contains('rec')") and not any(c["mode"] == "stt" for c in calls),
           page.evaluate("()=>D.msgs.map(m=>m.text||'').join(' | ')"))
+    ctx.close()
+
+    # 4 · Разрешения на голос нет (02.01.2027): до ответа микрофон молчит, потом говорит и слушает сам телефон, в Google не уходит ничего
+    calls.clear()
+    account.pop("happy_assistant")
+    ctx, page, ok = open_page(b, "window.__srPlan=[[1500,'творог 200 г',true]];")
+    page.click("#fab")
+    page.locator(".hs-choices").wait_for()
+    page.wait_for_timeout(600)
+    quiet = page.evaluate("()=>!document.body.classList.contains('rec')&&!window.__said.length&&!window.__srs.length")
+    check("микрофон спрашивает разрешение; до ответа ушёл только пустой запрос", quiet and [c["mode"] for c in calls] == [None] and page.locator(".hs-choices input").count() == 2, calls)
+    page.check(".hs-choices [name=text]")
+    page.click("[data-assistant=yes]")
+    page.locator(".hs-choices").wait_for(state="detached")
+    check("разрешены только фразы", wait_for(page, lambda: account.get("happy_assistant", {}).get("text") is True, 5, 100) and account["happy_assistant"]["voice"] is False, account.get("happy_assistant"))
+    page.click("#fab")
+    wait_for(page, lambda: page.evaluate(ITEMS), 15, 200)
+    page.wait_for_timeout(800)
+    items, said = page.evaluate(ITEMS), page.evaluate("()=>window.__said")
+    check("без разрешения на голос слушает и отвечает телефон: записано «творог 200 г»", any("творог" in i["n"].lower() and abs(i["g"] - 200) < 1 for i in items) and said[:1] == ["Слушаю."] and len(said) > 1, [items, said])
+    check("без разрешения на голос в Google не ушли ни запись, ни ответ", not any(c["mode"] in ("stt", "tts") for c in calls), [c["mode"] for c in calls])
     ctx.close()
     check("ошибок на страницах нет", not errors, errors)
     out["errors"] = errors
