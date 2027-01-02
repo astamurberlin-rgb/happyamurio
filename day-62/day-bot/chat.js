@@ -790,11 +790,12 @@
   function levelFix(answer) {
     if (lastSaved?.kind !== 'marks' || lastSaved.rows?.length !== 1 || !fresh(lastSaved) || turn - savedTurn > 3) return false;
     const {date, section, moment} = lastSaved, live = DB.metrics.find(m => m.k === lastSaved.rows[0].key);
+    answer = answer.trim().replace(/^(?:(?:нет|ой),?\s+)?(?:ошиб(?:ся|лась)|на самом деле|вообще-то)[\s,]+(?=\S+$)/iu, 'нет, ').replace(/^(\S+),?\s+а\s+не\s+\S+$/iu, 'нет, $1');   // «ошибся, 2», «2, а не 4» (Пр179)
     // «Вчера тревога 4», следом «а сейчас 2», «а сегодня утром 2»: это вторая оценка, вчерашнюю и утреннюю не трогаем (Пр152)
     const other = live && /^(?:(?:а|ну|но|и)\s+)?((?:вот\s+)?(?:сейчас|щас|теперь|сегодня|вчера|позавчера)(?:\s+(?:утром|дн[её]м|в обед|вечером|ночью))?)(?:\s+(?:уже|стало|стала|где-то|примерно))*\s+(.+)$/iu.exec(answer.trim()), next = other && levelOf(live, other[2]);
     const past = other && /вчера/iu.test(other[1]);
     if (next && next !== 'skip' && (past ? date !== dayIn(other[1]).iso : date !== todayISO() || !/сегодня/iu.test(other[1]) && (moment || section.k !== DayChatMarks.current().k) || /\s(?:утром|дн|в обед|вечером|ночью)/iu.test(other[1]))) {
-      submit(other[1].replace(/^вот\s+/iu, '').replace(/^(?:теперь|щас)/iu, 'сейчас') + ' ' + live.t + ' ' + next.label, null, false, SHOWN); return true;
+      submit(other[1].replace(/^вот\s+/iu, '').replace(/^(?:теперь|щас)/iu, 'сейчас') + ' ' + live.t + ' ' + (next.label.includes(' ') ? DaySpeech.choices(live).findIndex(o => o.label === next.label) + (Number.isInteger(live.lo) ? live.lo : 1) : next.label), null, false, SHOWN); return true;   // «скорее лёгкий» словом читался как «лёгкий»
     }
     const option = live && levelOf(live, answer);
     if (!option || option === 'skip') return false;
@@ -4076,15 +4077,26 @@
       {name:'Оставить', also:['нет', 'не надо', 'оставь'], run:() => bubble('Хорошо, запись осталась.')}]);
     return true;
   }
+  // Фразы по очереди. Первая спросила («В каком разделе?») — следующая ждёт ответа, а не затирает вопрос.
+  let rowLeft = false;   // ждёт следующая фраза: «Что ещё отметим?» пока не говорим
+  function inTurn(list, whole) {
+    const [first, ...more] = list, before = pending;
+    saidWhole = whole; rowLeft = more.length > 0; try { submit(first, null, false, SHOWN); } finally { saidWhole = null; rowLeft = false; }
+    if (!more.length) return;
+    if (pending && pending !== before && pending.after && !pending.idle && !pending.links) for (const o of pending) { const run = o.run; o.run = () => { const out = run(); inTurn(more, whole); return out; }; }
+    else inTurn(more, whole);
+  }
   /* «Сделал зарядку, не умывался», «не умывался, принял душ»: об отказе говорим, а сделанное идёт своим путём. Раньше терялось молча (Пр158, 02.01.2027).
      «Не умывался, потому что болел», «…, торопился» — причина, а не второе дело. */
   function notAndDid(answer) {
     if (!liveOn() || answer.includes('?')) return false;
-    const w = DayScaleWords, parts = answer.split(w.join).map(p => p.trim().replace(/[.!…]+$/u, '')).filter(Boolean), hint = DaySpeech.dateHints(answer, w)[0], date = spokenDate(hint);
-    const not = parts.filter(p => isNot(p) && undone(p, date)), did = parts.filter(p => !not.includes(p));
+    const w = DayScaleWords, parts = answer.split(w.join).map(p => p.trim().replace(/[.!…]+$/u, '')).filter(Boolean), own = parts.map(p => DaySpeech.dateHints(p, w)[0]);
+    // День относится к своей части и к тем, что после неё: «умылся, а вчера не умывался» — умылся сегодня.
+    const dayOf = p => { for (let i = parts.indexOf(p); i >= 0; i--) if (own[i]) return own[i]; };
+    const not = parts.filter(p => isNot(p) && undone(p, spokenDate(dayOf(p)))), did = parts.filter(p => !not.includes(p));
     if (!not.length || !did.length || parts.length > 4 || !did.every(p => { const t = DaySpeech.clean(p); return !isNot(p) && besideDid(t) && !/(?:^| )(?:потому|так как|ведь|из за|\S*бол(?:ел|ела|ит)|лежал\S*|забыл\S*|ленил\S*|опазд\S*|опоздал\S*|тороп\S*|спешил\S*|хотел\S*|решил\S*|мог|могла|успел\S*|простыл\S*)(?= |$)/u.test(t); })) return false;
-    for (const p of not) notDone(p, date);
-    submit(did.map(p => hint && !DaySpeech.dateHints(p, w).length ? w.dates[hint][0] + ' ' + p : p).join(', '), null, false, SHOWN);
+    for (const p of not) notDone(p, spokenDate(dayOf(p)));
+    submit(did.map(p => { const day = dayOf(p); return day && !own[parts.indexOf(p)] ? w.dates[day][0] + ' ' + p : p; }).join(', '), null, false, SHOWN);
     return true;
   }
   // Что названо с «не»: [{name, on}] или null, если это не своя отметка. Ничего не говорит.
@@ -6287,10 +6299,23 @@
         saidWhole = answer; try { submit(rise, null, false, told); } finally { saidWhole = null; }
         return;
       }
+      const more = lastSaved?.kind === 'tap' && !quote && fresh(lastSaved) && (lastSaved !== seenSaved || turn - savedTurn <= 1) ? DayLive.tapWords(answer, lastSaved.count) : null;
+      if (more && more !== answer) {
+        if (!shown) showPhrase(answer, quote);
+        saidWhole = answer; try { submit(more, null, false, told); } finally { saidWhole = null; }
+        return;
+      }
+      // «Вчера тревога 4, сегодня 2», «по тревоге 4, по энергии 2»: каждая оценка — своей фразой (02.01.2027).
+      const marks = prior && !prior.idle && prior.level ? null : DayLive.spread(answer, DB.metrics.map(m => ({key:m.k, title:m.t, forms:[m.t, ...(DayScaleWords.metrics[m.k] || [])]})));
+      if (marks && !(marks.length === 1 && marks[0] === answer.toLowerCase())) {
+        if (!shown) showPhrase(answer, quote);
+        inTurn(marks, answer);
+        return;
+      }
       // «Ой, кофе»: разбору пауза мешает, а в дневник идёт вся фраза.
       const plain = neighborRule(answer) || DayChatText.isCommand(answer) ? {text:answer} : DayLive.plainly(DayLive.ago(DayLive.pauses(answer), nowHM(), dayNow), {   // «Съел борщ. Компот.» — целиком в Meal, «Вчера запиши в дневник. …» — слово в слово
         now:nowHM(), own:ownMark, place:text => DaySpeech.target(DaySpeech.clean(text), DB.sections, DayScaleWords).targets.length > 0, today:!home || home.date === todayISO()});
-      const start = plain.text === answer && DayChatText.isCommand(answer) ? DayLive.lead(plain.text) : DayLive.reword(DayLive.lead(plain.text), DayChatMarks.sections(todayISO()).some(s => (s.tags || []).some(t => /^прогулк/iu.test(t))));
+      const start = plain.text === answer && DayChatText.isCommand(answer) ? DayLive.lead(plain.text) : DayLive.reword((/только что|недавно/iu.test(saidWhole || answer) ? x => x : DayLive.sleepWords)(DayLive.lead(plain.text)), DayChatMarks.sections(todayISO()).some(s => (s.tags || []).some(t => /^прогулк/iu.test(t))));
       if (start !== answer) {
         if (!shown) showPhrase(answer, quote);
         const counted = saidPills;
@@ -6598,7 +6623,7 @@
           if (box) button(box, DayScaleWords.night.yesterday, () => { if (!movePhrase('перенеси на вчера')) bubble(DayScaleWords.night.cant); });
         }
         // Отметка фразой — разговор не обрывается: «Что ещё отметим?» (отчёт проверки, 09.12.2026).
-        if (savedTurn === startTurn && turn === startTurn && !pending && !left && lastSaved?.kind === 'marks') more(lastSaved.date);
+        if (savedTurn === startTurn && turn === startTurn && !pending && !left && !rowLeft && lastSaved?.kind === 'marks') more(lastSaved.date);
       }
     } catch (e) { bubble(e.message + ' Фраза осталась в чате.'); }
   }

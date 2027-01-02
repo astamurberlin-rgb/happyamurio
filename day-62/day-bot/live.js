@@ -1911,9 +1911,88 @@
   const DATED = /(?:^|[\s,])(?:вчера|позавчера|(?:в|во)\s+(?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)|(?:с\s+)?утр(?:ом|а)|дн[её]м|вечером|ночью|(?:в|на|после|до)\s+обеда?|\d{1,2}\s+[а-яё]+|\S+\s+назад)(?=[\s,]|$)/iu;
   // «вчера тревога была 5, потом стала 3»: оба числа вчерашние, пишется последнее, в тот же день
   const PAST_DAY = /(?:^|[\s,])(?:вчера|позавчера|(?:в|во)\s+(?:прошл[а-яё]+\s+)?(?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)|\d{1,2}\s+(?:январ|феврал|март|апрел|ма[яй]|июн|июл|август|сентябр|октябр|ноябр|декабр)[а-яё]*|(?:дн[яей]+|день|недел[а-яё]+)\s+назад)(?=[\s,]|$)/iu;
+  /* Сон короче обычного (Пр178, 02.01.2027): «отбой 23:00», «в 23 лёг, в 7 встал», «сон с 23 до 7», «спал 7 ч 20 мин» — те же слова, что бот уже знает. */
+  function sleepWords(raw) {
+    if (/\?|(?:^|[\s,])(?:завтра|буду|хочу|планирую|если|как|почему|сколько|не)(?=[\s,]|$)/iu.test(raw) || !/(?<![а-яё])(?:лёг|лег|легла|ложил|уснул|заснул|встал|вставал|просну|отбой|подъ[её]м|сон(?![а-яё])|спал|поспа|высп)/iu.test(raw)) return raw;
+    const T = '(?:[01]?\\d|2[0-4])(?:[:.-][0-5]\\d)?', WORD = '(?:полночь|двенадцать|час|два|три|четыре|пять|шесть|семь|восемь|девять|десять|одиннадцать)', AT = '(?:' + T + '|' + WORD + ')(?:\\s+(?:утра|вечера|ночи))?', S = '(?<![а-яё\\d])', E = '(?![а-яё\\d:])', rx = x => new RegExp(x, 'giu');
+    return raw
+      // «в двадцать три тридцать», «в двадцать три часа»
+      .replace(rx(S + 'в\\s+(двадцать)\\s+(один|одна|два|три)(?:\\s+(пятнадцать|двадцать|тридцать|сорок)(?:\\s+(пять))?|\\s+часа?)' + E), (x, t, u, m, five) => 'в ' + (20 + {один:1, одна:1, два:2, три:3}[u.toLowerCase()]) + ':' + String(m ? {пятнадцать:15, двадцать:20, тридцать:30, сорок:40}[m.toLowerCase()] + (five ? 5 : 0) : 0).padStart(2, '0'))
+      .replace(rx(S + '(отбой|подъ[её]м)\\s*[:—–-]?\\s+(' + T + ')' + E), (x, w, t) => /^п/iu.test(w) && /^[1-5]$/.test(t) ? x : w + ' в ' + t)   // «подъём 4» — оценка, а не час
+      .replace(rx(S + 'ложил(ся|ась)' + E), (x, e) => e === 'ась' ? 'легла' : 'лёг').replace(rx(S + 'вставал(а?)' + E), 'встал$1')
+      .replace(rx(S + '((?:лёг|лег|легла|уснул[а]?|заснул[а]?|встал[а]?|проснул(?:ся|ась))\\s+)(?=пол[а-яё]{4,}го' + E + ')'), '$1в ')
+      // «в 23 лёг», «в 7 встал»: сначала дело, потом час
+      .replace(rx('(^|[,;.]\\s*|\\sи\\s+|\\sа\\s+)(?:я\\s+)?(в\\s+' + AT + ')\\s+(лёг|лег|легла|встал[а]?|проснул(?:ся|ась)|уснул[а]?|заснул[а]?)(?=\\s*(?:[,;.]|$|и\\s|а\\s))'), '$1$3 $2')
+      .replace(rx('^(\\s*(?:(?:сегодня|вчера)\\s+)?)с\\s+(' + AT + ')\\s+до\\s+(' + AT + ')\\s+(спал[а]?)(?=\\s*[.!]?$)'), '$1$4 с $2 до $3')
+      .replace(rx('^(\\s*(?:(?:сегодня|вчера)\\s+)?)сон\\s*:?\\s+(?:с\\s+)?(' + AT + ')\\s*(?:до|[—–-])\\s*(' + AT + ')(?=\\s*[.!]?$)'), '$1спал с $2 до $3')
+      .replace(rx('(^\\s*(?:(?:сегодня|вчера)\\s+)?|,\\s*)(?:сон|удалось\\s+поспать|выспал(?:ся|ась),)\\s*:?\\s+(?=\\d{1,2}(?:[.,]5)?\\s*(?:ч|час[а-яё]*)' + E + ')'), '$1спал ')
+      .replace(rx(S + '(\\d{1,2}(?:[.,]5)?)\\s*ч\\.?(?:\\s*(\\d{1,2})\\s*м(?:ин)?\\.?)?' + E), (x, h, m) => h + ' ' + (+h === 1 ? 'час' : /^[234]$/.test(h) ? 'часа' : 'часов') + (m ? ' ' + m + ' минут' : ''));
+  }
+  /* Несколько оценок одной фразой (Пр166, Пр167, Пр174–Пр176, Пр179, 02.01.2027): «вчера тревога 4, сегодня 2», «по тревоге 4, по энергии 2», «тревога и энергия по 4», «4 из 5».
+     Читаем, только если в фразе нет ни одного другого слова; names — шкалы человека: [{key, title, forms}]. Возвращает готовые фразы по порядку или null — фраза идёт обычным путём. */
+  const MARK_WHEN = [[/^(?:позавчера(?:шн[а-яё]+)?)/u, 'позавчера', 1], [/^(?:вчера(?:шн[а-яё]+)?)/u, 'вчера', 1], [/^(?:сегодня(?:шн[а-яё]+)?)/u, 'сегодня', 1], [/^(?:сейчас|щас|теперь)/u, 'сейчас', 1],
+    [/^(?:с утра|утром|к утру)/u, 'утром', 0], [/^дн[её]м/u, 'днём', 0], [/^(?:в обед|к обеду)/u, 'в обед', 0], [/^(?:вечером|к вечеру|под вечер)/u, 'вечером', 0], [/^ночью/u, 'ночью', 0]];
+  const MARK_VALUE = {единица:1, единичка:1, единицу:1, двойка:2, двойку:2, двоечка:2, тройка:3, тройку:3, троечка:3, четвёрка:4, четверка:4, четвёрку:4, четверку:4, пятёрка:5, пятерка:5, пятёрку:5, пятерку:5, один:1, одного:1, два:2, двух:2, три:3, трёх:3, трех:3, четыре:4, четырёх:4, четырех:4, пять:5, пяти:5};
+  const MARK_FILL = /^(?:был[аои]?|уже|где-то|примерно|около|уровень|оценка|за|на|до|стал[аои]?|балла?|баллов|(?:под|об)нял(?:ся|ась|ось)|поднял(?:ся|ась|ось)|упал[аои]?|вырос(?:ла|ло)?|снизил(?:ся|ась|ось)|опустил(?:ся|ась|ось))(?![а-яё])/u;
+  /* Сразу после нажатия счётчика (Пр177): «+1», «и ещё один», «ещё чашку» — ещё одно; «их было два», «всего два» — поправка; «убери один» — на одно меньше. count — сколько записала прошлая фраза. */
+  function tapWords(raw, count) {
+    const t = flat(raw), N = '(один|одна|одну|два|две|три|четыре|пять|[1-9])', num = x => ({один:1, одна:1, одну:1, два:2, две:2, три:3, четыре:4, пять:5}[x] || +x);
+    if (/^(?:ну |а |и )?(?:ещ[её]|ещ[её] раз|ещ[её] (?:чашк[аеу]|чашечк[аеу]|стакан|порци[яю]|столько же|одн[ау] (?:чашк[аеу]|порци[яю])))$/u.test(t)) return 'ещё один';
+    let m = new RegExp('^(?:и ещ[её]|плюс|и плюс|[+]) ?' + N + '$', 'u').exec(t) || /^\s*[+]\s*([1-9])\s*$/u.exec(String(raw));
+    if (m) return 'ещё ' + (num(m[1]) === 1 ? 'один' : m[1]);
+    if ((m = new RegExp('^(?:их |там )?(?:было|всего|всего было|было всего) ' + N + '$', 'u').exec(t))) return 'нет, ' + m[1];
+    if ((m = new RegExp('^(?:минус|убери|убавь|сними|вычти) ' + N + '$', 'u').exec(t)) && num(m[1]) <= count) return num(m[1]) === count ? 'отмени' : 'нет, ' + (count - num(m[1]));
+    return null;
+  }
+  function spread(raw, names) {
+    let t = String(raw).toLowerCase().trim().replace(/[.!]+$/u, '');
+    if (!t || t.length > 160 || /\?|\d[:.]\d|\d\d/u.test(t)) return null;
+    const stem = f => f.length > 5 ? f.replace(/[аяьейоиую]+$/u, '') : f, clauses = [[]];
+    const scales = names.flatMap(n => n.forms.map(f => f.toLowerCase()).filter(f => /^[а-яё]{4,}$/u.test(f) && !/(?:л|ла|лся|лась)$/u.test(f)).map(f => ({n, s:stem(f)}))).sort((a, b) => b.s.length - a.s.length);
+    let odd = /\n|^за\s+(?:поза)?вчера/u.test(t);
+    while (t) {
+      let m;
+      if ((m = /^\s*(?:[,;.\n]\s*(?:(?:а|и|но)\s+)?)+/u.exec(t)) || (m = /^\s+(?:а|и|но)\s+/u.exec(t)) || (m = /^и\s+/u.exec(t))) { if (clauses.at(-1).length) clauses.push([]); t = t.slice(m[0].length); continue; }
+      if ((m = /^(?:\s+|[:—–=-]\s*)/u.exec(t))) { t = t.slice(m[0].length); continue; }
+      const c = clauses.at(-1), when = MARK_WHEN.find(([re]) => (m = re.exec(t)) && !/[а-яё]/u.test(t[m[0].length] || ''));
+      if (when) { c.push({w:when[1], day:when[2]}); if (/шн/u.test(m[0])) odd = true; t = t.slice(m[0].length); continue; }
+      if ((m = /^([1-5]|[а-яё]+)(\s*(?:из|\/)\s*(?:5|пяти))?(?![а-яё\d/])/u.exec(t)) && (/^\d/u.test(m[1]) || MARK_VALUE[m[1]])) { c.push({v:+m[1] || MARK_VALUE[m[1]]}); if (m[2]) odd = true; t = t.slice(m[0].length); continue; }
+      if ((m = /^по(?![а-яё])/u.exec(t))) { c.push({by:true}); odd = true; t = t.slice(2); continue; }
+      if ((m = /^(?:тоже|так же|также|столько же)(?![а-яё])/u.exec(t))) { c.push({same:true}); odd = true; t = t.slice(m[0].length); continue; }
+      if ((m = MARK_FILL.exec(t))) { if (/^(?:уровень|оценка|под|об|упа|вы|сниз|опу)/u.test(m[0])) odd = true; t = t.slice(m[0].length); continue; }
+      m = /^[а-яё]+/u.exec(t); const hit = m && scales.find(x => m[0].startsWith(x.s) && m[0].length - x.s.length <= 3);
+      if (!hit) return null;
+      c.push({x:hit.n}); t = t.slice(m[0].length);
+    }
+    const marks = []; let day = null, part = null, wait = [], values = [], fresh = false;
+    for (const c of clauses.filter(c => c.length)) {
+      const w = c.filter(k => k.w), x = c.filter(k => k.x).map(k => k.x), v = c.filter(k => k.v).map(k => k.v), same = c.some(k => k.same), by = c.some(k => k.by);
+      if (w.length > 2 || w.length === 2 && w[0].day === w[1].day) return null;
+      if (w.length) { const d = w.find(k => k.day), p = w.find(k => !k.day); if (d) { day = d.w; part = null; } part = p ? p.w : part; fresh = true; }
+      const put = (n, value) => marks.push({n, value, when:[day, part].filter(Boolean).join(' ')});
+      if (wait.length) {
+        if (x.length === 1 && v.length === 1 && (by || wait.length + 1 === 2 && c[0].x && clauses.length === 2 && /^\s*и\s/iu.test(raw))) { for (const n of [...wait, x[0]]) put(n, v[0]); wait = []; odd = true; continue; }
+        if (x.length && !v.length && !same) { wait.push(...x); continue; }
+        if (x.length === 1 && v.length === 1) { wait.push(x[0]); values.push(v[0]); continue; }
+        if (!x.length && v.length === 1) { values.push(v[0]); if (values.length === wait.length) { wait.forEach((n, i) => put(n, values[i])); wait = []; values = []; odd = true; } continue; }
+        return null;
+      }
+      if (x.length === v.length && x.length) { if (x.length > 1) odd = true; x.forEach((n, i) => put(n, v[i])); continue; }
+      if (x.length === 1 && !v.length && same && marks.length) { put(x[0], marks.at(-1).value); continue; }
+      if (!x.length && v.length === 1 && w.length && marks.length) { put(marks.at(-1).n, v[0]); continue; }
+      if (x.length && !v.length && !same) { wait.push(...x); continue; }
+      return null;
+    }
+    if (wait.length || !marks.length) return null;
+    // «Тревога 4, сейчас 2» — было и стало: это читает «reword»
+    if (marks.some((m, i) => !m.when && marks.some((k, j) => j > i && k.n === m.n))) return null;
+    const groups = []; for (const m of marks) { const g = groups.find(g => g.when === m.when); if (g) { if (g.list.some(k => k.n === m.n)) return null; g.list.push(m); } else groups.push({when:m.when, list:[m]}); }
+    if (groups.length > 3 || groups.length < 2 && !odd) return null;
+    return groups.map(g => (g.when ? g.when + ' ' : '') + g.list.map(m => m.n.title.toLowerCase() + ' ' + m.value).join(', '));
+  }
   function reword(raw, walk) {
     if (/\?|(?:^|[\s,])(?:завтра|буду|хочу|планирую|если|как|почему|сколько|не)(?=[\s,]|$)/iu.test(raw)) return raw;
-    let t = String(raw), m; const E2 = '(?=\\s*(?:[,.;!]|$))', S2 = '(?<![а-яё])', rx = x => new RegExp(x, 'iu');
+    let t = String(raw).replace(/^(\s*(?:(?:я|сегодня|вчера)\s+)*выпил[аи]?)\s+уже\s+(?=(?:\d|один|одну|два|две|три|четыре)(?![а-яё:]))/iu, '$1 '), m; const E2 = '(?=\\s*(?:[,.;!]|$))', S2 = '(?<![а-яё])', rx = x => new RegExp(x, 'iu');
     // «тревога 4, сейчас уже 2», «была 5, сейчас где-то 4» — то же «была — сейчас»; «сейчас нет» — единица, «сейчас прошла» — шкала «Сейчас» спросит
     t = t.replace(rx(S2 + SCALE_SAID + '\\s+(?:был[ао]?\\s+)?(?:на\\s+)?' + N5 + '[\\s,]+(?:а\\s+|но\\s+)?(?:сейчас|теперь)\\s+(?:(?:уже|только|лишь|всего|где-то|примерно|около|вроде|на|стал[ао]?)\\s+)*' + N5 + E2), '$1 была $2, сейчас $3');
     m = rx(S2 + SCALE_SAID + '\\s+(?:был[ао]?\\s+)?(?:на\\s+)?' + N5 + '[\\s,]+(?:а\\s+|но\\s+)?(?:сейчас|теперь)\\s+(?:(?:уже|совсем|почти|вроде|ее|её|меня)\\s+)*(нет|прошл[ао]|уш(?:ла|ло)|отпустил[ао]|спал[ао]|стихл[ао]|исчезл[ао])' + E2).exec(t);
@@ -1953,6 +2032,6 @@
     return t;
   }
 
-  root.DayLive = {lastNight, riseSaid, unname, lead, reword, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, ago, FIRST, plainly, aside, other, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, takeBack, menu, asks, plainAsk, first, last, lasting, openDay, run, SAY};
+  root.DayLive = {lastNight, riseSaid, unname, lead, reword, sleepWords, spread, tapWords, pauses, waits, yesNo, level, amount, tapTime, inOrder, amend, ago, FIRST, plainly, aside, other, drink:raw => DRINK.test(flat(raw)), did:raw => DID_ANY.test(' ' + flat(raw)), wrongThing, around, nowIs, numbered, afterAway, takeBack, menu, asks, plainAsk, first, last, lasting, openDay, run, SAY};
   if (typeof module !== 'undefined') module.exports = root.DayLive;
 })(globalThis);
