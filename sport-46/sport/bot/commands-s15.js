@@ -1339,21 +1339,32 @@ const UNDID='не\\s+(?:с)?(?:делал[аи]?|успел[аи]?(?:\\s+сде�
  UNDID_HEAD=new RegExp('^(?:(?:я|а|но|сегодня|вчера|позавчера|опять|снова|так и|ещ[её]|в этот раз)\\s+)*(?:'+UNDID+'|решил[аи]?\\s+не\\s+делать|пропустил[аи]?|не\\s+дош(?:[её]л|ла|ли)\\s+до)\\s+(.+)$');
 const COUNTED=/\d|минут|секунд|полчаса|час(?![а-я])/;
 const other=(x,ctx)=>{const id=named(x,{...ctx,active:null});return id&&id!==current(ctx)?.id?id:null;};
+/* То же другими словами: «подтягивания пропустил», «без тяги блока», «на жим сил не хватило», «жим не буду», «завтра приседания» */
+const SKIP_HEAD=/^(?:(?:я|а|но|сегодня|опять)\s+)*(?:без|завтра|(?:не\s+буду|не\s+стану|отменил[аи]?|отложил[аи]?)(?:\s+делать)?)\s+(.+)$/,
+ SKIP_END=/^(?:(?:я|а|но|сегодня)\s+)*(?:(?:на|до)\s+)?(.+?)\s+(?:(?:сегодня|я|решил[аи]?)\s+)*(?:пропустил[аи]?|пропускаю|отменил[аи]?|отменяется|отложил[аи]?|не\s+буду(?:\s+делать)?|(?:уже\s+)?(?:сил|времени|духу)\s+(?:уже\s+)?не\s+хватило|не\s+дош(?:[её]л|ла|ли)|не\s+осилил[аи]?)$/,
+ LINK=/^(?:(?:а|но|и|зато|только|потом)\s+)+/,
+ NOT_SPORT=/^(?:(?:я|а|сегодня|ещ[её]|почти|толком|совсем|с утра|ночью)\s+)*не\s+(?:по|вы|до|на)?(?:ел[аи]?|спал(?:а|и|ся|ась)?|отдыхал[аи]?|отдохнул[аи]?|завтракал[аи]?|обедал[аи]?|ужинал[аи]?|пил[аи]?|кушал[аи]?)(?:\s+(?:с|со|утра|почти|толком|совсем|сегодня|ничего|ещ[её]|ночью|всю|ночь|вчера|нормально))*$/,
+ FIRST_TIME=/^(?:(?:я|а|но)\s+)*(?:раньше|никогда|до этого|ни разу)(?:\s+(?:раньше|так|такое|его|е[её]|их))*\s+не\s+делал[аи]?$/;
 function undid(t,ctx){
- if(!/не\s|пропустил/.test(t)||asks(t)||/давно|вместо/.test(t)||/[:;]/.test(t))return t;
- const parts=t.replace(/[\s.!]+$/,'').split(/\s*,\s*(?!\d+\s*(?:,|$))/),kept=[];let gone=0;
+ const only=/^(?:(?:я|сегодня|сделал[аи]?)\s+)*не\s+только\s+(.+?),?\s+(?:но|а)(?:\s+и|\s+ещ[её])\s+(.+)$/.exec(t);if(only&&!asks(t))t=only[1]+', '+only[2];
+ if(!/не\s|пропу|(?:^|[\s,])(?:без|завтра)\s|отмен|отлож/.test(t)||asks(t)||/давно|вместо/.test(t)||/[:;]/.test(t))return t;
+ const own=x=>named(x,{...ctx,active:null}),skipped=x=>{const h=SKIP_HEAD.exec(x)||SKIP_END.exec(x);return h&&!COUNTED.test(h[1])&&!/(?:^|\s)не\s/.test(h[1])&&own(h[1]);};
+ const parts=t.replace(/[\s.!]+$/,'').split(/\s*,\s*(?!\d+\s*(?:,|$))|\.\s+(?=[а-я])|\s+и\s+(?=(?:так\s+и\s+)?не\s)/),kept=[];let gone=0;
  for(const p of parts){
   const two=/^(.+)\s+(?:и|а)\s+(.+?)$/.exec(p),tail=two&&UNDID_END.exec(two[2]);
-  if(tail&&COUNTED.test(two[1])&&named(two[1],{...ctx,active:null})&&named(tail[1],{...ctx,active:null})){kept.push(two[1]);gone++;continue;}
+  if(tail&&COUNTED.test(two[1])&&own(two[1])&&own(tail[1])){kept.push(two[1]);gone++;continue;}
   const h=UNDID_HEAD.exec(p),e=!h&&UNDID_END.exec(p),what=h?.[1]||e?.[1];
-  if(what&&!(h&&COUNTED.test(what))&&!/(?:^|\s)не\s/.test(what)&&named(what,{...ctx,active:null})){gone++;continue;}
+  if(what&&!(h&&COUNTED.test(what))&&!/(?:^|\s)не\s/.test(what)&&own(what)||skipped(p)||NOT_SPORT.test(p)||kept.length&&FIRST_TIME.test(p)){gone++;continue;}
   kept.push(p);
  }
- const rest=kept.join(', ').replace(/^(?:(?:а|но|и|зато|только|потом)\s+)+/,'');
- return gone&&kept.length&&COUNTED.test(bot.clean(rest))&&!/(?:^|\s)не\s/.test(rest)&&named(kept[0].replace(/^(?:(?:а|но|и|зато|только|потом)\s+)+/,''),{...ctx,active:null})?rest:t;
+ const rest=kept.join(', ').replace(LINK,'');
+ return gone&&kept.length&&COUNTED.test(bot.clean(rest))&&!/(?:^|\s)не\s/.test(rest)&&own(kept[0].replace(LINK,''))?rest:t;
 }
 /* «сегодня не делал становую 120 на 5», «решил не делать жим», «пропустил отжимания 20», «планку минуту не делал» — записывать нечего */
 function undidAll(t,ctx){
+ // «жим 60 на 8 отменяется», «чуть не сделал жим 60 на 8», «обычно делаю жим 60 на 8, сегодня нет»
+ if(!ctx.pending&&!asks(t)){const z=t.replace(/[\s.!]+$/,''),c=/^(?:(?:я|сегодня)\s+)*(?:чуть|едва)\s+не\s+(?:с?делал[аи]?)\s+([^,]+)$/.exec(z)||/^([^,]+?)\s+(?:(?:сегодня|я)\s+)*(?:отменяется|отменил[аи]?|отложил[аи]?)$/.exec(z)||/^(?:я\s+)?обычно\s+([^,]+),?\s+(?:а\s+|но\s+)?сегодня\s+(?:нет|пропустил[аи]?|не\s+(?:стал|делал|буду)[аи]?)$/.exec(z);
+  if(c&&/\d/.test(c[1])&&named(c[1],{...ctx,active:null}))return say('Хорошо, не записываю.','undid');}
  if(ctx.pending||asks(t)||!/не\s|пропустил/.test(t)||/давно|вместо|(?:^|\s)(?:но|зато|только|а)\s/.test(t))return null;
  const x=t.replace(/[\s.!]+$/,''),h=UNDID_HEAD.exec(x),e=!h&&UNDID_END.exec(x),what=h?.[1]||e?.[1];
  if(!what||/(?:^|\s)не\s/.test(what)||/,(?!\s*\d)/.test(what)&&!/:/.test(what)||h&&/^(?:\S+\s+)?смог|^не\s+смог/.test(x))return null;
