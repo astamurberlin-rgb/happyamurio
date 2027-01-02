@@ -18599,6 +18599,22 @@ function reword(text,ctx){
  if(/^(?:[^\d,]+ )?(?:по|про)?висе(?:л|ла) на (?:турник|перекладин)\S*(?= )/.test(t)&&/\d (?:сек|мин)|минут/.test(t))t=t.replace(/(?:по|про)?висе(?:л|ла) на (?:турник|перекладин)\S*/,'вис на перекладине').replace(/^(вис на перекладине) (\d+ (?:сек\S*|мин\S*)),? (\d+) раза?$/,'$1 $3 подхода по $2');
  return t===from?text:t.trim();
 }
+/* «пробежал три круга по стадиону, пресс 20», «табата на скакалке восемь раундов и пресс 20»: круги — не минуты,
+   бег записывается без времени, и о нём бот спросит; соседние упражнения — как обычно (02.01.2027) */
+function laps(text,ctx){
+ const t=spelled(tokenize(clean(text))),gap='(?:,? (?:и|а|потом|затем|плюс)(?= )|,)+ ',none='(?!(?:[^,]* )?не )';
+ const m=new RegExp('^(?:(.+?)'+gap+')?'+none+'((?:[^\\d,]+ )?(?:(?:пробежал|бежал|бегал|проплыл|плавал|проехал|ехал|прош[её]л|прошла|прокатил)\\S*(?: [^\\d,]+)?,? \\d+ (?:круг\\S*|бассейн\\S*)|табат\\S*(?: [^\\d,]+)?,? \\d+ (?:раунд\\S*|круг\\S*))(?: за \\d+ минут\\S*)?(?: [^\\d,]+?)?)(?:'+gap+'(.+))?$').exec(t);
+ if(!m||!m[1]&&!m[3]&&!/ за \d/.test(m[2])||/^\d+ (?:мин|час|сек|км|м(?:етр\S*)?(?: |$))/.test(m[3]||''))return null;
+ const list=[];
+ for(const [i,x] of [m[1],m[2].replace(/,? \d+ (?:круг|бассейн|раунд)\S*(?: за(?= \d))?/,''),m[3]].entries()){
+  if(!x)continue;
+  let r=parse(x,{...ctx,pending:null});if(r.kind==='ask'&&r.pending?.field==='meant')r=r.pending.record;
+  if(i===1&&!r?.ask&&!/\d/.test(x))return null;
+  for(let y=r;y;y=y.next)if(y.kind!=='record'||!y.exerciseId)return null;
+  list.push(r);
+ }
+ return list.reduce((a,b)=>chained(a,b,ctx),null);
+}
 /* «три круга: отжимания 15, приседания 20», «отжимания 15 и приседания 20, три раза» — у каждого упражнения столько подходов, сколько кругов */
 function rounds(text,ctx){
  const t=spelled(tokenize(clean(text))).replace(/^(?:[^\d,]+ )?кругов(?:ая|ую|ой)(?: тренировк\S*)?,? (?=\d+ круг)/,''),a=new RegExp('^(?:[^\\d,]+ )?(\\d+) '+ROUND_+',? (.+)$').exec(t),b=!a&&new RegExp('^(.+?),? (?:(?:и )?(?:так|все это|всего) )?(\\d+) '+ROUND_+'$').exec(t)||!a&&/^(.+), (?:(?:и )?(?:так|все это|всего) )?(\d+) раза?$/.exec(t);
@@ -18610,7 +18626,7 @@ function rounds(text,ctx){
  return r;
 }
 function parseSaid(text,ctx={}){
- if(!ctx.spoken&&!ctx.pending&&!ASKED.test(String(text||''))){const r=rounds(text,ctx);if(r)return r;text=reword(text,ctx);}
+ if(!ctx.spoken&&!ctx.pending&&!ASKED.test(String(text||''))){const r=laps(text,ctx)||rounds(text,ctx);if(r)return r;text=reword(text,ctx);}
  // «подход 1 85 на 5» — первый подход
  if(!ctx.spoken&&ctx.active)text=String(text||'').replace(/(^|[\s.,;!?])подход\s*№?\s*([1-6])\s*(?:это|был|[-—:])?\s+(?=\d+(?:[.,]\d+)?\s*(?:кг|на|[xх×]|раз))/gi,(m,a,n)=>a+['первый','второй','третий','четвёртый','пятый','шестой'][n-1]+' подход ');
  if(!ctx.spoken)text=String(text||'').replace(/(^|\s)столько же\s*[,:—-]?\s*(?=\d)/gi,'$1тоже ');
