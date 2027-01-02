@@ -275,6 +275,39 @@
    "expect": {
     "kind": "s11_say"
    }
+  },
+  {
+   "n": "S16-32",
+   "phrase": "не планировал, но пробежал 5 км",
+   "state": "active",
+   "expect": {
+    "kind": "record"
+   }
+  },
+  {
+   "n": "S16-33",
+   "phrase": "отжимания 20, приседания тоже",
+   "state": "active",
+   "expect": {
+    "kind": "record"
+   }
+  },
+  {
+   "n": "S16-34",
+   "phrase": "бег 3 км и ещё 2",
+   "state": "active",
+   "expect": {
+    "kind": "record"
+   }
+  },
+  {
+   "n": "S16-35",
+   "phrase": "плюс 10",
+   "state": "active",
+   "expect": {
+    "kind": "nextWeight",
+    "delta": 10
+   }
   }
  ]
 }

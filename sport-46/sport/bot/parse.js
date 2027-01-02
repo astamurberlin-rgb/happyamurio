@@ -634,7 +634,8 @@ function loose(text,ctx){
   parts.push({id,said:x});
  }
  const full=x=>tokenize(x.said).some(valued);
- if(parts.length<2||parts.every(full)||parts.some(x=>!full(x)&&/бол(?:ит|ят|ел|ь)|ноет|ноют|устал|тянет|свело|потянул/.test(x.said)))return null;
+ if(parts.length<2||parts.every(full)||parts.some(x=>!full(x)&&/бол(?:ит|ят|ел|ь)|ноет|ноют|устал|тянет|свело|потянул/.test(x.said))||parts.some(x=>/(?:^| )(?:[а-я]+(?:ает|яет|ают|яют|ается|яется|аются)|ходит|ходят|едет|едут|сидит|сидят|лежит)(?= |$)/.test(x.said)))return null;   // «уже бегает» — не о себе
+
  const did=/^(?:(?:я|сегодня|ну|еще) )*((?:с|по)?делал\S*) /.exec(t)?.[1],each=/ (по \d.*)$/.exec(parts.at(-1).said)?.[1],share=each&&parts.slice(0,-1).every(x=>!full(x)),list=[],later=[];
  for(const [i,x] of parts.entries()){
   const noun=!full(x),said=(did&&i&&noun?did+' ':'')+x.said+(share&&i<parts.length-1?' '+each:''),c={...ctx,pending:null,lastRecord:null},r=noun&&!share?(root.HappySportBot?.parse||parse)(said,c):parse(said,c);   // без числа — со всеми правилами: «пресс болит» не занятие
