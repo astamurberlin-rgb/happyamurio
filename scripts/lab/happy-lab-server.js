@@ -44,10 +44,14 @@ var memoryOnly=false;
 
 /* ── данные поддельного сервера ── */
 var DEMO={email:'alexey@example.com',password:'__LAB_PASSWORD__',name:'Алексей Миронов'};
-function blank(){return {users:[{id:'00000000-0000-4000-8000-00000000a001',email:DEMO.email,password:DEMO.password,confirmed:true,name:DEMO.name,newEmail:''}],tokens:{},mails:[]}}
+/* Три галочки регистрации (shared/happy-privacy.js) у аккаунта примера уже отмечены, номер взят с запасом: лаборатория открывается
+   сразу в приложении. Посмотреть галочки: «Выйти» и создать аккаунт с новым адресом. */
+var AGREED={happy_consent:{v:'9999-12-31',at:1798800000000,how:'email'}};
+function blank(){return {users:[{id:'00000000-0000-4000-8000-00000000a001',email:DEMO.email,password:DEMO.password,confirmed:true,name:DEMO.name,newEmail:'',meta:AGREED}],tokens:{},mails:[]}}
 var db,rows;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!Array.isArray(db.users))db=blank();
+db.users.forEach(function(u){if(!u.meta)u.meta=u.email===DEMO.email?AGREED:{}});   // аккаунты, сохранённые до галочек
 try{rows=JSON.parse(localStorage.getItem(ROWS))||{}}catch(e){rows={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 function saveRows(){try{localStorage.setItem(ROWS,JSON.stringify(rows))}catch(e){/* места мало — облако лаборатории живёт в памяти */}}
@@ -57,7 +61,8 @@ var norm=function(e){return String(e||'').trim().toLowerCase()};
 var reserved=function(e){return /@example\.(com|org|net)$/.test(e)};
 var RESERVED='В лаборатории — только вымышленные адреса @example.com, @example.org или @example.net';
 function userBy(email){return db.users.find(function(u){return u.email===norm(email)})}
-function userJson(u){return {id:u.id,email:u.email,new_email:u.newEmail||undefined,email_confirmed_at:u.confirmed?'2026-11-16T00:00:00Z':null,user_metadata:{display_name:u.name||''}}}
+function userJson(u){return {id:u.id,email:u.email,new_email:u.newEmail||undefined,email_confirmed_at:u.confirmed?'2026-11-16T00:00:00Z':null,user_metadata:Object.assign({display_name:u.name||''},u.meta)}}
+function permits(u,data){['happy_consent','happy_assistant'].forEach(function(k){if(data&&data[k]){u.meta=Object.assign({},u.meta);u.meta[k]=data[k]}})}
 function session(u){
  var at='lab-at-'+id(),rt='lab-rt-'+id();db.tokens[at]={uid:u.id,kind:'access',until:Date.now()+3600e3};db.tokens[rt]={uid:u.id,kind:'refresh'};save();
  return {access_token:at,refresh_token:rt,expires_in:3600,token_type:'bearer',user:userJson(u)};
@@ -82,8 +87,9 @@ async function auth(path,method,body,headers){
   if(!body.password||body.password.length<6)return bad('Password should be at least 6 characters','weak_password');
   var u=userBy(e);
   if(u&&u.confirmed)return bad('User already registered','user_already_exists');
-  if(!u){u={id:uuid(),email:e,password:body.password,confirmed:false,keyMode:body.data&&body.data.happy_key_mode,name:String((body.data||{}).display_name||''),newEmail:''};db.users.push(u)}
+  if(!u){u={id:uuid(),email:e,password:body.password,confirmed:false,keyMode:body.data&&body.data.happy_key_mode,name:String((body.data||{}).display_name||''),newEmail:'',meta:{}};db.users.push(u)}
   else u.password=body.password;
+  permits(u,body.data);
   mail('signup',e,u.id);save();return reply(200,userJson(u));
  }
  if(p==='token'){
@@ -103,6 +109,7 @@ async function auth(path,method,body,headers){
   var me=who(headers);if(!me||!me.user)return reply(401,{msg:'invalid JWT'});var u5=me.user;
   if(method==='GET')return reply(200,userJson(u5));
   if(body.data&&Object.hasOwn(body.data,'display_name')){u5.name=String(body.data.display_name||'').slice(0,60)}
+  permits(u5,body.data);
   if(body.password!==undefined){
    if(me.kind!=='recovery'&&me.kind!=='access')return reply(401,{msg:'invalid JWT'});
    if(body.password===u5.password)return reply(422,{msg:'New password should be different from the old password.',error_code:'same_password'});

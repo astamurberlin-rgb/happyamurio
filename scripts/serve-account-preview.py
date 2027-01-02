@@ -26,6 +26,7 @@ class Demo:
         self.rows, self.keys, self.states = {}, {}, {OLD: 'legacy'}
         self.profiles = {uid: uid for uid in (ALICE, BOB, OLD)}
         self.names = {uid: LABELS[uid] for uid in self.profiles}
+        self.permits = {}  # согласие и помощник (shared/happy-privacy.js): лежат в сведениях аккаунта, как на настоящем сервере
         self.google_users = {ALICE: ALICE, BOB: BOB}
         self.deleted_tokens = {}
         self.email_users = {LEGACY_EMAIL: OLD}
@@ -39,6 +40,7 @@ class Demo:
     def delete_profile(self, uid):
         person = self.profiles.pop(uid)
         self.names.pop(uid)
+        self.permits.pop(uid, None)
         self.states.pop(uid, None)
         self.keys.pop(uid, None)
         if self.google_users.get(person) == uid:
@@ -56,9 +58,12 @@ class Demo:
         person = self.profiles[uid]
         providers = (['email'] if uid in self.email_users.values() else []) + (['google'] if self.google_users.get(person) == uid else [])
         return {'id': uid, 'email': {OLD: LEGACY_EMAIL, MAIL: NEW_EMAIL}.get(person, person[-1] + '@happy.example.invalid'),
-                'email_confirmed_at': '2026-01-01T00:00:00Z', 'user_metadata': {'display_name': self.names[uid]},
+                'email_confirmed_at': '2026-01-01T00:00:00Z', 'user_metadata': {'display_name': self.names[uid], **self.permits.get(uid, {})},
                 'app_metadata': {'provider': providers[0], 'providers': providers},
                 'identities': [{'user_id': uid, 'identity_id': uid, 'provider': p} for p in providers]}
+
+    def permit(self, uid, data):
+        self.permits.setdefault(uid, {}).update({k: v for k, v in data.items() if k in ('happy_consent', 'happy_assistant')})
 
     def session(self, uid):
         access, refresh = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
@@ -203,6 +208,7 @@ class Preview(BaseHTTPRequestHandler):
                 return self.send(400, {'message': 'User already registered'})
             user = demo.create_profile(MAIL)
             demo.email_users[NEW_EMAIL] = user
+            demo.permit(user, body.get('data', {}))
             return self.send(200, demo.session(user))
         if path == '/auth/v1/token':
             grant = q.get('grant_type')
@@ -236,8 +242,11 @@ class Preview(BaseHTTPRequestHandler):
             demo.tokens.pop(bearer)
             return self.send(200, {})
         if path == '/auth/v1/user':
-            if self.command == 'PUT' and 'display_name' in body.get('data', {}):
-                demo.names[uid] = str(body['data']['display_name'])[:60]
+            if self.command == 'PUT':
+                data = body.get('data', {})
+                demo.permit(uid, data)
+                if 'display_name' in data:
+                    demo.names[uid] = str(data['display_name'])[:60]
             return self.send(200, demo.user(uid))
         if path == '/functions/v1/account-key' and body.get('action') in ('open', 'begin', 'finish'):
             return self.send(*demo.account_key(uid, body['action']))

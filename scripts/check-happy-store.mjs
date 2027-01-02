@@ -25,8 +25,9 @@ function makeCloud(){
  const users=new Map(),access=new Map(),refresh=new Map(),pair=new Map(),rows=new Map(),log=[];let n=0;
  const cloud={users,rows,log,before:null};
  const json=(status,body)=>new Response(status===204?null:JSON.stringify(body),{status,headers:{'content-type':'application/json'}});
- const issue=u=>{const at='at-'+(++n),rt='rt-'+n;access.set(at,u.id);refresh.set(rt,u.id);pair.set(at,rt);return {access_token:at,refresh_token:rt,expires_in:3600,user:{id:u.id,email:u.email,user_metadata:{display_name:u.name}}}};
- cloud.addUser=(email,password,name)=>{const id='00000000-0000-4000-8000-'+String(users.size+1).padStart(12,'0');users.set(email,{id,email,password,name:name||''});return id};
+ const issue=u=>{const at='at-'+(++n),rt='rt-'+n;access.set(at,u.id);refresh.set(rt,u.id);pair.set(at,rt);return {access_token:at,refresh_token:rt,expires_in:3600,user:person(u)}};
+ const person=u=>({id:u.id,email:u.email,user_metadata:{display_name:u.name,...u.meta}});
+ cloud.addUser=(email,password,name)=>{const id='00000000-0000-4000-8000-'+String(users.size+1).padStart(12,'0');users.set(email,{id,email,password,name:name||'',meta:{}});return id};
  cloud.googleSession=email=>{const grant=issue(users.get(email));grant.user.identities=[{provider:'google'}];return grant};
  cloud.expireAccess=()=>access.clear();
  cloud.revokeRefresh=()=>refresh.clear();
@@ -48,6 +49,11 @@ function makeCloud(){
    if(u.searchParams.get('scope')==='local'){refresh.delete(pair.get(at));access.delete(at)}
    else{for(const [k,v] of [...refresh])if(v===uid)refresh.delete(k);for(const [k,v] of [...access])if(v===uid)access.delete(k)}
    return json(204);
+  }
+  if(u.pathname==='/auth/v1/user'){
+   const x=[...users.values()].find(x=>x.id===access.get(String(headers.Authorization||'').replace('Bearer ','')));if(!x)return json(401,{message:'JWT expired'});
+   if(method==='PUT')Object.assign(x.meta,body.data);
+   return json(200,person(x));
   }
   if(u.pathname==='/functions/v1/account-key'){
    const bearer=String(headers.Authorization||'').replace('Bearer ','');
@@ -121,7 +127,7 @@ async function launch(device,app,spec={},who){
  const account=HappyAccount.create({app,storage:tab.storage,events:tab.events,fetch,url:URL_BASE,key:'test',now:device.now,locks:device.locks,deviceState:device.deviceState});
  await account.load();
  const open=()=>HappyStore.open({app,account,backend:device.backend,channel:device.tab().channel,fetch,url:URL_BASE,key:'test',auto:false,now:device.now,...spec});
- return {account,store:await open(),reopen:async function(){this.store.close();this.store=await open();return this.store}};
+ return {device,account,store:await open(),reopen:async function(){this.store.close();this.store=await open();return this.store}};
 }
 function independentDecrypt(row,password,uid,app,kind){
  const key=pbkdf2Sync(password,'happyday-sync-v1:'+uid,600000,32,'sha256'),data=Buffer.from(row.data,'base64'),d=createDecipheriv('aes-256-gcm',key,Buffer.from(row.iv,'base64'));
@@ -723,6 +729,32 @@ section('Перенос всех приложений, сбой обмена и 
  check('второй запуск без сети принимает записи',offline.doc('pending_only').get('later')==='после переноса'&&await offline.sync()===false);
  fresh.offline=false;check('после возвращения сети очередь отправлена',await offline.sync());
  offline.close();
+}
+
+section('Согласие и помощник: два устройства');   // 02.01.2027, shared/happy-privacy.js
+{
+ const email='three@example.invalid';cloud.addUser(email,PW1);
+ const meta=()=>cloud.users.get(email).meta,open=name=>launch(makeDevice(cloud,name,clock),'day',DAY,name);
+ const phone=await open('телефон'),tablet=await open('планшет');
+ const answer=(h,text)=>h.account.permit('assistant',{text,at:clock.t}),has=h=>h.account.permits().assistant?.text;
+ const consent={v:'2027-01-02',at:clock.t,how:'email'};
+ await phone.account.signIn(email,PW1,undefined,consent);await tick(30);
+ check('отмеченное перед входом лежит в аккаунте',meta().happy_consent?.at===consent.at,meta());
+ await tablet.account.signIn(email,PW1);
+ check('второе устройство знает согласие сразу после входа',tablet.account.permits().consent?.at===consent.at,tablet.account.permits());
+
+ phone.device.offline=true;clock.t+=1000;await answer(phone,true);await tick(30);
+ check('без связи ответ остаётся на устройстве',has(phone)===true&&!meta().happy_assistant);
+ clock.t+=1000;await answer(tablet,false);await tick(30);
+ phone.device.offline=false;await phone.account.load();await tick(30);
+ check('связь вернулась: поздний отказ с другого устройства остаётся в силе',has(phone)===false&&meta().happy_assistant?.text===false,[phone.account.permits(),meta()]);
+
+ tablet.device.skew=86400000;await tablet.account.permit('assistant',{text:true,at:tablet.device.now()});await tick(30);   // часы планшета спешат на сутки
+ await phone.account.user();clock.t+=1000;await answer(phone,false);await tick(30);
+ check('отказ действует и после ответа с устройства, где часы спешат',has(phone)===false&&meta().happy_assistant?.text===false,meta());
+ await tablet.account.user();
+ check('первое устройство узнало об отказе',has(tablet)===false);
+ for(const h of [phone,tablet]){h.store.close();h.account.close()}
 }
 
 section('Ключ на устройстве, прежний пароль и привязка Google');
