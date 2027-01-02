@@ -619,9 +619,38 @@ function rounds(text,ctx){
  for(const x of list)x.sets=Array.from({length:n},()=>({...x.sets[0]}));
  return r;
 }
+/* «плавание 30 минут и бег», «бегал, потом жим 60 на 8», «пресс 20, приседания»: два занятия, у одного нет числа (02.01.2027).
+   Число остаётся у того, в чьей части сказано. Сказано глаголом — записывается, о числе бот спросит; названием — «уже сделал или только добавить?».
+   «Отжимания и приседания по 20» — по двадцать каждого. */
+const ASIDE=/(?:^|[ ,])(?:не|без|или|если|вместо|между|добав\S*|запланир\S*|постав\S*|начн\S*|начин\S*|завтра|послезавтра|план(?:е|у|ом|ы|ах|ир\S*)?|програм\S*|замени\S*|убери|удали|каждый|обычно|раньше|хочу|буду|надо|нужно|можно|как|что|чем|почему|сколько|супер-?сет\S*|круг\S*|раунд\S*)(?=[ ,]|$)/;
+function loose(text,ctx){
+ const t=spelled(tokenize(clean(text)));if(!/,| и | а | потом | затем | плюс /.test(t)||ASIDE.test(t)||/[:;«»"]/.test(text))return null;
+ const known=x=>{const k=tokenize(x),own=findOwn(k,ctx);if(own)return own.id||'own';const r=findRule(k);if(r)return r.rule.group||r.id||JSON.stringify(r.rule.all||r.rule);const l=findLibrary(k,ctx);return l&&!l.ids.includes('rest')?l.ids[0]:null;},head=id=>String(id).split('-')[0];
+ const parts=[];
+ for(const x of t.split(/(?:,? (?:и|а|потом|затем|плюс)(?= )|,)+ /)){
+  const id=known(x),last=parts.at(-1);
+  if(!id){if(!last)return null;last.said+=', '+x;continue;}
+  if(last&&head(last.id)===head(id))return null;                                                    // «бассейн, проплыла километр» — одно
+  parts.push({id,said:x});
+ }
+ const full=x=>tokenize(x.said).some(valued);
+ if(parts.length<2||parts.every(full)||parts.some(x=>!full(x)&&/бол(?:ит|ят|ел|ь)|ноет|ноют|устал|тянет|свело|потянул/.test(x.said)))return null;
+ const did=/^(?:(?:я|сегодня|ну|еще) )*((?:с|по)?делал\S*) /.exec(t)?.[1],each=/ (по \d.*)$/.exec(parts.at(-1).said)?.[1],share=each&&parts.slice(0,-1).every(x=>!full(x)),list=[],later=[];
+ for(const [i,x] of parts.entries()){
+  const noun=!full(x),said=(did&&i&&noun?did+' ':'')+x.said+(share&&i<parts.length-1?' '+each:''),c={...ctx,pending:null,lastRecord:null},r=noun&&!share?(root.HappySportBot?.parse||parse)(said,c):parse(said,c);   // без числа — со всеми правилами: «пресс болит» не занятие
+  if(r.kind==='ask'&&r.pending?.field==='meant'&&noun||r.kind==='ask'&&r.pending?.field==='exercise'&&r.buttons){later.push({...r,said:x.said});continue;}
+  for(let y=r;y;y=y.next)if(y.kind!=='record'||!y.exerciseId)return null;
+  if(r.later)return null;
+  list.push(r);
+ }
+ const ids=[...list.map(x=>x.exerciseId),...later.map(x=>x.pending.record?.exerciseId).filter(Boolean)].map(head);if(new Set(ids).size<ids.length)return null;
+ if(!list.length){const [first,...rest]=later;return {...first,later:rest};}
+ const out=list.reduce((a,b)=>chained(a,b,ctx),null);
+ return later.length?Object.assign(out,{later}):out;
+}
 function parseSaid(text,ctx={}){
  if(!ctx.spoken&&!ctx.pending&&!ASKED.test(String(text||''))){const t=spelled(tokenize(clean(text)));if(UNDONE.test(t)&&LEFT.test(t)&&!DONE_ELSE.test(t.replace(/^.*?не [а-я]+/,'')))return {kind:'s11_say',reply:'Хорошо, не записываю.',what:'not'};}
- if(!ctx.spoken&&!ctx.pending&&!ASKED.test(String(text||''))&&!undone(text)){const r=laps(text,ctx)||rounds(text,ctx);if(r)return r;text=reword(text,ctx);}
+ if(!ctx.spoken&&!ctx.pending&&!ASKED.test(String(text||''))&&!undone(text)){const r=laps(text,ctx)||rounds(text,ctx)||loose(text,ctx);if(r)return r;text=reword(text,ctx);}
  // «подход 1 85 на 5» — первый подход
  if(!ctx.spoken&&ctx.active)text=String(text||'').replace(/(^|[\s.,;!?])подход\s*№?\s*([1-6])\s*(?:это|был|[-—:])?\s+(?=\d+(?:[.,]\d+)?\s*(?:кг|на|[xх×]|раз))/gi,(m,a,n)=>a+['первый','второй','третий','четвёртый','пятый','шестой'][n-1]+' подход ');
  if(!ctx.spoken)text=String(text||'').replace(/(^|\s)столько же\s*[,:—-]?\s*(?=\d)/gi,'$1тоже ');

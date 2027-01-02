@@ -427,7 +427,8 @@
   if(!queue.length)return;
   if(kind==='undo'){queue=[];return;}
   if(pending)return;
-  if(WRITES.has(kind)){const x=queue.shift();answer({...x,question:which(x.said)},context());return;}
+  const meant=queue[0].pending?.field==='meant';   // «пресс 20, приседания»: «Приседание: уже сделал или только добавить?» (02.01.2027)
+  if(WRITES.has(kind)||meant&&kind==='plan'){const x=queue.shift();answer(meant?x:{...x,question:which(x.said)},context());return;}
   const left=queue.map(x=>'«'+x.said+'»').join(', ');queue=[];bubble('Не записано: '+left+'.');
  }
  function ownButton(box,name){button(box,R().createOwn,()=>{close();customExercise();setTimeout(()=>{const n=document.querySelector('#exercise-form [name=name]');if(n&&!n.value)n.value=name||'';},0);});}
@@ -444,6 +445,7 @@
     persist();render();fold(true);
     const box=bubble(action.dropLast?'Исправлено':'Записано');for(const [a,w] of lines)line(box,BOT.confirmLine(a,context(),w));   // у каждого упражнения своя строка (22.12.2026)
     if(action.from)hint(box,{past:'Числа как в прошлый раз.',plan:'Числа из программы.',same:'Числа как в прошлом подходе.'}[action.from]);   // «сделал жим» без чисел (Астамур 22.12.2026)
+    else{const same=lines.filter(([a])=>a.from==='past');if(same.length)hint(box,'Числа как в прошлый раз: '+same.map(([a])=>nameOf(a.exerciseId)).join(', ')+'.');}   // «плавание 30 минут и бегал» (02.01.2027)
     const past=lines.filter(([a])=>a.weightFromPast);
     if(past.length)hint(box,'Вес — как в прошлый раз'+(lines.length>1?': '+past.map(([a])=>nameOf(a.exerciseId)).join(', '):'')+'.');
     if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
