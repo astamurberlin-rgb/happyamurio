@@ -6749,6 +6749,20 @@ var MealBot=(function(){
 
   /* строка вдогонку («это обычный банан») — только к ответу с числами: к «не знаю» она ни к чему */
   function withTail(html,tail){ return tail&&typeof html==='string'&&/\d/.test(html.replace(/<[^>]*>/g,''))?html+tail:html }
+  /* «Вчера на ужин борщ» и следом «со сметаной», «и курица 120»: добавка идёт к тому же дню и приёму, а не в «сейчас».
+     Названо своё время или приём, прошло больше пяти минут, запись и так за «сейчас» — как обычно (Пр151, 02.01.2027) */
+  var NEXT_TO=/^(?:(?:да|ну|а) )?(?:(?:и|плюс)(?: (?:еще|плюс))?|(?:(?:и|еще|плюс) )*со?) \S/,
+      NEXT_OWN=/ (?:сейчас|только что|сегодня|вчера|позавчера|завтра|потом|затем|после|позже|перед|назад|утром|днем|вечером|ночью|(?:на |в )?(?:завтрак|обед|ужин|перекус|полдник)[а-я]*|в (?:\d|час|полдень|полночь|половин)[а-я\d:]*|(?:поза?|от)?(?:завтрака|обеда|ужина)л[аи]?|\d{1,2}:\d\d) /;
+  function sameMeal(S,m){
+    if(NEST||m.kind==='photo'||typeof m.text!=='string'||S.ask||S.pend.length||S.offer||S.steps) return null;
+    var t=nrm(m.heard||m.text).replace(/[,;.!…]+/g,' ').replace(/\s+/g,' ').trim(); if(!NEXT_TO.test(t)||NEXT_OWN.test(' '+t+' ')||/\?/.test(t)||asksIn(t)) return null;
+    var c=S.commits.filter(function(c){ return !c.undone&&onPlace(c).length }).pop(), now=m.at?new Date(m.at):new Date(); if(!c||(c.turn||0)<(S.turn||0)||!c.at||+now-Math.max(c.at,S.nextAt||0)>LIVE.soon) return null;
+    var z=onPlace(c), a=z[z.length-1], tm=/^(\d\d):(\d\d)$/.exec(a.item.t||''); if(!tm||z.some(function(b){ return b.date!==a.date||b.item.sec!==a.item.sec })) return null;
+    if(a.date===todayISO()&&Math.abs(tm[1]*60+ +tm[2]-now.getHours()*60-now.getMinutes())<=30) return null;
+    if(!isFood(t.replace(/^(?:(?:да|ну|а|и|еще|плюс|со?) )+/,''))) return null;
+    S.nextAt=+now;   // у добавки время того приёма, а «только что» считаем от самих слов
+    return {at:a.date+'T'+a.item.t+':00',calendarMeal:a.item.sec};
+  }
   function replyPart(chat,m){
     boot(); meatMode(m,state(chat));
     if(LIVE&&!m.liveDone&&typeof m.text==='string'){
@@ -6758,6 +6772,7 @@ var MealBot=(function(){
       if(lt&&lt.topic&&!m.inbox) LS.topic={id:m.id,text:lt.topic};
       if(lt&&lt.html!=null){ if(!m.inbox){ LS.turn=(LS.turn||0)+1; LS.q=lt.q||null } return withTail(lt.html,lt.tail) }
       if(lt&&lt.after!=null){ var la=replyPart(chat,Object.assign({},m,{liveDone:true})); var lq=LS.ask&&LS.ask.q&&LS.ask.q.line; return typeof la==='string'&&!m.inbox&&lq&&lq.ask==='pick'?la+lt.after:la }
+      var nx=m.inbox||m.dry?null:sameMeal(LS,m); if(nx) m=Object.assign({},m,nx);
       if(lt){ m=Object.assign({},m,{text:lt.text,heard:m.heard||m.text,liveDone:true,comp:!!lt.comp},lt.late?{sorts:null}:null); if(lt.lead||lt.tail) return (lt.lead||'')+withTail(replyPart(chat,m),lt.tail) }
     }
     if(!m.inbox) state(chat).sorts=m.sorts||null;
