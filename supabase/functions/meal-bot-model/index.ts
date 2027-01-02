@@ -30,7 +30,7 @@ const KNOW_MODEL = MODELS.haiku; // инструкция know.ts провере�
 // Нужен ли medium новой форме, покажет прогон на сервере: у помощников low и medium дали поровну (25.12.2026)
 type Effort = "low" | "medium" | "high";
 const KNOW_EFFORT: Effort = "medium";
-const SECOND_EFFORT: Effort = "low"; // второй слой Day и Sport: ответ ждут в чате; сравнение с medium — bot-libraries/skills/vtoroy-sloy/README.md
+const SECOND_EFFORT: Effort = "medium"; // второй слой Day и Sport: на сервере medium понял 77–80 из 86, low 70 (02.01.2027, bot-libraries/skills/vtoroy-sloy/README.md)
 const MAX_TOKENS = 4000; // вместе с размышлением: с прежними 1200 ответ мог бы оборваться
 const MAX_TEXT = 600;
 const MAX_RECORDS = 60;

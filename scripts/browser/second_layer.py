@@ -70,6 +70,8 @@ with sync_playwright() as p:
         def set_(status=200, wait=0, **result):
             state.update(status=status, wait=wait, result=result)
 
+        check(app + ": включён без настройки", page.evaluate("app=>HappySecond.on(app)", app))
+        page.evaluate("app=>HappySecond.set(app,false)", app)
         set_(help="now")
         send(a["fuzzy"])
         check(app + ": выключен — к функции не ходим, ответ прежний", not calls and a["plain"] in " ".join(after()), (len(calls), after()))
@@ -112,10 +114,15 @@ with sync_playwright() as p:
             page.wait_for_timeout(400)
             check("day: кнопка «Да» прежнего ответа жива", "дневник" in " ".join(after()).lower(), after())
 
-        for status in (0, 401, 500):
+        for status in (0, 500, 401):
             set_(status=status, help="now")
             send(a["fuzzy"])
             check(f"{app}: сбой {status} — прежний ответ", a["plain"] in " ".join(after()), after())
+
+        set_(help="now")
+        send(a["fuzzy"])
+        check(app + ": после отказа сервера больше не посылаем", not calls and a["plain"] in " ".join(after()), (len(calls), after()))
+        page.evaluate("app=>HappySecond.set(app,true)", app)
 
         page.evaluate("()=>{const f=window.fetch;window.__hold=null;window.fetch=(u,o)=>String(u).includes('meal-bot-model')?new Promise(r=>window.__hold=()=>r(f(u,o))):f(u,o)}")
         set_(help="life")

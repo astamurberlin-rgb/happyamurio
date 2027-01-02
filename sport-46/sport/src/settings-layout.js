@@ -75,7 +75,7 @@ function sportSettingsLayout(html){
  const out=document.createElement('div');out.className='happy-settings';if(header)out.append(header);
  if(typeof SportSample!=='undefined'){const c=SportSample.card();if(c)groups.developer.push(...c)}   // пример Amurio (25.11.2026)
  if(window.HappySecond){   // второй слой бота: непонятое читает Haiku (01.01.2027, shared/happy-second.js)
-  const row=document.createElement('div');row.innerHTML='<div class="happy-app-link"><span class="happy-app-name">Amurio (Haiku)</span><input class="happy-switch" type="checkbox" role="switch" data-sport-second aria-label="Amurio (Haiku)"'+(HappySecond.on('sport')?' checked':'')+'></div><p class="happy-note">Проба на этом устройстве. Что правила бота не поняли, читает Amurio на Haiku (платно): уходит сама фраза, записи не уходят. Пускает только аккаунт владельца.</p>';
+  const row=document.createElement('div');row.innerHTML='<div class="happy-app-link"><span class="happy-app-name">Amurio (Haiku)</span><input class="happy-switch" type="checkbox" role="switch" data-sport-second aria-label="Amurio (Haiku)"'+(HappySecond.on('sport')?' checked':'')+'></div><p class="happy-note">Что правила бота не поняли, читает Amurio на Haiku (платно): уходит сама фраза, записи не уходят. Пускает только аккаунт владельца.</p>';
   groups.developer.push(...row.children);
  }
  const dev=section('developer','Для разработчика',groups.developer);

@@ -2,7 +2,8 @@
  * сервере (supabase/functions/meal-bot-model, mode "second") и говорит, что показать: помощь при беде, карточку базы, ясную фразу для бота.
  * Тексты, записи и счёт — у бота. Ничего не подошло, нет связи, входа или доступа — остаётся прежний ответ бота.
  * Уходит сама фраза и названия отметок человека, записи не уходят. Понятые фразы телефон не покидают.
- * Выключен, пока его не включили в «Для разработчика»; сервер пускает только аккаунт владельца.
+ * Включён (Астамур, 02.01.2027: «Справится Haiku, включим её в Day и Sport»), выключатель — в «Для разработчика». Сервер пускает только
+ * аккаунт владельца: без входа фраза не уходит, а после отказа сервера до новой загрузки страницы больше не посылаем.
  *
  * on(app), set(app, да) — переключатель на этом устройстве.
  * look(o) — разобрать фразу: o.app, o.text, o.names() — названия отметок, o.account — вход (token, current), o.old — облачка прежнего ответа,
@@ -13,11 +14,11 @@
  * next() — человек пишет дальше: прежний ответ возвращается на место. Помощь при беде покажем и после этого.
  * — Claude со слов Астамура · 01.01.2027 */
 (function(root){'use strict';
-var FN='https://geqziziycpclhnucnsyx.supabase.co/functions/v1/meal-bot-model',LIMIT=600,WAIT=9000,cur=null;
+var FN='https://geqziziycpclhnucnsyx.supabase.co/functions/v1/meal-bot-model',LIMIT=600,WAIT=9000,cur=null,refused='';
 var SAY={wait:'Разбираюсь…',heard:'Понял так: «%s»'};
 function key(app){return 'happy-'+app+'-amurio'}
-function on(app){try{return root.localStorage.getItem(key(app))==='1'}catch(e){return false}}
-function set(app,yes){try{if(yes)root.localStorage.setItem(key(app),'1');else root.localStorage.removeItem(key(app))}catch(e){}}
+function on(app){try{return root.localStorage.getItem(key(app))!=='0'}catch(e){return false}}
+function set(app,yes){try{root.localStorage.setItem(key(app),yes?'1':'0');if(yes)refused=''}catch(e){}}
 function uid(a){var c=a&&a.current&&a.current();return c&&c.uid||''}
 function localNow(){var d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,19)}
 function hide(nodes,yes){nodes.forEach(function(n){n.hidden=yes})}
@@ -33,6 +34,7 @@ async function ask(o){
  var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},WAIT);
  try{
   var r=await root.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify(body),signal:stop.signal}),j=await r.json();
+  if(r.status===401)refused=uid(o.account);
   if(r.status!==200||!j.result)return null;
   // «Сколько спать» — норма здорового: при болезни, беременности и о ребёнке такую карточку не показываем
   var c=j.result.card?all[j.result.card-1]:null;
@@ -44,8 +46,9 @@ function question(say){var q=say.split(/,\s+|[.!]\s+/).pop();return /\?\s*$/.tes
 
 function look(o){
  if(!on(o.app)||!root.HappyKnowledge||!root.fetch||!o.old.length||o.text.length>LIMIT||!/[а-яё]/i.test(o.text))return null;
+ var who=uid(o.account);if(!who||who===refused)return null;
  next();
- var pain=root.HappyKnow&&root.HappyKnow.pain?root.HappyKnow.pain(o.text):'',who=uid(o.account),me={late:false};
+ var pain=root.HappyKnow&&root.HappyKnow.pain?root.HappyKnow.pain(o.text):'',me={late:false};
  hide(o.old,true);
  var wait=o.wait(SAY.wait+(pain?'\n\n'+pain:''));
  me.back=function(){if(me.late)return;me.late=true;o.drop([wait]);hide(o.old,false)};
