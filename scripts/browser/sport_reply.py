@@ -77,6 +77,9 @@ CASES = [
     (BOTH + [("Жим", "не хочу жить")], f"{B} 60/10 | {S} 80/5", "112"),
     # тренировка закончена
     (BOTH + ["закончи тренировку", "#Завершить", ("Жим", "нет, 65")], "", "уже закончена"),
+    # разбор из сборки 02.01.2027: другое упражнение словом «как», время к вопросу о кругах
+    (["присед 100 на 5", "жим лёжа 60 на 10", ("Присед", "запиши как фронтальный")], f"{B} 60/10 | barbell-front-squat 100/5", "на груди"),
+    (["пробежал три круга по стадиону", "пресс 20", ("круг", "20 минут")], "running 0/0 | crunch 0/20", "20:00"),
 ]
 READ = """()=>(state.active?.exercises||[]).map(e=>e.id+' '+e.sets.filter(s=>s.done).map(s=>(s.weight||0)+'/'+(s.reps||0)).join(' ')).filter(x=>/ \\S/.test(x)).join(' | ')"""
 QUOTE = """k=>{const all=[...document.querySelectorAll('.sc-thread>.sc-msg')].slice(1),r=all.filter(x=>{const c=x.cloneNode(true);c.querySelectorAll('.hcsRef').forEach(y=>y.remove());return c.textContent.includes(k)}).at(-1);if(!r)return false;
