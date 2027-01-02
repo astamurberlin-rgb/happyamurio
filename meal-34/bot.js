@@ -5631,6 +5631,7 @@ var MealBot=(function(){
   function spelled(m){ return typeof m.text==='string'&&/алерг|аллегри/i.test(m.text)?Object.assign({},m,{text:m.text.replace(/(^|[^а-яё])ал(?:ерги|л?егри)/gi,'$1аллерги')}):m }
   function reply(chat,m){
     m=spelled(m);
+    if(LIVE&&LIVE.inOrder&&typeof m.text==='string'&&m.kind!=='photo'){ var io=LIVE.inOrder(m.text); if(io!==m.text) m=Object.assign({},m,{text:io}) }
     var t=typeof m.text==='string'&&!m.inbox&&!m.dry&&m.kind!=='photo'?m.text.trim():'';
     var B=window.HappyKnowledge, run=function(){ return painLine(chat,m,t) };
     EATEN=false;   // осталось от прошлой фразы: после «съел банан» вопрос об аллергии вместо «к врачу» получал «Пока не знаю» (25.12.2026)
