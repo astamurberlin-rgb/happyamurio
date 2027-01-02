@@ -428,13 +428,18 @@
       if (!rows.length && result.location) { rows = rowsOf(sections); wide = true; }
       if (!rows.length) { bubble('В этом разделе нет настроенных тегов.'); return; }
       // Лекарств среди тегов нет: чужие теги кнопками не ставим, названное лекарство предлагаем создать (проба сайта 01.01.2027)
-      if (!pool.length) {
+      const kinds = tag => DaySpeech.clean(tag).split(' ').some(w => DayScaleWords.tags.medicineKinds.some(m => w.startsWith(m)));
+      const known = pool.length ? [] : rowsOf(sections).filter(r => isMedicine(r.tag) || kinds(r.tag));   // «Антидепрессант» — тоже лекарство: его кнопкой (02.01.2027)
+      if (known.length) { rows = known; wide = !!result.location && !known.some(r => scope.some(x => x.k === r.section.k)); }
+      // Названо лекарство, которого среди тегов нет: предлагаем создать
+      const fresh = text => {
+        const name = DaySpeech.without(DaySpeech.clean(text), ['это','был','была','было','выпил','выпила','принял','приняла','таблетку','лекарство','ну','просто']);
+        if (!name || /\d|\?/u.test(text) || name.split(' ').length > 3 || /^(?:да|нет|не|пропус|отмен|хватит|остав)/u.test(name) || readable(text)) return false;
+        offerNewTag(date, result, sections, {w:name}, nowSectionKey(date, sections)); return true;
+      };
+      if (!pool.length && !known.length) {
         ask((date === todayISO() ? '' : ruDate(date) + ' · ') + D.which, [{name:D.skip, run:() => bubble(D.left)}]);
-        pending.reply = text => {
-          const name = DaySpeech.without(DaySpeech.clean(text), ['это','был','была','было','выпил','выпила','принял','приняла','таблетку','лекарство','ну','просто']);
-          if (!name || /\d|\?/u.test(text) || name.split(' ').length > 3 || /^(?:да|нет|не|пропус|отмен|хватит|остав)/u.test(name) || readable(text)) return false;
-          offerNewTag(date, result, sections, {w:name}, nowSectionKey(date, sections)); return true;
-        };
+        pending.reply = fresh;
         return;
       }
       const ordered = [...rows.filter(r => r.tag === last), ...rows.filter(r => r.tag !== last && named.has(r.tag)),
@@ -454,7 +459,7 @@
         .concat([{name:D.skip, run:() => bubble(D.left)}]));
       pending.reply = text => {
         const matches = [...targets.keys()].filter(tag => DaySpeech.clean(tag) === DaySpeech.clean(text));
-        if (matches.length !== 1) return false;
+        if (matches.length !== 1) return !!known.length && fresh(text);
         pick(matches[0]);
         return true;
       };
