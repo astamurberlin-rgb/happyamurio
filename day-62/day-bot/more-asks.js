@@ -64,7 +64,7 @@
     if ((m = LONG.exec(q))) return {kind:'sleep_most', more:m[1] !== 'меньше', when:m[2] || ''};
     if ((m = GAP.exec(q))) { const w = m[1] || m[2], d = DEED.find(x => x[0].test(w)) || DEED.find(x => w.startsWith(x[1].slice(0, 5))); if (d && w.split(' ').length < 3) return {kind:'gap', tag:d[1]}; }
     if ((m = ROW.exec(q))) { const d = DEED.find(x => x[0].test(m[1])); return {kind:'row', tag:d ? d[1] : '', own:'как часто я ' + m[1]}; }
-    return nap(q);
+    return /\?\s*$/.test(text) ? null : nap(q);   // «дремал 20 минут?» — вопрос, а не запись (02.01.2027)
   }
 
   const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
