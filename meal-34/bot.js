@@ -5494,11 +5494,11 @@ var MealBot=(function(){
       told:function(){ var z=mine().pop(); return z?S.retold&&S.retold.id===z.id?S.retold.text:z.text:'' },
       parts:function(){ return !!(S.cpLast&&S.cpLast.commit===lc) },
       /* сказанное заново с поправкой вместо прежней записи; записать нечего — прежняя остаётся */
-      retell:function(t,what,on){
+      retell:function(t,what,on,keep){
         if(writeGuard()) return {html:p('Чтобы менять записи, войди в аккаунт.')};
         var old=onPlace(lc), ask=S.ask, pend=S.pend; if(!retract(S,lc)) return null;
         S.ask=null; S.pend=[];   // вопрос о той же фразе («картошка с мясом» — какое?) задан зря: её говорят заново
-        var back=S.redo, n=S.commits.length, turn=S.turn, h=reply(chat,Object.assign({},m,{text:t,heard:undefined,liveDone:false,ate:undefined,sorts:null,unsorted:undefined})), done=S.commits.length>n&&!S.commits[S.commits.length-1].undone;
+        var back=S.redo, n=S.commits.length, turn=S.turn, z=keep&&old[0], h=reply(chat,Object.assign({},m,{text:t,heard:undefined,liveDone:false,ate:undefined,sorts:null,unsorted:undefined},z&&/^\d\d:\d\d$/.test(z.item.t||'')?{at:z.date+'T'+z.item.t+':00',calendarMeal:z.item.sec}:{})), done=S.commits.length>n&&!S.commits[S.commits.length-1].undone;
         S.turn=turn; S.retold={id:m.id,text:t};
         if(done){ instead(S,lc,old); return {html:p('Заменил прежнюю запись.')+h} }
         /* «борщ» и «на мясном бульоне»: ни такого борща, ни похожего среди вариантов — прежняя запись остаётся (25.12.2026) */

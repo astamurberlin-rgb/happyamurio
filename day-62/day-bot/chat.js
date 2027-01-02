@@ -434,7 +434,7 @@
       // Названо лекарство, которого среди тегов нет: предлагаем создать
       const fresh = text => {
         const name = DaySpeech.without(DaySpeech.clean(text), ['это','был','была','было','выпил','выпила','принял','приняла','таблетку','лекарство','ну','просто']);
-        if (!name || /\d|\?/u.test(text) || name.split(' ').length > 3 || /^(?:да|нет|не|пропус|отмен|хватит|остав)/u.test(name) || readable(text)) return false;
+        if (!name || /\d|\?/u.test(text) || name.split(' ').length > 3 || /^(?:(?:да|нет|не|от|для|как|так|та|ту|тот|те|еще)(?: |$)|пропус|отмен|хватит|остав|никак|обычн|утренн|вечерн|дневн)/u.test(name) || /(?:^| )(?:болит|болел|болела|устал|устала|плохо|тошнит|кружится|(?:по|с|вы|про|при)?(?:гулял|спал|ходил|ездил|бегал|читал|работал|обедал|ужинал|завтракал)[аи]?|(?:по|съ)ел[аи]?|[а-я]+(?:лся|лась|лись))(?: |$)/u.test(name) || readable(text)) return false;
         offerNewTag(date, result, sections, {w:name}, nowSectionKey(date, sections)); return true;
       };
       if (!pool.length && !known.length) {
