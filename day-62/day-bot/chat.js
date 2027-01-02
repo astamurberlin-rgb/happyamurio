@@ -789,7 +789,14 @@
   // «Нет, три», «исправь на двойку», «точнее бодро» сразу после отметки — о ней. Подпись без слова поправки («бодро») разбирают правила ниже.
   function levelFix(answer) {
     if (lastSaved?.kind !== 'marks' || lastSaved.rows?.length !== 1 || !fresh(lastSaved) || turn - savedTurn > 3) return false;
-    const {date, section, moment} = lastSaved, live = DB.metrics.find(m => m.k === lastSaved.rows[0].key), option = live && levelOf(live, answer);
+    const {date, section, moment} = lastSaved, live = DB.metrics.find(m => m.k === lastSaved.rows[0].key);
+    // «Вчера тревога 4», следом «а сейчас 2», «а сегодня утром 2»: это вторая оценка, вчерашнюю и утреннюю не трогаем (Пр152)
+    const other = live && /^(?:(?:а|ну|но|и)\s+)?((?:вот\s+)?(?:сейчас|щас|теперь|сегодня|вчера|позавчера)(?:\s+(?:утром|дн[её]м|в обед|вечером|ночью))?)(?:\s+(?:уже|стало|стала|где-то|примерно))*\s+(.+)$/iu.exec(answer.trim()), next = other && levelOf(live, other[2]);
+    const past = other && /вчера/iu.test(other[1]);
+    if (next && next !== 'skip' && (past ? date !== dayIn(other[1]).iso : date !== todayISO() || !/сегодня/iu.test(other[1]) && (moment || section.k !== DayChatMarks.current().k) || /\s(?:утром|дн|в обед|вечером|ночью)/iu.test(other[1]))) {
+      submit(other[1].replace(/^вот\s+/iu, '').replace(/^(?:теперь|щас)/iu, 'сейчас') + ' ' + live.t + ' ' + next.label, null, false, SHOWN); return true;
+    }
+    const option = live && levelOf(live, answer);
     if (!option || option === 'skip') return false;
     const said = DaySpeech.clean(answer), bareNumber = DayQuantity.number(said) !== null || DayScaleWords.ordinals.some(f => f.includes(said));
     if (bareNumber ? turn - savedTurn > 1 : [option.label, ...(DayScaleWords.labels[option.label] || [])].some(l => DaySpeech.clean(l) === said)) return false;
