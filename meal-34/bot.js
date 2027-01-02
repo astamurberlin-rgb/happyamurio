@@ -6501,7 +6501,11 @@ var MealBot=(function(){
     var tail=actRx(C.minus_list_tail), neg=actRx(C.minus_list_neg), verbRx=actRx(C.minus_list_verb);
     var byTail=tail.test(tt); if(byTail)tt=tt.replace(tail,' ');
     var byVerb=verbRx.test(tt), hard=byVerb&&/^\s*(?:(?:нет|ой|так|и)\s+)*(?:вычт|вычес|отним|отнят)/.test(tt); if(byVerb)tt=tt.replace(verbRx,' ');
-    var byNeg=!byVerb&&!byTail&&neg.test(tt); if(byNeg)tt=tt.replace(neg,' ');
+    var byNeg=!byVerb&&!byTail&&neg.test(tt);
+    /* «рис 200 г, хлеб не ел», «не ел хлеб, рис 150»: отказ без количества относится к своей части, остальное съедено. Раньше рис вычитался из обеда (Пр156, 02.01.2027) */
+    if(byNeg){ var clause=tt.split(/[,;.]|\s(?:но|а|зато)\s|\sи(?=\s)/).filter(function(x){ return tokensOf(x).length }), own=clause.filter(function(x){ return neg.test(' '+x.trim()+' ') })[0];
+      if(clause.length>1&&own&&!/\d|\s(?:од[а-я]{2,3}|дв[ае]|три|четыре|пять|шесть|пол[а-я]*)\s/.test(own+' ')) return null }
+    if(byNeg)tt=tt.replace(neg,' ');
     if(!byTail&&!byVerb&&!byNeg)return null;
     if(/сч[её]тчик/.test(tt))return null;   // «минус кофе по счётчику» — команда счётчика
     var mi=mealIn(tt.replace(/([,;.])/g,' $1 ')), meal=mi.mk, body=meal?mi.rest:tt, FILLG=new RegExp(C.minus_list_fill,'g');
@@ -6763,8 +6767,18 @@ var MealBot=(function(){
     S.nextAt=+now;   // у добавки время того приёма, а «только что» считаем от самих слов
     return {at:a.date+'T'+a.item.t+':00',calendarMeal:a.item.sec};
   }
+  /* «Не завтракал, курица 120», «вчера не ужинал, яблоко»: пропущенный приём и его день к еде не относятся (Пр157, 02.01.2027) */
+  var SKIP_MEAL='(?:(?:я|мы|а|ну|сегодня|вчера|еще|пока|так и|снова|опять) )*',
+      SKIPPED=new RegExp('^'+SKIP_MEAL+'(?:не '+SKIP_MEAL+'(?:позавтракал|завтракал|пообедал|обедал|поужинал|ужинал|полдничал)[аи]?|(?:завтрака|обеда|ужина|полдника) (?:сегодня |вчера )?не было|без (?:завтрака|обеда|ужина|полдника)(?=[,;.])|(?:завтрак|обед|ужин|полдник) (?:я )?пропустил[аи]?|пропустил[аи]? (?:завтрак|обед|ужин|полдник))(?: (?:сегодня|вчера|еще|пока))*\\s*(?:[,;.]\\s*|\\s)(?:(?:но|а|зато|и) )?(?=\\S)');
+  function skippedMeal(m){
+    if(m.liveDone||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string'||/\?/.test(m.text)) return m;
+    var t=nrm(m.text).replace(/\s+/g,' ').trim(), rest=t.replace(SKIPPED,'');
+    if(rest===t) rest=t.replace(/[,;.]\s*(?:а |но |и )?(?:поза)?вчера (?:\S+ ){1,3}не (?:съ)?(?:ел|ела|ели)$/,'').replace(/^(?:поза)?вчера (?:\S+ ){0,3}не (?:съ)?(?:ел|ела|ели)(?: \S+)?[,;.]\s*(?:а |но |зато )?(?=\S)/,'');   // «рис 150, вчера хлеб не ел»: «вчера» — о хлебе
+    if(rest===t||asksIn(rest)||!isFood(rest)) return m;
+    return Object.assign({},m,{text:rest,heard:rest});
+  }
   function replyPart(chat,m){
-    boot(); meatMode(m,state(chat));
+    boot(); m=skippedMeal(m); meatMode(m,state(chat));
     if(LIVE&&!m.liveDone&&typeof m.text==='string'){
       var LS=state(chat); LS.said=m.heard||m.text;
       CD=m.inbox||m.dry?null:lastDay(LS,nrm(m.text).trim().replace(/[?!.,…\s]+$/,''));
