@@ -4076,6 +4076,17 @@
       {name:'Оставить', also:['нет', 'не надо', 'оставь'], run:() => bubble('Хорошо, запись осталась.')}]);
     return true;
   }
+  /* «Сделал зарядку, не умывался», «не умывался, принял душ»: об отказе говорим, а сделанное идёт своим путём. Раньше терялось молча (Пр158, 02.01.2027).
+     «Не умывался, потому что болел», «…, торопился» — причина, а не второе дело. */
+  function notAndDid(answer) {
+    if (!liveOn() || answer.includes('?')) return false;
+    const w = DayScaleWords, parts = answer.split(w.join).map(p => p.trim().replace(/[.!…]+$/u, '')).filter(Boolean), hint = DaySpeech.dateHints(answer, w)[0], date = spokenDate(hint);
+    const not = parts.filter(p => isNot(p) && undone(p, date)), did = parts.filter(p => !not.includes(p));
+    if (!not.length || !did.length || parts.length > 4 || !did.every(p => { const t = DaySpeech.clean(p); return !isNot(p) && besideDid(t) && !/(?:^| )(?:потому|так как|ведь|из за|\S*бол(?:ел|ела|ит)|лежал\S*|забыл\S*|ленил\S*|опазд\S*|опоздал\S*|тороп\S*|спешил\S*|хотел\S*|решил\S*|мог|могла|успел\S*|простыл\S*)(?= |$)/u.test(t); })) return false;
+    for (const p of not) notDone(p, date);
+    submit(did.map(p => hint && !DaySpeech.dateHints(p, w).length ? w.dates[hint][0] + ' ' + p : p).join(', '), null, false, SHOWN);
+    return true;
+  }
   // Что названо с «не»: [{name, on}] или null, если это не своя отметка. Ничего не говорит.
   function undone(answer, date) {
     // «Таблетку не выпил, не отметил»: хвост про галочку ничего не добавляет.
@@ -6444,7 +6455,7 @@
       try { if (appInfo(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (skipTag(answer, undefined, saidWhole && saidWhole.split(DayScaleWords.join).filter(Boolean).length < 2 ? saidWhole : null)) return; } catch (e) { bubble(e.message); return; }   // в заметку — слова человека
       // «Не пил кофе, работал три часа»: сделанное не теряем, фразу разберём по частям.
-      try { if (!(fromPerson && [countPlan, mixedPlan].some(plan => plan(answer, todayISO(), DayChatMarks.sections(todayISO()), DaySpeech.dateHints(answer, DayScaleWords)))) && notDone(answer, undefined, true)) return; } catch (e) { bubble(e.message); return; }
+      try { if (!(fromPerson && [countPlan, mixedPlan].some(plan => plan(answer, todayISO(), DayChatMarks.sections(todayISO()), DaySpeech.dateHints(answer, DayScaleWords)))) && (notAndDid(answer) || notDone(answer, undefined, true))) return; } catch (e) { bubble(e.message); return; }
       // Новые умения пачками (day-bot/more-*.js, решение Астамура 19.12.2026): модуль узнаёт свою фразу (match) и делает (run).
       try { if (moreSay(answer)) return; } catch (e) { bubble(e.message); return; }
       // Свой блокнот по названию (05.12.2026): «запиши в сны: …», «какие у меня блокноты».
