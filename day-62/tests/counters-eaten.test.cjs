@@ -96,7 +96,8 @@ test('нажатие — запись в документе нажатий Day: 
   // задним числом время нажатия неизвестно
   w.run("curDate='2026-11-10';tapAdd('meal-c2')");
   assert.equal(w.docs.foodtaps.find(r => r.value.date === PREV).value.item.t, null);
-  assert.deepEqual(F.taps(w.docs.foodtaps).map(t => t.date), [DATE, PREV], 'записи читает общий файл витрины');
+  // порядок не сверяем: у нажатий в одну миллисекунду его решает случайный номер
+  assert.deepEqual(F.taps(w.docs.foodtaps).map(t => t.date).sort(), [PREV, DATE], 'записи читает общий файл витрины');
 });
 
 test('сняли нажатие или поправили время в Day — запись удалена или поправлена; чужие записи не трогаются', () => {
