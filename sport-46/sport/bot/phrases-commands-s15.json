@@ -82,7 +82,7 @@
 {"n":"S15-080","phrase":"тот же вес на 8","state":"active","expect":{"kind":"record","sets":[{"weight":60,"reps":8,"seconds":null,"distance":null,"type":"main"}],"exercise":"жим"}},
 {"n":"S15-081","phrase":"12, 9","state":"active","expect":{"kind":"record","sets":[{"weight":60,"reps":12,"seconds":null,"distance":null,"type":"main"},{"weight":60,"reps":9,"seconds":null,"distance":null,"type":"main"}],"exercise":"жим"}},
 {"n":"S15-082","phrase":"второй 9, третий 8","state":"active","expect":{"kind":"record","sets":[{"weight":60,"reps":9,"seconds":null,"distance":null,"type":"main"},{"weight":60,"reps":8,"seconds":null,"distance":null,"type":"main"}],"exercise":"жим"}},
-{"n":"S15-083","phrase":"в первом было 12","state":"active","expect":{"kind":"edit","index":0,"value":12}},
+{"n":"S15-083","phrase":"в первом было 12","state":"active","expect":{"kind":"edit","index":0,"changes":{"reps":12}}},
 {"n":"S15-084","phrase":"в жиме было 62,5","state":"active","expect":{"kind":"edit","changes":{"weight":62.5}}},
 {"n":"S15-085","phrase":"это много?","state":"active","expect":{"kind":"history","ask":"best","exercise":"жим"}},
 {"n":"S15-086","phrase":"алло","state":"active","expect":{"kind":"s11_say","what":"here"}},

@@ -6,7 +6,7 @@
   "description": "Личный прототип Happy Sport: дневник тренировок, библиотека упражнений и замеры.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs && node scripts/check-paths.mjs"
+    "check": "node scripts/check.mjs && node scripts/check-paths.mjs && node scripts/check-sport-commands.mjs"
   },
   "engines": {
     "node": ">=18"

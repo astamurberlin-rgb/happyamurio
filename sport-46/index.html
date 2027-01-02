@@ -22644,9 +22644,21 @@ const BARE=/^(?:(?:сегодня|сейчас|наконец|вот|утром|
 const named=(t,ctx)=>bot.exerciseOf(t,{...ctx,active:null,pending:null})||null;
 const digits=t=>bot.tokenize(bot.clean(t)).map(k=>k.n!=null?String(k.n):k.t).join(' ');
 const amount=x=>bot.tokenize(bot.clean(x)).some(k=>k.n!=null)||/(?:^|\s)(?:минут[ауы]?|час|полчаса|километр)(?=\s|$)/.test(low(x));
+/* «пробежал 5 км», следом «не бегал»; «жим 60 на 8» и «жим не делал»: подход уже записан — спросить, убрать ли его (Пр149, 02.01.2027) */
+const ONLYNOT=new RegExp('^(?:(?:нет|ой|а|ну|я|сегодня|вообще)[\\s,]+)*(?:[а-я]+\\s+){0,3}не\\s+'+DID+'(?:\\s+[а-я]+){0,3}$');
+function denied(text,ctx){
+ const t=low(text).replace(/[.!]+$/,'');
+ if(ctx?.pending||!ONLYNOT.test(t)||GAP.test(t)||amount(t)||/(?:^|\s)(?:вчера|позавчера|завтра|еще|пока|только|а|но|зато|и|если|когда|почему|долго|много|быстро)(?=\s)(?!\s*не\s)|(?:еще|пока|только|вчера|позавчера)\s+не\s/.test(t.replace(/^(?:а|нет|ой|ну)\s+/,'')))return null;
+ const id=named(text,ctx),e=id&&(ctx?.active?.exercises||[]).find(e=>(e.exerciseId||e.id)===id&&(e.sets||[]).some(s=>s.done));if(!e)return null;
+ const name=ctx.library?.find(x=>x.id===id)?.name;if(!name)return null;
+ const off='убери '+name.toLowerCase(),r=first(off,{...ctx,pending:null});if(r?.kind!=='removeExercise'||r.exerciseId!==id)return null;
+ return {kind:'ask',question:'«'+name+'» уже в записях. Убрать?',picks:[['Убрать',off],['Оставить','ничего не надо']],
+  pending:{field:'either',yes:['да|ага|угу|убрать|убери|удали|удалить|да убери|да удали|конечно|верно',off],no:['нет|неа|не надо|не убирай|оставь|оставить|пусть|пусть будет|не нужно','ничего не надо']}};
+}
 const parse=(text,ctx)=>{
  const t=low(text);
  if(!DENIED.test(t)||/\?/.test(t))return swapped(text,ctx,first(text,ctx));
+ const kept=denied(text,ctx);if(kept)return kept;
  const list=String(text).replace(/\s+/g,' ').trim().split(CLAUSE).filter(Boolean),gap=list.find(x=>DENIED.test(low(x))&&GAP.test(low(x)));
  if(gap&&list.length>1){
   const s=list.filter(x=>x!==gap).join(', '),it=low(gap).replace(GAP,' ').replace(/(^|\s)н[еи]\s+/,'$1').trim();

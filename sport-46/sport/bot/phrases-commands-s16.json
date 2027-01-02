@@ -258,6 +258,23 @@
    "expect": {
     "kind": "record"
    }
+  },
+  {
+   "n": "S16-30",
+   "phrase": "жим не делал",
+   "state": "active",
+   "expect": {
+    "kind": "ask",
+    "question": "«Жим штанги лёжа» уже в записях. Убрать?"
+   }
+  },
+  {
+   "n": "S16-31",
+   "phrase": "не бегал",
+   "state": "active",
+   "expect": {
+    "kind": "s11_say"
+   }
   }
  ]
 }
