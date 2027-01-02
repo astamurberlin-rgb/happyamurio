@@ -106,6 +106,7 @@
   --happy-sheet-handle:rgba(255,255,255,.45);
   --happy-sheet-subtitle:rgba(255,255,255,.7);
   --happy-sheet-subtitle-login:rgba(255,255,255,.82);
+  --happy-agree-note:rgba(255,255,255,.88);
   --happy-settings-group-heading:rgba(255,255,255,.6);
   --happy-stepper-line:rgba(255,255,255,.55);
   --happy-stepper-bg:rgba(255,255,255,.14);
@@ -235,6 +236,7 @@
   --happy-size-switch-w:42px;
   --happy-size-switch-h:25px;
   --happy-size-switch-knob:19px;
+  --happy-size-agree:20px;
   --happy-size-mic:60px;
   --happy-size-mic-icon:26px;
   --happy-size-drag-icon:28px;
@@ -374,6 +376,12 @@
   --happy-type-login-button-size:16px;
   --happy-type-login-button-weight:600;
   --happy-type-login-button-line:20px;
+  --happy-type-agree-size:16px;
+  --happy-type-agree-weight:400;
+  --happy-type-agree-line:22px;
+  --happy-type-agree-note-size:14px;
+  --happy-type-agree-note-weight:400;
+  --happy-type-agree-note-line:20px;
   --happy-type-sheet-subtitle-size:14px;
   --happy-type-sheet-subtitle-weight:400;
   --happy-type-sheet-subtitle-line:1.35;
@@ -1594,6 +1602,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <script src="./shared/happy-knowledge-ru.js?v=34.115"></script><script src="./shared/happy-knowledge.js?v=34.115"></script><script src="./shared/happy-know.js?v=34.115"></script>
 <script src="./shared/happy-measurements.js?v=34.115"></script>
 <script src="./shared/happy-screens.js?v=34.115"></script>
+<script src="./shared/happy-privacy.js?v=34.115"></script>
 <script src="./shared/happy-welcome.js?v=34.115"></script>
 <script src="./shared/happy-i18n.js?v=34.115"></script>
 <script src="./shared/happy-person.js?v=34.115"></script>
@@ -1603,6 +1612,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <link rel="stylesheet" href="./shared/happy-measurements.css?v=34.115">
 <link rel="stylesheet" href="./shared/happy-period.css?v=34.115">
 <link rel="stylesheet" href="./shared/happy-screens.css?v=34.115">
+<link rel="stylesheet" href="./shared/happy-privacy.css?v=34.115">
 <link rel="stylesheet" href="./shared/happy-theme-picker.css?v=34.115">
 <link rel="stylesheet" href="catalog.css?v=34.115">
 <link rel="stylesheet" href="./shared/food-counters.css?v=34.115">
@@ -7523,7 +7533,8 @@ function on(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
 function load(){if(window.HaikuChat||document.getElementById('amurioJs'))return;var s=document.createElement('script');s.id='amurioJs';s.src=SRC;document.body.append(s)}
 window.MealAmurio={on:on};
 var sw=document.getElementById('mealAmurioSwitch');
-if(sw){sw.checked=on();sw.addEventListener('change',function(){try{if(sw.checked)localStorage.setItem(K,'1');else localStorage.removeItem(K)}catch(e){}if(sw.checked)load();if(typeof toast==='function')toast(sw.checked?'Amurio включён':'Amurio выключен')})}
+if(sw){sw.checked=on();sw.addEventListener('change',async function(){if(sw.checked)sw.checked=await HappyPrivacy.request(MealData.account,'text',{voice:true,again:true});   /* без разрешения человека не включаем (02.01.2027) */
+try{if(sw.checked)localStorage.setItem(K,'1');else localStorage.removeItem(K)}catch(e){}if(sw.checked)load();if(typeof toast==='function')toast(sw.checked?'Amurio включён':'Amurio выключен')})}
 if(on())load()})();</script>
 <script>/* Meal 28: работа без интернета — копия файлов этого выпуска на устройстве (sw.js, только свой каталог выпуска) */
 if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});</script>

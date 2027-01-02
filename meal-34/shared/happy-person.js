@@ -29,6 +29,8 @@
  *   HappyPerson.status(text) — обновить строку синхронизации; HappyPerson.statusText(store, error) — её текст
  *                              по статусу общего модуля, один на три приложения;
  *   HappyPerson.open()      — страница профиля;
+ *   HappyPerson.remove(кнопка) — спросить и удалить аккаунт; HappyPerson.exportData — скачать данные этого приложения
+ *                              (их зовёт и экран «Нужны твои разрешения», shared/happy-welcome.js);
  *   HappyPerson.data()      — {profile, weights, latest} — для целей;
  *   HappyPerson.update(patch), HappyPerson.addWeight(date, kg) — запись из целей (Meal: данные для расчёта).
  * Чистая часть (read, changes, weightsOf, weightChanges) работает и в проверках Node.
@@ -204,6 +206,7 @@ function open(){
 
    '</div><p class="hs-error" role="alert" hidden></p>'+S().actions({label:'Сохранить',action:'save'},{label:'Отмена',action:'cancel'})+
    '<div class="hs-export">'+(typeof cfg.exportData==='function'?'<button type="button" class="hs-export-link" data-p="export">Скачать данные</button>':'')+
+   '<button type="button" class="hs-export-link" data-p="permits">Разрешения</button>'+root.HappyPrivacy.link('Политика конфиденциальности','hs-policy-link')+
    '<button type="button" class="hs-delete-link" data-p="delete-account">Удалить аккаунт</button></div>';
  }
  const input=n=>main.querySelector('[name="'+n+'"]');
@@ -248,47 +251,11 @@ function open(){
   if(a==='email-again'){A.changeEmail(pendingEmail).then(()=>S().toast('Ссылка отправлена повторно')).catch(err=>error(err.message));return}
   if(a==='email-cancel'){A.changeEmail((A.current()||who).email).then(()=>{pendingEmail='';const box=main.querySelector('[data-p-pending]');if(box)box.innerHTML='';S().toast('Смена почты отменена')}).catch(err=>error(err.message));return}
   if(a==='export'){cfg.exportData();return}
-  if(a==='delete-account'){confirmDelete(b);return}
+  if(a==='permits'){root.HappyPrivacy.open({account:A,exportData:cfg.exportData,remove:()=>remove(b)});return}
+  if(a==='delete-account'){if(A.current()?.uid===who.uid)remove(b);else error('Аккаунт изменился. Открой профиль заново.');return}
   if(a==='cancel'){pageH.close();return}
   if(a==='save'){readInputs();save().catch(err=>error(err.message||String(err)))}
  });
- function confirmDelete(trigger){
-  const owner=A.current();
-  if(!owner||owner.uid!==who.uid){error('Аккаунт изменился. Открой профиль заново.');return}
-  const dialog=root.document.createElement('dialog');
-  dialog.className='hs-delete-dialog';
-  dialog.setAttribute('aria-labelledby','hs-delete-title');dialog.setAttribute('aria-describedby','hs-delete-description');
-  dialog.innerHTML='<h2 class="hs-sheet-title" id="hs-delete-title" tabindex="-1">Удалить аккаунт?</h2>'+
-   '<p class="hs-note" id="hs-delete-description">Будут удалены профиль <strong>'+esc(owner.email)+'</strong> и записи в Happy Day, Happy Meal и Happy Sport. Восстановить их не получится.</p>'+
-   '<p class="hs-error" role="alert" hidden></p><div class="hs-actions">'+
-   '<button type="button" class="hs-btn hs-cancel" data-delete="cancel" autofocus>Отмена</button>'+
-   '<button type="button" class="hs-btn hs-delete-confirm" data-delete="confirm">Удалить навсегда</button></div>';
-  S().mount().appendChild(dialog);
-  const cancel=dialog.querySelector('[data-delete=cancel]'),confirm=dialog.querySelector('[data-delete=confirm]'),alert=dialog.querySelector('[role=alert]');
-  let deleting=false;
-  cancel.addEventListener('click',()=>dialog.close());
-  // Escape обслуживает этот диалог. Лист профиля под ним должен остаться открытым.
-  dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
-  dialog.addEventListener('cancel',e=>{if(deleting)e.preventDefault()});
-  dialog.addEventListener('close',()=>{
-   dialog.remove();if(trigger.isConnected&&A.current()?.uid===owner.uid)trigger.focus({preventScroll:true});
-  });
-  confirm.addEventListener('click',async()=>{
-   if(deleting)return;
-   deleting=true;cancel.disabled=true;confirm.disabled=true;alert.hidden=true;
-   confirm.setAttribute('aria-busy','true');confirm.textContent='Удаляем…';dialog.querySelector('h2').focus();
-   try{
-    await A.deleteAccount(owner.uid);
-    dialog.close();
-   }catch(e){
-    deleting=false;cancel.disabled=false;confirm.disabled=A.current()?.uid!==owner.uid;
-    confirm.removeAttribute('aria-busy');confirm.textContent='Удалить навсегда';
-    alert.textContent=e.message||'Не удалось удалить аккаунт. Проверь соединение и попробуй ещё раз.';
-    alert.hidden=false;cancel.focus({preventScroll:true});
-   }
-  });
-  dialog.showModal();
- }
  function photoSheet(){
   const sh=S().sheet({title:'Фото профиля'});
   sh.body.innerHTML='<div class="hs-photo-preview">'+avatar(draft.photo)+'</div><div class="hs-actions"><button type="button" class="hs-btn hs-primary" data-ph="pick">Выбрать другое фото</button>'+
@@ -317,6 +284,43 @@ function open(){
    pageH.close();refresh();S().toast(note);
   }finally{saving=false}
  }
+}
+/* ── удаление аккаунта: спросить и удалить. Из профиля и с экрана «Нужны твои разрешения» ── */
+function remove(trigger){
+ const A=cfg.account,owner=A.current(),esc=S().esc;if(!owner)return;
+ const dialog=root.document.createElement('dialog');
+ dialog.className='hs-delete-dialog';
+ dialog.setAttribute('aria-labelledby','hs-delete-title');dialog.setAttribute('aria-describedby','hs-delete-description');
+ dialog.innerHTML='<h2 class="hs-sheet-title" id="hs-delete-title" tabindex="-1">Удалить аккаунт?</h2>'+
+  '<p class="hs-note" id="hs-delete-description">Будут удалены профиль <strong>'+esc(owner.email)+'</strong> и записи в Happy Day, Happy Meal и Happy Sport. Восстановить их не получится.</p>'+
+  '<p class="hs-error" role="alert" hidden></p><div class="hs-actions">'+
+  '<button type="button" class="hs-btn hs-cancel" data-delete="cancel" autofocus>Отмена</button>'+
+  '<button type="button" class="hs-btn hs-delete-confirm" data-delete="confirm">Удалить навсегда</button></div>';
+ S().mount().appendChild(dialog);
+ const cancel=dialog.querySelector('[data-delete=cancel]'),confirm=dialog.querySelector('[data-delete=confirm]'),alert=dialog.querySelector('[role=alert]');
+ let deleting=false;
+ cancel.addEventListener('click',()=>dialog.close());
+ // Escape обслуживает этот диалог. Лист профиля под ним должен остаться открытым.
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
+ dialog.addEventListener('cancel',e=>{if(deleting)e.preventDefault()});
+ dialog.addEventListener('close',()=>{
+  dialog.remove();if(trigger?.isConnected&&A.current()?.uid===owner.uid)trigger.focus({preventScroll:true});
+ });
+ confirm.addEventListener('click',async()=>{
+  if(deleting)return;
+  deleting=true;cancel.disabled=true;confirm.disabled=true;alert.hidden=true;
+  confirm.setAttribute('aria-busy','true');confirm.textContent='Удаляем…';dialog.querySelector('h2').focus();
+  try{
+   await A.deleteAccount(owner.uid);
+   dialog.close();
+  }catch(e){
+   deleting=false;cancel.disabled=false;confirm.disabled=A.current()?.uid!==owner.uid;
+   confirm.removeAttribute('aria-busy');confirm.textContent='Удалить навсегда';
+   alert.textContent=e.message||'Не удалось удалить аккаунт. Проверь соединение и попробуй ещё раз.';
+   alert.hidden=false;cancel.focus({preventScroll:true});
+  }
+ });
+ dialog.showModal();
 }
 /* фото из файла: квадрат по центру, 192 точки, JPEG — помещается в запись профиля */
 function photoFrom(file){
@@ -356,6 +360,6 @@ function init(o){
  const pd=cfg.profileDoc();if(pd&&pd.subscribe)offProfile=pd.subscribe(()=>{top();language()});
  language();
 }
-root.HappyPerson={FORMAT,DOC,KEYS,read,changes,weightsOf,weightChanges,weightGoalOf,ageAt,init,top,bottom,status,statusText,open,data,update,addWeight,setWeightGoal,refresh,
- get isOpen(){return !!(pageH&&!pageH.closed)}};
+root.HappyPerson={FORMAT,DOC,KEYS,read,changes,weightsOf,weightChanges,weightGoalOf,ageAt,init,top,bottom,status,statusText,open,remove,data,update,addWeight,setWeightGoal,refresh,
+ get exportData(){return cfg&&cfg.exportData},get isOpen(){return !!(pageH&&!pageH.closed)}};
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -7,6 +7,8 @@
  * Вход: временный пропуск настоящего входа Meal (MealData.account.token()); функция пускает только аккаунт владельца.
  * Вопрос без ответа в базе — поиск в интернете (mode "web", пределы на сервере). Разговор голосом — Google (распознавание и
  * голос Charon, месячный предел на сервере), при отказе или пределе — бесплатно голосом телефона.
+ * До первой отправки человек даёт разрешение (Астамур, 02.01.2027: shared/happy-privacy.js). Без «да» на фразы отвечают правила бота,
+ * без «да» на голос речь распознаёт и читает сам телефон.
  * Было: пробная копия try/meal-haiku (scripts/lab/haiku-chat.js, 05–11.12.2026).
  * Скилл «быстрая запись» (23.12.2026): Haiku видит последние сообщения и прошлые записи тех же продуктов, проверяет по смыслу то, что
  * правила уже записали, и правит запись на месте. Фразы и счёт: bot-libraries/skills/bystraya-zapis.
@@ -16,7 +18,9 @@
 var FN='https://geqziziycpclhnucnsyx.supabase.co/functions/v1/meal-bot-model';
 if(typeof MealBot==='undefined'||window.HaikuChat)return;
 var ON_KEY='meal-amurio';
-function amurioOn(){try{return MealBot.on()&&localStorage.getItem(ON_KEY)==='1'}catch(e){return false}}
+function may(what){return window.HappyPrivacy&&typeof MealData!=='undefined'&&MealData.account?HappyPrivacy.allowed(MealData.account,what):false}   // да, нет или null — ещё не спрашивали
+function switchOn(){try{return MealBot.on()&&localStorage.getItem(ON_KEY)==='1'}catch(e){return false}}
+function amurioOn(){return switchOn()&&may('text')===true}
 function hdr(at){return {'content-type':'application/json',authorization:'Bearer '+at}}
 async function token(){try{return MealData&&MealData.account?await MealData.account.token():null}catch(e){return null}}
 var NOLOGIN='<p>Amurio не видит входа в Meal. Войди в аккаунт и попробуй ещё раз.</p>';
@@ -678,7 +682,9 @@ try{
  if(GOOGLE_VOICES.includes(savedGoogle))selectedGoogle=savedGoogle;
  selectedPhone=localStorage.getItem('meal-haiku-voice');
 }catch(e){}
-function ttsMode(){return selectedTts}
+function ttsMode(){return may('voice')===true?selectedTts:'phone'}
+/* человек сам выбрал голос Google, а разрешения на голос нет — спросить */
+function withVoice(go){HappyPrivacy.request(MealData.account,'voice',{voice:true,again:true}).then(function(yes){if(yes)go()})}
 function googleVoice(){return selectedGoogle}
 function setTts(mode){selectedTts=mode;try{localStorage.setItem(VOICE_MODE_KEY,mode)}catch(e){}}
 function setPhoneVoice(voice){selectedPhone=voice;try{localStorage.setItem('meal-haiku-voice',voice)}catch(e){}}
@@ -887,7 +893,7 @@ function heardText(t){
 }
 function listen(){
  if(!talk||rec)return;
- if(STT&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){gListen();return}
+ if(STT&&may('voice')===true&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){gListen();return}
  if(!SR){setTalk(false,NOSR);return}
  var r=new SR(),got=false;rec=r;r.lang='ru-RU';r.interimResults=false;r.maxAlternatives=1;
  stage('Слушаю…');
@@ -904,7 +910,7 @@ function listen(){
 /* команды голоса — и голосом, и текстом в чате */
 function voiceCmd(t){
  var next=talk?listen:null;
- if(/голос[а-яё]*\s+(гугл|google)|(гугл|google)[а-яё]*\s+голос/i.test(t)){setTts('google');note('Читаю голосом Google.');speakThen('Теперь так звучит голос Google.',next);return true}
+ if(/голос[а-яё]*\s+(гугл|google)|(гугл|google)[а-яё]*\s+голос/i.test(t)){withVoice(function(){setTts('google');note('Читаю голосом Google.');speakThen('Теперь так звучит голос Google.',next)});return true}
  if(/голос[а-яё]*\s+телефона|телефонн[а-яё]*\s+голос/i.test(t)){setTts('phone');note('Читаю голосом телефона.');speakThen('Теперь так звучит голос телефона.',next);return true}
  if(/(друг[а-яё]*|смени[а-яё]*|поменя[а-яё]*)\s+голос/i.test(t)){
   if(ttsMode()==='google')setTts('phone');
@@ -924,6 +930,12 @@ function startTalk(){
  /* подсказку «Говори — отвечу вслух…» убрали (07.12.2026, Астамур): полоса «Слушаю…» с волной и квадрат «Стоп» говорят сами */
  if(ttsMode()==='google')googleSay('Да, слушаю.',listen);   // в режиме Google и приветствие голосом Google (Астамуру голос телефона здесь «звучит стрёмно», 06.12): плеер уже открыт нажатием
  else phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
+}
+/* Нажали микрофон, а о разрешении ещё не спрашивали: спрашиваем, дальше человек нажимает сам — iPhone включает звук и микрофон только от касания */
+function pressTalk(plain){
+ if(talk)return;
+ if(may('voice')!==null){startTalk();return}
+ HappyPrivacy.request(MealData.account,'voice',{voice:true}).then(function(){if(amurioOn())toast('Готово. Нажми микрофон ещё раз');else if(may('text')===null&&plain)plain()});
 }
 function setGoogleVoice(voice){
  if(!GOOGLE_VOICES.includes(voice))return;
@@ -972,7 +984,7 @@ function addVoiceMenu(isMealChat){
  if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',function(){if(!menu.hidden)voices()});
  choice.addEventListener('change',function(){
   var value=choice.value;
-  if(value.startsWith('google:'))setGoogleVoice(value.slice(7));
+  if(value.startsWith('google:'))withVoice(function(){setGoogleVoice(value.slice(7))});
   else if(value.startsWith('phone:')){setPhoneVoice(value.slice(6));setTts('phone')}
   close(true);
  });
@@ -1008,13 +1020,13 @@ function initVoiceChat(){
  if(document.getElementById('amurioVoiceMenu'))return;
  installVoiceMenu();
  /* большая кнопка с микрофоном в открытом чате — тоже разговор голосом с Haiku (в Meal она ставит курсор для диктовки клавиатуры) */
- var haiku=amurioOn;
- if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(haiku()&&D&&D.kind==='meal'){if(!talk)startTalk()}else orig()}}
+ var haiku=function(){return switchOn()&&may('text')!==false};
+ if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(haiku()&&D&&D.kind==='meal')pressTalk(orig);else orig()}}
  /* «Стоп» на месте стрелки: Meal зовёт stopRec, когда REC задан */
  if(typeof window.stopRec==='function'){var os=window.stopRec;window.stopRec=function(){if(talk)setTalk(false);else os()}}
  /* микрофон при закрытом чате: открыть чат сразу в голосовом режиме, без клавиатуры */
  if(typeof window.openChat==='function'){var oc=window.openChat;window.openChat=function(mode,kind){
-  if(mode==='voice'&&haiku()&&(kind||'meal')==='meal'){oc(null,kind);if(!talk)startTalk();return}
+  if(mode==='voice'&&haiku()&&(kind||'meal')==='meal'){oc(null,kind);pressTalk();return}
   return oc(mode,kind)}}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initVoiceChat);else initVoiceChat();
@@ -1432,5 +1444,17 @@ async function spendShow(){
 }
 (function(){var sw=document.getElementById('mealAmurioSwitch');if(sw)sw.addEventListener('change',function(){setTimeout(spendShow,50)})})();
 setTimeout(spendShow,1500);
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!amurioOn())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}remember(chat,m.text,m);if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(whenceTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;if(svcTurn(chat,m,ctx))return true;if(!askTurn(chat,m,ctx))turn(chat,m.text,ctx,m);return true}};
+/* О разрешении ещё не спрашивали: спрашиваем, пока фраза никуда не ушла. «Не сейчас», нет связи или доступа — отвечают правила бота.
+   Человеку плохо — не спрашиваем: помощь бот показывает сразу */
+function askFirst(chat,m,ctx){
+ if(alarm(m.text)||HappyKnowledge.pain&&HappyKnowledge.pain(m.text||''))return false;
+ var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;ctx.render();
+ HappyPrivacy.request(MealData.account,'text',{voice:true}).then(function(yes){
+  chat.busy--;var i=chat.msgs.indexOf(slot);if(i<0)return;
+  if(yes){chat.msgs.splice(i,1);if(window.HaikuChat.take(chat,m,ctx))return;chat.msgs.splice(i,0,slot)}
+  chat.msgs[i]={id:slot.id,who:'bot',kind:'reply',html:ctx.respond(m)};ctx.render();
+ });
+ return true;
+}
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!switchOn())return false;if(may('text')===null)return askFirst(chat,m,ctx);if(!amurioOn())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}remember(chat,m.text,m);if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(whenceTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;if(svcTurn(chat,m,ctx))return true;if(!askTurn(chat,m,ctx))turn(chat,m.text,ctx,m);return true}};
 })();

@@ -24,6 +24,8 @@ class Fixture:
         self.confirmed = False
         self.recovery_password_sent = False
         self.link_requests = []
+        self.meta = {}      # аккаунт → имя и разрешения; у нового по почте — то, что пришло при регистрации
+        self.created = {}   # аккаунт → когда создан
 
     def browser(self, engine, name, uid):
         ctx = engine.new_context(viewport={"width": 393, "height": 852}, locale="ru-RU",
@@ -33,12 +35,15 @@ class Fixture:
         ctx.route(BACKEND + "/**", lambda route, req: self.handle(route, req, name))
         return ctx
 
+    def about(self, uid):
+        return self.meta.setdefault(uid, {"display_name": "Тест", **PERMITS})
+
     def user(self, uid):
         providers = ["email"] if uid in (LEGACY, OTHER_LEGACY, NEW_EMAIL) else []
         if uid in self.linked:
             providers.append("google")
         return {"id": uid, "email": uid[-1] + "@example.invalid", "email_confirmed_at": "2026-01-10T12:00:00Z",
-                "user_metadata": {"display_name": "Тест"}, "app_metadata": {"provider": providers[0], "providers": providers},
+                "created_at": self.created.get(uid, "2026-01-10T12:00:00Z"), "user_metadata": self.about(uid), "app_metadata": {"provider": providers[0], "providers": providers},
                 "identities": [{"provider": provider, "identity_id": uid, "user_id": uid} for provider in providers]}
 
     def handle(self, route, req, device):
@@ -86,6 +91,7 @@ class Fixture:
                     or body.get("data", {}).get("happy_key_mode") != "managed-v1"):
                 return reply({"message": "Invalid registration"}, 400)
             self.registered = True
+            self.meta[NEW_EMAIL] = body["data"]
             return reply(self.user(NEW_EMAIL))
         if path == "/auth/v1/token":
             if q.get("grant_type") == "pkce":
@@ -111,6 +117,8 @@ class Fixture:
         if not uid:
             return reply({"message": "Session required"}, 401)
         if path == "/auth/v1/user":
+            if req.method == "PUT":
+                self.about(uid).update(body.get("data") or {})
             return reply(self.user(uid))
         if path == "/auth/v1/logout":
             self.tokens.pop(token, None)
@@ -168,8 +176,21 @@ def signed_in(page, app, uid):
     page.wait_for_function(js, arg=uid)
 
 
+def choose_google(page):
+    """С первого экрана: «Продолжить с Google», три галочки и снова Google. На экране «Войти» галочек нет."""
+    page.locator("[data-hw=google],[data-hw=to-google]").first.click()
+    if page.locator(".hs-agree").count():
+        ticks(page)
+        page.click("[data-hw=google]")
+
+
+def ticks(page):
+    for name in ("privacyConsent", "healthConsent", "ageConsent"):
+        page.check("#happy-screens [name=%s]" % name)
+
+
 def google(page, app, uid):
-    page.locator("[data-hw=google]").first.click()
+    choose_google(page)
     signed_in(page, app, uid)
 
 

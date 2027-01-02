@@ -94,7 +94,7 @@ def exercise(browser, app):
     page.click("[data-page=profile] [data-hs=cancel]")
     settings(page, app)
     sign_out_settings(page)
-    page.locator("[data-hw=google]").first.wait_for()
+    page.locator("[data-hw=to-google]").wait_for()
     context.close()
 
     # Fetch the old diary from the mock cloud on a device with empty local storage.
@@ -112,7 +112,7 @@ def exercise(browser, app):
               page.evaluate(f"() => {data}.account.current().uid") == NEW_EMAIL)
         settings(page, app)
         sign_out_settings(page)
-        page.locator("[data-hw=google]").first.wait_for()
+        page.locator("[data-hw=to-google]").wait_for()
         clean.close()
 
 

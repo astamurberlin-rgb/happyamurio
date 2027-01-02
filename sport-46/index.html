@@ -107,6 +107,7 @@
   --happy-sheet-handle:rgba(255,255,255,.45);
   --happy-sheet-subtitle:rgba(255,255,255,.7);
   --happy-sheet-subtitle-login:rgba(255,255,255,.82);
+  --happy-agree-note:rgba(255,255,255,.88);
   --happy-settings-group-heading:rgba(255,255,255,.6);
   --happy-stepper-line:rgba(255,255,255,.55);
   --happy-stepper-bg:rgba(255,255,255,.14);
@@ -236,6 +237,7 @@
   --happy-size-switch-w:42px;
   --happy-size-switch-h:25px;
   --happy-size-switch-knob:19px;
+  --happy-size-agree:20px;
   --happy-size-mic:60px;
   --happy-size-mic-icon:26px;
   --happy-size-drag-icon:28px;
@@ -375,6 +377,12 @@
   --happy-type-login-button-size:16px;
   --happy-type-login-button-weight:600;
   --happy-type-login-button-line:20px;
+  --happy-type-agree-size:16px;
+  --happy-type-agree-weight:400;
+  --happy-type-agree-line:22px;
+  --happy-type-agree-note-size:14px;
+  --happy-type-agree-note-weight:400;
+  --happy-type-agree-note-line:20px;
   --happy-type-sheet-subtitle-size:14px;
   --happy-type-sheet-subtitle-weight:400;
   --happy-type-sheet-subtitle-line:1.35;
@@ -1979,7 +1987,7 @@ body.hs-sheet-open{overflow:hidden}
 /* Нижнее меню приложения поверх листов (профиль, цели, «Новый замер») — как у листов Sport (Астамур 19.11.2026: «и там
    тоже, и сразу везде»). Низ листа — с запасом под меню. Страница на весь экран (вход) меню по-прежнему закрывает. */
 body.hs-sheet-open:not(.hs-open) .dock{z-index:2147480001!important;opacity:1!important}
-.hs-page-sheet>.hs-scroll{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.hs-page-sheet>.hs-scroll,html:not(.happy-kb) body.hs-sheet-open:not(.hs-open) .hs-sheet-body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 /* Cards: 26; Day 22 (lighter feel), Sport 24 (large exercise images) — AGENTS.md section 4. */
 html[data-happy-appearance-app="day"] .hs-group,html[data-happy-appearance-app="day"] .hs-links .happy-app-links{border-radius:22px}
@@ -2012,11 +2020,30 @@ html body :is(.happy-switch,.hs-switch,.sport-switch)[aria-checked=true]::after{
    как заголовок «Единицы измерения» (Астамур 22.11.2026). Светлые заголовки на самой странице Настроек не меняются. */
 .hs-profile .hs-field-title,.hs-profile .hs-email-label>span:first-child,.hs-profile .hs-units-row>span{font-weight:600!important;color:#fff!important}
 
-#happy-screens .hs-privacy-consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;font-size:16px;line-height:22px}
-#happy-screens .hs-privacy-consent input{width:20px;height:20px;flex:none;margin:1px 0;appearance:auto;accent-color:var(--hs-primary)}
-#happy-screens .hs-privacy-consent a,#happy-screens .hs-policy-link{color:inherit;text-decoration:underline;text-underline-offset:3px}
-#happy-screens .hs-policy-link{font-size:16px;font-weight:600;line-height:44px}
-#happy-screens [data-hw="register"]:disabled{opacity:.52}
+/* Согласие и разрешения (shared/happy-privacy.js): галочки при регистрации, листы «Записи о здоровье», «Помощник Amurio» и
+   «Разрешения». Образец — design-system/index.html#ds-consent. — Claude · 02.01.2027 */
+.hs-agree{margin-top:var(--happy-space-16)}
+form>.hs-agree:first-child{margin-top:0}
+.hs-agree-tick{display:flex;align-items:flex-start;gap:var(--happy-space-10);font-size:var(--happy-type-agree-size);font-weight:var(--happy-type-agree-weight);line-height:var(--happy-type-agree-line)}
+.hs-agree-tick+.hs-agree-tick{margin-top:var(--happy-space-10)}
+#happy-screens .hs-agree-tick input{flex:none;width:var(--happy-size-agree);height:var(--happy-size-agree);margin:calc((var(--happy-type-agree-line) - var(--happy-size-agree))/2) 0;appearance:auto;accent-color:var(--hs-primary)}
+.hs-agree-tick small,.hs-agree-note,.hs-permit small{font-size:var(--happy-type-agree-note-size);font-weight:var(--happy-type-agree-note-weight);line-height:var(--happy-type-agree-note-line);color:var(--happy-agree-note)}
+.hs-agree-tick small,.hs-permit small{display:block}
+.hs-agree-note{margin-top:var(--happy-space-12)}
+/* без галочек дальше нельзя: кнопка бледная */
+#happy-screens :is(.hs-agree,.hs-choices)~.hs-actions :disabled{opacity:.52}
+#happy-screens .hs-text-link{color:inherit;text-decoration:underline;text-underline-offset:var(--happy-space-3)}
+#happy-screens .hs-link-row{display:flex;align-items:center;min-height:var(--happy-size-text-button-zone);margin-top:var(--happy-space-4);font-size:var(--happy-type-agree-note-size)}
+/* «Нужны твои разрешения»: пояснение сразу под заголовком */
+.hs-auth.hs-consent h1.hs-title{margin-bottom:var(--happy-space-12)}
+.hs-consent form>.hs-agree:first-child{margin-top:var(--happy-space-20)}
+/* листы */
+.hs-choices .hs-agree-tick{padding:var(--happy-space-12) 0;border-bottom:1px solid var(--happy-row-divider);font-weight:var(--happy-type-row-weight)}
+.hs-choices .hs-agree-tick+.hs-agree-tick{margin-top:0}
+.hs-permit>span{min-width:0;padding:var(--happy-space-12) 0}
+.hs-permit>span>b{display:block;font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);line-height:var(--happy-type-agree-line)}
+/* профиль, под «Сохранить» и «Отмена» */
+#happy-screens .hs-policy-link{color:inherit;font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);line-height:var(--happy-size-text-button-zone);text-decoration:underline;text-underline-offset:var(--happy-space-4)}
 /* Барабан Happy (shared/happy-drum.js) — решения Астамура 21.11.2026 по макету «Day · Осознанность»:
    две колонки, подпись над своим барабаном, длительность справа (один барабан — тоже справа);
    три строки, выбранная — на светлой полосе без рамки, как в iPhone. — Claude · 21.11.2026 */
@@ -10466,7 +10493,9 @@ function sportSettingsLayout(html){
  document.addEventListener('pointermove',e=>{if(target&&Math.hypot(e.clientX-startX,e.clientY-startY)>12)cancel();},true);
  for(const type of ['pointerup','pointercancel','scroll'])document.addEventListener(type,cancel,true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-settings-developer="toggle"]'))e.preventDefault();});
- document.addEventListener('change',e=>{if(!e.target.matches?.('[data-sport-second]'))return;HappySecond.set('sport',e.target.checked);toast(e.target.checked?'Amurio включён':'Amurio выключен');});
+ document.addEventListener('change',async e=>{const box=e.target;if(!box.matches?.('[data-sport-second]'))return;
+  if(box.checked)box.checked=await HappyPrivacy.request(SportBoot.account,'text',{again:true});   // без разрешения человека не включаем (02.01.2027)
+  HappySecond.set('sport',box.checked);toast(box.checked?'Amurio включён':'Amurio выключен');});
  document.addEventListener('click',e=>{if(!e.target.closest?.('[data-settings-developer="hide"]'))return;sportDevToggle(false);render();});
 })();
 
@@ -17650,7 +17679,8 @@ root.HappyKnow=api;
 /* Второй слой ботов Day и Sport (Астамур, 28.12.2026: «Только непонятые»). Правила бота фразу не поняли — её один раз читает Haiku на нашем
  * сервере (supabase/functions/meal-bot-model, mode "second") и говорит, что показать: помощь при беде, карточку базы, ясную фразу для бота.
  * Тексты, записи и счёт — у бота. Ничего не подошло, нет связи, входа или доступа — остаётся прежний ответ бота.
- * Уходит сама фраза и названия отметок человека, записи не уходят. Понятые фразы телефон не покидают.
+ * Уходит сама фраза и названия отметок человека, записи не уходят. Понятые фразы телефон не покидают. До первой отправки спрашиваем
+ * разрешение (Астамур, 02.01.2027: shared/happy-privacy.js): без «да» человека фраза не уходит.
  * Включён (Астамур, 02.01.2027: «Справится Haiku, включим её в Day и Sport»), выключатель — в «Для разработчика». Сервер пускает только
  * аккаунт владельца: без входа фраза не уходит, а после отказа сервера до новой загрузки страницы больше не посылаем.
  *
@@ -17672,6 +17702,11 @@ function uid(a){var c=a&&a.current&&a.current();return c&&c.uid||''}
 function localNow(){var d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,19)}
 function hide(nodes,yes){nodes.forEach(function(n){n.hidden=yes})}
 function card(all,i){return {n:i+1,a:all[i].a||'Срочно: звонить в скорую.'}}
+/* Разрешение: ответ уже есть или спросить сейчас. Спрашиваем того, кому помощник открыт, и пока человек не пишет дальше */
+function allow(o,me){
+ var P=root.HappyPrivacy;if(P.allowed(o.account,'text'))return Promise.resolve(true);
+ return P.available(o.account).then(function(yes){return yes&&!me.late&&o.alive()&&P.ask(o.account)});
+}
 
 async function ask(o){
  var B=root.HappyKnowledge,at=null;
@@ -17698,11 +17733,13 @@ function look(o){
  var who=uid(o.account);if(!who||who===refused)return null;
  next();
  var pain=root.HappyKnow&&root.HappyKnow.pain?root.HappyKnow.pain(o.text):'',me={late:false};
+ var may=root.HappyPrivacy?root.HappyPrivacy.allowed(o.account,'text'):false;
+ if(may===false||may===null&&pain)return null;   // человеку плохо — не время спрашивать о разрешении
  hide(o.old,true);
  var wait=o.wait(SAY.wait+(pain?'\n\n'+pain:''));
  me.back=function(){if(me.late)return;me.late=true;o.drop([wait]);hide(o.old,false)};
  cur=me;
- return ask(o).then(function(r){
+ return allow(o,me).then(function(yes){return yes?ask(o):null}).then(function(r){
   if(!o.alive()||uid(o.account)!==who)return 'gone';
   if(r&&r.help){if(!me.late){me.late=true;o.drop([wait].concat(o.old))}o.help(r.help,o.text);return 'help'}
   if(me.late)return 'late';
@@ -28382,6 +28419,9 @@ if(root.document){
  * Письма и ссылки для экранов входа (shared/happy-welcome.js): resend — повторить письмо регистрации; recover — письмо для
  * нового пароля; user — почта и ожидающая новая почта с сервера; changeEmail — смена почты по подтверждению;
  * linkUser / setPassword — по ключу из ссылки письма (это не вход приложения).
+ * permits / permit — разрешения человека (shared/happy-privacy.js, 02.01.2027): согласие на записи о здоровье и помощник Amurio.
+ * Лежат в аккаунте (user_metadata), копия — в ячейке входа: известны без сети, данное без сети уходит в аккаунт позже.
+ * У каждого ответа своё время; из двух ответов с разных устройств действует поздний.
  * — Claude · 14.11.2026, раздельный вход — 15.11.2026, письма и ссылки — 16.11.2026 */
 (function(root){
 'use strict';
@@ -28408,6 +28448,14 @@ function errorText(m,status){
  if(/expired|otp_expired|invalid.*(token|link)|token.*invalid/i.test(m))return 'Ссылка больше не действует. Запроси новую.';
  if(status===429)return 'Слишком много попыток. Подожди минуту.';
  return m||('Сервер ответил ошибкой '+status);
+}
+
+const PERMITS={consent:'happy_consent',assistant:'happy_assistant'},permitNames=Object.keys(PERMITS);
+const permitsOf=meta=>Object.fromEntries(permitNames.map(n=>[n,meta?.[PERMITS[n]]]).filter(([,p])=>p?.at));
+function newest(a,b){
+ const next={...a};
+ for(const n of permitNames)if((b?.[n]?.at||0)>(next[n]?.at||0))next[n]=b[n];
+ return next;
 }
 
 async function importKey(raw){return crypto.subtle.importKey('raw',unb64(raw),{name:'AES-GCM'},false,['encrypt','decrypt'])}
@@ -28597,7 +28645,7 @@ function create(options){
   return Object.assign({},old,{at:j.access_token,rt:j.refresh_token,exp:now()+(j.expires_in||3600)*1000,
    uid:u.id||(old&&old.uid),email:u.email||(old&&old.email)||'',
    name:String(meta.display_name||meta.full_name||(old&&old.name)||''),
-   google:hasGoogle(u,old?.google)});
+   google:hasGoogle(u,old?.google),permits:newest(old?.permits,permitsOf(meta))});
  }
  async function broker(action,access){
   let r;
@@ -28636,10 +28684,13 @@ function create(options){
   });
   if(saved&&notify)emit();
  }
- async function enter(j,password,expectedUid,mark,previous,logout,signal){
+ // consent — согласие, отмеченное на экране перед этим входом: в аккаунте такого же или более нового ещё нет — уйдёт туда.
+ async function enter(j,password,expectedUid,mark,previous,logout,signal,consent){
   if(signal?.aborted)throw changed();
   if(!j||!j.access_token)return 'confirm';
-  const next=sessionFrom(j);next.logoutCount=logout;next.loginId=base64url(crypto.getRandomValues(new Uint8Array(16)));
+  const next=sessionFrom(j);next.logoutCount=logout;
+  if(consent&&!(next.permits.consent?.v>=consent.v)){next.permits.consent=consent;next.unsent=true}
+  next.loginId=base64url(crypto.getRandomValues(new Uint8Array(16)));
   if(!next.uid||!next.rt||(expectedUid&&next.uid!==expectedUid))throw changed();
   const state=await broker('open',next.at);
   if(signal?.aborted)throw changed();
@@ -28668,17 +28719,19 @@ function create(options){
    if(signal?.aborted||stopped||generation!==mark||identity(disk())!==previous)throw changed();
    return next;
   },raw);
+  if(next.unsent)sendPermits().catch(()=>{});
   if(next.migrating)await beginMigration();
   return 'ok';
  }
- async function passwordEntry(path,body,password,signal){
+ async function passwordEntry(path,body,password,signal,consent){
   const mark=++generation,previous=identity(disk()),logout=await logoutCount();
   await cancelRecovery();
   if(signal?.aborted||stopped||generation!==mark)throw changed();
-  return enter(await auth(path,body),password,null,mark,previous,logout,signal);
+  return enter(await auth(path,body),password,null,mark,previous,logout,signal,consent);
  }
- const signIn=(email,password,signal)=>passwordEntry('token?grant_type=password',{email,password},password,signal);
- const signUp=(email,password,name)=>passwordEntry(withBack('signup'),{email,password,data:{display_name:String(name||'').trim().slice(0,60),happy_key_mode:'managed-v1'}},password);
+ const signIn=(email,password,signal,consent)=>passwordEntry('token?grant_type=password',{email,password},password,signal,consent);
+ const signUp=(email,password,name,consent)=>passwordEntry(withBack('signup'),{email,password,data:{display_name:String(name||'').trim().slice(0,60),happy_key_mode:'managed-v1',
+  ...(consent&&{[PERMITS.consent]:consent})}},password,undefined,consent);
  async function signOut(){
   const owner=session,previous=owner?.logoutCount||readRecovery()?.s.logoutCount||0;++generation;
   const pending=cancelRecovery();
@@ -28800,6 +28853,34 @@ function create(options){
   const j=await auth('user',{data:{display_name:clean}},await token(),'PUT');
   await update(who,s=>({...s,name:String(j?.user_metadata?.display_name||clean)}));
  }
+ /* Разрешения. Ответ сохраняется сразу на устройстве и уходит в аккаунт; нет связи — уйдёт, когда она появится. Перед отправкой
+    читаем, что в аккаунте сейчас: на другом устройстве человек мог ответить позже. */
+ const permits=()=>(session||disk()?.s)?.permits||{};
+ let sending=null;
+ async function permit(name,answer){
+  if(!PERMITS[name])throw Error('Такого разрешения нет: '+name);
+  // новый ответ всегда позже прежнего, даже если часы на другом устройстве спешили: иначе отказ потерялся бы
+  await update(mine(),s=>({...s,permits:{...s.permits,[name]:{...answer,at:Math.max(answer.at,(s.permits?.[name]?.at||0)+1)}},unsent:true}));
+  sendPermits().catch(()=>{});
+ }
+ function sendPermits(){
+  if(sending)return sending;
+  const who=mine();
+  const run=sending=(async()=>{
+   while(guard(who).unsent){
+    const server=permitsOf((await auth('user',null,await token(),'GET'))?.user_metadata);
+    const now=newest(server,guard(who).permits),data={};
+    for(const n of permitNames)if(now[n]&&now[n].at!==server[n]?.at)data[PERMITS[n]]=now[n];
+    if(Object.keys(data).length)await auth('user',{data},await token(),'PUT');
+    await update(who,s=>{
+     const next={...s,permits:newest(s.permits,now)};
+     if(permitNames.every(n=>next.permits[n]?.at===now[n]?.at))delete next.unsent;   // пока отправляли, нового ответа не дали
+     return next;
+    });
+   }
+  })();
+  const done=()=>{if(sending===run)sending=null};run.then(done,done);return run;
+ }
  /* Письма и ссылки (экраны входа — shared/happy-welcome.js, 16.11.2026). Адрес возврата — страница приложения. */
  const back=()=>{try{const b=new URL(location.href);return ['https:','http:'].includes(b.protocol)?b.origin+b.pathname:''}catch(e){return ''}};
  const withBack=path=>{const b=back();return b?path+(path.includes('?')?'&':'?')+'redirect_to='+encodeURIComponent(b):path};
@@ -28809,7 +28890,7 @@ function create(options){
     записало бы новый проверочный код поверх кода уже начатого входа, и сервер отказал бы: «code challenge does not match».
     Пока переход идёт, повторные вызовы ничего не делают. Вернулись на страницу кнопкой «назад» (pageshow) — можно снова. */
  let googleLeaving=null;
- async function startGoogle(link,password,signal){
+ async function startGoogle(link,password,signal,consent){
   if(googleLeaving&&!googleLeaving.signal?.aborted&&
     (googleLeaving.sent===null||now()-googleLeaving.sent<30000))return;
   const attempt={signal,sent:null},owner=mine();
@@ -28819,11 +28900,11 @@ function create(options){
   }
   googleLeaving=attempt;
   try{
-   await beginGoogle(link,password,check);
+   await beginGoogle(link,password,check,consent);
    attempt.sent=now();
   }catch(e){if(googleLeaving===attempt)googleLeaving=null;throw e}
  }
- async function beginGoogle(link,password,check){
+ async function beginGoogle(link,password,check,consent){
   check();const logout=await logoutCount();await cancelRecovery();check();
   if(link&&current()?.keyVersion!==2)
    throw fail('legacy','Сначала включи восстановление ключа в настройках аккаунта.');
@@ -28849,7 +28930,7 @@ function create(options){
    destination=target.href;
   }
   check();if((session?.uid||null)!==uid)throw changed();
-  oauthStorage().setItem(oauthCell,JSON.stringify({uid,link,logoutCount:logout,verifier,redirect,created:now()}));
+  oauthStorage().setItem(oauthCell,JSON.stringify({uid,link,logoutCount:logout,verifier,redirect,created:now(),consent}));
   if(o.navigate)o.navigate(destination);else location.assign(destination);
  }
  async function finishGoogle(){
@@ -28873,7 +28954,7 @@ function create(options){
   const mark=++generation,previous=identity(disk());
   const j=await auth('token?grant_type=pkce',{auth_code:code,code_verifier:pending.verifier});
   if(!j?.access_token)throw fail('auth','Не удалось подтвердить вход через Google.');
-  const result=await enter(j,null,pending.link?pending.uid:null,mark,previous,pending.logoutCount||0);
+  const result=await enter(j,null,pending.link?pending.uid:null,mark,previous,pending.logoutCount||0,undefined,pending.consent);
   return pending.link?'linked':result;
  }
 
@@ -29057,6 +29138,7 @@ function create(options){
  function resume(){
   if(stopped)return;
   if(session&&deletionConfirmed(session.uid)){clearDeletedSessions(session.uid);return}
+  if(session?.unsent)sendPermits().catch(()=>{});
   if(session?.migrating)return beginMigration().catch(()=>{});
   if(!session&&readRecovery()?.consent)return completeRecovery().catch(()=>{});
  }
@@ -29066,16 +29148,16 @@ function create(options){
  const resend=email=>auth('resend',{type:'signup',email});
  /* письмо со ссылкой для нового пароля */
  const recover=email=>auth(withBack('recover'),{email});
- /* сведения аккаунта с сервера: почта, ожидающая подтверждения новая почта, имя */
+ /* сведения аккаунта с сервера: почта, ожидающая подтверждения новая почта, имя, разрешения, когда создан */
  async function user(){
   const who=mine(),j=await auth('user',null,await token(),'GET');
   if(session&&mine()===who&&identity(disk())===who&&j?.id===session.uid){
    await update(who,s=>{
-    const next={...s,email:j.email||s.email,name:String(j.user_metadata?.display_name||s.name||''),google:hasGoogle(j,s.google)};
-    if(next.email!==s.email||next.name!==s.name||next.google!==!!s.google)return next;
+    const next={...s,email:j.email||s.email,name:String(j.user_metadata?.display_name||s.name||''),google:hasGoogle(j,s.google),permits:newest(s.permits,permitsOf(j.user_metadata))};
+    if(next.email!==s.email||next.name!==s.name||next.google!==!!s.google||permitNames.some(n=>next.permits[n]!==s.permits?.[n]))return next;
    });
   }
-  return {email:(j&&j.email)||'',newEmail:(j&&j.new_email)||''};
+  return {email:(j&&j.email)||'',newEmail:(j&&j.new_email)||'',created:Date.parse(j?.created_at)||0};
  }
  /* смена почты: прежняя действует, пока новую не подтвердят по ссылке */
  async function changeEmail(email){const j=await auth(withBack('user'),{email},await token(),'PUT');return {email:(j&&j.email)||'',newEmail:(j&&j.new_email)||''}}
@@ -29093,7 +29175,7 @@ function create(options){
  function onPageShow(e){googleLeaving=null;if(e.persisted)load().catch(()=>{});else resume()}
  if(events&&events.addEventListener){events.addEventListener('storage',onStorage);events.addEventListener('online',resume);events.addEventListener('pageshow',onPageShow)}
  const api={
-  load,current,signInGoogle:()=>startGoogle(false),linkGoogle:(password,signal)=>startGoogle(true,password,signal),finishGoogle,pendingRecovery,recoveryNeedsPassword,completeRecovery,cancelRecovery,beginMigration,refreshKey,signIn,signUp,signOut,deleteAccount,token,rename,resend,recover,user,changeEmail,linkUser,setPassword,
+  load,current,permits,permit,signInGoogle:consent=>startGoogle(false,undefined,undefined,consent),linkGoogle:(password,signal)=>startGoogle(true,password,signal),finishGoogle,pendingRecovery,recoveryNeedsPassword,completeRecovery,cancelRecovery,beginMigration,refreshKey,signIn,signUp,signOut,deleteAccount,token,rename,resend,recover,user,changeEmail,linkUser,setPassword,
   app:o.app,cell:CELL,
   keyVersion:()=>current()?.keyVersion||0,
   cipherKey:version=>(version===undefined||current()?.keyVersion===version)?key:null,
@@ -31723,62 +31805,157 @@ root.HappyScreens={theme,page,sheet,toast,field,passwordField,actions,segment,se
  closeAll(){for(const s of sheets.slice())s.close();for(const p of openPages())p.close()}};
 })(typeof globalThis!=='undefined'?globalThis:this);
 
-(function(){
+/* Согласие и разрешения — общие для Day, Meal и Sport (Астамур, 02.01.2027: «это галочка должно быть. Все, и согласие, и возраст»).
+ *
+ * Три галочки: политика, записи о здоровье с хранением в Германии, возраст от 16 лет. Стоят в форме почты и на экране перед входом
+ * через Google, без них кнопки бледные. Кто вошёл без них (аккаунт появился раньше или через «Войти»), отмечает один раз: экраны —
+ * в shared/happy-welcome.js. Помощник Amurio спрашивает отдельно, до первой отправки фразы или голоса: до «да» ничего не уходит.
+ * Ответы хранит вход (shared/happy-account.js, permit): в аккаунте, копия — на устройстве, поэтому всё работает и без сети.
+ *
+ * Поменялся смысл галочек или политики — новая VERSION, и каждый отметит их заново. Правка слова номер не меняет.
+ *
+ *   ticks() — галочки и строка о тесте; ready(box) — отмечены все; consent(how) — запись согласия: 'email' | 'google' | 'account';
+ *   given(account) — согласие этой версии уже есть;
+ *   allowed(account, 'text' | 'voice') — да, нет или null, если ещё не спрашивали; available(account) — открыт ли помощник аккаунту;
+ *   ask(account, {voice, keep}) — лист «Помощник Amurio», обещает да или нет; keep — закрыли лист, прежний ответ остаётся;
+ *   request(account, 'text' | 'voice', {voice, again}) — можно ли отправить: ответ уже есть или спросить сейчас; again — человек сам
+ *   включает помощника, спросить и после прежнего «Не сейчас»;
+ *   open({account, exportData, remove}) — лист «Разрешения» в профиле; leave(…) — скачать записи и удалить аккаунт.
+ * — Claude · 02.01.2027 */
+(function(root){
 'use strict';
-const privacyUrl='https://astamurberlin-rgb.github.io/happyamurio/privacy/';
-const accountScreens=HappyScreens.mount();
-function privacyLink(text){
-  const link=document.createElement('a');
-  link.href=privacyUrl;
-  link.target='_blank';
-  link.rel='noopener';
-  link.textContent=text;
-  return link;
-}
-function updatePrivacyControls(){
-  const remove=accountScreens.querySelector('[data-p="delete-account"]');
-  if(remove&&!remove.parentElement.querySelector('.hs-policy-link')){
-    const link=privacyLink('Политика конфиденциальности');
-    link.className='hs-policy-link';
-    remove.before(link);
-  }
-  const submit=accountScreens.querySelector('[data-hw="register"]');
-  if(!submit)return;
-  const form=submit.form;
-  let consent=form.elements.privacyConsent;
-  if(!consent){
-    const label=document.createElement('label'),text=document.createElement('span');
-    label.className='hs-privacy-consent';
-    consent=document.createElement('input');
-    consent.type='checkbox';
-    consent.name='privacyConsent';
-    consent.required=true;
-    consent.addEventListener('change',updatePrivacyControls);
-    text.append('Я принимаю ',privacyLink('политику конфиденциальности'));
-    label.append(consent,text);
-    form.querySelector('.hs-auth-fields').after(label);
-  }
-  const disabled=!consent.checked||submit.getAttribute('aria-busy')==='true';
-  if(submit.disabled!==disabled)submit.disabled=disabled;
-}
-new MutationObserver(updatePrivacyControls).observe(accountScreens,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
-accountScreens.addEventListener('submit',function(event){
-  const form=event.target;
-  if(form.querySelector('[data-hw="register"]')&&!form.elements.privacyConsent?.checked){
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    form.elements.privacyConsent?.reportValidity();
-  }
-},true);
+const VERSION='2027-01-02',AGE=16,POLICY='https://amurio.app/privacy/';
+const S=()=>root.HappyScreens;
+const link=(text,cls,more)=>'<a class="'+(cls||'hs-text-link')+'" href="'+POLICY+'" target="_blank" rel="noopener"'+(more||'')+'>'+text+'</a>';
+const linkRow=()=>link('Политика конфиденциальности','hs-text-link hs-link-row');
+const permits=account=>account?.permits?.()||{};
+const stamp=()=>({v:VERSION,at:Date.now(),lang:root.HappyI18n?.lang||'ru'});
 
-})();
+/* ── галочки ── */
+const tick=(name,text,note)=>'<label class="hs-agree-tick"><input type="checkbox" name="'+name+'" required><span>'+text+(note?'<small>'+note+'</small>':'')+'</span></label>';
+function ticks(){
+ return '<div class="hs-agree">'+
+  tick('privacyConsent','Я принимаю '+link('политику конфиденциальности'))+
+  tick('healthConsent','Разрешаю обрабатывать мои '+link('записи о здоровье','',' data-privacy="records"')+' и хранить их в Германии',
+   'Для дневника: питание, сон, самочувствие, тренировки, замеры, фото и голос')+
+  tick('ageConsent','Мне есть '+AGE+' лет')+
+  '<p class="hs-agree-note">Идёт тест: фразы и диктовки, которые бот не понял, уходят текстом на разбор. Перед первым разом спросим отдельно.</p></div>';
+}
+const ready=box=>[...box.querySelectorAll('input')].every(i=>i.checked);
+const consent=how=>({...stamp(),how,policy:true,health:true,age:AGE});
+// Номер — дата: согласие из более новой версии приложения подходит и этой.
+const given=account=>String(permits(account).consent?.v||'')>=VERSION;
+function records(){
+ const part=(title,text)=>'<section><h3>'+title+'</h3><p>'+text+'</p></section>';
+ S().sheet({title:'Записи о здоровье'}).body.innerHTML='<div class="hs-explain">'+
+  part('Что это','Питание и добавки, сон, самочувствие и настроение, тренировки, замеры тела, фото и голосовые заметки.')+
+  part('Зачем','Чтобы вести твой дневник и показывать его на всех твоих устройствах.')+
+  part('Где','Зашифрованная копия лежит на сервере компании Supabase в Германии, во Франкфурте.')+
+  part('Сколько хранится','Пока есть аккаунт.')+
+  part('Как отозвать','В любой момент: профиль, «Разрешения». Записи можно скачать, потом аккаунт удалится.')+
+  '</div>'+linkRow();
+}
+// Ссылка внутри подписи открывает лист и галочку не ставит.
+root.document?.addEventListener('click',e=>{if(e.target.closest?.('[data-privacy="records"]')){e.preventDefault();records()}});
+
+/* ── помощник Amurio ── */
+function allowed(account,what){
+ const p=permits(account).assistant;if(!p)return null;
+ return what==='voice'&&p.text?p.voice??null:!!p.text;   // в Day и Sport голос никуда не уходит, там о нём не спрашивали
+}
+/* Открыт ли помощник этому аккаунту: пустой запрос без фразы. 400 — пустил и ждёт фразу, 401 — закрыт. Ответ помним до новой загрузки. */
+const known=new Map();
+async function available(account){
+ const uid=account?.current?.()?.uid;if(!uid||!root.fetch)return false;
+ if(known.has(uid))return known.get(uid);
+ try{
+  const r=await root.fetch(root.HappyAccount.CLOUD.url+'/functions/v1/meal-bot-model',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+await account.token()},body:'{}'});
+  if(r.status===400||r.status===401)known.set(uid,r.status===400);
+  return r.status===400;
+ }catch(e){return false}
+}
+let asking=null;
+function ask(account,o={}){
+ if(asking)return asking;
+ const was=permits(account).assistant||{},voice=!!o.voice;
+ return asking=new Promise(done=>{
+  let answer=null;
+  const sheet=S().sheet({title:'Помощник Amurio',description:'Разбирает фразы, которые бот не понял. Без него дневник работает как раньше.',onClose:async()=>{
+   asking=null;
+   // «Не сейчас» на вопрос о голосе прежнее «да» на фразы не отменяет
+   if(answer||!o.keep)await account.permit('assistant',{...stamp(),text:!!(answer||was.text),voice:voice?!!answer?.voice:was.voice}).catch(()=>{});
+   done(!!allowed(account,o.what));
+  }});
+  const choice=(name,on,text,note)=>'<label class="hs-agree-tick"><input type="checkbox" name="'+name+'"'+(on?' checked':'')+'><span>'+text+'<small>'+note+'</small></span></label>';
+  sheet.body.innerHTML='<div class="hs-choices">'+
+   choice('text',was.text,'Разрешаю отправлять ему мои фразы','Набранные и надиктованные, текстом. Их читает Claude, модель компании Anthropic, США. Вместе с ними уходят названия твоих отметок, а в Meal записи дня.')+
+   (voice?choice('voice',was.voice,'Разрешаю отправлять мой голос','В чате Meal речь распознаёт и озвучивает Google Cloud. Запись голоса мы не храним.'):'')+'</div>'+
+   '<p class="hs-agree-note">'+(voice?'Фразы и голос':'Фразы')+' могут обрабатывать и вне Европы. Выключить можно в любой момент в профиле.</p>'+linkRow()+
+   '<div class="hs-actions"><button type="button" class="hs-btn hs-primary" data-assistant="yes">Включить</button><button type="button" class="hs-btn hs-cancel" data-assistant="no">Не сейчас</button></div>';
+  const box=name=>!!sheet.body.querySelector('[name="'+name+'"]')?.checked,yes=sheet.body.querySelector('[data-assistant="yes"]');
+  const sync=()=>{yes.disabled=!box('text')};sync();
+  sheet.body.addEventListener('change',sync);
+  sheet.body.addEventListener('click',e=>{
+   const b=e.target.closest('[data-assistant]');if(!b)return;
+   if(b.dataset.assistant==='yes')answer={voice:box('voice')};
+   sheet.close();
+  });
+ });
+}
+async function request(account,what,o={}){
+ const now=allowed(account,what);
+ if(now||now===false&&!o.again)return now;
+ if(!await available(account))return false;
+ return ask(account,{...o,what,keep:now===false});
+}
+
+/* ── «Разрешения» в профиле ── */
+const when=p=>'Дано '+S().dateText(new Date(p.at).toLocaleDateString('sv'));   // «sv» пишет дату как 2027-01-02
+function open(o){
+ const A=o.account,uid=A.current()?.uid,sheet=S().sheet({title:'Разрешения'});
+ const row=(name,title,note,on)=>'<div class="hs-switch-row hs-permit"><span><b>'+title+'</b><small>'+note+'</small></span>'+
+  '<button type="button" class="hs-switch" role="switch" aria-label="'+title+'" aria-checked="'+on+'" data-permit="'+name+'"><b></b></button></div>';
+ let helper=!!permits(A).assistant;
+ function paint(){
+  const {consent:c,assistant:a}=permits(A);
+  sheet.body.innerHTML='<div class="hs-permits">'+
+   row('consent','Записи о здоровье','Сервер в Германии.'+(c?' '+when(c):''),!!c)+
+   (helper?row('assistant','Помощник Amurio',a?.text?when(a):'Не дано',!!a?.text):'')+'</div>'+
+   '<p class="hs-agree-note">Без разрешения на записи дневник не работает: их можно скачать, потом аккаунт удалится.</p>'+linkRow();
+ }
+ paint();
+ if(!helper)available(A).then(yes=>{if(yes&&!sheet.closed){helper=true;paint()}});
+ sheet.body.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-permit]');if(!b||A.current()?.uid!==uid)return;
+  if(b.dataset.permit==='consent'){sheet.close();leave(o,'Отозвать разрешение?','Оставить');return}
+  if(b.getAttribute('aria-checked')==='true')await A.permit('assistant',{...stamp(),text:false}).catch(err=>S().toast(err.message));
+  else await ask(A,{voice:A.app==='meal',keep:true});
+  if(!sheet.closed)paint();
+ });
+}
+/* Без разрешения на записи дневник не работает: скачать их и удалить аккаунт — или передумать. */
+function leave(o,title,stay){
+ const sheet=S().sheet({title,description:'Без разрешения на записи дневник не работает. Записи можно скачать, потом аккаунт удалится.'});
+ sheet.body.innerHTML='<div class="hs-actions">'+(o.exportData?'<button type="button" class="hs-btn hs-glass-btn" data-leave="export">Скачать данные</button>':'')+
+  '<button type="button" class="hs-btn hs-delete-confirm" data-leave="remove">Удалить аккаунт</button>'+
+  '<button type="button" class="hs-btn hs-cancel" data-leave="stay">'+stay+'</button></div>';
+ sheet.body.addEventListener('click',e=>{
+  const b=e.target.closest('[data-leave]');if(!b)return;
+  if(b.dataset.leave==='export'){o.exportData();return}
+  sheet.close();if(b.dataset.leave==='remove')o.remove();
+ });
+}
+root.HappyPrivacy={VERSION,POLICY,ticks,ready,consent,given,allowed,available,ask,request,open,leave,link};
+})(typeof globalThis!=='undefined'?globalThis:this);
 
 /* Happy: первый экран и вход — общие для Day, Meal и Sport.
  *
  * По согласованным прототипам Михалыча (Meal v7, Sport v2, Day v2, 15.11.2026):
  *  - первый экран: сначала только стеклянный Happy; дуга кружит, пока приложение загружается, докручивается до улыбки
  *    строго снизу и останавливается; затем плавно появляются надпись и кнопки — у нижнего края, смайлик не сдвигается;
- *  - Google открывает выбор аккаунта;
+ *  - три галочки (shared/happy-privacy.js, Астамур 02.01.2027): политика, записи о здоровье, возраст. В форме почты они под полями;
+ *    Google с первого экрана сначала показывает экран с ними и только потом открывает выбор аккаунта. В «Войти» их нет;
+ *  - кто вошёл без них, один раз видит «Нужны твои разрешения»: дневник открывается после трёх галочек;
  *  - регистрация (почта, пароль и повтор) → ожидание письма: «Отправить повторно», «Изменить почту»; как только
  *    почту подтвердили по ссылке и человек вернулся в приложение, оно открывается само — пароль ещё в памяти экрана;
  *  - вход с понятной ошибкой; «Забыли пароль?» → письмо → новый пароль (включается настройкой features.recovery);
@@ -31798,14 +31975,14 @@ accountScreens.addEventListener('submit',function(event){
  * — Claude · 16.11.2026 */
 (function(root){
 'use strict';
-const S=()=>root.HappyScreens,doc=root.document;
+const S=()=>root.HappyScreens,P=()=>root.HappyPrivacy,doc=root.document;
 const esc=v=>S().esc(v);
 // Сохраняем признак возврата до того, как модуль аккаунта уберёт код из адресной строки.
 const googleReturn=/(?:^|[?&#])(?:code|error|error_description|error_code)=/.test((root.location?.search||'')+(root.location?.hash||''));
 const RESUME_MS=30*60*1000,POLL_MS=20000,POLL_FOR=30*60*1000;
 let cfg=null,pageH=null,screen='',form={email:'',error:''},pending=null,linkToken=null,smileTimer=null,pollTimer=null,pollUntil=0,gate=null,emailBack=null;
 
-let linkRequest=null,returnToProfile=false;
+let linkRequest=null,returnToProfile=false,enterApp=null;
 
 const store={
  get(k){try{return root.sessionStorage.getItem(k)}catch(e){return null}},
@@ -31840,7 +32017,14 @@ function ensurePage(){
  pageH=S().page({id:'welcome',className:'hs-auth-root',label:'Вход в Happy',onClose:()=>{linkRequest?.abort();pageH=null;stopSmile()}});
  pageH.main.addEventListener('click',onClick);
  pageH.main.addEventListener('submit',e=>{e.preventDefault();submit()});
+ pageH.main.addEventListener('change',syncTicks);
  return pageH;
+}
+/* Без трёх галочек дальше нельзя: главная кнопка и Google бледные. На экранах без галочек ничего не меняется. */
+const ticksBox=()=>pageH&&pageH.main.querySelector('.hs-agree');
+function syncTicks(){
+ const box=ticksBox();if(!box)return;
+ for(const b of pageH.main.querySelectorAll('[type=submit],[data-hw="google"]'))b.disabled=!P().ready(box)||b.getAttribute('aria-busy')==='true';
 }
 function closePage(){stopPoll();if(pageH){const p=pageH;pageH=null;p.close()}}
 const waitLabels={opening:'Открываем дневник…',googleChecking:'Проверяем записи…'};
@@ -31862,8 +32046,8 @@ function show(next,o){
  p.el.classList.toggle('hs-account-access',next==='access');
  if(next==='access')p.el.setAttribute('aria-label','Настройка аккаунта');
  if(waitLabels[next]){stopPoll();showWait(p,next);return}
- p.main.className='hs-main '+(next==='welcome'?'hs-welcome':'hs-auth');
- p.main.innerHTML=html(next);
+ p.main.className='hs-main '+(next==='welcome'?'hs-welcome':next==='consent'?'hs-auth hs-consent':'hs-auth');
+ p.main.innerHTML=html(next);syncTicks();
  if(next==='welcome')startSmile(o.instant);
  else{stopSmile();const first=p.main.querySelector('input:not([type=hidden]):not([readonly])');if(first&&o.focus!==false&&!matchMedia('(pointer:coarse)').matches)try{first.focus({preventScroll:true})}catch(e){}}
  if(next==='verify')startPoll();else stopPoll();
@@ -31873,8 +32057,8 @@ const errorBox=()=>'<p class="hs-error" role="alert"'+(form.error?'':' hidden')+
 const emailInput=(label)=>S().field({label:label||'Почта',type:'email',name:'email',autocomplete:label?'off':'username',autocapitalize:'none',spellcheck:'false',placeholder:'name@example.com',value:form.email});
 const btn=(action,text,cls,submit)=>'<button type="'+(submit?'submit':'button')+'" class="hs-btn '+cls+'" data-hw="'+action+'">'+esc(text)+'</button>';
 const quiet=(action,text,extra)=>'<button type="button" class="hs-quiet'+(extra?' '+extra:'')+'" data-hw="'+action+'">'+esc(text)+'</button>';
-function googleButton(){
- return '<button type="button" class="hs-provider" data-hw="google">'+S().ICONS.google+'<span>Продолжить с Google</span></button>';
+function googleButton(action){
+ return '<button type="button" class="hs-provider" data-hw="'+(action||'google')+'">'+S().ICONS.google+'<span>Продолжить с Google</span></button>';
 }
 const legacyPasswordField=()=>form.needLegacyPassword?S().passwordField({label:'Прежний пароль Happy',name:'legacyPassword'}):'';
 function recoveryHtml(){
@@ -31936,10 +32120,10 @@ function smile(label){
 function welcomeOptions(){
  const I=S().ICONS,app=cfg.name;
  return '<div class="hs-welcome-options" inert aria-hidden="true"><h1>Создать аккаунт</h1><div class="hs-welcome-buttons">'+
-   googleButton()+
+   googleButton('to-google')+
    '<button type="button" class="hs-btn hs-primary hs-email-start" data-hw="to-register">'+I.envelope+'<span>Продолжить с почтой</span></button></div>'+
    errorBox()+'<p class="hs-login-choice">Уже есть аккаунт? <button type="button" data-hw="to-login">Войти</button></p>'+
-   '<p class="hs-test-note">Тестовая версия:<br>покупки бесплатные, деньги не списываются</p>'+   /* Астамур 23.11.2026: здесь пропустить нельзя */
+   '<p class="hs-test-note">Тестовая версия<br>Может ошибаться и не заменяет врача. Всё бесплатно, деньги не списываются.</p>'+   /* Астамур 23.11.2026: здесь пропустить нельзя */
    '<button type="button" class="hs-guest" data-hw="guest">Заглянуть в '+esc(app)+' без аккаунта</button></div>';
 }
 function html(name){
@@ -31947,8 +32131,13 @@ function html(name){
  switch(name){
  case 'welcome':return smile('Happy')+welcomeOptions();
  case 'register':return title('Создать аккаунт')+'<form novalidate autocomplete="on"><div class="hs-auth-fields">'+emailInput()+
-   S().passwordField({label:'Пароль',name:'password',autocomplete:'new-password'})+S().passwordField({label:'Повторить пароль',name:'repeat',autocomplete:'new-password'})+'</div>'+errorBox()+
+   S().passwordField({label:'Пароль',name:'password',autocomplete:'new-password'})+S().passwordField({label:'Повторить пароль',name:'repeat',autocomplete:'new-password'})+'</div>'+P().ticks()+errorBox()+
    '<div class="hs-actions">'+btn('register','Создать аккаунт','hs-primary',true)+googleButton()+btn('cancel','Отмена','hs-cancel')+'</div></form>';
+ case 'google':return title('Создать аккаунт')+'<form novalidate>'+P().ticks()+errorBox()+
+   '<div class="hs-actions">'+googleButton()+btn('cancel','Отмена','hs-cancel')+'</div></form>';
+ case 'consent':return title('Нужны твои разрешения')+'<p class="hs-agree-note">'+(form.fresh?'':'Записи на месте. ')+'Дневник откроется, когда отметишь три галочки.</p>'+
+   '<form novalidate>'+P().ticks()+errorBox()+'<div class="hs-actions">'+btn('consent','Открыть дневник','hs-primary',true)+btn('signout','Выйти','hs-cancel')+'</div></form>'+
+   quiet('leave',form.fresh?'Удалить аккаунт':'Скачать записи и удалить аккаунт','hs-center');
  case 'login':return title('Войти')+(form.note?'<p class="hs-note">'+esc(form.note)+'</p>':'')+
    '<form novalidate autocomplete="on"><div class="hs-auth-fields">'+emailInput()+S().passwordField({label:'Пароль',name:'password'})+'</div>'+errorBox()+(cfg.features.recovery?quiet('to-forgot','Не помню пароль','hs-forgot'):'')+
    '<div class="hs-actions">'+btn('login','Войти','hs-primary',true)+googleButton()+btn('cancel','Отмена','hs-cancel')+'</div>'+'</form>';
@@ -31992,7 +32181,7 @@ async function busy(button,fn){
  if(b){if(b.getAttribute('aria-busy')==='true')return;b.setAttribute('aria-busy','true');b.disabled=true}
  fail('');
  try{await fn()}catch(e){fail(message(e))}
- finally{if(b&&b.isConnected){b.removeAttribute('aria-busy');b.disabled=false}}
+ finally{if(b&&b.isConnected){b.removeAttribute('aria-busy');b.disabled=false;syncTicks()}}
 }
 
 /* ── нажатия ── */
@@ -32004,10 +32193,10 @@ function onClick(e){
 function submit(){
  const b=pageH&&pageH.main.querySelector('button[type=submit]');if(b)act(b.dataset.hw);
 }
-async function registerEmail(email,password){
+async function registerEmail(email,password,consent){
  const page=pageH,source=page.main.querySelector('form');
  let result;
- try{result=await cfg.account.signUp(email,password,'')}
+ try{result=await cfg.account.signUp(email,password,'',consent)}
  catch(e){
   if(pageH!==page||!source.isConnected)return;
   if(e.code!=='user_already_exists')throw e;
@@ -32017,14 +32206,21 @@ async function registerEmail(email,password){
   return;
  }
  if(pageH===page&&source.isConnected&&result==='confirm'){
-  pending={email,password};show('verify',{email});
+  pending={email,password,consent};show('verify',{email});
  }
 }
 function act(a){
- const A=cfg.account;
+ const A=cfg.account,box=ticksBox();
+ if(box&&['register','google','consent'].includes(a)&&!P().ready(box))return;
  switch(a){
  /* кнопка остаётся выключенной, пока страница уходит к Google: второе нажатие сорвало бы вход (25.11.2026) */
- case 'google':return busy(a,()=>A.signInGoogle().then(leaving));
+ case 'google':return busy(a,()=>A.signInGoogle(box?P().consent('google'):undefined).then(leaving));
+ case 'to-google':return show('google');
+ case 'consent':return busy(a,async()=>{await A.permit('consent',P().consent('account'));enterApp()});
+ case 'leave':{
+  const remove=()=>root.HappyPerson.remove(pageH&&pageH.main.querySelector('[data-hw="leave"]'));
+  return form.fresh?remove():P().leave({exportData:root.HappyPerson.exportData,remove},'Скачать записи и удалить аккаунт','Отмена');
+ }
  case 'link-google':return busy(a,async()=>{
   const input=pageH.main.querySelector('[name="linkPassword"]');
   const password=input.value;
@@ -32086,7 +32282,7 @@ function act(a){
  case 'register':{
   const email=norm(val('email')),pw=val('password'),repeat=val('repeat');form.email=email;
   const problem=!emailOk(email)?'Проверь адрес почты':passwordProblem(pw,repeat);if(problem)return fail(problem);
-  return busy(a,()=>registerEmail(email,pw));
+  return busy(a,()=>registerEmail(email,pw,P().consent('email')));
  }
  case 'login':{
   const email=norm(val('email')),pw=val('password');form.email=email;
@@ -32102,7 +32298,7 @@ function act(a){
   const email=norm(val('email'));form.email=email;
   if(!emailOk(email))return fail('Проверь адрес почты');if(!pending)return show('register',{email});
   if(email===pending.email)return fail('Укажи новый адрес');
-  return busy(a,()=>registerEmail(email,pending.password));
+  return busy(a,()=>registerEmail(email,pending.password,pending.consent));
  }
  case 'forgot':case 'forgot-again':{
   const email=a==='forgot'?norm(val('email')):form.email;form.email=email;
@@ -32142,7 +32338,7 @@ async function tryEnter(){
  if(!pending||screen!=='verify'||pollAttempt)return;
  if(Date.now()>pollUntil){stopPoll();return}
  const attempt=pollAttempt=new AbortController();
- try{await cfg.account.signIn(pending.email,pending.password,attempt.signal)}catch(e){/* ещё не подтверждена или нет связи — ждём */}
+ try{await cfg.account.signIn(pending.email,pending.password,attempt.signal,pending.consent)}catch(e){/* ещё не подтверждена или нет связи — ждём */}
  finally{if(pollAttempt===attempt)pollAttempt=null}
 }
 if(doc){
@@ -32186,8 +32382,26 @@ function ask(o){
  });
 }
 function takeResume(){
+ if(!agreed())return null;   // сначала «Нужны твои разрешения», отложенное действие подождёт
  const raw=store.get(resumeKey());store.del(resumeKey());if(!raw)return null;
  try{const r=JSON.parse(raw);return r&&Date.now()-r.at<RESUME_MS?(r.resume||{}):null}catch(e){return null}
+}
+
+/* ── «Нужны твои разрешения»: вошёл, а трёх галочек в аккаунте нет ──
+   Они могли появиться с другого устройства или из другого приложения — сначала спрашиваем сервер. Нет связи — отмечает здесь, уйдёт позже. */
+const agreed=()=>!cfg.account.current()||P().given(cfg.account);
+async function askConsent(next){
+ const uid=cfg.account.current().uid;
+ const info=await Promise.race([cfg.account.user().catch(()=>null),new Promise(done=>root.setTimeout(done,5000))]);
+ if(cfg.account.current()?.uid!==uid)return;
+ if(agreed())return next();
+ form.fresh=!!info?.created&&Date.now()-info.created<RESUME_MS;
+ enterApp=()=>{
+  enterApp=null;
+  if(store.get(resumeKey())){root.location.reload();return}   // отложенное действие делает запуск приложения
+  next();
+ };
+ show('consent');
 }
 
 /* ── запуск ──
@@ -32201,12 +32415,12 @@ function init(o){
   const version=doc.querySelector('[data-app-version]')?.dataset.appVersion||'1';
   root.navigator.serviceWorker.register('./sw.js?v='+encodeURIComponent(version)+'-7',{scope:'./'}).catch(()=>{});
  }
- let cell=false;
- try{cell=!!(cfg.account.cell&&root.localStorage.getItem(cfg.account.cell))}catch(e){}
+ let cell=false,asks=false;
+ try{cell=!!(cfg.account.cell&&root.localStorage.getItem(cfg.account.cell));asks=cell&&!P().given(cfg.account)}catch(e){}
  const onReady=Promise.resolve(cfg.ready).catch(()=>{}).then(()=>{ready=true});
  const recovering=!!cfg.account.pendingRecovery();
  if(!cfg.account.current()&&!cell&&!googleReturn&&!recovering){signedOut(readLink());return}
- if(googleReturn||recovering)show('opening');
+ if(googleReturn||recovering||asks)show('opening');
  onReady.then(()=>{
   const link=readLink(),who=cfg.account.current();
   if(cfg.account.pendingRecovery()){showRecovery(boot.googleError);return}
@@ -32214,11 +32428,14 @@ function init(o){
   if(boot.googleError){if(who)access(true,boot.googleError);else show('login',{error:boot.googleError});return}
   if(link&&link.error)S().toast('Ссылка больше не действует. Запроси новую.');
   if(who){
-   if(screen==='opening')closePage();
-   signedIn(link);
-   const returnToAccess=store.get(accessKey());store.del(accessKey());
-   if(returnToAccess===googleIntent(who.uid)||boot.google==='linked')access(true);
-   else if(returnToAccess===who.uid)show('access');
+   const enter=()=>{
+    if(pageH)closePage();
+    signedIn(link);
+    const returnToAccess=store.get(accessKey());store.del(accessKey());
+    if(returnToAccess===googleIntent(who.uid)||boot.google==='linked')access(true);
+    else if(returnToAccess===who.uid)show('access');
+   };
+   if(agreed())enter();else askConsent(enter);
   }else{
    if(screen==='opening')closePage();
    signedOut(link);
@@ -32314,6 +32531,8 @@ root.HappyWelcome={init,ask,takeResume,open,signOut,changeEmail,access,
  *   HappyPerson.status(text) — обновить строку синхронизации; HappyPerson.statusText(store, error) — её текст
  *                              по статусу общего модуля, один на три приложения;
  *   HappyPerson.open()      — страница профиля;
+ *   HappyPerson.remove(кнопка) — спросить и удалить аккаунт; HappyPerson.exportData — скачать данные этого приложения
+ *                              (их зовёт и экран «Нужны твои разрешения», shared/happy-welcome.js);
  *   HappyPerson.data()      — {profile, weights, latest} — для целей;
  *   HappyPerson.update(patch), HappyPerson.addWeight(date, kg) — запись из целей (Meal: данные для расчёта).
  * Чистая часть (read, changes, weightsOf, weightChanges) работает и в проверках Node.
@@ -32489,6 +32708,7 @@ function open(){
 
    '</div><p class="hs-error" role="alert" hidden></p>'+S().actions({label:'Сохранить',action:'save'},{label:'Отмена',action:'cancel'})+
    '<div class="hs-export">'+(typeof cfg.exportData==='function'?'<button type="button" class="hs-export-link" data-p="export">Скачать данные</button>':'')+
+   '<button type="button" class="hs-export-link" data-p="permits">Разрешения</button>'+root.HappyPrivacy.link('Политика конфиденциальности','hs-policy-link')+
    '<button type="button" class="hs-delete-link" data-p="delete-account">Удалить аккаунт</button></div>';
  }
  const input=n=>main.querySelector('[name="'+n+'"]');
@@ -32533,47 +32753,11 @@ function open(){
   if(a==='email-again'){A.changeEmail(pendingEmail).then(()=>S().toast('Ссылка отправлена повторно')).catch(err=>error(err.message));return}
   if(a==='email-cancel'){A.changeEmail((A.current()||who).email).then(()=>{pendingEmail='';const box=main.querySelector('[data-p-pending]');if(box)box.innerHTML='';S().toast('Смена почты отменена')}).catch(err=>error(err.message));return}
   if(a==='export'){cfg.exportData();return}
-  if(a==='delete-account'){confirmDelete(b);return}
+  if(a==='permits'){root.HappyPrivacy.open({account:A,exportData:cfg.exportData,remove:()=>remove(b)});return}
+  if(a==='delete-account'){if(A.current()?.uid===who.uid)remove(b);else error('Аккаунт изменился. Открой профиль заново.');return}
   if(a==='cancel'){pageH.close();return}
   if(a==='save'){readInputs();save().catch(err=>error(err.message||String(err)))}
  });
- function confirmDelete(trigger){
-  const owner=A.current();
-  if(!owner||owner.uid!==who.uid){error('Аккаунт изменился. Открой профиль заново.');return}
-  const dialog=root.document.createElement('dialog');
-  dialog.className='hs-delete-dialog';
-  dialog.setAttribute('aria-labelledby','hs-delete-title');dialog.setAttribute('aria-describedby','hs-delete-description');
-  dialog.innerHTML='<h2 class="hs-sheet-title" id="hs-delete-title" tabindex="-1">Удалить аккаунт?</h2>'+
-   '<p class="hs-note" id="hs-delete-description">Будут удалены профиль <strong>'+esc(owner.email)+'</strong> и записи в Happy Day, Happy Meal и Happy Sport. Восстановить их не получится.</p>'+
-   '<p class="hs-error" role="alert" hidden></p><div class="hs-actions">'+
-   '<button type="button" class="hs-btn hs-cancel" data-delete="cancel" autofocus>Отмена</button>'+
-   '<button type="button" class="hs-btn hs-delete-confirm" data-delete="confirm">Удалить навсегда</button></div>';
-  S().mount().appendChild(dialog);
-  const cancel=dialog.querySelector('[data-delete=cancel]'),confirm=dialog.querySelector('[data-delete=confirm]'),alert=dialog.querySelector('[role=alert]');
-  let deleting=false;
-  cancel.addEventListener('click',()=>dialog.close());
-  // Escape обслуживает этот диалог. Лист профиля под ним должен остаться открытым.
-  dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
-  dialog.addEventListener('cancel',e=>{if(deleting)e.preventDefault()});
-  dialog.addEventListener('close',()=>{
-   dialog.remove();if(trigger.isConnected&&A.current()?.uid===owner.uid)trigger.focus({preventScroll:true});
-  });
-  confirm.addEventListener('click',async()=>{
-   if(deleting)return;
-   deleting=true;cancel.disabled=true;confirm.disabled=true;alert.hidden=true;
-   confirm.setAttribute('aria-busy','true');confirm.textContent='Удаляем…';dialog.querySelector('h2').focus();
-   try{
-    await A.deleteAccount(owner.uid);
-    dialog.close();
-   }catch(e){
-    deleting=false;cancel.disabled=false;confirm.disabled=A.current()?.uid!==owner.uid;
-    confirm.removeAttribute('aria-busy');confirm.textContent='Удалить навсегда';
-    alert.textContent=e.message||'Не удалось удалить аккаунт. Проверь соединение и попробуй ещё раз.';
-    alert.hidden=false;cancel.focus({preventScroll:true});
-   }
-  });
-  dialog.showModal();
- }
  function photoSheet(){
   const sh=S().sheet({title:'Фото профиля'});
   sh.body.innerHTML='<div class="hs-photo-preview">'+avatar(draft.photo)+'</div><div class="hs-actions"><button type="button" class="hs-btn hs-primary" data-ph="pick">Выбрать другое фото</button>'+
@@ -32602,6 +32786,43 @@ function open(){
    pageH.close();refresh();S().toast(note);
   }finally{saving=false}
  }
+}
+/* ── удаление аккаунта: спросить и удалить. Из профиля и с экрана «Нужны твои разрешения» ── */
+function remove(trigger){
+ const A=cfg.account,owner=A.current(),esc=S().esc;if(!owner)return;
+ const dialog=root.document.createElement('dialog');
+ dialog.className='hs-delete-dialog';
+ dialog.setAttribute('aria-labelledby','hs-delete-title');dialog.setAttribute('aria-describedby','hs-delete-description');
+ dialog.innerHTML='<h2 class="hs-sheet-title" id="hs-delete-title" tabindex="-1">Удалить аккаунт?</h2>'+
+  '<p class="hs-note" id="hs-delete-description">Будут удалены профиль <strong>'+esc(owner.email)+'</strong> и записи в Happy Day, Happy Meal и Happy Sport. Восстановить их не получится.</p>'+
+  '<p class="hs-error" role="alert" hidden></p><div class="hs-actions">'+
+  '<button type="button" class="hs-btn hs-cancel" data-delete="cancel" autofocus>Отмена</button>'+
+  '<button type="button" class="hs-btn hs-delete-confirm" data-delete="confirm">Удалить навсегда</button></div>';
+ S().mount().appendChild(dialog);
+ const cancel=dialog.querySelector('[data-delete=cancel]'),confirm=dialog.querySelector('[data-delete=confirm]'),alert=dialog.querySelector('[role=alert]');
+ let deleting=false;
+ cancel.addEventListener('click',()=>dialog.close());
+ // Escape обслуживает этот диалог. Лист профиля под ним должен остаться открытым.
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
+ dialog.addEventListener('cancel',e=>{if(deleting)e.preventDefault()});
+ dialog.addEventListener('close',()=>{
+  dialog.remove();if(trigger?.isConnected&&A.current()?.uid===owner.uid)trigger.focus({preventScroll:true});
+ });
+ confirm.addEventListener('click',async()=>{
+  if(deleting)return;
+  deleting=true;cancel.disabled=true;confirm.disabled=true;alert.hidden=true;
+  confirm.setAttribute('aria-busy','true');confirm.textContent='Удаляем…';dialog.querySelector('h2').focus();
+  try{
+   await A.deleteAccount(owner.uid);
+   dialog.close();
+  }catch(e){
+   deleting=false;cancel.disabled=false;confirm.disabled=A.current()?.uid!==owner.uid;
+   confirm.removeAttribute('aria-busy');confirm.textContent='Удалить навсегда';
+   alert.textContent=e.message||'Не удалось удалить аккаунт. Проверь соединение и попробуй ещё раз.';
+   alert.hidden=false;cancel.focus({preventScroll:true});
+  }
+ });
+ dialog.showModal();
 }
 /* фото из файла: квадрат по центру, 192 точки, JPEG — помещается в запись профиля */
 function photoFrom(file){
@@ -32641,8 +32862,8 @@ function init(o){
  const pd=cfg.profileDoc();if(pd&&pd.subscribe)offProfile=pd.subscribe(()=>{top();language()});
  language();
 }
-root.HappyPerson={FORMAT,DOC,KEYS,read,changes,weightsOf,weightChanges,weightGoalOf,ageAt,init,top,bottom,status,statusText,open,data,update,addWeight,setWeightGoal,refresh,
- get isOpen(){return !!(pageH&&!pageH.closed)}};
+root.HappyPerson={FORMAT,DOC,KEYS,read,changes,weightsOf,weightChanges,weightGoalOf,ageAt,init,top,bottom,status,statusText,open,remove,data,update,addWeight,setWeightGoal,refresh,
+ get exportData(){return cfg&&cfg.exportData},get isOpen(){return !!(pageH&&!pageH.closed)}};
 })(typeof globalThis!=='undefined'?globalThis:this);
 
 /* Happy: цели — общие экраны для Day, Meal и Sport, у каждого приложения свои цели.

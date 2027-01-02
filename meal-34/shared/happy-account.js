@@ -14,6 +14,9 @@
  * Письма и ссылки для экранов входа (shared/happy-welcome.js): resend — повторить письмо регистрации; recover — письмо для
  * нового пароля; user — почта и ожидающая новая почта с сервера; changeEmail — смена почты по подтверждению;
  * linkUser / setPassword — по ключу из ссылки письма (это не вход приложения).
+ * permits / permit — разрешения человека (shared/happy-privacy.js, 02.01.2027): согласие на записи о здоровье и помощник Amurio.
+ * Лежат в аккаунте (user_metadata), копия — в ячейке входа: известны без сети, данное без сети уходит в аккаунт позже.
+ * У каждого ответа своё время; из двух ответов с разных устройств действует поздний.
  * — Claude · 14.11.2026, раздельный вход — 15.11.2026, письма и ссылки — 16.11.2026 */
 (function(root){
 'use strict';
@@ -40,6 +43,14 @@ function errorText(m,status){
  if(/expired|otp_expired|invalid.*(token|link)|token.*invalid/i.test(m))return 'Ссылка больше не действует. Запроси новую.';
  if(status===429)return 'Слишком много попыток. Подожди минуту.';
  return m||('Сервер ответил ошибкой '+status);
+}
+
+const PERMITS={consent:'happy_consent',assistant:'happy_assistant'},permitNames=Object.keys(PERMITS);
+const permitsOf=meta=>Object.fromEntries(permitNames.map(n=>[n,meta?.[PERMITS[n]]]).filter(([,p])=>p?.at));
+function newest(a,b){
+ const next={...a};
+ for(const n of permitNames)if((b?.[n]?.at||0)>(next[n]?.at||0))next[n]=b[n];
+ return next;
 }
 
 async function importKey(raw){return crypto.subtle.importKey('raw',unb64(raw),{name:'AES-GCM'},false,['encrypt','decrypt'])}
@@ -229,7 +240,7 @@ function create(options){
   return Object.assign({},old,{at:j.access_token,rt:j.refresh_token,exp:now()+(j.expires_in||3600)*1000,
    uid:u.id||(old&&old.uid),email:u.email||(old&&old.email)||'',
    name:String(meta.display_name||meta.full_name||(old&&old.name)||''),
-   google:hasGoogle(u,old?.google)});
+   google:hasGoogle(u,old?.google),permits:newest(old?.permits,permitsOf(meta))});
  }
  async function broker(action,access){
   let r;
@@ -268,10 +279,13 @@ function create(options){
   });
   if(saved&&notify)emit();
  }
- async function enter(j,password,expectedUid,mark,previous,logout,signal){
+ // consent — согласие, отмеченное на экране перед этим входом: в аккаунте такого же или более нового ещё нет — уйдёт туда.
+ async function enter(j,password,expectedUid,mark,previous,logout,signal,consent){
   if(signal?.aborted)throw changed();
   if(!j||!j.access_token)return 'confirm';
-  const next=sessionFrom(j);next.logoutCount=logout;next.loginId=base64url(crypto.getRandomValues(new Uint8Array(16)));
+  const next=sessionFrom(j);next.logoutCount=logout;
+  if(consent&&!(next.permits.consent?.v>=consent.v)){next.permits.consent=consent;next.unsent=true}
+  next.loginId=base64url(crypto.getRandomValues(new Uint8Array(16)));
   if(!next.uid||!next.rt||(expectedUid&&next.uid!==expectedUid))throw changed();
   const state=await broker('open',next.at);
   if(signal?.aborted)throw changed();
@@ -300,17 +314,19 @@ function create(options){
    if(signal?.aborted||stopped||generation!==mark||identity(disk())!==previous)throw changed();
    return next;
   },raw);
+  if(next.unsent)sendPermits().catch(()=>{});
   if(next.migrating)await beginMigration();
   return 'ok';
  }
- async function passwordEntry(path,body,password,signal){
+ async function passwordEntry(path,body,password,signal,consent){
   const mark=++generation,previous=identity(disk()),logout=await logoutCount();
   await cancelRecovery();
   if(signal?.aborted||stopped||generation!==mark)throw changed();
-  return enter(await auth(path,body),password,null,mark,previous,logout,signal);
+  return enter(await auth(path,body),password,null,mark,previous,logout,signal,consent);
  }
- const signIn=(email,password,signal)=>passwordEntry('token?grant_type=password',{email,password},password,signal);
- const signUp=(email,password,name)=>passwordEntry(withBack('signup'),{email,password,data:{display_name:String(name||'').trim().slice(0,60),happy_key_mode:'managed-v1'}},password);
+ const signIn=(email,password,signal,consent)=>passwordEntry('token?grant_type=password',{email,password},password,signal,consent);
+ const signUp=(email,password,name,consent)=>passwordEntry(withBack('signup'),{email,password,data:{display_name:String(name||'').trim().slice(0,60),happy_key_mode:'managed-v1',
+  ...(consent&&{[PERMITS.consent]:consent})}},password,undefined,consent);
  async function signOut(){
   const owner=session,previous=owner?.logoutCount||readRecovery()?.s.logoutCount||0;++generation;
   const pending=cancelRecovery();
@@ -432,6 +448,34 @@ function create(options){
   const j=await auth('user',{data:{display_name:clean}},await token(),'PUT');
   await update(who,s=>({...s,name:String(j?.user_metadata?.display_name||clean)}));
  }
+ /* Разрешения. Ответ сохраняется сразу на устройстве и уходит в аккаунт; нет связи — уйдёт, когда она появится. Перед отправкой
+    читаем, что в аккаунте сейчас: на другом устройстве человек мог ответить позже. */
+ const permits=()=>(session||disk()?.s)?.permits||{};
+ let sending=null;
+ async function permit(name,answer){
+  if(!PERMITS[name])throw Error('Такого разрешения нет: '+name);
+  // новый ответ всегда позже прежнего, даже если часы на другом устройстве спешили: иначе отказ потерялся бы
+  await update(mine(),s=>({...s,permits:{...s.permits,[name]:{...answer,at:Math.max(answer.at,(s.permits?.[name]?.at||0)+1)}},unsent:true}));
+  sendPermits().catch(()=>{});
+ }
+ function sendPermits(){
+  if(sending)return sending;
+  const who=mine();
+  const run=sending=(async()=>{
+   while(guard(who).unsent){
+    const server=permitsOf((await auth('user',null,await token(),'GET'))?.user_metadata);
+    const now=newest(server,guard(who).permits),data={};
+    for(const n of permitNames)if(now[n]&&now[n].at!==server[n]?.at)data[PERMITS[n]]=now[n];
+    if(Object.keys(data).length)await auth('user',{data},await token(),'PUT');
+    await update(who,s=>{
+     const next={...s,permits:newest(s.permits,now)};
+     if(permitNames.every(n=>next.permits[n]?.at===now[n]?.at))delete next.unsent;   // пока отправляли, нового ответа не дали
+     return next;
+    });
+   }
+  })();
+  const done=()=>{if(sending===run)sending=null};run.then(done,done);return run;
+ }
  /* Письма и ссылки (экраны входа — shared/happy-welcome.js, 16.11.2026). Адрес возврата — страница приложения. */
  const back=()=>{try{const b=new URL(location.href);return ['https:','http:'].includes(b.protocol)?b.origin+b.pathname:''}catch(e){return ''}};
  const withBack=path=>{const b=back();return b?path+(path.includes('?')?'&':'?')+'redirect_to='+encodeURIComponent(b):path};
@@ -441,7 +485,7 @@ function create(options){
     записало бы новый проверочный код поверх кода уже начатого входа, и сервер отказал бы: «code challenge does not match».
     Пока переход идёт, повторные вызовы ничего не делают. Вернулись на страницу кнопкой «назад» (pageshow) — можно снова. */
  let googleLeaving=null;
- async function startGoogle(link,password,signal){
+ async function startGoogle(link,password,signal,consent){
   if(googleLeaving&&!googleLeaving.signal?.aborted&&
     (googleLeaving.sent===null||now()-googleLeaving.sent<30000))return;
   const attempt={signal,sent:null},owner=mine();
@@ -451,11 +495,11 @@ function create(options){
   }
   googleLeaving=attempt;
   try{
-   await beginGoogle(link,password,check);
+   await beginGoogle(link,password,check,consent);
    attempt.sent=now();
   }catch(e){if(googleLeaving===attempt)googleLeaving=null;throw e}
  }
- async function beginGoogle(link,password,check){
+ async function beginGoogle(link,password,check,consent){
   check();const logout=await logoutCount();await cancelRecovery();check();
   if(link&&current()?.keyVersion!==2)
    throw fail('legacy','Сначала включи восстановление ключа в настройках аккаунта.');
@@ -481,7 +525,7 @@ function create(options){
    destination=target.href;
   }
   check();if((session?.uid||null)!==uid)throw changed();
-  oauthStorage().setItem(oauthCell,JSON.stringify({uid,link,logoutCount:logout,verifier,redirect,created:now()}));
+  oauthStorage().setItem(oauthCell,JSON.stringify({uid,link,logoutCount:logout,verifier,redirect,created:now(),consent}));
   if(o.navigate)o.navigate(destination);else location.assign(destination);
  }
  async function finishGoogle(){
@@ -505,7 +549,7 @@ function create(options){
   const mark=++generation,previous=identity(disk());
   const j=await auth('token?grant_type=pkce',{auth_code:code,code_verifier:pending.verifier});
   if(!j?.access_token)throw fail('auth','Не удалось подтвердить вход через Google.');
-  const result=await enter(j,null,pending.link?pending.uid:null,mark,previous,pending.logoutCount||0);
+  const result=await enter(j,null,pending.link?pending.uid:null,mark,previous,pending.logoutCount||0,undefined,pending.consent);
   return pending.link?'linked':result;
  }
 
@@ -689,6 +733,7 @@ function create(options){
  function resume(){
   if(stopped)return;
   if(session&&deletionConfirmed(session.uid)){clearDeletedSessions(session.uid);return}
+  if(session?.unsent)sendPermits().catch(()=>{});
   if(session?.migrating)return beginMigration().catch(()=>{});
   if(!session&&readRecovery()?.consent)return completeRecovery().catch(()=>{});
  }
@@ -698,16 +743,16 @@ function create(options){
  const resend=email=>auth('resend',{type:'signup',email});
  /* письмо со ссылкой для нового пароля */
  const recover=email=>auth(withBack('recover'),{email});
- /* сведения аккаунта с сервера: почта, ожидающая подтверждения новая почта, имя */
+ /* сведения аккаунта с сервера: почта, ожидающая подтверждения новая почта, имя, разрешения, когда создан */
  async function user(){
   const who=mine(),j=await auth('user',null,await token(),'GET');
   if(session&&mine()===who&&identity(disk())===who&&j?.id===session.uid){
    await update(who,s=>{
-    const next={...s,email:j.email||s.email,name:String(j.user_metadata?.display_name||s.name||''),google:hasGoogle(j,s.google)};
-    if(next.email!==s.email||next.name!==s.name||next.google!==!!s.google)return next;
+    const next={...s,email:j.email||s.email,name:String(j.user_metadata?.display_name||s.name||''),google:hasGoogle(j,s.google),permits:newest(s.permits,permitsOf(j.user_metadata))};
+    if(next.email!==s.email||next.name!==s.name||next.google!==!!s.google||permitNames.some(n=>next.permits[n]!==s.permits?.[n]))return next;
    });
   }
-  return {email:(j&&j.email)||'',newEmail:(j&&j.new_email)||''};
+  return {email:(j&&j.email)||'',newEmail:(j&&j.new_email)||'',created:Date.parse(j?.created_at)||0};
  }
  /* смена почты: прежняя действует, пока новую не подтвердят по ссылке */
  async function changeEmail(email){const j=await auth(withBack('user'),{email},await token(),'PUT');return {email:(j&&j.email)||'',newEmail:(j&&j.new_email)||''}}
@@ -725,7 +770,7 @@ function create(options){
  function onPageShow(e){googleLeaving=null;if(e.persisted)load().catch(()=>{});else resume()}
  if(events&&events.addEventListener){events.addEventListener('storage',onStorage);events.addEventListener('online',resume);events.addEventListener('pageshow',onPageShow)}
  const api={
-  load,current,signInGoogle:()=>startGoogle(false),linkGoogle:(password,signal)=>startGoogle(true,password,signal),finishGoogle,pendingRecovery,recoveryNeedsPassword,completeRecovery,cancelRecovery,beginMigration,refreshKey,signIn,signUp,signOut,deleteAccount,token,rename,resend,recover,user,changeEmail,linkUser,setPassword,
+  load,current,permits,permit,signInGoogle:consent=>startGoogle(false,undefined,undefined,consent),linkGoogle:(password,signal)=>startGoogle(true,password,signal),finishGoogle,pendingRecovery,recoveryNeedsPassword,completeRecovery,cancelRecovery,beginMigration,refreshKey,signIn,signUp,signOut,deleteAccount,token,rename,resend,recover,user,changeEmail,linkUser,setPassword,
   app:o.app,cell:CELL,
   keyVersion:()=>current()?.keyVersion||0,
   cipherKey:version=>(version===undefined||current()?.keyVersion===version)?key:null,

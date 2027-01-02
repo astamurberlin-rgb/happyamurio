@@ -43,7 +43,7 @@ def serve(route, request, device):
             return route.fulfill(status=400, headers=HDR, body=json.dumps({"error_description": "Invalid login credentials"}))
         token = "at-%d" % next(TOKEN_N)   # номер не повторяется и после выхода
         tokens[token] = user["id"]
-        return route.fulfill(status=200, headers=HDR, body=json.dumps({"access_token": token, "refresh_token": "rt-" + token, "expires_in": 3600, "user": {"id": user["id"], "email": body["email"], "user_metadata": {"display_name": "Проверка"}}}))
+        return route.fulfill(status=200, headers=HDR, body=json.dumps({"access_token": token, "refresh_token": "rt-" + token, "expires_in": 3600, "user": {"id": user["id"], "email": body["email"], "user_metadata": {"display_name": "Проверка", **PERMITS}}}))
     if path == "/auth/v1/logout":
         # выход, как у настоящего сервера: scope=local закрывает один вход, без scope — все входы аккаунта
         entry["scope"] = (q.get("scope") or ["global"])[0]

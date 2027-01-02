@@ -1,7 +1,8 @@
 /* Второй слой ботов Day и Sport (Астамур, 28.12.2026: «Только непонятые»). Правила бота фразу не поняли — её один раз читает Haiku на нашем
  * сервере (supabase/functions/meal-bot-model, mode "second") и говорит, что показать: помощь при беде, карточку базы, ясную фразу для бота.
  * Тексты, записи и счёт — у бота. Ничего не подошло, нет связи, входа или доступа — остаётся прежний ответ бота.
- * Уходит сама фраза и названия отметок человека, записи не уходят. Понятые фразы телефон не покидают.
+ * Уходит сама фраза и названия отметок человека, записи не уходят. Понятые фразы телефон не покидают. До первой отправки спрашиваем
+ * разрешение (Астамур, 02.01.2027: shared/happy-privacy.js): без «да» человека фраза не уходит.
  * Включён (Астамур, 02.01.2027: «Справится Haiku, включим её в Day и Sport»), выключатель — в «Для разработчика». Сервер пускает только
  * аккаунт владельца: без входа фраза не уходит, а после отказа сервера до новой загрузки страницы больше не посылаем.
  *
@@ -23,6 +24,11 @@ function uid(a){var c=a&&a.current&&a.current();return c&&c.uid||''}
 function localNow(){var d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,19)}
 function hide(nodes,yes){nodes.forEach(function(n){n.hidden=yes})}
 function card(all,i){return {n:i+1,a:all[i].a||'Срочно: звонить в скорую.'}}
+/* Разрешение: ответ уже есть или спросить сейчас. Спрашиваем того, кому помощник открыт, и пока человек не пишет дальше */
+function allow(o,me){
+ var P=root.HappyPrivacy;if(P.allowed(o.account,'text'))return Promise.resolve(true);
+ return P.available(o.account).then(function(yes){return yes&&!me.late&&o.alive()&&P.ask(o.account)});
+}
 
 async function ask(o){
  var B=root.HappyKnowledge,at=null;
@@ -49,11 +55,13 @@ function look(o){
  var who=uid(o.account);if(!who||who===refused)return null;
  next();
  var pain=root.HappyKnow&&root.HappyKnow.pain?root.HappyKnow.pain(o.text):'',me={late:false};
+ var may=root.HappyPrivacy?root.HappyPrivacy.allowed(o.account,'text'):false;
+ if(may===false||may===null&&pain)return null;   // человеку плохо — не время спрашивать о разрешении
  hide(o.old,true);
  var wait=o.wait(SAY.wait+(pain?'\n\n'+pain:''));
  me.back=function(){if(me.late)return;me.late=true;o.drop([wait]);hide(o.old,false)};
  cur=me;
- return ask(o).then(function(r){
+ return allow(o,me).then(function(yes){return yes?ask(o):null}).then(function(r){
   if(!o.alive()||uid(o.account)!==who)return 'gone';
   if(r&&r.help){if(!me.late){me.late=true;o.drop([wait].concat(o.old))}o.help(r.help,o.text);return 'help'}
   if(me.late)return 'late';

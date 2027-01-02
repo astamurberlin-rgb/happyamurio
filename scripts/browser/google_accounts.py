@@ -2,8 +2,8 @@
 изолированные профили Chromium. Внешнюю страницу выбора аккаунта и ответы Auth/KMS заменяет
 локальная модель. Коды OAuth одноразовые, связаны с выбранным аккаунтом и проверкой PKCE."""
 from common import *
-from account_fixture import (ALICE, BOB, LEGACY, NEW_EMAIL, OTHER_LEGACY, Fixture, apps,
-                             flush, google, local_records, note, page_for, signed_in)
+from account_fixture import (ALICE, BOB, LEGACY, NEW_EMAIL, OTHER_LEGACY, Fixture, apps, choose_google,
+                             flush, google, local_records, note, page_for, signed_in, ticks)
 
 fixture = Fixture()
 checks = []
@@ -213,7 +213,7 @@ with sync_playwright() as p:
     reg.fill("#happy-screens [name=email]", fixture.user(NEW_EMAIL)["email"])
     reg.fill("#happy-screens [name=password]", PW)
     reg.fill("#happy-screens [name=repeat]", PW)
-    reg.check("[name=privacyConsent]")
+    ticks(reg)
     reg.click("[data-hw=register]")
     reg.get_by_role("heading", name="Проверь почту").wait_for()
     assert reg.get_by_text("ждать письма не нужно", exact=False).is_visible() and reg.get_by_role("button", name="Войти", exact=True).is_enabled()
@@ -232,7 +232,7 @@ with sync_playwright() as p:
     # а Auth больше не принимает его старый пароль. Он нужен только Web Crypto на устройстве.
     clean_legacy = fixture.browser(recovery_browser, "clean-legacy", OTHER_LEGACY)
     tab = page_for(clean_legacy, "day")
-    tab.click("[data-hw=google]")
+    choose_google(tab)
     recovery = tab.locator("[data-hw=complete-recovery]")
     recovery.wait_for()
     profile_email = tab.locator("#happy-screens input[name=username][readonly]")
@@ -243,11 +243,11 @@ with sync_playwright() as p:
           and recovery.inner_text() == "Открыть записи"
           and tab.evaluate("() => !DayData.account.current() && !DayData.signedIn()"))
     tab.click("[data-hw=cancel-recovery]")
-    tab.locator("[data-hw=google]").wait_for()
+    tab.locator("[data-hw=to-google]").wait_for()
     check("отказ от восстановления после Google сохранил прежние ключ и записи",
           fixture.states[OTHER_LEGACY] == "legacy" and OTHER_LEGACY not in fixture.keys
           and not tab.evaluate("() => DayData.account.pendingRecovery()"))
-    tab.click("[data-hw=google]")
+    choose_google(tab)
     recovery.wait_for()
     tab.reload()
     recovery.wait_for()
@@ -274,7 +274,7 @@ with sync_playwright() as p:
     fixture.states[empty_id] = "legacy"
     empty = fixture.browser(b, "empty-legacy", empty_id)
     tab = page_for(empty, "meal")
-    tab.click("[data-hw=google]")
+    choose_google(tab)
     open_records = tab.get_by_role("button", name="Открыть записи")
     open_records.wait_for()
     check("пустому прежнему профилю предложен его адрес без запроса ненужного пароля",

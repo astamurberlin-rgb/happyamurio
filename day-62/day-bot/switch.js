@@ -20,10 +20,11 @@
   var fab=document.getElementById('fab'),home=document.querySelector('[data-screen="day"].on');
   if(fab&&home)fab.setAttribute('aria-label',on()?'Открыть чат дня':'Отметить самочувствие голосом');
  }
- document.addEventListener('change',function(e){
+ document.addEventListener('change',async function(e){
   if(e.target&&e.target.id==='devDaySecond'&&window.HappySecond){   // второй слой: непонятое читает Haiku (01.01.2027)
-   HappySecond.set('day',e.target.checked);
-   if(typeof window.toast==='function')window.toast(e.target.checked?'Amurio включён':'Amurio выключен');
+   var box=e.target;if(box.checked)box.checked=await HappyPrivacy.request(DayBoot.account,'text',{again:true});   // без разрешения человека не включаем (02.01.2027)
+   HappySecond.set('day',box.checked);
+   if(typeof window.toast==='function')window.toast(box.checked?'Amurio включён':'Amurio выключен');
    return;
   }
   if(!e.target||e.target.id!=='devDayBot')return;

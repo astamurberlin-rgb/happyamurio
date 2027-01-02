@@ -410,6 +410,7 @@
       "reference": "shared/happy-privacy.js",
       "apps": [
         "day",
+        "meal",
         "sport"
       ]
     },
@@ -418,6 +419,7 @@
       "reference": "shared/happy-privacy.css",
       "apps": [
         "day",
+        "meal",
         "sport"
       ]
     },

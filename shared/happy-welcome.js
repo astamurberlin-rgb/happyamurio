@@ -3,7 +3,9 @@
  * По согласованным прототипам Михалыча (Meal v7, Sport v2, Day v2, 15.11.2026):
  *  - первый экран: сначала только стеклянный Happy; дуга кружит, пока приложение загружается, докручивается до улыбки
  *    строго снизу и останавливается; затем плавно появляются надпись и кнопки — у нижнего края, смайлик не сдвигается;
- *  - Google открывает выбор аккаунта;
+ *  - три галочки (shared/happy-privacy.js, Астамур 02.01.2027): политика, записи о здоровье, возраст. В форме почты они под полями;
+ *    Google с первого экрана сначала показывает экран с ними и только потом открывает выбор аккаунта. В «Войти» их нет;
+ *  - кто вошёл без них, один раз видит «Нужны твои разрешения»: дневник открывается после трёх галочек;
  *  - регистрация (почта, пароль и повтор) → ожидание письма: «Отправить повторно», «Изменить почту»; как только
  *    почту подтвердили по ссылке и человек вернулся в приложение, оно открывается само — пароль ещё в памяти экрана;
  *  - вход с понятной ошибкой; «Забыли пароль?» → письмо → новый пароль (включается настройкой features.recovery);
@@ -23,14 +25,14 @@
  * — Claude · 16.11.2026 */
 (function(root){
 'use strict';
-const S=()=>root.HappyScreens,doc=root.document;
+const S=()=>root.HappyScreens,P=()=>root.HappyPrivacy,doc=root.document;
 const esc=v=>S().esc(v);
 // Сохраняем признак возврата до того, как модуль аккаунта уберёт код из адресной строки.
 const googleReturn=/(?:^|[?&#])(?:code|error|error_description|error_code)=/.test((root.location?.search||'')+(root.location?.hash||''));
 const RESUME_MS=30*60*1000,POLL_MS=20000,POLL_FOR=30*60*1000;
 let cfg=null,pageH=null,screen='',form={email:'',error:''},pending=null,linkToken=null,smileTimer=null,pollTimer=null,pollUntil=0,gate=null,emailBack=null;
 
-let linkRequest=null,returnToProfile=false;
+let linkRequest=null,returnToProfile=false,enterApp=null;
 
 const store={
  get(k){try{return root.sessionStorage.getItem(k)}catch(e){return null}},
@@ -65,7 +67,14 @@ function ensurePage(){
  pageH=S().page({id:'welcome',className:'hs-auth-root',label:'Вход в Happy',onClose:()=>{linkRequest?.abort();pageH=null;stopSmile()}});
  pageH.main.addEventListener('click',onClick);
  pageH.main.addEventListener('submit',e=>{e.preventDefault();submit()});
+ pageH.main.addEventListener('change',syncTicks);
  return pageH;
+}
+/* Без трёх галочек дальше нельзя: главная кнопка и Google бледные. На экранах без галочек ничего не меняется. */
+const ticksBox=()=>pageH&&pageH.main.querySelector('.hs-agree');
+function syncTicks(){
+ const box=ticksBox();if(!box)return;
+ for(const b of pageH.main.querySelectorAll('[type=submit],[data-hw="google"]'))b.disabled=!P().ready(box)||b.getAttribute('aria-busy')==='true';
 }
 function closePage(){stopPoll();if(pageH){const p=pageH;pageH=null;p.close()}}
 const waitLabels={opening:'Открываем дневник…',googleChecking:'Проверяем записи…'};
@@ -87,8 +96,8 @@ function show(next,o){
  p.el.classList.toggle('hs-account-access',next==='access');
  if(next==='access')p.el.setAttribute('aria-label','Настройка аккаунта');
  if(waitLabels[next]){stopPoll();showWait(p,next);return}
- p.main.className='hs-main '+(next==='welcome'?'hs-welcome':'hs-auth');
- p.main.innerHTML=html(next);
+ p.main.className='hs-main '+(next==='welcome'?'hs-welcome':next==='consent'?'hs-auth hs-consent':'hs-auth');
+ p.main.innerHTML=html(next);syncTicks();
  if(next==='welcome')startSmile(o.instant);
  else{stopSmile();const first=p.main.querySelector('input:not([type=hidden]):not([readonly])');if(first&&o.focus!==false&&!matchMedia('(pointer:coarse)').matches)try{first.focus({preventScroll:true})}catch(e){}}
  if(next==='verify')startPoll();else stopPoll();
@@ -98,8 +107,8 @@ const errorBox=()=>'<p class="hs-error" role="alert"'+(form.error?'':' hidden')+
 const emailInput=(label)=>S().field({label:label||'Почта',type:'email',name:'email',autocomplete:label?'off':'username',autocapitalize:'none',spellcheck:'false',placeholder:'name@example.com',value:form.email});
 const btn=(action,text,cls,submit)=>'<button type="'+(submit?'submit':'button')+'" class="hs-btn '+cls+'" data-hw="'+action+'">'+esc(text)+'</button>';
 const quiet=(action,text,extra)=>'<button type="button" class="hs-quiet'+(extra?' '+extra:'')+'" data-hw="'+action+'">'+esc(text)+'</button>';
-function googleButton(){
- return '<button type="button" class="hs-provider" data-hw="google">'+S().ICONS.google+'<span>Продолжить с Google</span></button>';
+function googleButton(action){
+ return '<button type="button" class="hs-provider" data-hw="'+(action||'google')+'">'+S().ICONS.google+'<span>Продолжить с Google</span></button>';
 }
 const legacyPasswordField=()=>form.needLegacyPassword?S().passwordField({label:'Прежний пароль Happy',name:'legacyPassword'}):'';
 function recoveryHtml(){
@@ -161,10 +170,10 @@ function smile(label){
 function welcomeOptions(){
  const I=S().ICONS,app=cfg.name;
  return '<div class="hs-welcome-options" inert aria-hidden="true"><h1>Создать аккаунт</h1><div class="hs-welcome-buttons">'+
-   googleButton()+
+   googleButton('to-google')+
    '<button type="button" class="hs-btn hs-primary hs-email-start" data-hw="to-register">'+I.envelope+'<span>Продолжить с почтой</span></button></div>'+
    errorBox()+'<p class="hs-login-choice">Уже есть аккаунт? <button type="button" data-hw="to-login">Войти</button></p>'+
-   '<p class="hs-test-note">Тестовая версия:<br>покупки бесплатные, деньги не списываются</p>'+   /* Астамур 23.11.2026: здесь пропустить нельзя */
+   '<p class="hs-test-note">Тестовая версия<br>Может ошибаться и не заменяет врача. Всё бесплатно, деньги не списываются.</p>'+   /* Астамур 23.11.2026: здесь пропустить нельзя */
    '<button type="button" class="hs-guest" data-hw="guest">Заглянуть в '+esc(app)+' без аккаунта</button></div>';
 }
 function html(name){
@@ -172,8 +181,13 @@ function html(name){
  switch(name){
  case 'welcome':return smile('Happy')+welcomeOptions();
  case 'register':return title('Создать аккаунт')+'<form novalidate autocomplete="on"><div class="hs-auth-fields">'+emailInput()+
-   S().passwordField({label:'Пароль',name:'password',autocomplete:'new-password'})+S().passwordField({label:'Повторить пароль',name:'repeat',autocomplete:'new-password'})+'</div>'+errorBox()+
+   S().passwordField({label:'Пароль',name:'password',autocomplete:'new-password'})+S().passwordField({label:'Повторить пароль',name:'repeat',autocomplete:'new-password'})+'</div>'+P().ticks()+errorBox()+
    '<div class="hs-actions">'+btn('register','Создать аккаунт','hs-primary',true)+googleButton()+btn('cancel','Отмена','hs-cancel')+'</div></form>';
+ case 'google':return title('Создать аккаунт')+'<form novalidate>'+P().ticks()+errorBox()+
+   '<div class="hs-actions">'+googleButton()+btn('cancel','Отмена','hs-cancel')+'</div></form>';
+ case 'consent':return title('Нужны твои разрешения')+'<p class="hs-agree-note">'+(form.fresh?'':'Записи на месте. ')+'Дневник откроется, когда отметишь три галочки.</p>'+
+   '<form novalidate>'+P().ticks()+errorBox()+'<div class="hs-actions">'+btn('consent','Открыть дневник','hs-primary',true)+btn('signout','Выйти','hs-cancel')+'</div></form>'+
+   quiet('leave',form.fresh?'Удалить аккаунт':'Скачать записи и удалить аккаунт','hs-center');
  case 'login':return title('Войти')+(form.note?'<p class="hs-note">'+esc(form.note)+'</p>':'')+
    '<form novalidate autocomplete="on"><div class="hs-auth-fields">'+emailInput()+S().passwordField({label:'Пароль',name:'password'})+'</div>'+errorBox()+(cfg.features.recovery?quiet('to-forgot','Не помню пароль','hs-forgot'):'')+
    '<div class="hs-actions">'+btn('login','Войти','hs-primary',true)+googleButton()+btn('cancel','Отмена','hs-cancel')+'</div>'+'</form>';
@@ -217,7 +231,7 @@ async function busy(button,fn){
  if(b){if(b.getAttribute('aria-busy')==='true')return;b.setAttribute('aria-busy','true');b.disabled=true}
  fail('');
  try{await fn()}catch(e){fail(message(e))}
- finally{if(b&&b.isConnected){b.removeAttribute('aria-busy');b.disabled=false}}
+ finally{if(b&&b.isConnected){b.removeAttribute('aria-busy');b.disabled=false;syncTicks()}}
 }
 
 /* ── нажатия ── */
@@ -229,10 +243,10 @@ function onClick(e){
 function submit(){
  const b=pageH&&pageH.main.querySelector('button[type=submit]');if(b)act(b.dataset.hw);
 }
-async function registerEmail(email,password){
+async function registerEmail(email,password,consent){
  const page=pageH,source=page.main.querySelector('form');
  let result;
- try{result=await cfg.account.signUp(email,password,'')}
+ try{result=await cfg.account.signUp(email,password,'',consent)}
  catch(e){
   if(pageH!==page||!source.isConnected)return;
   if(e.code!=='user_already_exists')throw e;
@@ -242,14 +256,21 @@ async function registerEmail(email,password){
   return;
  }
  if(pageH===page&&source.isConnected&&result==='confirm'){
-  pending={email,password};show('verify',{email});
+  pending={email,password,consent};show('verify',{email});
  }
 }
 function act(a){
- const A=cfg.account;
+ const A=cfg.account,box=ticksBox();
+ if(box&&['register','google','consent'].includes(a)&&!P().ready(box))return;
  switch(a){
  /* кнопка остаётся выключенной, пока страница уходит к Google: второе нажатие сорвало бы вход (25.11.2026) */
- case 'google':return busy(a,()=>A.signInGoogle().then(leaving));
+ case 'google':return busy(a,()=>A.signInGoogle(box?P().consent('google'):undefined).then(leaving));
+ case 'to-google':return show('google');
+ case 'consent':return busy(a,async()=>{await A.permit('consent',P().consent('account'));enterApp()});
+ case 'leave':{
+  const remove=()=>root.HappyPerson.remove(pageH&&pageH.main.querySelector('[data-hw="leave"]'));
+  return form.fresh?remove():P().leave({exportData:root.HappyPerson.exportData,remove},'Скачать записи и удалить аккаунт','Отмена');
+ }
  case 'link-google':return busy(a,async()=>{
   const input=pageH.main.querySelector('[name="linkPassword"]');
   const password=input.value;
@@ -311,7 +332,7 @@ function act(a){
  case 'register':{
   const email=norm(val('email')),pw=val('password'),repeat=val('repeat');form.email=email;
   const problem=!emailOk(email)?'Проверь адрес почты':passwordProblem(pw,repeat);if(problem)return fail(problem);
-  return busy(a,()=>registerEmail(email,pw));
+  return busy(a,()=>registerEmail(email,pw,P().consent('email')));
  }
  case 'login':{
   const email=norm(val('email')),pw=val('password');form.email=email;
@@ -327,7 +348,7 @@ function act(a){
   const email=norm(val('email'));form.email=email;
   if(!emailOk(email))return fail('Проверь адрес почты');if(!pending)return show('register',{email});
   if(email===pending.email)return fail('Укажи новый адрес');
-  return busy(a,()=>registerEmail(email,pending.password));
+  return busy(a,()=>registerEmail(email,pending.password,pending.consent));
  }
  case 'forgot':case 'forgot-again':{
   const email=a==='forgot'?norm(val('email')):form.email;form.email=email;
@@ -367,7 +388,7 @@ async function tryEnter(){
  if(!pending||screen!=='verify'||pollAttempt)return;
  if(Date.now()>pollUntil){stopPoll();return}
  const attempt=pollAttempt=new AbortController();
- try{await cfg.account.signIn(pending.email,pending.password,attempt.signal)}catch(e){/* ещё не подтверждена или нет связи — ждём */}
+ try{await cfg.account.signIn(pending.email,pending.password,attempt.signal,pending.consent)}catch(e){/* ещё не подтверждена или нет связи — ждём */}
  finally{if(pollAttempt===attempt)pollAttempt=null}
 }
 if(doc){
@@ -411,8 +432,26 @@ function ask(o){
  });
 }
 function takeResume(){
+ if(!agreed())return null;   // сначала «Нужны твои разрешения», отложенное действие подождёт
  const raw=store.get(resumeKey());store.del(resumeKey());if(!raw)return null;
  try{const r=JSON.parse(raw);return r&&Date.now()-r.at<RESUME_MS?(r.resume||{}):null}catch(e){return null}
+}
+
+/* ── «Нужны твои разрешения»: вошёл, а трёх галочек в аккаунте нет ──
+   Они могли появиться с другого устройства или из другого приложения — сначала спрашиваем сервер. Нет связи — отмечает здесь, уйдёт позже. */
+const agreed=()=>!cfg.account.current()||P().given(cfg.account);
+async function askConsent(next){
+ const uid=cfg.account.current().uid;
+ const info=await Promise.race([cfg.account.user().catch(()=>null),new Promise(done=>root.setTimeout(done,5000))]);
+ if(cfg.account.current()?.uid!==uid)return;
+ if(agreed())return next();
+ form.fresh=!!info?.created&&Date.now()-info.created<RESUME_MS;
+ enterApp=()=>{
+  enterApp=null;
+  if(store.get(resumeKey())){root.location.reload();return}   // отложенное действие делает запуск приложения
+  next();
+ };
+ show('consent');
 }
 
 /* ── запуск ──
@@ -426,12 +465,12 @@ function init(o){
   const version=doc.querySelector('[data-app-version]')?.dataset.appVersion||'1';
   root.navigator.serviceWorker.register('./sw.js?v='+encodeURIComponent(version)+'-7',{scope:'./'}).catch(()=>{});
  }
- let cell=false;
- try{cell=!!(cfg.account.cell&&root.localStorage.getItem(cfg.account.cell))}catch(e){}
+ let cell=false,asks=false;
+ try{cell=!!(cfg.account.cell&&root.localStorage.getItem(cfg.account.cell));asks=cell&&!P().given(cfg.account)}catch(e){}
  const onReady=Promise.resolve(cfg.ready).catch(()=>{}).then(()=>{ready=true});
  const recovering=!!cfg.account.pendingRecovery();
  if(!cfg.account.current()&&!cell&&!googleReturn&&!recovering){signedOut(readLink());return}
- if(googleReturn||recovering)show('opening');
+ if(googleReturn||recovering||asks)show('opening');
  onReady.then(()=>{
   const link=readLink(),who=cfg.account.current();
   if(cfg.account.pendingRecovery()){showRecovery(boot.googleError);return}
@@ -439,11 +478,14 @@ function init(o){
   if(boot.googleError){if(who)access(true,boot.googleError);else show('login',{error:boot.googleError});return}
   if(link&&link.error)S().toast('Ссылка больше не действует. Запроси новую.');
   if(who){
-   if(screen==='opening')closePage();
-   signedIn(link);
-   const returnToAccess=store.get(accessKey());store.del(accessKey());
-   if(returnToAccess===googleIntent(who.uid)||boot.google==='linked')access(true);
-   else if(returnToAccess===who.uid)show('access');
+   const enter=()=>{
+    if(pageH)closePage();
+    signedIn(link);
+    const returnToAccess=store.get(accessKey());store.del(accessKey());
+    if(returnToAccess===googleIntent(who.uid)||boot.google==='linked')access(true);
+    else if(returnToAccess===who.uid)show('access');
+   };
+   if(agreed())enter();else askConsent(enter);
   }else{
    if(screen==='opening')closePage();
    signedOut(link);

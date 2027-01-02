@@ -95,6 +95,8 @@ function sportSettingsLayout(html){
  document.addEventListener('pointermove',e=>{if(target&&Math.hypot(e.clientX-startX,e.clientY-startY)>12)cancel();},true);
  for(const type of ['pointerup','pointercancel','scroll'])document.addEventListener(type,cancel,true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-settings-developer="toggle"]'))e.preventDefault();});
- document.addEventListener('change',e=>{if(!e.target.matches?.('[data-sport-second]'))return;HappySecond.set('sport',e.target.checked);toast(e.target.checked?'Amurio включён':'Amurio выключен');});
+ document.addEventListener('change',async e=>{const box=e.target;if(!box.matches?.('[data-sport-second]'))return;
+  if(box.checked)box.checked=await HappyPrivacy.request(SportBoot.account,'text',{again:true});   // без разрешения человека не включаем (02.01.2027)
+  HappySecond.set('sport',box.checked);toast(box.checked?'Amurio включён':'Amurio выключен');});
  document.addEventListener('click',e=>{if(!e.target.closest?.('[data-settings-developer="hide"]'))return;sportDevToggle(false);render();});
 })();

@@ -26,7 +26,10 @@ BACKEND = os.environ.get("HAPPY_TEST_BACKEND", "https://geqziziycpclhnucnsyx.sup
 UID = "00000000-0000-4000-8000-000000000001"
 EMAIL, PW = "fixture@example.invalid", "synthetic-only-password"
 rows, log = {}, []
-account = {"name": "Проверка"}   # имя аккаунта на поддельном сервере: «Изменить имя» в профиле его меняет
+# Три галочки отмечены, помощник Amurio разрешён (shared/happy-privacy.js). Как на них отвечают в первый раз — сценарий consent.
+PERMITS = {"happy_consent": {"v": "9999-12-31", "at": 1798800000000, "how": "email"},
+           "happy_assistant": {"v": "9999-12-31", "at": 1798800000000, "text": True, "voice": True}}
+account = {"display_name": "Проверка", **PERMITS}   # то, что лежит в аккаунте на поддельном сервере: имя из профиля и разрешения
 HDR = {"content-type": "application/json", "access-control-allow-origin": "*", "access-control-expose-headers": "*"}
 
 
@@ -51,14 +54,12 @@ def handle(route, request, device=None):
         if sent.get("email") != EMAIL or sent.get("password") != PW:   # неверная почта или пароль
             return route.fulfill(status=400, headers=HDR, body=json.dumps({"error": "invalid_grant", "error_description": "Invalid login credentials"}))
     if path == "/auth/v1/user" and method == "PUT":
-        sent = json.loads(request.post_data or "{}")
-        if "display_name" in (sent.get("data") or {}):
-            account["name"] = sent["data"]["display_name"]
-        return route.fulfill(status=200, headers=HDR, body=json.dumps({"id": UID, "email": EMAIL, "user_metadata": {"display_name": account["name"]}}))
+        account.update(json.loads(request.post_data or "{}").get("data") or {})
+        return route.fulfill(status=200, headers=HDR, body=json.dumps({"id": UID, "email": EMAIL, "user_metadata": account}))
     if path == "/auth/v1/token":
-        return route.fulfill(status=200, headers=HDR, body=json.dumps({"access_token": "synthetic-at", "refresh_token": "synthetic-rt", "expires_in": 3600, "user": {"id": UID, "email": EMAIL, "user_metadata": {"display_name": account["name"]}}}))
+        return route.fulfill(status=200, headers=HDR, body=json.dumps({"access_token": "synthetic-at", "refresh_token": "synthetic-rt", "expires_in": 3600, "user": {"id": UID, "email": EMAIL, "user_metadata": account}}))
     if path == "/auth/v1/user":
-        return route.fulfill(status=200, headers=HDR, body=json.dumps({"id": UID, "email": EMAIL, "user_metadata": {"display_name": account["name"]}}))
+        return route.fulfill(status=200, headers=HDR, body=json.dumps({"id": UID, "email": EMAIL, "user_metadata": account}))
     if path == "/auth/v1/logout":
         return route.fulfill(status=204, headers=HDR, body="")
     if path == "/functions/v1/account-key":

@@ -1,5 +1,24 @@
-#happy-screens .hs-privacy-consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;font-size:16px;line-height:22px}
-#happy-screens .hs-privacy-consent input{width:20px;height:20px;flex:none;margin:1px 0;appearance:auto;accent-color:var(--hs-primary)}
-#happy-screens .hs-privacy-consent a,#happy-screens .hs-policy-link{color:inherit;text-decoration:underline;text-underline-offset:3px}
-#happy-screens .hs-policy-link{font-size:16px;font-weight:600;line-height:44px}
-#happy-screens [data-hw="register"]:disabled{opacity:.52}
+/* Согласие и разрешения (shared/happy-privacy.js): галочки при регистрации, листы «Записи о здоровье», «Помощник Amurio» и
+   «Разрешения». Образец — design-system/index.html#ds-consent. — Claude · 02.01.2027 */
+.hs-agree{margin-top:var(--happy-space-16)}
+form>.hs-agree:first-child{margin-top:0}
+.hs-agree-tick{display:flex;align-items:flex-start;gap:var(--happy-space-10);font-size:var(--happy-type-agree-size);font-weight:var(--happy-type-agree-weight);line-height:var(--happy-type-agree-line)}
+.hs-agree-tick+.hs-agree-tick{margin-top:var(--happy-space-10)}
+#happy-screens .hs-agree-tick input{flex:none;width:var(--happy-size-agree);height:var(--happy-size-agree);margin:calc((var(--happy-type-agree-line) - var(--happy-size-agree))/2) 0;appearance:auto;accent-color:var(--hs-primary)}
+.hs-agree-tick small,.hs-agree-note,.hs-permit small{font-size:var(--happy-type-agree-note-size);font-weight:var(--happy-type-agree-note-weight);line-height:var(--happy-type-agree-note-line);color:var(--happy-agree-note)}
+.hs-agree-tick small,.hs-permit small{display:block}
+.hs-agree-note{margin-top:var(--happy-space-12)}
+/* без галочек дальше нельзя: кнопка бледная */
+#happy-screens :is(.hs-agree,.hs-choices)~.hs-actions :disabled{opacity:.52}
+#happy-screens .hs-text-link{color:inherit;text-decoration:underline;text-underline-offset:var(--happy-space-3)}
+#happy-screens .hs-link-row{display:flex;align-items:center;min-height:var(--happy-size-text-button-zone);margin-top:var(--happy-space-4);font-size:var(--happy-type-agree-note-size)}
+/* «Нужны твои разрешения»: пояснение сразу под заголовком */
+.hs-auth.hs-consent h1.hs-title{margin-bottom:var(--happy-space-12)}
+.hs-consent form>.hs-agree:first-child{margin-top:var(--happy-space-20)}
+/* листы */
+.hs-choices .hs-agree-tick{padding:var(--happy-space-12) 0;border-bottom:1px solid var(--happy-row-divider);font-weight:var(--happy-type-row-weight)}
+.hs-choices .hs-agree-tick+.hs-agree-tick{margin-top:0}
+.hs-permit>span{min-width:0;padding:var(--happy-space-12) 0}
+.hs-permit>span>b{display:block;font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);line-height:var(--happy-type-agree-line)}
+/* профиль, под «Сохранить» и «Отмена» */
+#happy-screens .hs-policy-link{color:inherit;font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);line-height:var(--happy-size-text-button-zone);text-decoration:underline;text-underline-offset:var(--happy-space-4)}
