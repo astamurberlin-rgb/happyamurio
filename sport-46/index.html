@@ -31888,7 +31888,7 @@ function ask(account,o={}){
   }});
   const choice=(name,on,text,note)=>'<label class="hs-agree-tick"><input type="checkbox" name="'+name+'"'+(on?' checked':'')+'><span>'+text+'<small>'+note+'</small></span></label>';
   sheet.body.innerHTML='<div class="hs-choices">'+
-   choice('text',was.text,'Разрешаю отправлять ему мои фразы','Набранные и надиктованные, текстом. Их читает Claude, модель компании Anthropic, США. Вместе с ними уходят названия твоих отметок, а в Meal записи дня.')+
+   choice('text',was.text,'Разрешаю отправлять ему мои фразы','Набранные и надиктованные, текстом. Их читает Claude, модель компании Anthropic, США. Вместе с ними уходят названия твоих отметок, а в Meal ещё записи дня, похожие прошлые записи и последние сообщения чата.')+
    (voice?choice('voice',was.voice,'Разрешаю отправлять мой голос','В чате Meal речь распознаёт и озвучивает Google Cloud. Запись голоса мы не храним.'):'')+'</div>'+
    '<p class="hs-agree-note">'+(voice?'Фразы и голос':'Фразы')+' могут обрабатывать и вне Европы. Выключить можно в любой момент в профиле.</p>'+linkRow()+
    '<div class="hs-actions"><button type="button" class="hs-btn hs-primary" data-assistant="yes">Включить</button><button type="button" class="hs-btn hs-cancel" data-assistant="no">Не сейчас</button></div>';
